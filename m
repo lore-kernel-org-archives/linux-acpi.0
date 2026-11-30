@@ -1,79 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796015173;
-	b=1FTE0IHE+utoIb5pGvr0MnzWQVEjCrDI6I+q7CITLRfN0qzga2XbI2317wLOJcoIK1iN
-	 07Pfx3T65IU9qGjvDx8Q3pAKA7cdfSkUSwEEY1UC0ekjmlbd3h+HHfN77QHtYuLfeYCXn
-	 n2RnUtDl3NzYV2s2m7rj+PQZtIJoUeiPkxwlS8ofs4GM5i4GT4uGbcTjU1OVfdBG+jIMF
-	 cGEIJiAcIqrvTxJw93SIctz+6271U3FbMn5S567TVaHxZNT7F8Xl4XL2/qcEzWW29rbwp
-	 FCqelMmJXzcKSgpKB7+7WcEm77Qo4PU9hmzNmSXj0RBlq5Neuc8mCwqXk3o/LhVd7xA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796015173;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UApgKpg4FbecB4fTrhCfjCVVw1iPcVodojdMjuiIYIM=;
-	b=Q/PSP7iv8TmnRmkxfA9TaThjQxBNBGZEgAcjZFzAm4C/6CzqOoSYH21u9G7kR7b5requ
-	 E98olLqWPUANrgWvVzhEz99Cznlzy/38Y2uWPizuv7xAFEzpVr1zWMOeLNvFAA4qyHFkf
-	 FJ1ozJ9CGnCVlwCGnO6jWW4Fuj8Lo5MAP5VNiqHHCkjjXkA+YjUQdXlU159R78AKU2Yrp
-	 puXPt6/VNWqZ8xMzgT76CiEBMN4ZMa/W146tsre669lig/l+0+pfSufkS3OCAa8mFuky6
-	 Jg8yhF/E04i0u5CNSdd7M3PPiR7r5qmB1ZWxhbBhoeqg0kIVf6MRdQGYd1aNCyHSCcQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wifvddb0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30A39606A31C;
-	Mon, 30 Nov 2026 05:06:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wifvddb0
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796015172;
-	b=Upy2eGELAjKINGRlrkkj5qUDyk7BFYDPyMLp+A9dqhoHeyvC7Ht53/hwkIS+q0PQ9iwv
-	 d2bBqA5QmgSZYMGUocGntJQrkxMWCMqwXXrUEb7KdbaVIopj+TKw2UJh88PPr92Mpw3yD
-	 8KtdPdbMYw45f9rQECOBz/jSiVbcXuhyxWTiLaiWa++lTeDoHt1qHKpgJEceZ4Aq4yXFz
-	 STe5iC+bdWmcBaYP3qpen0UdwXtfKmXP2TDqO0+w7+/lEfptfZZTGpDlcKJpHpVfR1dne
-	 Rjr/p6i8QwyOH++2dAPCHtCvDCJ+9Sco/0dwACah2TUXWMXmn7NJkyeG10m9Jx4soWA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796015172;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UApgKpg4FbecB4fTrhCfjCVVw1iPcVodojdMjuiIYIM=;
-	b=2uMposHAeLVirz/qhrQU4Ff/LRYjMtv4LAQRp6QrJPkIGtxWSo8ZWOugbjrQ74Tj2ibV
-	 C4pkQ794Wz5j64TqC2rEK1ZFRat1H9SW3t/eZ98t6aFQ8IgZCaYiGQuFfcM47kBDi1FfD
-	 cL7Rzre536bSM0QjUn+mRG5YhDe5JBPuzzt4GY8BDb1xdutaXvwQahk0kq4SHE1phtp5v
-	 /BUjE9n5qtgv7bFRrMgXvk8xTjyrfh57Hq66Kk1y1jAUR4lp7+YAZND92OjTKwHbYh0xo
-	 qRTaUSlZjTfYIluRKV8zsXygBgxQbt5FYKNx3Ib5MZnwOHobEWH6W/iccgSLtZEwpJw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796028779;
+	b=Qf3b6FvDfQEeE8D2u/lnVUN7d6MNQRvm6PcpGmGY95idwj3Stdy2QKKTFpatisItTzWC
+	 sWIgB3xWfUj9Nl6lE0HzYjJqBDUMOC/1rCm0OJpHgefx/u1XKEk8PRjt6y1TsjvlhRqJy
+	 72a35IN6qwuRGNFUcc760doXRkJ+QzwAn6x6qoARwR+mZGNkC/Zmd4Kfy21tUytyKfycj
+	 2RFXK0eL5su5zw/a4f89gTvD5msERFJ12hv3yoy8W1e5fQIxZmv77rzuGmhkDHBOKqlgD
+	 I8oOyzhDiVriK5spnsWny27IZzVMRMMJyOn0WPcCtBC8G81MLlYPj8aLVClMCu4bkPg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796028779;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=L2MXZRGSXMcxPplx57iuzh2XgbKwMLoVpRSaWcT/AbQ=;
+	b=QED0TRjtZR3dB9+0niHDl2A0Fe7oQ3roOqTZgIJwTFz3RmxZlXzIIkH3iC3wEdP77ZR9
+	 8jRmox1dOJ0jWgOv2+C4308R7odgP2CrzBn/710lYJ31DGfSL23tl0gy8lq+WtQFYpIwr
+	 LmY2Y5xjrh2EddD+n/Nz/djw7WJavdgBol79XADf1U33UMaBnzJ64gq1j1Q+gAppmj+BI
+	 XrtwGUAsErQL1W+dQI6ihRfZwS4Jrg/Ay7VhSUrf9tsXTIS/+IYDH+AIosdP5dXoS4LFj
+	 Jiojy7BQow+Uysmd2Ey/enIP6bYdvzcJP61IcHzFVPsLvIjrFD52UiEIY9bK04nPyfw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AvD93+D9;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B51071F000C1;
-	Mon, 30 Nov 2026 05:06:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796015172;
-	bh=UApgKpg4FbecB4fTrhCfjCVVw1iPcVodojdMjuiIYIM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Wifvddb0/Ariqa1aMo9tih7hIUpXata6BNA9cx3J3b31Q/6ypy6bXLtoMQGnxdVs3
-	 omwSZlzqUhexd1saGvREpN07NJ7IDEv9sujyy+A/rfXQCdRnW8aEB5X6bcaUvRH/Cr
-	 h6MWVEePzfs4O8vIS5q85+LvgEx2aL+fFqMP7crTp3r/HEYWkyKf1iSivdp2ZUQl/v
-	 64UMSnVlL+oVAV7847X6vuHQVBIBHsQeVFHoMJvFkRIxeDSEisna2aK6Mo5XYK/v61
-	 TwMiZawHw3AKvhWztiVa0G59olLAtAW/KLf9axzO0spCc58ROy+eLPGg+DAT55/GYj
-	 96RF8aTw8iFQA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4483A4E69B;
-	Mon, 30 Nov 2026 05:06:08 +0000 (UTC)
-From: Moncef Mechri via B4 Relay <devnull+moncef.mechri.gmail.com@kernel.org>
-Date: Mon, 30 Nov 2026 02:06:05 -0300
-Subject: [PATCH] ACPI: LPIT: Avoid u64 multiplication overflow in residency
- counters
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83AA2606A31C
+	for <linux-acpi@vger.kernel.org>; Mon, 30 Nov 2026 08:52:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83AA2606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AvD93+D9
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38699cf08dfso13770349eec.1
+        for <linux-acpi@vger.kernel.org>; Mon, 30 Nov 2026 00:52:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796028779; x=1796633579; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L2MXZRGSXMcxPplx57iuzh2XgbKwMLoVpRSaWcT/AbQ=;
+        b=AvD93+D9RCRwLpEoMejLpFu6aNZN/ssnijPXZNByRVlGvLmCuR4g6ABgVr+9j/F7Iv
+         M5rH61VZzklsjTvUzS1BjT5GgAZark3xRyFKCyZuofpFIiitqxDBavozxhsq0iChY6WG
+         TZ8+hbo7oRTbhbRcMoigS8TCc4/wTy0V8/0RxV+q2K/AD/qSX5QvhowKu2ni4SGlc1hS
+         6/2Vp6FXEsvHhZE8cqy7zYa5pfiBLmd7bloimkdlyv+3irBksLYOzpR5PpJ+WWNHdUmU
+         vZjoLe+nO1odFOZh2LfYvxmEDoQCsdeKCETtN+0Km/9PjYZAMX9KaGFj+JnUj6y9dZKP
+         VibQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796028779; x=1796633579;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=L2MXZRGSXMcxPplx57iuzh2XgbKwMLoVpRSaWcT/AbQ=;
+        b=gyQrTBRrPcrbePrE/6ECodZjqA7VCf3EhfvAO42EQY1epkxPLa9xLFa1QrFEYhjLJQ
+         ld+/Ig1vKYbFdqmEpJZycv6Zpn1O8+46m6rFR9LqFHQ9YKS2pu5oBywSqHscWpYAQVlv
+         FNOKvKvGXhJLaDvCV9Xdklw7DLq5Get3paSFJ3TgvGqaEQBtSnaGj7hIGEz0IIDOhfeU
+         TYonkCWGL5EeoDsSLBhbU7RjzRdv0/djj1sZaA8VNemDihByPPOBIcYb7Xb8rIt1eyTK
+         qKqri+7EIVENhuGZVyZcI1LaIhX7kVGJAkmTAuxLbixQspDa+6QLETRESeAc+LLb0ndE
+         sZAw==
+X-Forwarded-Encrypted: i=1; AL+hErEX+hnXNppmdVTzh5fGwBUpuy8nZ9Z3Hm+QDoXy485yfUUp0VnOpC3EvXl8rkLnkUYh1xJdL3YJlmA+@vger.kernel.org
+X-Gm-Message-State: APuU4Z/VZR8VfOrmj+zn04tibDoiSD2sJvQpyVxLZMJlpBA3CBFag4ud
+	xcVs7hMndQlAfF0xflk4HHPwS+8FXk86qFZDYQyDd4Q+FFeaHoeXMas=
+X-Gm-Gg: AZFdTZeKo7dhFQ2KdTb6x+mE5vHE0UL0A/0LqGUYWETht/4aB7illzrNVJMKdPKitcd
+	OfNafVL0McgjVOK2pv1vDMxR4B7HLhEnfmNorypmqEoEmIyV7oQP3tHcEETc93u57PElmIvW6UP
+	mSGsj+34ZK+c2d8ajXVWdKQPy6nWwvQFC/HycFQ612tDD32zPGngOVI1guL4r5ZzvwbNaxBHcyk
+	yaLNFXKNLAQFim/v92ETFMDZyVCB0huGJRznVDB2Pqwj0n1RwyCgVoMTtiXuTs0hcx6iLgnpSBz
+	V+cwEPrIGKPUibH4Y8ZD4X01UkmPmkt1gtsmsLTmai/DkO8f6AY9LIfn3AstjoiQ2AP1vA+uSqc
+	aOk9nF13D6W4S+n3OW/Ptwxl2ClrNPJa5MPLdDHNaU0e8/ESkbjK55Y7TahZEWjXxiKNJq16icF
+	/44T5PXbKzraS0D17R0Mjfh/Kxu3yXU91SrsE7bVuPkAjqlVfwJ0Vqe7DNhrb6xD3fY8o1W7dht
+	Um2Xf5fRQy/Sepa1AJUYKlUApZsX3UGgMjRFVQOxBJyiJ73ZYmzigoL3EvQlgzNNPUzavL8sD8N
+	l22BG048wwjHylc2iIfmj6Ec6wHLZRH0y0slxMee1/oB1zjd/l2oOhPNLiEoUBFQ
+X-Received: by 2002:a05:7300:f403:b0:386:fbc1:95ca with SMTP id 5a478bee46e88-386fbc1a083mr5697241eec.33.1796028778596;
+        Mon, 30 Nov 2026 00:52:58 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([106.221.64.11])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386c7c62a91sm58093977eec.17.2026.11.30.00.52.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 00:52:58 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: atharvatiwarilinuxdev@gmail.com
+Cc: lenb@kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	rafael@kernel.org,
+	sidemantoine@gmail.com
+Subject: Re: [PATCH v3] ACPI: processor: Use Apple-specific methods for P/C-states
+Date: Mon, 30 Nov 2026 03:52:51 -0500
+Message-ID: <20261130085251.1268-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261121215841.1286-1-atharvatiwarilinuxdev@gmail.com>
+References: <20261121215841.1286-1-atharvatiwarilinuxdev@gmail.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -83,139 +100,11 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-acpi-lpit-residency-overflow-v1-1-baa9d8b085ce@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqEMAwAwK+EnA3YCrr2K4sHaVMNSFtS0V3Ev
- wvOA+bCyipc0cGFyodUyQkdmAbQr3NamCSgA7St7Y2xI82+CG1FdlKuEjj5P+WDNW75pN527dg
- Nn8BDxAawKEf5vf13uu8H5bmC+m4AAAA=
-X-Change-ID: 20261129-acpi-lpit-residency-overflow-62309378de7f
-To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>
-Cc: linux-acpi@vger.kernel.org, 
- Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, 
- linux-kernel@vger.kernel.org, Moncef Mechri <moncef.mechri@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796015167; l=4509;
- i=moncef.mechri@gmail.com; s=20261130; h=from:subject:message-id;
- bh=/1ly5peAEJDuqD3JMt8KfYhT4WHsL06ys+TP/PJfR4s=;
- b=2HSBSAmz3Ii3ioWUAJ+Jt8aeE9xycHHgbVxx0fFUrbSTmDIcAG2nwjmv9g+THpdVXbVoFGEFZ
- rtwzeXziCwXBIOf5TMfhX90EsL9IMlx9g9z5HRCraB4Hxc5nUCiDxoO
-X-Developer-Key: i=moncef.mechri@gmail.com; a=ed25519;
- pk=JBiV0QQIDgdWrPavu3mnOMkgdVrKnei/lJ8j9BxANVM=
-X-Endpoint-Received: by B4 Relay for moncef.mechri@gmail.com/20261130 with
- auth_id=1692
-X-Original-From: Moncef Mechri <moncef.mechri@gmail.com>
-Reply-To: moncef.mechri@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Moncef Mechri <moncef.mechri@gmail.com>
+Hi,
 
-lpit_read_residency_counter_us() converts a raw residency counter to
-microseconds as div64_u64(counter * 1000000ULL, frequency). The
-multiplication overflows u64 once the counter exceeds U64_MAX / 1000000,
-about 1.8e13 ticks, so a wide counter can wrap in the conversion long
-before the hardware counter rolls over.
+Can I get an update on this, please?
 
-On a Dell XPS 13 7390 (i7-10710U), the LPIT CPU residency counter is
-MSR 0x632, 64 bits wide, with a counter frequency of 0, so
-lpit_update_residency() uses tsc_khz (1,599,960 kHz at that point). The
-exported low_power_idle_cpu_residency_us therefore wraps after about
-11,529 s (3.2 hours) of total residency. On that laptop, MSR 0x632 read
-36462035739024 while the sysfs file showed 11259838786 us, which is
-exactly ((36462035739024 * 1000000) mod 2^64) / 1599960000. The
-correct value is 22789342070 us. Across a 20,995 s suspend-to-idle the
-sysfs value went up by only 9,464 s, which made the package look as if
-it had been in C10 for less than half of the suspend.
-
-The memory-mapped system residency counter on this laptop is 32 bits
-wide at 9580 Hz, so its conversion cannot overflow there.
-
-Convert whole seconds and the remainder separately. The remainder is
-smaller than the frequency, so mul_u64_u64_div_u64() can scale it
-without overflowing, and its quotient always fits in u64. Applied to
-the full counter instead, that helper would raise #DE on x86-64 when the
-quotient does not fit, which the frequency = 1 fallback in
-lpit_update_residency() could cause. Use the new helper for both the
-FFH and the memory-mapped counters.
-
-The result is now exact whenever it fits in u64. One that does not,
-which takes a frequency below 1 MHz, still wraps modulo 2^64.
-
-Checked in userspace against an exact 128-bit computation, including
-frequencies up to U64_MAX and 2 million pseudorandom inputs. On the
-same laptop, a test module containing the same helper ran it in kernel
-context on boundary inputs and on the live MSR value, and matched the
-expected u64 results, including the wrap when the quotient exceeded
-U64_MAX. The patched file was compile-tested with W=1 against
-Fedora 7.3.6 x86-64 headers; a kernel with this patch has not been
-booted.
-
-Fixes: eeb2d80d502a ("ACPI / LPIT: Add Low Power Idle Table (LPIT) support")
-Assisted-by: Claude:claude-opus-5-5
-Assisted-by: Codex:gpt-6.2-sol
-Signed-off-by: Moncef Mechri <moncef.mechri@gmail.com>
----
- drivers/acpi/acpi_lpit.c | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/acpi/acpi_lpit.c b/drivers/acpi/acpi_lpit.c
-index b8d98b1b4..cab51d8dd 100644
---- a/drivers/acpi/acpi_lpit.c
-+++ b/drivers/acpi/acpi_lpit.c
-@@ -8,6 +8,7 @@
- 
- #include <linux/cpu.h>
- #include <linux/acpi.h>
-+#include <linux/math64.h>
- #include <asm/msr.h>
- #include <asm/tsc.h>
- #include "internal.h"
-@@ -22,6 +23,21 @@ struct lpit_residency_info {
- static struct lpit_residency_info residency_info_mem;
- static struct lpit_residency_info residency_info_ffh;
- 
-+/*
-+ * Convert a residency counter value to microseconds. Multiplying the full
-+ * counter by 1000000 overflows u64 once it exceeds about 1.8e13 ticks
-+ * (about 3.2 hours at 1.6 GHz), so convert whole seconds and the
-+ * remainder separately. The remainder is below the frequency, so its
-+ * scaled quotient is below 1000000 and cannot overflow.
-+ */
-+static u64 lpit_residency_us(u64 count, u64 frequency)
-+{
-+	u64 rem, sec;
-+
-+	sec = div64_u64_rem(count, frequency, &rem);
-+	return sec * 1000000ULL + mul_u64_u64_div_u64(rem, 1000000ULL, frequency);
-+}
-+
- static int lpit_read_residency_counter_us(u64 *counter, bool io_mem)
- {
- 	int err;
-@@ -35,7 +51,7 @@ static int lpit_read_residency_counter_us(u64 *counter, bool io_mem)
- 		if (error)
- 			return error;
- 
--		*counter = div64_u64(count * 1000000ULL, residency_info_mem.frequency);
-+		*counter = lpit_residency_us(count, residency_info_mem.frequency);
- 		return 0;
- 	}
- 
-@@ -47,7 +63,7 @@ static int lpit_read_residency_counter_us(u64 *counter, bool io_mem)
- 
- 		*counter &= mask;
- 		*counter >>= residency_info_ffh.gaddr.bit_offset;
--		*counter = div64_u64(*counter * 1000000ULL, residency_info_ffh.frequency);
-+		*counter = lpit_residency_us(*counter, residency_info_ffh.frequency);
- 		return 0;
- 	}
- 
-
----
-base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
-change-id: 20261129-acpi-lpit-residency-overflow-62309378de7f
-
-Best regards,
--- 
-Moncef Mechri <moncef.mechri@gmail.com>
-
-
+Thanks,
+Atharva
