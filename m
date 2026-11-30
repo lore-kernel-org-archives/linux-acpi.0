@@ -1,129 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057306;
-	b=DIBVF77sIYR1SWL2Mq0tlwSdFDOUaPeIaH49fkiTZRffRthuZR2Sg4CnGIVGxnTL1qVl
-	 OK/pFPEltsjNayOBiWWOzFim0IFekm36bIdUV7fuq2IDUKvDrXhO5Js+v/XchWrj+NJ0i
-	 zLzrJnapXjhoizhD36WReELmXsm+rL76E1h6g7bnh9grb4cwTtnWOJGk3SUiTcpFHNBGH
-	 8XJNq4pwKDlDr9KsSkuIR8xtB+1xgMGlu+HF+57IeyAdEntN1nl53yDqkJhm5x7SfTt6t
-	 DHdMDwX3oMD+rklNUa/4EoCjMb1UOxzp5voTOkIS+B9FmoN4MfMBT0xIIUYw66yEkcw==
+	t=1796058492;
+	b=tJGH8gpWLCsAVqg8uzeJgsFjMPM6GJNx4TneaWMzSpDyCUY6bVlCURxUm/Z/LanPTeSq
+	 7k4h1aNnR//fKkPyAe+I/nhrEA8qeXCb76kdWO62hbLCinqbHiVGC99YkZ5a5xGw3qis5
+	 D3QSvdg1/R/ZwFU0DacH+GpmmXAyst4sSahvS3VyB0y3u4sPuTrlxD2ug+pNP1YKgs7Hv
+	 zrQyGpKv490VVPrZAbmBqKhi8f5/RwLOfGrfb6Kx7p1jZhSbtuszluee4gDKRy/QaRTS5
+	 AsR4A6hKbk0kykdIbCJmWE7VscoGrjJQHHz8x0HMdw4Wm0492D8LTCKVm5UmntJWP8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057306;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3vM0Ibb9B5+5rZNLG8AguoS6Ud8rB3eN7IxDxLTucMM=;
-	b=fLGemQU25LyuQ66JNuyJalKmVslFPkV6P0GFsba6/lf4MpN9k9/JF6L6RrW/hJbTPYTD
-	 IGiQjJfV6gf5jdelbxx5Pg8fMYM0D6sInUnbYW98FUdzdqQf/kBt3iBofDE6zI/q1HUd6
-	 zHRgdZVkKLMKUdyWL4/eZ9M7ISYvKTIzz9cfo5sJJMOSrIQv73p7pxgHju8olbds7iFBm
-	 EL6R3HFslhNH5T74v16Vl8FYmOSi7xVVXkpk5TyEU5AXNGYLTJVrrxWbtAU1TSgbSxm5u
-	 vttzbfCKCgN5IBoezc3tc3FxFwcPHCG+BEd5qCQbjJwBdryXgjdsgyws/Jz8LhJL0ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058492;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=B/b1tm1yDpixpsRHWvVKF4aOmHNSjC67/DSEi/AsDFg=;
+	b=nlOGK/9CpUws8Uv8iM89PQ7GrUW2uhPaQ54nuKQgKBsEcL1+JvwiAbuFmBaML4EBmvT+
+	 nnIky8QArpnTp5+EFkD/j8oJzrJa5KOu4B3tKsDyI103RomfIrShUGDvHCSoQnf+WWzkQ
+	 3TdmYQk8wc1YHFBu/tz4ybpKoN2jYhoBNn6cb7GYmDiunOHMNTida1ovmebGOmcfmCrYJ
+	 fh1JXt6Kvktc7oVnBd6b6xmUK3MeAysLtkGYvfeYEU9K4++cOLZr98cJt/9yyE6zZDpAL
+	 fKG5eazWvTbn2n+nuIC4Bo6Sb624elD8FTZv0xxqb3SUF5sSONCzH7dlM3+23YkUWVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0NfThiaK;
-	arc=none smtp.remote-ip=209.85.167.181
-Received: from mail-oi1-f181.google.com (mail-oi1-f181.google.com [209.85.167.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73925606A31C
-	for <linux-acpi@vger.kernel.org>; Mon, 30 Nov 2026 16:48:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73925606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cQII0wvM;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98FF6606A339;
+	Mon, 30 Nov 2026 17:08:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98FF6606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0NfThiaK
-Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-4af81963f35so7642033b6e.0
-        for <linux-acpi@vger.kernel.org>; Mon, 30 Nov 2026 08:48:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796057305; x=1796662105; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3vM0Ibb9B5+5rZNLG8AguoS6Ud8rB3eN7IxDxLTucMM=;
-        b=0NfThiaK6dr4krpNlciB2KV3QyrqpTtZGVS5oAfsNyckGEq15iozNu4OGbC4qf+QtD
-         wk3xF+9QthUl0FCbOvW1oq0mg8gWvF/2aJ5Shd/OV0I/yOD5cYAJ06rCKpRsv60ebDJ+
-         6gPKp0xXtQb2JfTS1Fg8AcrMXQFRahPZuaQWdrkkazTHWanzvlhRXcHfpk6n44XcfXnV
-         Jx9Ins9I+8NLRWZOqRmYjXDHbz5WKuc7haIrfYW0D9AIpRDr0V7/MLQYmxqoJ1ELAXWB
-         SBU/iMhkeEWlgHk80W2cmj/SUGCOXo8ugjdntaQmu9rkli+J5hCPX9LlbFe4jfx9mUJF
-         zrdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796057305; x=1796662105;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3vM0Ibb9B5+5rZNLG8AguoS6Ud8rB3eN7IxDxLTucMM=;
-        b=vcT8pToxFxOt2aGxCzPK39KfQPqc9Su+zwjraBPQfHeAs/uvnwW5C4OtSMyZC1eBb/
-         QuZXfOD9RKLEv78KTJR17s85YhPbCHnV5xZ55BAeKdxVNDyxqDsPj3XW7iXgDsZ/n5aS
-         5DufCYJjCyLERDEwdkpYThjJ12/iCj9+J3gbXSgFRpnAAq72CRQAjvQnuGVjnaic20K0
-         ObBtUCvG8TvBot7qU1Vyevi9zEAkYo6YjUWxV/KZ2vvRVGDcgE5CarnFQQTJId3Yur+0
-         ljfX7PcJoz8OiUKQ/3pIQ3TaVC9RcJkVnCs2VWnMYxEkiityi2GRnYW33LXUC1+Nraew
-         3KAg==
-X-Forwarded-Encrypted: i=1; AL+hErH/faYcBJrIKyiDjx+uPxy4e+8uGUedH6PvaUrlZwEpES6JOii21JbIwLi0au7e+u7op5kgvFldXa11@vger.kernel.org
-X-Gm-Message-State: APuU4Z9EP5Z86W5UWeK52sRnAWAksE917ZlCgv9Ue0sZKRQFpazspOvI
-	euQLTz50JtNTYHvxXFi20725E3LIZfQBSxB6NlMQvfmo0PGjv/5FuJzs
-X-Gm-Gg: AZFdTZeKSQ8+LotafUxosiVDqqCJ5rw6tC09yfdIGwPdGGkoy3Q80ba2i/q9mB2QLj9
-	dAirxf7Lem1S3nHBtv9kD5QrJhK/7MylfkFXDtTMbeCbzugFMyknanx5Dhz266fIHBCaH6y13vD
-	2CMt0ztaPde6tMhoyWk9RvQd5so21jskonGyfKEdd39SFgHljwMjiEAZV/Liix2zxiQlPwYL8Ic
-	BsMNa2tXyugGRCbgH6/vj5YLbjHOuQkaMj5KHxahnIORt2XLjGxTxtKZy7ptofzH+88e59gdu6e
-	QgDwhteIEQ4yGuUge8RfXuVQee1Fogx2F3zS80JIfA5co93tv6RD4l2PR/wKLXfJGNt8UeZWk4z
-	yddSlKrkgqWyRMSmnWKyzHMw6UWd05HEB+BCxd1RH6CvmyGrpKS7tcOVJU13SDTna75X1JYQCoH
-	iLdJ/ENCnsuSyMfzVXm0unTmkCCvdQSWqdRg2+FFJjTjKGGipvaDXBSxyMN9wNsdudENOdjO+61
-	gVarFkGYvG0wCTFesyittkTsBBslW1cbxQ5BQn6xDuXVmwaXfo08bpAKnyEiRAPCWm/yUPFiOD7
-	dE2UvvYBOd++OxdG8a0Lr8TJZcUeCpyotb6imgLBB2vtJqKFS7qD5F3TfwL2/kzKHUdzeJt5mUs
-	Qs5x/tA==
-X-Received: by 2002:a05:6808:4fca:b0:572:e0b1:18f4 with SMTP id 5614622812f47-57a0a405395mr36392452b6e.20.1796057305169;
-        Mon, 30 Nov 2026 08:48:25 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:56::])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a34252251sm26279822b6e.6.2026.11.30.08.48.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 08:48:24 -0800 (PST)
-Date: Mon, 30 Nov 2026 08:48:24 -0800
-From: Joshua Hahn <joshua.hahnjy@gmail.com>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: linux-kernel@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
-	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>, 
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, 
-	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
-Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
-Message-ID: <aw2hQb-p5emr8fmo@devbig011.atn3.facebook.com>
-Mail-Followup-To: Yury Norov <ynorov@nvidia.com>, 
-	linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>, David Hildenbrand <david@kernel.org>, 
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, Rakie Kim <rakie.kim@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Kairui Song <kasong@tencent.com>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, 
-	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=cQII0wvM
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1F00D1595;
+	Mon, 30 Nov 2026 09:08:08 -0800 (PST)
+Received: from e135073.nice.arm.com (e135073.arm.com [10.34.84.51])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 5195A3F86F;
+	Mon, 30 Nov 2026 09:08:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796058490; bh=TGFenk5phXxVCOR/TE+EjPAT0T6kLtRgI4rYAtKHNFU=;
+	h=From:To:Cc:Subject:Date:From;
+	b=cQII0wvMSVQBIjKblhd8MBChc5ayPHcX3nODROYDvqNFyB0T3YJo3O15YrLQu36fL
+	 7ukFi7a4aWLSsA/jTiS2usaGn2OtDhORSGOllhfj1+spWKDeGka3kk/1TO6isYs+57
+	 bohXlRfiAmh3Xc/7DcOmliyyMv/3V7Urh1nCLnKc=
+From: Pierre Gondois <pierre.gondois@arm.com>
+To: linux-kernel@vger.kernel.org
+Cc: Ashok Raj <ashok.raj@oss.qualcomm.com>,
+	James Morse <james.morse@arm.com>,
+	Mark Brown <broonie@kernel.org>,
+	Pierre Gondois <pierre.gondois@arm.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Tony Luck <tony.luck@intel.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	Pawel Chmielewski <pawel.chmielewski@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	"Fabio M. De Francesco" <fabio.m.de.francesco@linux.intel.com>,
+	Terry Bowman <terry.bowman@amd.com>,
+	Dan Williams <djbw@kernel.org>,
+	Morduan Zang <zhangdandan@uniontech.com>,
+	Breno Leitao <leitao@debian.org>,
+	linux-acpi@vger.kernel.org,
+	linux-edac@vger.kernel.org,
+	acpica-devel@lists.linux.dev
+Subject: [PATCH v5 00/13] CPER: Add Memory Error Section 2 support
+Date: Mon, 30 Nov 2026 18:03:09 +0100
+Message-ID: <20261130170438.323355-1-pierre.gondois@arm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -133,77 +79,113 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127230128.111933-1-ynorov@nvidia.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Nov 27, 2026 at 06:01:17PM -0500, Yury Norov wrote:
-> Nodemasks have a compile-time capacity of MAX_NUMNODES, and
-> nr_node_ids describes the runtime node ID usage.
-> 
-> Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
-> actual number of nodes is typically smaller. All nodemask functions
-> currently refer to the MAX_NUMNODES, which adds a substantial overhead
-> on every traversing operation.
-> 
-> This series switches the kernel to runtime length of nodemasks, which
-> also saves up to 8K of .text for minimal config, and accelerates basic
-> nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
+The CPER Memory Error Section allows to report memory related
+hardware errors. To support:
+- up to 64GiB DIMMs
+- DDR4 (bank group and address) and stacked 3DS technology (Chip ID)
+the record was introduced a short-term solution:
+- Validation Bit18 "Extended Row Bit 16 and 17 Valid"
+- an "Extend" field at offset 73.
+and a long term solution: a new CPER Memory Error Section 2 record.
+The new CPER record was introduced in UEFI 2.5 spec release
+(February, 2015).
 
-Hi Yury,
+This patchset aims to add support for this record for existing/future
+platforms that might/will use it.
 
-Thanks for the series. I think it looks good and a 4x speedup on the
-nodemask operations is pretty awesome. I had a question that was a bit
-orthogonal to this series, I wanted your opinion on right-sizing
-MAX_NUMNODES.
 
-Something that's been bugging me is how much memory is wasted by
-statically allocating MAX_NUMNODES sized arrays, e.g:
+The support is mostly duplicated from Memory Error Section handling.
+Other than differences coming from the content of  Memory Error
+Section 1 and 2, differences in the support are:
 
-- mm/page_alloc.c: node_load[MAX_NUMNODES]
-- mm/mempolicy.c: preferred_node_policy[MAX_NUMNODES]
-- mm/hugetlb_cma.c: hugetlb_cma[MAX_NUMNODES]
-                    hugetlb_cma_size_in_node[MAX_NUMNODES]
-		    hugetlb_cma_percent_in_node[MAX_NUMNODES]
-... etc ...
+- v2 do not rely on a compact "struct cper_mem_err_compact" struct.
+This structure was used to support older versions of the Memory
+Error Section (1). This is not needed for the new structure.
 
-In addition to the script to build the configs to match the local
-configs... I was wondering if you've thought about this side of the
-problem too. To be honest I'm not sure if there is much we can do, but
-I thought I would just bring it up : -)
+- The compact version is also used by the tracing framework.
+To avoid relying and propagating a non-standard record format,
+through trace event (cf. extlog_mem event) the new trace event
+prints each field individually.
 
-Thanks, Yury. As for the series I agree with Lorenzo, I think some
-additional context for the cover letter would help me think about these
-changes.
+The last patch of the serie was only build-tested due to the
+absence of relevant hardware. apei_mce_report_mem_error() and
+arch_apei_report_mem_error() implementations were also removed since
+last version.
 
-Have a great day!
-Joshua
+It will also require a proper handling from the rasdaemon. Applying
+this last patch without rasdaemon support will silent the reports of
+Memory Error Section 2 error, cf. ras_userspace_consumers() check.
 
-> Yury Norov (11):
->   nodemask: add 'small' and 'large' compile-time sizes
->   nodemask: pass nodemask length to node search functions
->   mm/mempolicy: reject migrate_pages source IDs beyond nr_node_ids
->   mm/mempolicy: preserve full-width userspace nodemasks
->   mm: switch to runtime nodemask length
->   MIPS: IP27: switch nmi_dump to runtime nodemask length
->   ACPI: NUMA: switch acpi_map_pxm_to_node to runtime nodemask length
->   mtip32xx: switch next_online_node() to runtime nodemask length
->   nodemask: add nodes_copy_and_extend()
->   sched/numa: bound cpuset trace masks by nr_node_ids
->   nodemask: add cpumask-style operation size bounds
-> 
->  arch/mips/sgi-ip27/ip27-nmi.c     |   2 +-
->  drivers/acpi/numa/srat.c          |   2 +-
->  drivers/block/mtip32xx/mtip32xx.c |   2 +-
->  include/linux/nodemask.h          | 122 +++++++++++++++++++-----------
->  include/trace/events/sched.h      |   7 +-
->  mm/hugetlb_internal.h             |   2 +-
->  mm/mempolicy.c                    |  55 +++++++++-----
->  mm/mmzone.c                       |   2 +-
->  mm/vmscan.c                       |   2 +-
->  9 files changed, 123 insertions(+), 73 deletions(-)
-> 
-> -- 
-> 2.53.0
-> 
-> 
+Future:
+- _OSC support (if agreed)
+- Addition of arm64 tracepoints
+https://lore.kernel.org/lkml/20261023170405.000060b8@oss.qualcomm.com/
+- Emission of lossy CPER Mem error v1 tracepoints for legacy userspace
+  tools
+https://lore.kernel.org/lkml/at0rs4parlHFGI7k@hu-ashoraj-lv.qualcomm.com/
+
+
+RFC: https://lore.kernel.org/all/20260929074659.2587216-1-pierre.gondois@arm.com/#t
+V1:  https://lore.kernel.org/all/20261019145643.1877246-1-pierre.gondois@arm.com/
+- Corrections from Jonathan's review
+- New patch:
+    [PATCH v2 4/6] EDAC/ghes: Extract error report initialization
+- Last patch not in RFC as it has been reviewed by Jonathan@
+    [PATCH v2 6/6] ACPI: extlog: add Memory Error Section 2 trace event
+V2:
+- Updated ghes_edac_init_error() to ghes_edac_init_error_desc(),
+  which now only acts on the input "struct edac_raw_error_desc"
+  + added lockdep_assert_held() to ghes_edac_init_error_desc()
+- Accumulate failures with "queued |=" in ghes_do_proc()
+- New PATCH:
+  [PATCH v3 5/7] ACPI: APEI: Extract common memory failure handling
+
+V3:
+- Added <linux/bits.h> include
+- Used pr_warn_rate_limited()
+- Removed one warn for smbios handle overflow
+- Replaced __string() -> __string_len() in trace event
+
+Added patch to us scnprintf():
+- cper: Return actual bytes written by DIMM location helpers
+Added patches to increase buffer size and prevent overflows:
+- EDAC/ghes: Small buffer fixes for mem other_detail helpers
+- efi/cper: Pass buffer length to memory location helpers
+- efi/cper: Pass buffer length to DIMM location helpers
+
+V4:
+- Re-order patches + split patches following the suggestion at:
+https://lore-kernel.gnuweeb.org/linux-edac/20261124151417.GB2156781%40yaz-khff2.amd.com/
+- Update of the commit message following the new split.
+- No code changes once the serie is applied.
+
+Pierre Gondois (13):
+  efi/cper: Prevent buffer overflows in cper_dimm_err_location()
+  efi/cper: Prevent buffer overflows in cper_mem_err_location()
+  EDAC/ghes: Rationalize buffer usage in for mem other_detail helper
+  efi/cper: Use BIT_ULL() for processor and memory validation bits
+  EDAC/ghes: Extract error report initialization
+  ACPI: APEI: Extract common memory failure handling
+  efi/cper: Add Memory Error Section 2 structures
+  efi/cper: Increase memory error record buffer size
+  efi/cper: Add helpers to handle Memory Error Section 2
+  ACPI: APEI: Handle Memory Error Section 2 records in GHES
+  EDAC/ghes: Increase memory error location and detail buffers
+  EDAC/ghes: Handle Memory Error Section 2 records
+  ACPI: extlog: Add Memory Error Section 2 trace event
+
+ drivers/acpi/acpi_extlog.c  |   6 +
+ drivers/acpi/apei/ghes.c    |  58 ++++++++--
+ drivers/edac/ghes_edac.c    | 211 ++++++++++++++++++++++++++++--------
+ drivers/firmware/efi/cper.c | 137 ++++++++++++++++++++---
+ drivers/ras/ras.c           |   1 +
+ include/acpi/ghes.h         |   2 +
+ include/linux/cper.h        | 138 ++++++++++++++++-------
+ include/linux/edac.h        |   2 +-
+ include/ras/ras_event.h     | 102 +++++++++++++++++
+ 9 files changed, 548 insertions(+), 109 deletions(-)
+
+--
+2.43.0
