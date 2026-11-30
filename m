@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058592;
-	b=oVxuj7TeN5y2Yk4WLiOJSwcQUqVER3//P/ABwA1PjLZQZppmCd6bXn8fawXsgOOU8Grq
-	 Bw8rzfxZGZEm64wCk+hZZCBfkrTXI8ts6zcfDotuhq3UIbcx5VLVFg00MRZZaFsAXvDJV
-	 GOqQ9MRnCTN/aVfzMTa3HAXcqud7ISBWX+DKKc5rsrtNb+wVpT43eQdQeIoKUT+lHyaA5
-	 aE7wTbIkadqPgxc4plrtJ9rY8f4AZf9XniIbvoEBu4ynKTVRlhlncv/f7idMK5sq26hNI
-	 gbDaS+IjRdid9JAVa+SzTR65R/ovgoSqLYQdyhHjIcl2HU9BSYYMSwE5RZukpjauokQ==
+	t=1796058605;
+	b=1bAqP4uR7HcmLu1qzZcviJr7DlQcskyz5938JAk1dxE4fNP9MvqRJaQpgc7KYqJ2Le3u
+	 D70LogD74rl8vp06v9lhbjSP1iklxEdPxNUy2CVwNJ6Vu2Jk/R/yBZ+EcVsZN+DI+7EOc
+	 3ahR3FLlDJmpnYKjRPe5mossWakNq7AWOuTgMHZZdx7XK2awBpaiabYctZXhx4H8ofhXA
+	 Tbb4HWt5DwfybWZfZ5OV1tsAzK+EZ0I6WUW70l+btl6V/V+/i6QpLm/1rz8TqILInULLo
+	 8jpdTuFDGzvjJM3VkU6SmrzWFp4GWq+qkLbeNDakKJa/CgBz0+Cjl0Xrz2C53inoJfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058605;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=PjpuRtLDTTph8E0plWtJpXFzP6rgmwx0g7LAlpXhrHE=;
-	b=glHVFuFBAsSxYeDkSVMW7TNCpbEEMCkejeIY5tOXg80eNKOlS4BeX9iPArpC7FzSgFI6
-	 oKfO6aF2buTqPxJZBnNQfLorhz1nUFijTQsSOJx8SVsGYavrkeCOTis/9aHXScLG6ojWz
-	 yIHwzOwBGZOIjKLHfXaKHiPxb7KPtaJHdFHRXtRdo/tEg9Wlcdr8Y0Fj1ZJG4sNEj3D9T
-	 V3G4J6NrJbZ03CIY6CrLG5YxywRjaVtpVV6EnMJM44vwd1dwyLdmXEu3GqDnSrBwVRKgl
-	 Ir8grXwqT5/LcmKL2E4+82fUuflfugstODdwZeMIYmKhmZ31Pufq19TOLUHQAVo16qQ==
+	bh=6CdC9Jm/M41nDT5m/cU4gK25qUUTZ1VAUaHTHAqSi0c=;
+	b=dKOOgJyQxzAWacUzbhkWZhvhAZFhBMYLQNeTxsEKy3J1sVoCFhIO7FXlG9NnPDLVruGH
+	 yLQw+9saYRnPwufU6rRh0Ae7qs8ak6+59fJjjjzkcO0vovshFgMN3KUeH3dd9xHklzrZD
+	 V9yp5RPpX0aJjynIPWaYs4QXl6Wkdh55kG7a5DB6RdbkeilRpb2/6o+jOHeHlVNnEU9vN
+	 nagvT3lFwzouY3MJIHIaw0tQLWuhFk8KtSMLm63UKz2jeUueTZXpQ2rNEYCFL8tU+gv0t
+	 ztSsJrEOFnGM3ANPPx5quX1Ll25QHvtdQLnPl4D3im/AKEdT0gZSAUFiB4Z73ddsu0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="ZWMv/9hX";
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="s/PavfjL";
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4F77D606A33D;
-	Mon, 30 Nov 2026 17:09:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F77D606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 418BC606A33C;
+	Mon, 30 Nov 2026 17:10:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 418BC606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ZWMv/9hX
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=s/PavfjL
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E093E19F0;
-	Mon, 30 Nov 2026 09:09:48 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CE52719F6;
+	Mon, 30 Nov 2026 09:09:58 -0800 (PST)
 Received: from e135073.nice.arm.com (e135073.arm.com [10.34.84.51])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 48F2C3F86F;
-	Mon, 30 Nov 2026 09:09:46 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 38F523F86F;
+	Mon, 30 Nov 2026 09:09:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796058591; bh=DzzXwtn5XSJ92sLZtvYE2NTxmT48sagI23x3m1r3LXQ=;
+	t=1796058601; bh=BAENeMx/+3A7S7j08gRuFWtt92w4flUiR/WnFb/mg2A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ZWMv/9hXsKK8BC7IuuN5KZ6ozxobFpKf0QdtnP+IhsSi6KwB3dEHHG/+Jz74ADKM6
-	 DoKUtlgN7heZRdiTXZ+uIflLewrspUdDrPeoml7Y4ghRQjkEUmiUBcDBMVxBQh3iil
-	 O0Zmt7XPuh3mPKeTJfLmRGIrCyxeOn1FxEy/9Rt4=
+	b=s/PavfjLcPUwkDyJw1tUvlgafhBt+DwTvCHnkrt3oGgFWVC/Mh/QGkCzYxhPVWRmA
+	 Y04qmN52vqJcE9mHQYLg7NHLTHYfDcF+R+uKW9Vsw4nnvXW313mTbtTenjT6v7Sv2D
+	 IqH1zj3JpJqmWwMSSb4OhHBA/upRjuvDAbVih+rc=
 From: Pierre Gondois <pierre.gondois@arm.com>
 To: linux-kernel@vger.kernel.org
 Cc: Ashok Raj <ashok.raj@oss.qualcomm.com>,
@@ -59,18 +59,18 @@ Cc: Ashok Raj <ashok.raj@oss.qualcomm.com>,
 	Pawel Chmielewski <pawel.chmielewski@intel.com>,
 	Dave Jiang <dave.jiang@intel.com>,
 	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	"Fabio M. De Francesco" <fabio.m.de.francesco@linux.intel.com>,
-	Terry Bowman <terry.bowman@amd.com>,
-	Dan Williams <djbw@kernel.org>,
-	Morduan Zang <zhangdandan@uniontech.com>,
 	Breno Leitao <leitao@debian.org>,
+	"Fabio M. De Francesco" <fabio.m.de.francesco@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>,
+	Terry Bowman <terry.bowman@amd.com>,
 	Ard Biesheuvel <ardb@kernel.org>,
+	Morduan Zang <zhangdandan@uniontech.com>,
 	linux-acpi@vger.kernel.org,
 	linux-edac@vger.kernel.org,
 	acpica-devel@lists.linux.dev
-Subject: [PATCH v5 10/13] ACPI: APEI: Handle Memory Error Section 2 records in GHES
-Date: Mon, 30 Nov 2026 18:03:19 +0100
-Message-ID: <20261130170438.323355-11-pierre.gondois@arm.com>
+Subject: [PATCH v5 11/13] EDAC/ghes: Increase memory error location and detail buffers
+Date: Mon, 30 Nov 2026 18:03:20 +0100
+Message-ID: <20261130170438.323355-12-pierre.gondois@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261130170438.323355-1-pierre.gondois@arm.com>
 References: <20261130170438.323355-1-pierre.gondois@arm.com>
@@ -85,100 +85,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Handle Memory Error Section 2 records through a dedicated GHES notifier
-chain. Log them as memory errors and pass valid physical addresses to
-the common memory failure path.
+Memory Error Section 2 can combine the roughly 263-character output of
+cper_mem_err2_location() with a DIMM description from
+cper_dimm_err2_location(). Increase LOCATION_SIZE to 512 to hold both.
+
+print_mem_error2_other_detail() adds formatting text and a status
+description to the location. Its output can include ~65 chars:
+
+    APEI location: <location> status(0xffffffffffff13ff): <status>
+    section_status:0xff
+
+Allow about 65 chars plus the status description by sizing
+OTHER_DETAIL_LEN relative to LOCATION_SIZE.
 
 Signed-off-by: Pierre Gondois <pierre.gondois@arm.com>
 ---
- drivers/acpi/apei/ghes.c | 37 ++++++++++++++++++++++++++++++++++++-
- include/acpi/ghes.h      |  2 ++
- 2 files changed, 38 insertions(+), 1 deletion(-)
+ drivers/edac/ghes_edac.c | 3 ++-
+ include/linux/edac.h     | 2 +-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-index 713ce89268a9..f55357fd5313 100644
---- a/drivers/acpi/apei/ghes.c
-+++ b/drivers/acpi/apei/ghes.c
-@@ -101,6 +101,7 @@
- #endif
+diff --git a/drivers/edac/ghes_edac.c b/drivers/edac/ghes_edac.c
+index e940f56c9157..44111e40d9f5 100644
+--- a/drivers/edac/ghes_edac.c
++++ b/drivers/edac/ghes_edac.c
+@@ -17,7 +17,8 @@
+ #include <linux/notifier.h>
+ #include <linux/string.h>
  
- static ATOMIC_NOTIFIER_HEAD(ghes_report_chain);
-+static ATOMIC_NOTIFIER_HEAD(ghes_report_mem2_chain);
+-#define OTHER_DETAIL_LEN	400
++/* Allow 65 formatting characters plus the longest status description (63). */
++#define OTHER_DETAIL_LEN	(LOCATION_SIZE + 128)
  
- static inline bool is_hest_type_generic_v2(struct ghes *ghes)
- {
-@@ -558,6 +559,17 @@ static bool ghes_handle_memory_failure(struct acpi_hest_generic_data *gdata,
- 	return ghes_handle_memory_failure_common(gdata, sev, sync, mem_err->physical_addr);
- }
+ struct ghes_pvt {
+ 	struct mem_ctl_info *mci;
+diff --git a/include/linux/edac.h b/include/linux/edac.h
+index f7a8218f9cc0..ef0569aa97be 100644
+--- a/include/linux/edac.h
++++ b/include/linux/edac.h
+@@ -48,7 +48,7 @@ static inline void opstate_init(void)
+ #define EDAC_MC_LABEL_LEN	31
  
-+static bool ghes_handle_memory_failure2(struct acpi_hest_generic_data *gdata,
-+					int sev, bool sync)
-+{
-+	struct cper_sec_mem_err2 *mem_err = acpi_hest_get_payload(gdata);
-+
-+	if (!(mem_err->validation_bits & CPER_MEM2_VALID_PA))
-+		return false;
-+
-+	return ghes_handle_memory_failure_common(gdata, sev, sync, mem_err->physical_addr);
-+}
-+
- static bool ghes_handle_arm_hw_error(struct acpi_hest_generic_data *gdata,
- 				     int sev, bool sync)
- {
-@@ -930,7 +942,8 @@ static void ghes_log_hwerr(int sev, guid_t *sec_type)
- 		return;
- 	}
+ /* Maximum size of the location string */
+-#define LOCATION_SIZE 256
++#define LOCATION_SIZE		512
  
--	if (guid_equal(sec_type, &CPER_SEC_PLATFORM_MEM)) {
-+	if (guid_equal(sec_type, &CPER_SEC_PLATFORM_MEM) ||
-+	    guid_equal(sec_type, &CPER_SEC_PLATFORM_MEM2)) {
- 		hwerr_log_error_type(HWERR_RECOV_MEMORY);
- 		return;
- 	}
-@@ -1008,6 +1021,16 @@ static void ghes_do_proc(struct ghes *ghes,
- 
- 			arch_apei_report_mem_error(sev, mem_err);
- 			queued |= ghes_handle_memory_failure(gdata, sev, sync);
-+		} else if (guid_equal(sec_type, &CPER_SEC_PLATFORM_MEM2)) {
-+			struct cper_sec_mem_err2 *mem_err = acpi_hest_get_payload(gdata);
-+
-+			if (gdata->error_data_length < sizeof(*mem_err)) {
-+				pr_warn_ratelimited(FW_WARN GHES_PFX "Memory Error Section 2 length is too small\n");
-+				continue;
-+			}
-+
-+			atomic_notifier_call_chain(&ghes_report_mem2_chain, sev, mem_err);
-+			queued |= ghes_handle_memory_failure2(gdata, sev, sync);
- 		} else if (guid_equal(sec_type, &CPER_SEC_PCIE)) {
- 			ghes_handle_aer(gdata);
- 		} else if (guid_equal(sec_type, &CPER_SEC_PROC_ARM)) {
-@@ -2033,3 +2056,15 @@ void ghes_unregister_report_chain(struct notifier_block *nb)
- 	atomic_notifier_chain_unregister(&ghes_report_chain, nb);
- }
- EXPORT_SYMBOL_GPL(ghes_unregister_report_chain);
-+
-+void ghes_register_report_mem2_chain(struct notifier_block *nb)
-+{
-+	atomic_notifier_chain_register(&ghes_report_mem2_chain, nb);
-+}
-+EXPORT_SYMBOL_GPL(ghes_register_report_mem2_chain);
-+
-+void ghes_unregister_report_mem2_chain(struct notifier_block *nb)
-+{
-+	atomic_notifier_chain_unregister(&ghes_report_mem2_chain, nb);
-+}
-+EXPORT_SYMBOL_GPL(ghes_unregister_report_mem2_chain);
-diff --git a/include/acpi/ghes.h b/include/acpi/ghes.h
-index 7acf209061ea..3fdb7ea59f9c 100644
---- a/include/acpi/ghes.h
-+++ b/include/acpi/ghes.h
-@@ -147,4 +147,6 @@ static inline int ghes_notify_sea(void) { return -ENOENT; }
- struct notifier_block;
- extern void ghes_register_report_chain(struct notifier_block *nb);
- extern void ghes_unregister_report_chain(struct notifier_block *nb);
-+extern void ghes_register_report_mem2_chain(struct notifier_block *nb);
-+extern void ghes_unregister_report_mem2_chain(struct notifier_block *nb);
- #endif /* GHES_H */
+ /* Defines the maximum number of labels that can be reported */
+ #define EDAC_MAX_LABELS		8
 -- 
 2.43.0
 
