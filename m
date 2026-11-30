@@ -1,55 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058562;
-	b=OxzNovfE7WwxpXberU+lnieZNZm/jPo35oPoV24bfyzeBQ9ROwzwdYRQ7QS9OvFjVDBq
-	 MRfgJ62XpdD2c9uaSECvTgrtS6FiUwjZRCux7b27V+qFd7xVOA0ueIG6lxmii7ENDwCgX
-	 fLfveBd5X72g7a7J2vUBU2wS/vx+nVIboO3Abtu97/915KPWI+4yqnqL1326yHPYArXUF
-	 C2uJAdV9SRxzcBnINuGHUnzCMyPECDJ16jSWrKhueBuoAVQTBr36phpqx2ZV4WCP0DEAB
-	 DNqrMMUF05hSPFLusorvYJ5Zzlt5i2NTiCVXymnaWJg9t0Fx84cwtbuKz6XPa9nA0Hg==
+	t=1796058573;
+	b=49utRQiatQZB73wfZLERL7aoD3kBBRoojBk/UFWUmBMGpl8BEyXRanspeINlIOPl2U7T
+	 CvgvW0wXTQg9q8NBY1h7xfl+7RIax0topITYLcXQnDKZGI11+Wh5b1cUjaeufIjNwsV95
+	 4nYnzgcdPLl7ceBD5NE/5JXw57PK6JLjBK/fSNKDx2DInu9hgFOwFMJYVBLDYTC2Jzm/q
+	 MatTXCwT47MD2f+d3VbY2XRhx7omKnmQhHHf3vaMn5lIqG7bFEWkZOb18HvO7IWNgvyZi
+	 97kxYzGg5qpWMR/Ae7UqrDNp9v9vfdAiube515Yydv7QaNW8bNffOrbAcpDdBTceOTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058562;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058573;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=P4QacJf5M0r51sDF0Wg3mjbhkS5es7AeUS73B4INb6o=;
-	b=OKlprR+TtxKWELcUlc8KwAZIKIztSaKXH+XIvjvFIbnbG6E5gu9nCKWx9lpeQc5puUye
-	 3bT999r1qKCoRHYKrlgJgkhx5iVFQXcsCRQIzxhPpH6JP4USIAgEQfVKxyLSbFBTMJm1S
-	 JxSm9SKKg6MPMw/w7SoektucC8r7/E2qjPlki/bc1hCcxOEbxxApQONDZLGHGgG4IgaK7
-	 zjTajx8dG7QQD8Ihf6ai9FeDc5Xe+Vg4t+D/6PD8iCWWw5JphwRFhl1hH2xFdCWIqrGm6
-	 6s4wE4AEPyyeW6kH+BQEvjRyjaaxjOmi4FUUaI6P5Jc2lujZtwvn+uxAcEkhHOv28tA==
+	bh=P6iLAo4lx13rO1rQIKl/aPtln2dwKxwiC5BiwOebVE4=;
+	b=rbOeJWoII+7m4x8Neb2tq+YX1EA/64l27Ur7KNY8m8+kLCn8fnZYAvwTOlQoKMB4TBce
+	 WIVYO0+BpREW2pqUydW7V1lFWQV5Oy6lhBIgvQJu0or7+vLS4ogMK4fcAmWFuqYwlP5FW
+	 4wdb1MRyVrZBS/5NxVnIWxMYBec2WcxpBQITk3j9iNXHJPSn9ZACo5tSu7CYDg66pjLBF
+	 oaRnGFco6xqoHvT+aNKWnWnYtXDflY8G0/TG7NsHUJDuC3fJgxr1fUxBp8TmJ4oVrcBqu
+	 lsgV+DNfkTCcLsmKcNpzBU6A1x7K91bPmagIizF7ETzJoxFByJHYzSJlAiJMijGfgrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GyWz2Fdw;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oUA+Spbb;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 28351606A69D;
-	Mon, 30 Nov 2026 17:09:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28351606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 32898606A32C;
+	Mon, 30 Nov 2026 17:09:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32898606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GyWz2Fdw
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oUA+Spbb
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 95E3416F3;
-	Mon, 30 Nov 2026 09:09:18 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B6D8B16F2;
+	Mon, 30 Nov 2026 09:09:28 -0800 (PST)
 Received: from e135073.nice.arm.com (e135073.arm.com [10.34.84.51])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id BF6D73F86F;
-	Mon, 30 Nov 2026 09:09:15 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id DE6AD3F86F;
+	Mon, 30 Nov 2026 09:09:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796058561; bh=oj8yq//H3uUl0OUdOdPUYHo9Ktn99pt99E+Q1CEy/Bg=;
+	t=1796058571; bh=tO8vt8tkmr2hJUk6ZgHk53iMRoF1h5zLqBX1f/cslpg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=GyWz2Fdw5u9QObzLR3zINboa18tVOjNQJSrsnue8SkBuEvJGS9nrQmY5XKIZ53Lfh
-	 fMeeXRz3qSGiNOCHU/gVVai9HuVeMgVWk4Iz71cZiTeoRLATxaZT4rJdCYRuWZf7Iv
-	 VnZDaPoWN6uUyNwU/8UKizoQz86/aCty1+obUtJs=
+	b=oUA+Spbb/VB8Q8PuplDHABF6rnu/ofcDcI1+VnRRw5FcMP5BNN5AAd8qsaBC9JPRS
+	 Nfyz+/ekO8uBOsRPoclULgTgOCjtRjcdSldYQeJZ2bG3BEOGYk7UBbQTQ2ak5Vxury
+	 OojO3ytJFPFtWtNqh+0MMCFW3OogxgsM1SKEwaoU=
 From: Pierre Gondois <pierre.gondois@arm.com>
 To: linux-kernel@vger.kernel.org
 Cc: Ashok Raj <ashok.raj@oss.qualcomm.com>,
 	James Morse <james.morse@arm.com>,
 	Mark Brown <broonie@kernel.org>,
 	Pierre Gondois <pierre.gondois@arm.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
-	Breno Leitao <leitao@debian.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
 	Len Brown <lenb@kernel.org>,
 	Tony Luck <tony.luck@intel.com>,
@@ -60,17 +58,19 @@ Cc: Ashok Raj <ashok.raj@oss.qualcomm.com>,
 	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
 	Pawel Chmielewski <pawel.chmielewski@intel.com>,
 	Dave Jiang <dave.jiang@intel.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	"Fabio M. De Francesco" <fabio.m.de.francesco@linux.intel.com>,
+	Breno Leitao <leitao@debian.org>,
 	Terry Bowman <terry.bowman@amd.com>,
 	Dan Williams <djbw@kernel.org>,
-	Ard Biesheuvel <ardb@kernel.org>,
 	Morduan Zang <zhangdandan@uniontech.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
 	linux-acpi@vger.kernel.org,
 	linux-edac@vger.kernel.org,
 	acpica-devel@lists.linux.dev
-Subject: [PATCH v5 07/13] efi/cper: Add Memory Error Section 2 structures
-Date: Mon, 30 Nov 2026 18:03:16 +0100
-Message-ID: <20261130170438.323355-8-pierre.gondois@arm.com>
+Subject: [PATCH v5 08/13] efi/cper: Increase memory error record buffer size
+Date: Mon, 30 Nov 2026 18:03:17 +0100
+Message-ID: <20261130170438.323355-9-pierre.gondois@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261130170438.323355-1-pierre.gondois@arm.com>
 References: <20261130170438.323355-1-pierre.gondois@arm.com>
@@ -85,94 +85,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add CPER Memory Error Section 2 definitions to the CPER headers.
+Memory Error Section 2 descriptions can exceed the 256-byte CPER
+record buffer. cper_mem_err2_location() needs about 263 characters
+when all location fields are valid, for example:
 
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Reviewed-by: Breno Leitao <leitao@debian.org>
+    node:65535 card:65535 module:65535 rank:4294967295 bank_group:255
+    bank_address:255 device:4294967295 row:4294967295 column:4294967295
+    bit_position:4294967295 requestor_id:0xffffffffffffffff
+    responder_id:0xffffffffffffffff target_id:0xffffffffffffffff
+    chip_id:255
+
+cper_dimm_err2_location() needs 17 + strlen(bank) + strlen(device)
+characters for a DIMM name, or about 51 characters for the fallback:
+
+    DIMM location: not present. DMI handle: 0xffffffff
+
+Increase CPER_REC_LEN to 512 to hold either helper's output.
+
 Signed-off-by: Pierre Gondois <pierre.gondois@arm.com>
 ---
- include/linux/cper.h | 54 ++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
+ include/linux/cper.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/include/linux/cper.h b/include/linux/cper.h
-index d5e402412e5e..ada7819447d8 100644
+index ada7819447d8..d65b8ad2f8c6 100644
 --- a/include/linux/cper.h
 +++ b/include/linux/cper.h
-@@ -199,6 +199,10 @@ enum {
- #define CPER_SEC_PLATFORM_MEM						\
- 	GUID_INIT(0xA5BC1114, 0x6F64, 0x4EDE, 0xB8, 0x63, 0x3E, 0x83,	\
- 		  0xED, 0x7C, 0x83, 0xB1)
-+/* Platform Memory 2 */
-+#define CPER_SEC_PLATFORM_MEM2						\
-+	GUID_INIT(0x61EC04FC, 0x48E6, 0xD813, 0x25, 0xC9, 0x8D, 0xAA,	\
-+		  0x44, 0x75, 0x0B, 0x12)
- #define CPER_SEC_PCIE							\
- 	GUID_INIT(0xD995E954, 0xBBC1, 0x430F, 0xAD, 0x91, 0xB4, 0x4D,	\
- 		  0xCB, 0x3C, 0x6F, 0x35)
-@@ -263,6 +267,30 @@ enum {
- #define CPER_MEM_VALID_BANK_ADDRESS		BIT_ULL(20)
- #define CPER_MEM_VALID_CHIP_ID			BIT_ULL(21)
- 
-+/* Memory Error Section 2 validation bits, UEFI v2.11 sec N.2.6. */
-+#define CPER_MEM2_VALID_ERROR_STATUS		BIT_ULL(0)
-+#define CPER_MEM2_VALID_PA			BIT_ULL(1)
-+#define CPER_MEM2_VALID_PA_MASK			BIT_ULL(2)
-+#define CPER_MEM2_VALID_NODE			BIT_ULL(3)
-+#define CPER_MEM2_VALID_CARD			BIT_ULL(4)
-+#define CPER_MEM2_VALID_MODULE			BIT_ULL(5)
-+#define CPER_MEM2_VALID_BANK			BIT_ULL(6)
-+#define CPER_MEM2_VALID_DEVICE			BIT_ULL(7)
-+#define CPER_MEM2_VALID_ROW			BIT_ULL(8)
-+#define CPER_MEM2_VALID_COLUMN			BIT_ULL(9)
-+#define CPER_MEM2_VALID_RANK_NUMBER		BIT_ULL(10)
-+#define CPER_MEM2_VALID_BIT_POSITION		BIT_ULL(11)
-+#define CPER_MEM2_VALID_CHIP_ID			BIT_ULL(12)
-+#define CPER_MEM2_VALID_ERROR_TYPE		BIT_ULL(13)
-+#define CPER_MEM2_VALID_STATUS			BIT_ULL(14)
-+#define CPER_MEM2_VALID_REQUESTOR_ID		BIT_ULL(15)
-+#define CPER_MEM2_VALID_RESPONDER_ID		BIT_ULL(16)
-+#define CPER_MEM2_VALID_TARGET_ID		BIT_ULL(17)
-+#define CPER_MEM2_VALID_CARD_HANDLE		BIT_ULL(18)
-+#define CPER_MEM2_VALID_MODULE_HANDLE		BIT_ULL(19)
-+#define CPER_MEM2_VALID_BANK_GROUP		BIT_ULL(20)
-+#define CPER_MEM2_VALID_BANK_ADDRESS		BIT_ULL(21)
-+
- #define CPER_MEM_EXT_ROW_MASK			0x3
- #define CPER_MEM_EXT_ROW_SHIFT			16
- 
-@@ -507,6 +535,32 @@ struct cper_sec_mem_err {
- 	u16	mem_dev_handle;		/* "module handle" in UEFI 2.4 */
- };
- 
-+/* Memory Error Section 2, UEFI v2.11 sec N.2.6 */
-+struct cper_sec_mem_err2 {
-+	u64	validation_bits;
-+	u64	error_status;
-+	u64	physical_addr;
-+	u64	physical_addr_mask;
-+	u16	node;
-+	u16	card;
-+	u16	module;
-+	u16	bank;
-+	u32	device;
-+	u32	row;
-+	u32	column;
-+	u32	rank;
-+	u32	bit_pos;
-+	u8	chip_id;
-+	u8	error_type;
-+	u8	status;
-+	u8	reserved;
-+	u64	requestor_id;
-+	u64	responder_id;
-+	u64	target_id;
-+	u32	mem_array_handle;	/* "card handle" */
-+	u32	mem_dev_handle;		/* "module handle" */
-+};
-+
- struct cper_mem_err_compact {
- 	u64	validation_bits;
- 	u16	node;
+@@ -29,9 +29,9 @@
+  * CPER record length contains the CPER fields which are relevant for further
+  * handling of a memory error in userspace (we don't carry all the fields
+  * defined in the UEFI spec because some of them don't make any sense.)
+- * Currently, a length of 256 should be more than enough.
++ * Allow room for the wider fields in Memory Error Section 2.
+  */
+-#define CPER_REC_LEN					256
++#define CPER_REC_LEN					512
+ /*
+  * Severity definition for error_severity in struct cper_record_header
+  * and section_severity in struct cper_section_descriptor
 -- 
 2.43.0
 
