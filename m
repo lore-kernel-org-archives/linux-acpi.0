@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058616;
-	b=cqdPSYvmNtDhQniaFzjkPqK+JlGzEsgmmctZAAgfbeR/mf4WpyLwMvpbdmPRGVo5JxwO
-	 wIB7ban4dvk+4DCGrAductUqyCNEKhHVBASWpdO35kcSIzP7a4o/af/hLgO1pak/iUBa1
-	 w2EpBXMSMXQE+3OWx1ypgN/RRPLx1ifkshc3WSwwV53rGMYNlO00TtSoFRnqbSKJdaa/g
-	 Cc3o0uaBNNMWVaDqympmeGnC8E/5OyCKkWsMf8op3foccmGdRE8bg0lTispo1r3E2j2n5
-	 SkNTI2VLJmGKbnSppTChebhYIMYL505kQ0quXe5cIX4TQRscODQnYvqI2A8DDMV3yqg==
+	t=1796058623;
+	b=jIMtLeIosUJ5e6uxdFV8yEtOQ+Smf8eLyWKsB/zptqlWePYCaiUNhHqYpHvwly9LCOg5
+	 NzZTzqeb8mV/h5ipP/cElb91kYOvOK8QdlP9+bTg+/e3gPG5zomMgGUx5QV/kTvZc040I
+	 436DbyCDog6F+3MYPlYNuBUx1z0/q9TSaw3WOuwAQCqv8noj5myEcWpaGPnnZfGx+pBtT
+	 TnOxfX1HUJrKUJX8QKDsT1ifxgXj5Bpf4m+AN5YsmfQe7DqYHudt+i2snR+ftMjxl+hN6
+	 Fsf3Idqrz3tlzuWAZ1Yg9UMERhAdRhne0Q8xiL4l8/YJBc27dPttV3Wszm6L4bmH9sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058616;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058623;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=tEK7B4k9s1h8SnXpQAsUqb2fDrP3HRXz/coeHA9m398=;
-	b=jYuRRddt6tDIusGPio5UDJ6QUip2FIh3joq7ZK4oHlAdv57LApZK/ujbI0iyJIijSyM5
-	 na3jH7Og7wPFVPJEdRzb2aPZT2mZwAtxq2es5f8J5/4HDY+V1gYS8b1NCtBWLNAhqk1Wz
-	 9StG4Vgwubl7UYciGqyewZP+DQtGJgKqB7vcaN3RqZpzhoDHt2Mf+kqtu2Rq7+765aTgL
-	 YO5b0n2+NZifjzovGqQD60FiFUh7qXIvcWBL/Old3NCs+UC+GXWp+sld/3Hz6KeJrcYmw
-	 qlD/pYIK6AWYJ+c2k32AuLgr0QQhUvAlmaG8lx6f7zNjYlws/vKhvoA54xCV/KJCx6A==
+	bh=Z9ljZj57dKAhY+i7oqd/TyfFuLV5Irwzsb4Zp433lHc=;
+	b=sQoaabKZbsspaYPFmmsUGMBho5pELKmZs3BiLDgigb+pcPge/OW2rBOO3k4C8zrvx7Lv
+	 oE1FGvqO3gzRjsbBgjUe4BR8xti+p/vYTNc+Vy5yzSOYqrRM/GhND3TwAZL4AYnoYMLwi
+	 5FMRFp3iBt6irdE6XwneQNmDiaUpuuauxRy+dZo7WqWTOlpy1wKX/veZkaBDpV1mrc/6r
+	 UWi4Ulkgw7V4MVy948qqrs39LPN0vak0IqHzRBW/F7ZXAnKlgpc4dvBGaDSuFKfy28UJZ
+	 yrBokDsPUJYaq7vAN208jnr+XIxSXdoQmng7JpTYPaV20hYaefIIP2HXfSnS5y+XNlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=MKMxfitZ;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VgfnwebZ;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 74660606A339;
-	Mon, 30 Nov 2026 17:10:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74660606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 86563606A325;
+	Mon, 30 Nov 2026 17:10:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86563606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=MKMxfitZ
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VgfnwebZ
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F103E1A9A;
-	Mon, 30 Nov 2026 09:10:08 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 045321A32;
+	Mon, 30 Nov 2026 09:10:19 -0800 (PST)
 Received: from e135073.nice.arm.com (e135073.arm.com [10.34.84.51])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 453043F86F;
-	Mon, 30 Nov 2026 09:10:05 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 4B0EE3F86F;
+	Mon, 30 Nov 2026 09:10:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796058611; bh=jmXM1XyhXfTO1URu3xZJaOnR9RlVp4M9Jq4aNWA0s+8=;
+	t=1796058621; bh=v+wTm6ZUNalZK7gqhzsQLHsfZeeSE6PqJdjlr8irWLQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=MKMxfitZMV/QBNwxDtWh4hQqdJ+mWVlgBinhvl7481WyRLU+VdKqvx810+cNLT7Gb
-	 uZ0d/o9o6ugh28hyWHeUwI5bciEiXu72hkSbbDS4wJAEVJACeMp3g/wiTZZKxbC3LI
-	 JD4xL4HHNgJf2BqS1nJN3eDlA9dI/nV5nTBhRN8E=
+	b=VgfnwebZ/QABj4CyCoR9Y4KzAcXNJAum9Xh01omTLf9jxx0vJdtVD18RvjtBCRYbW
+	 9Zt1CYgFzmTuUSe0BA/tu5PEwZcq2a6eB6GXAkiFJqGeOyxVRFVlAYhN69ODz6pMVI
+	 nk+YVN+xpRLViUNsaAKYPjCWlmJrS1GmZLk5KS+4=
 From: Pierre Gondois <pierre.gondois@arm.com>
 To: linux-kernel@vger.kernel.org
 Cc: Ashok Raj <ashok.raj@oss.qualcomm.com>,
 	James Morse <james.morse@arm.com>,
 	Mark Brown <broonie@kernel.org>,
 	Pierre Gondois <pierre.gondois@arm.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
 	Len Brown <lenb@kernel.org>,
 	Tony Luck <tony.luck@intel.com>,
@@ -58,19 +59,17 @@ Cc: Ashok Raj <ashok.raj@oss.qualcomm.com>,
 	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
 	Pawel Chmielewski <pawel.chmielewski@intel.com>,
 	Dave Jiang <dave.jiang@intel.com>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	"Fabio M. De Francesco" <fabio.m.de.francesco@linux.intel.com>,
-	Terry Bowman <terry.bowman@amd.com>,
 	Dan Williams <djbw@kernel.org>,
-	Ard Biesheuvel <ardb@kernel.org>,
+	Terry Bowman <terry.bowman@amd.com>,
 	Morduan Zang <zhangdandan@uniontech.com>,
 	Breno Leitao <leitao@debian.org>,
 	linux-acpi@vger.kernel.org,
 	linux-edac@vger.kernel.org,
 	acpica-devel@lists.linux.dev
-Subject: [PATCH v5 12/13] EDAC/ghes: Handle Memory Error Section 2 records
-Date: Mon, 30 Nov 2026 18:03:21 +0100
-Message-ID: <20261130170438.323355-13-pierre.gondois@arm.com>
+Subject: [PATCH v5 13/13] ACPI: extlog: Add Memory Error Section 2 trace event
+Date: Mon, 30 Nov 2026 18:03:22 +0100
+Message-ID: <20261130170438.323355-14-pierre.gondois@arm.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261130170438.323355-1-pierre.gondois@arm.com>
 References: <20261130170438.323355-1-pierre.gondois@arm.com>
@@ -85,158 +84,160 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Register a separate EDAC callback for GHES Memory Error Section 2
-records. Map the error type, address, grain, location, DIMM and status
-fields to an EDAC error report.
+Add a separate handling for Memory Error Section 2 trace events.
+The fields of the record are individually printed so userspace
+can discover the layout more dynamically if a new field is added.
 
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Pierre Gondois <pierre.gondois@arm.com>
 ---
- drivers/edac/ghes_edac.c | 118 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 118 insertions(+)
+ drivers/acpi/acpi_extlog.c |   6 +++
+ drivers/ras/ras.c          |   1 +
+ include/ras/ras_event.h    | 102 +++++++++++++++++++++++++++++++++++++
+ 3 files changed, 109 insertions(+)
 
-diff --git a/drivers/edac/ghes_edac.c b/drivers/edac/ghes_edac.c
-index 44111e40d9f5..d3544dc20649 100644
---- a/drivers/edac/ghes_edac.c
-+++ b/drivers/edac/ghes_edac.c
-@@ -391,6 +391,122 @@ static struct notifier_block ghes_edac_mem_err_nb = {
- 	.priority	= 0,
- };
+diff --git a/drivers/acpi/acpi_extlog.c b/drivers/acpi/acpi_extlog.c
+index bf5f7b1a9aea..5565177be328 100644
+--- a/drivers/acpi/acpi_extlog.c
++++ b/drivers/acpi/acpi_extlog.c
+@@ -231,6 +231,12 @@ static int extlog_print(struct notifier_block *nb, unsigned long val,
+ 			if (gdata->error_data_length >= sizeof(*mem))
+ 				trace_extlog_mem_event(mem, err_seq, fru_id, fru_text,
+ 						       (u8)gdata->error_severity);
++		} else if (guid_equal(sec_type, &CPER_SEC_PLATFORM_MEM2)) {
++			struct cper_sec_mem_err2 *mem = acpi_hest_get_payload(gdata);
++
++			if (gdata->error_data_length >= sizeof(*mem))
++				trace_extlog_mem2_event(mem, err_seq, fru_id, fru_text,
++							(u8)gdata->error_severity);
+ 		} else if (guid_equal(sec_type, &CPER_SEC_CXL_PROT_ERR)) {
+ 			struct cxl_cper_sec_prot_err *prot_err =
+ 				acpi_hest_get_payload(gdata);
+diff --git a/drivers/ras/ras.c b/drivers/ras/ras.c
+index 03df3db62334..c6b14202a5e9 100644
+--- a/drivers/ras/ras.c
++++ b/drivers/ras/ras.c
+@@ -111,6 +111,7 @@ subsys_initcall(ras_init);
  
-+static int print_mem_error2_other_detail(const struct cper_sec_mem_err2 *mem, char *msg,
-+					 const char *location, size_t len)
-+{
-+	u32 n;
+ #if defined(CONFIG_ACPI_EXTLOG) || defined(CONFIG_ACPI_EXTLOG_MODULE)
+ EXPORT_TRACEPOINT_SYMBOL_GPL(extlog_mem_event);
++EXPORT_TRACEPOINT_SYMBOL_GPL(extlog_mem2_event);
+ #endif
+ EXPORT_TRACEPOINT_SYMBOL_GPL(mc_event);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(non_standard_event);
+diff --git a/include/ras/ras_event.h b/include/ras/ras_event.h
+index fdb785fa4613..ce759ee1cf4c 100644
+--- a/include/ras/ras_event.h
++++ b/include/ras/ras_event.h
+@@ -74,6 +74,108 @@ TRACE_EVENT(extlog_mem_event,
+ 		  &__entry->fru_id,
+ 		  __get_str(fru_text))
+ );
 +
-+	if (!msg || !len)
-+		return 0;
++/*
++ * Memory Error Section 2 exposes each field separately so userspace can
++ * discover its layout. Validation bits use the UEFI Section 2 assignments.
++ */
++TRACE_EVENT(extlog_mem2_event,
++	TP_PROTO(const struct cper_sec_mem_err2 *mem,
++		 u32 err_seq,
++		 const guid_t *fru_id,
++		 const char *fru_text,
++		 u8 sev),
 +
-+	n = 0;
++	TP_ARGS(mem, err_seq, fru_id, fru_text, sev),
 +
-+	n += scnprintf(msg + n, len - n, "APEI location: %s ", location);
++	TP_STRUCT__entry(
++		__field(u32, err_seq)
++		__field(u8, sev)
++		__field_struct(guid_t, fru_id)
++		__string_len(fru_text, fru_text, strnlen(fru_text, 20))
++		__field(u64, validation_bits)
++		__field(u64, error_status)
++		__field(u64, physical_addr)
++		__field(u64, physical_addr_mask)
++		__field(u16, node)
++		__field(u16, card)
++		__field(u16, module)
++		__field(u16, bank)
++		__field(u32, device)
++		__field(u32, row)
++		__field(u32, column)
++		__field(u32, rank)
++		__field(u32, bit_pos)
++		__field(u8, chip_id)
++		__field(u8, error_type)
++		__field(u8, status)
++		__field(u64, requestor_id)
++		__field(u64, responder_id)
++		__field(u64, target_id)
++		__field(u32, mem_array_handle)
++		__field(u32, mem_dev_handle)
++	),
 +
-+	if (mem->validation_bits & CPER_MEM2_VALID_ERROR_STATUS) {
-+		n += scnprintf(msg + n, len - n, "status(0x%016llx): ", mem->error_status);
-+		n += scnprintf(msg + n, len - n, "%s ",
-+			       cper_mem_err_status_str(mem->error_status));
-+	}
-+	if (mem->validation_bits & CPER_MEM2_VALID_STATUS)
-+		n += scnprintf(msg + n, len - n, "section_status:0x%02x ",
-+			       mem->status);
++	TP_fast_assign(
++		__entry->err_seq = err_seq;
++		__entry->sev = sev;
++		__entry->fru_id = *fru_id;
++		__assign_str(fru_text);
++		__entry->validation_bits = mem->validation_bits;
++		__entry->error_status = mem->error_status;
++		__entry->physical_addr = mem->physical_addr;
++		__entry->physical_addr_mask = mem->physical_addr_mask;
++		__entry->node = mem->node;
++		__entry->card = mem->card;
++		__entry->module = mem->module;
++		__entry->bank = mem->bank;
++		__entry->device = mem->device;
++		__entry->row = mem->row;
++		__entry->column = mem->column;
++		__entry->rank = mem->rank;
++		__entry->bit_pos = mem->bit_pos;
++		__entry->chip_id = mem->chip_id;
++		__entry->error_type = mem->error_type;
++		__entry->status = mem->status;
++		__entry->requestor_id = mem->requestor_id;
++		__entry->responder_id = mem->responder_id;
++		__entry->target_id = mem->target_id;
++		__entry->mem_array_handle = mem->mem_array_handle;
++		__entry->mem_dev_handle = mem->mem_dev_handle;
++	),
 +
-+	msg[n] = '\0';
-+
-+	return n;
-+}
-+
-+static int ghes_edac_report_mem_error2(struct notifier_block *nb,
-+				       unsigned long val, void *data)
-+{
-+	struct cper_sec_mem_err2 *mem_err = data;
-+	struct edac_raw_error_desc *e;
-+	struct mem_ctl_info *mci;
-+	struct ghes_pvt *pvt;
-+	size_t len;
-+	char *p;
-+
-+	/*
-+	 * We can do the locking below because GHES defers error processing
-+	 * from NMI to IRQ context. Whenever that changes, we'd at least
-+	 * know.
-+	 */
-+	if (WARN_ON_ONCE(in_nmi()))
-+		return NOTIFY_OK;
-+
-+	guard(spinlock_irqsave)(&ghes_lock);
-+
-+	pvt = ghes_pvt;
-+	if (!pvt)
-+		return NOTIFY_OK;
-+
-+	mci = pvt->mci;
-+	e = &mci->error_desc;
-+	ghes_edac_init_error_desc(e, val, pvt->msg, pvt->other_detail);
-+
-+	edac_dbg(1, "error validation_bits: 0x%08llx\n",
-+		 (long long)mem_err->validation_bits);
-+
-+	/* Error type, mapped on e->msg */
-+	if (mem_err->validation_bits & CPER_MEM2_VALID_ERROR_TYPE) {
-+		u8 etype = mem_err->error_type;
-+
-+		p = pvt->msg;
-+		p += snprintf(p, sizeof(pvt->msg), "%s", cper_mem_err_type_str(etype));
-+	} else {
-+		strscpy(pvt->msg, "unknown error");
-+	}
-+
-+	/* Error address */
-+	if (mem_err->validation_bits & CPER_MEM2_VALID_PA) {
-+		e->page_frame_number = PHYS_PFN(mem_err->physical_addr);
-+		e->offset_in_page = offset_in_page(mem_err->physical_addr);
-+	}
-+
-+	/* Error grain */
-+	if (mem_err->validation_bits & CPER_MEM2_VALID_PA_MASK)
-+		e->grain = ~mem_err->physical_addr_mask + 1;
-+
-+	/* Memory error location, mapped on e->location */
-+	len = sizeof(e->location);
-+	p = e->location;
-+	p += cper_mem_err2_location(mem_err, p, len);
-+
-+	if (mem_err->validation_bits & CPER_MEM2_VALID_MODULE_HANDLE) {
-+		struct dimm_info *dimm = NULL;
-+
-+		p += cper_dimm_err2_location(mem_err, p, len - (p - e->location));
-+		if (mem_err->mem_dev_handle <= U16_MAX) {
-+			dimm = find_dimm_by_handle(mci, mem_err->mem_dev_handle);
-+			if (dimm) {
-+				e->top_layer = dimm->idx;
-+				strscpy(e->label, dimm->label);
-+			}
-+		}
-+	}
-+	if (p > e->location && p[-1] == ' ')
-+		*(p - 1) = '\0';
-+
-+	if (!*e->label)
-+		strscpy(e->label, "unknown memory");
-+
-+	/* All other fields are mapped on e->other_detail */
-+	p = pvt->other_detail;
-+	p += print_mem_error2_other_detail(mem_err, p, e->location, sizeof(pvt->other_detail));
-+	if (p > pvt->other_detail && p[-1] == ' ')
-+		*(p - 1) = '\0';
-+
-+	edac_raw_mc_handle_error(e);
-+
-+	return NOTIFY_OK;
-+}
-+
-+static struct notifier_block ghes_edac_mem_err2_nb = {
-+	.notifier_call	= ghes_edac_report_mem_error2,
-+	.priority	= 0,
-+};
-+
- static int ghes_edac_register(struct device *dev)
- {
- 	bool fake = false;
-@@ -495,6 +611,7 @@ static int ghes_edac_register(struct device *dev)
- 	spin_unlock_irqrestore(&ghes_lock, flags);
++	TP_printk("{%u} %s error: validation_bits: 0x%llx "
++		  "error_status: 0x%llx physical_addr: 0x%llx "
++		  "physical_addr_mask: 0x%llx node: %u card: %u "
++		  "module: %u bank: %u device: %u row: %u column: %u "
++		  "rank: %u bit_pos: %u chip_id: %u error_type: %u "
++		  "status: 0x%x requestor_id: 0x%llx responder_id: 0x%llx "
++		  "target_id: 0x%llx mem_array_handle: 0x%x "
++		  "mem_dev_handle: 0x%x FRU: %pUl %.20s",
++		  __entry->err_seq, cper_severity_str(__entry->sev),
++		  __entry->validation_bits,
++		  __entry->error_status,
++		  __entry->physical_addr,
++		  __entry->physical_addr_mask,
++		  __entry->node,
++		  __entry->card,
++		  __entry->module,
++		  __entry->bank,
++		  __entry->device,
++		  __entry->row,
++		  __entry->column,
++		  __entry->rank,
++		  __entry->bit_pos,
++		  __entry->chip_id,
++		  __entry->error_type,
++		  __entry->status,
++		  __entry->requestor_id,
++		  __entry->responder_id,
++		  __entry->target_id,
++		  __entry->mem_array_handle,
++		  __entry->mem_dev_handle,
++		  &__entry->fru_id, __get_str(fru_text))
++);
+ #endif
  
- 	ghes_register_report_chain(&ghes_edac_mem_err_nb);
-+	ghes_register_report_mem2_chain(&ghes_edac_mem_err2_nb);
- 
- 	/* only set on success */
- 	refcount_set(&ghes_refcount, 1);
-@@ -538,6 +655,7 @@ static void ghes_edac_unregister(struct ghes *ghes)
- 	if (mci)
- 		edac_mc_free(mci);
- 
-+	ghes_unregister_report_mem2_chain(&ghes_edac_mem_err2_nb);
- 	ghes_unregister_report_chain(&ghes_edac_mem_err_nb);
- 
- unlock:
+ /*
 -- 
 2.43.0
 
