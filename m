@@ -1,86 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058970;
-	b=OuhLv3nwClmiWRg1RPHyuKIR5hIQN/XscxF1ETtVzOFmzHRjdLMnRdJLWjA5w3z/IzB7
-	 cupOFdEV0Sasccta3iEQG0XO88LRdGnJiRw3C57WMm1raAwAunPPHZWqAwk3xxMoGivcW
-	 XZjI4/CI6SqQhTFc15AN1uQTQSzrvRkokUi0W2qCv8ELEiok3Pd/YwpQZZsX+cCUUPTti
-	 DPCglGPPPU7joaMoNKMj5qFpzKMQYVoPq0Dy+nAv1luORT5Pf5WHdm4PRZDOywbskVaWO
-	 Rb7pYiaA6uQHL5XpK9uQYzGbV2ZBL8wwWehT068PDbWOfscdc7oOvUo881kVfW2qMRA==
+	t=1796059283;
+	b=RtScnz+p87/noeJ0kp5xZW6aMw3QoELKg5Uf41XbRn3L/Yte9a53+scvuqZkoixzt1au
+	 YdfElRYwoC3yt6k4irLlsKlxledzgrHaUkCH6OoImplRWDyLBOO7Xry5v1x/jeSdkMObQ
+	 yxJc3QRP7zMa1rCpzHkkjuBK2iuq/QmqrAHMmK/Urgvbs8D/f0MqpNqC9ndiOidM25R7+
+	 MyPcH4D4kY88I6415u3/DFQPbKtK9O1wbPhrUG+SfHw4SClIkxGcKpdbNoLpWnE/C6EkP
+	 Y7FCyyzdDHaHi3Tg/vX51ZEl1Kova9BhQeF7Mt1J317h29ATy9SAVnjzC6JrtXeILGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058970;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=BEzbaD7l/tdsirclobc5BohmT/Kdw7rnnmO4mXGTEhY=;
-	b=badxHcstxDeHnbUxTux65a9DqDWP+2UdFfaLuxpQlfCD7BkzdQxltXRZUtyhL+h+x11X
-	 3FLzOLFy3pzE/dtYvpKKAAQNwaeLKHGRAYSwe9mOkSLax+8+TQ8+1/U9yPHraDdJHUTOm
-	 oD2OiJFPdwYJIJRFb+q3UxeSgxsqPw1GiL61lNmvEDZP19GCRb8+xQ3rkUuOtmCOpqaBu
-	 czLTQtIs2ObrqDNOLR6aQ6i2UtOs4AfUxW4IxrfPumaSr0t+dMmkY63rw7TeTmciflbr9
-	 nfIg7N2zpsKIdpklpGQ3BHan9rmGy+Zr4YEnRXT5AWf7GKF1+hOrLrlXKjfeWKOeUIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059283;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=WdfzMA+RbyPF32CbEFynDqrd94FMWQdDdoUaODvdpzY=;
+	b=yBrlMn4Xp6/5TKaFCJVe4xbGhBrzzEtbyLAhjM0tP94RHayY2/x6yrY23vOO++TtK7lD
+	 DHtAGNWkhZl4meXBPUIof4TMNiCV+2d5ff1wOMY0r5yp1kf0CchPhn8RD1f26G0KCDbkd
+	 4FFYUp4QafNpi3cmaMcs6+PuChNtxWj73vaRuYQlEmmKrSu6UCs65XtvnZRrUXKJ5fg7y
+	 K6VLvFcKQi0ww1jNpsFFEhVRxVT7aOkHTee3X+IY4XhZgnyDfGvhDnf8J7q7bMuPCKr6e
+	 R/y//8SA2TRU8gF7RbWBCtx1CCr+rX5UWbXXvOsohm7a9Zgw+BQJ4gMJDWL+n15ELCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IHJMsQlZ;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAE0A606A320;
-	Mon, 30 Nov 2026 17:16:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAE0A606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ejtralso;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5397D606A686;
+	Mon, 30 Nov 2026 17:21:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5397D606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IHJMsQlZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796058970; x=1827594970;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=BEzbaD7l/tdsirclobc5BohmT/Kdw7rnnmO4mXGTEhY=;
-  b=IHJMsQlZ6a9FLAa1AS4Qe3Ia3X6k7GiBorUG46ecRa6dejiAIyrrRgW8
-   gnS4qAFupCMEIsRHcsMHtdO/PTBNYnNYj49aEUNyv+3QAxugml7FgZgCv
-   MHG55p+d5rkgjTTDMsX/T6z410LoLVmK4CEI1L+7OhIRrT5or2FnhH05R
-   mAjgiA5lu/UJpSD0yS4nINCJbLEhr72P98/g8rp5jBdYLRbRZ2DRCCNfd
-   VwF5b7daoTkYtKJNxd+3uQx1ioYsLi19cJXXHNu8y9zCTJw6/OKi23hs8
-   6p/GCRO9otOfQUsJ07P3yEMsSrql1f9oyBuaf+c0Lx1IEy7YJopFTu2jP
-   Q==;
-X-CSE-ConnectionGUID: aOXEZzISTqKw18yopxeorQ==
-X-CSE-MsgGUID: Hop5WDB6T6Cz0c9gMZNbaw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4806940"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4806940"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:16:10 -0800
-X-CSE-ConnectionGUID: OprP2UMCQ/2w9yIvkiEf1g==
-X-CSE-MsgGUID: gf4ie8kTQBCBQusmckdW+w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13289975"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa008.fm.intel.com with ESMTP; 30 Nov 2026 09:16:07 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xY4yx-00000001bEj-2GiF;
-	Mon, 30 Nov 2026 17:16:03 +0000
-Date: Tue, 1 Dec 2026 01:15:30 +0800
-From: kernel test robot <lkp@intel.com>
-To: Paul Cercueil <paul.cercueil@bootlin.com>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Russell King <linux@armlinux.org.uk>,
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ejtralso
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F39CF169C;
+	Mon, 30 Nov 2026 09:21:19 -0800 (PST)
+Received: from e135073.nice.arm.com (e135073.arm.com [10.34.84.51])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 199F53F871;
+	Mon, 30 Nov 2026 09:21:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796059282; bh=fiPv2h0NoDbfU4Oaa9ziPwOVW5ueCtjrA+DcthQDb1A=;
+	h=From:To:Cc:Subject:Date:From;
+	b=ejtralsov0LKFU4mepRRNbpMcvICjtLmoPEf6sgg2lZH+Uf5zs733hHBh1NFDuTQi
+	 LOu362K4Mz8PzTXqLhiwGSg7R7jHVeumt+mv8pWZwdzopfg+YmIh6Tt0UIxzTGERce
+	 gjb6CRZHizqtXv3NXblnZb5CN1+iHziYMv6TQqOI=
+From: Pierre Gondois <pierre.gondois@arm.com>
+To: linux-kernel@vger.kernel.org
+Cc: Pierre Gondois <pierre.gondois@arm.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Tony Luck <tony.luck@intel.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
 	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
-	Pawel Chmielewski <pawel.chmielewski@intel.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-acpi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, acpica-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: Re: [PATCH v6 2/2] clk: Search clocks of ACPI device with its
- companion device
-Message-ID: <20261201011220.DsUj74jS-lkp@intel.com>
-References: <20261130122827.157946-3-paul.cercueil@bootlin.com>
+	Pawel Chmielewski <pawel.chmielewski@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+	Breno Leitao <leitao@debian.org>,
+	"Fabio M. De Francesco" <fabio.m.de.francesco@linux.intel.com>,
+	Terry Bowman <terry.bowman@amd.com>,
+	Dan Williams <djbw@kernel.org>,
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
+	linux-acpi@vger.kernel.org,
+	acpica-devel@lists.linux.dev
+Subject: [PATCH] ACPI: extlog: Report error severity using GHES bindings in MCE
+Date: Mon, 30 Nov 2026 18:21:09 +0100
+Message-ID: <20261130172112.348520-1-pierre.gondois@arm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -90,70 +75,93 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130122827.157946-3-paul.cercueil@bootlin.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Paul,
+MCE extended logs report raw CPER severity values to
+log_non_standard_event(). GHES relies on the GHES bindings in
+ghes_do_proc(). The rasdaemon interprets the severity
+as a GHES_SEV_* value.
 
-kernel test robot noticed the following build errors:
+Translate the CPER severity with ghes_severity() before reporting
+the event.
 
-[auto build test ERROR on rafael-pm/linux-next]
-[also build test ERROR on rafael-pm/bleeding-edge linus/master v7.4-rc5 next-20261127]
-[cannot apply to arm/for-next arm/fixes rmk-arm/clkdev]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Fixes: a2995f7dab51 ("ACPI: extlog: Trace CPER Non-standard Section Body")
+Signed-off-by: Pierre Gondois <pierre.gondois@arm.com>
+---
+ drivers/acpi/acpi_extlog.c |  2 +-
+ drivers/acpi/apei/ghes.c   | 17 -----------------
+ include/acpi/ghes.h        | 17 +++++++++++++++++
+ 3 files changed, 18 insertions(+), 18 deletions(-)
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Paul-Cercueil/ACPI-Add-basic-support-for-ACPI-6-5-fixed-clock-resources/20261130-132826
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git linux-next
-patch link:    https://lore.kernel.org/r/20261130122827.157946-3-paul.cercueil%40bootlin.com
-patch subject: [PATCH v6 2/2] clk: Search clocks of ACPI device with its companion device
-config: nios2-defconfig (https://download.01.org/0day-ci/archive/20261201/20261201011220.DsUj74jS-lkp@intel.com/config)
-compiler: nios2-linux-gcc (GCC) 11.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201011220.DsUj74jS-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261201011220.DsUj74jS-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   drivers/clk/clkdev.c: In function 'clk_get':
->> drivers/clk/clkdev.c:116:36: error: invalid use of undefined type 'struct acpi_device'
-     116 |                 clk = clk_get(&adev->dev, con_id);
-         |                                    ^~
-
-
-vim +116 drivers/clk/clkdev.c
-
-   100	
-   101	struct clk *clk_get(struct device *dev, const char *con_id)
-   102	{
-   103		const char *dev_id = dev ? dev_name(dev) : NULL;
-   104		struct acpi_device *adev;
-   105		struct clk_hw *hw;
-   106		struct clk *clk;
-   107	
-   108		if (dev && dev->of_node) {
-   109			hw = of_clk_get_hw(dev->of_node, 0, con_id);
-   110			if (!IS_ERR(hw) || PTR_ERR(hw) == -EPROBE_DEFER)
-   111				return clk_hw_create_clk(dev, hw, dev_id, con_id, NULL);
-   112		}
-   113	
-   114		if (dev && has_acpi_companion(dev)) {
-   115			adev = ACPI_COMPANION(dev);
- > 116			clk = clk_get(&adev->dev, con_id);
-   117			if (!IS_ERR(clk) || PTR_ERR(clk) != -ENOENT)
-   118				return clk;
-   119		}
-   120	
-   121		return __clk_get_sys(dev, dev_id, con_id);
-   122	}
-   123	EXPORT_SYMBOL(clk_get);
-   124	
-
+diff --git a/drivers/acpi/acpi_extlog.c b/drivers/acpi/acpi_extlog.c
+index bf5f7b1a9aea..45efc10b51fb 100644
+--- a/drivers/acpi/acpi_extlog.c
++++ b/drivers/acpi/acpi_extlog.c
+@@ -247,7 +247,7 @@ static int extlog_print(struct notifier_block *nb, unsigned long val,
+ 			void *err = acpi_hest_get_payload(gdata);
+ 
+ 			log_non_standard_event(sec_type, fru_id, fru_text,
+-					       gdata->error_severity, err,
++					       ghes_severity(gdata->error_severity), err,
+ 					       gdata->error_data_length);
+ 		}
+ 	}
+diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
+index 5d888c82efea..1d98368d9f78 100644
+--- a/drivers/acpi/apei/ghes.c
++++ b/drivers/acpi/apei/ghes.c
+@@ -321,23 +321,6 @@ static void ghes_fini(struct ghes *ghes)
+ 		unmap_gen_v2(ghes);
+ }
+ 
+-static inline int ghes_severity(int severity)
+-{
+-	switch (severity) {
+-	case CPER_SEV_INFORMATIONAL:
+-		return GHES_SEV_NO;
+-	case CPER_SEV_CORRECTED:
+-		return GHES_SEV_CORRECTED;
+-	case CPER_SEV_RECOVERABLE:
+-		return GHES_SEV_RECOVERABLE;
+-	case CPER_SEV_FATAL:
+-		return GHES_SEV_PANIC;
+-	default:
+-		/* Unknown, go panic */
+-		return GHES_SEV_PANIC;
+-	}
+-}
+-
+ static void ghes_copy_tofrom_phys(void *buffer, u64 paddr, u32 len,
+ 				  int from_phys,
+ 				  enum fixed_addresses fixmap_idx)
+diff --git a/include/acpi/ghes.h b/include/acpi/ghes.h
+index 7acf209061ea..dec7eaf9f651 100644
+--- a/include/acpi/ghes.h
++++ b/include/acpi/ghes.h
+@@ -54,6 +54,23 @@ enum {
+ 	GHES_SEV_PANIC = 0x3,
+ };
+ 
++static inline int ghes_severity(int severity)
++{
++	switch (severity) {
++	case CPER_SEV_INFORMATIONAL:
++		return GHES_SEV_NO;
++	case CPER_SEV_CORRECTED:
++		return GHES_SEV_CORRECTED;
++	case CPER_SEV_RECOVERABLE:
++		return GHES_SEV_RECOVERABLE;
++	case CPER_SEV_FATAL:
++		return GHES_SEV_PANIC;
++	default:
++		/* Unknown, go panic */
++		return GHES_SEV_PANIC;
++	}
++}
++
+ #ifdef CONFIG_ACPI_APEI_GHES
+ /**
+  * ghes_register_vendor_record_notifier - register a notifier for vendor
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.43.0
+
