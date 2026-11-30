@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796041213;
-	b=E81g0n/LPbVb1V0bVDr+UGZdgxkDvSUz4mlkTqlo7EHZYMcPyIwHeCvHPMJtMgLY5I6y
-	 u10LbP8/EWutiuitzUzeJuUM3kigheApYFVlJ7klBf3qKtpLIE7EMfwiy08xSl68j/HgE
-	 AfO8BhBxLP2yqRJrR5D7EXcnGWamyiN8ejeKf2jRo9j7rpLa8OVneJtwTFo8W3xFwaJic
-	 /GB8+AOxaOjBDXi7gynJg5rK7WraoTV7EP4AncOgyv9i4Q/5F8qvveKf4jnRj/wSQLCp0
-	 bcZXs/tlD/lsLE2cuXhgZWSDsZJBWn5gUqm69qj8VmH7aaL6PwDuBdiU2qB46E8YBpQ==
+	t=1796041734;
+	b=kzREB2nEHUCzbxm8wamtPWOpjnLIOhqaGR/eKd88a3KvK99Mhih4GFe1/evfhP5k4+Rx
+	 MSyKCILHfEdIt53+rbAODXCkRaXX0picN11t7WI1A4V9OG/brddbXRNSi4JQ5N1CQ64eF
+	 uhbDa3v/7uGLG/oUlMrjU1357kzmryuyqvlxeswaLUr7meqkgtMh/E2le1bJTrDmuSuac
+	 Dx2UDVbAp0mnNpXF7lSvnimoCLrw0kNaOUhwXpI95Km+HlgNKj1s/CYol2PA5yivj1msE
+	 9fCcRwmQPpN8sZ419fdortb1uwjcdJFxIDjk/J6WZQCIwv6w2+hAzuDp0RIbP2Mocuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796041213;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ttb93U2rdoPKLTcwUl32mSjuQiM8G+oL6gin97nWw24=;
-	b=cuGbkBI+eZ77rvSSFA+013CoU2Lw88l8baBD+QhXxFnD7K/Zf8F/oLZSe2tXSZ8Xaoxw
-	 tu82P2rYVa1w5EJGiYmC9bgLA0VW/s0WUUVuuUz+cvySJzEBkQ9nFFcHQ7gfTypYKdGrp
-	 0VJ3M6dHb3RkU59jeItjHLGpgcuK/BVN2fLSnOqqHZs9hG/HGpF9P6U3eYNvsnP1R4Q/D
-	 pTGMArBoUHJ4JMa7ioAsoEAy/+JzqRViK4OlJ0OeA78er0THfo6RBjktpvg3eFY8yXqNm
-	 VR5SLoB9SCAb8gDWOJqa6avV1pyMmwGL4/qsIPSCzFywZFWkSfNSyIxtVLMkJ8yJi+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796041734;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=BmfhWQepL4r0rUInHLUE7jCiVod7len4V/bs+t69cK0=;
+	b=DfO2E0ygeiW9/gZYKJmSuGf7lycoiijjxJn1ARnWFiBCKFxXOXMnYtYrZ+Iz/NRRSCFS
+	 53/eHGDZRgp7BO02W2Qy7beD70nyFXlIlwJ3PA3T7Tb6t+lUxaNCwnQitXK30qewZOQm3
+	 gc9xLnRHnHXcH3aSo2kezx4mzW5b6mqKMu+vu8SLf+bGV0UdyCf9vafuSoFvLZ7H6mqph
+	 NO0ybNz8fJ8afk+ClFESVXl8CmgvZBhFijkKrE6Ie6Aa20+/4RY63aidkW2M6uyFNMU6I
+	 id0IT/9u3OC/uI+tMxAKpCTLKdH1VM/oXHhgIlRCTpGfEBEl4d1z+9bdP3ZhFAdmy9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHq2IrFo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=LVgpjWqn;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1155606A31C;
-	Mon, 30 Nov 2026 12:20:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CED1606A320
+	for <linux-acpi@vger.kernel.org>; Mon, 30 Nov 2026 12:28:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CED1606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHq2IrFo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2F1E1F00A25;
-	Mon, 30 Nov 2026 12:20:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796041213;
-	bh=ttb93U2rdoPKLTcwUl32mSjuQiM8G+oL6gin97nWw24=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dHq2IrFoushrHwSjUlUXj3xMO9SWeeI7S63wrGtH22LtppsUfKcSHTWgE0qFVukC8
-	 r+qkFFp+AMdE8I5dnzd6ol+NKYG8pOt4F3moL184ORdkphnaeRzvue6GTXyaUqyLAB
-	 TVFtePhh8q//j7MgUsflmH8NxUw0Kizujlhq6jPo/5zlpSAGviPrRshpRUF9YbBXm/
-	 mqcfvEH0qOlio587HgtiXzmDYv+83H5s1gohKbxDzPS+JGdn82vWhNdBsN2S35F8U8
-	 0m4ZZxBt0lcHOzKCFZcWUSeIpyQ3KfUFEK7FaJfbB5B6aLHetyelW+VH4hkczQOquD
-	 xV4RaCUj+RQHw==
-Date: Mon, 30 Nov 2026 12:20:00 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Yury Norov <ynorov@nvidia.com>
-Cc: linux-kernel@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
-	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, 
-	Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Kairui Song <kasong@tencent.com>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
-	"Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
-	Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan <surenb@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Yury Norov <yury.norov@gmail.com>
-Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
-Message-ID: <aw1lKtNfLdFQpm9b@gremlin>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <aw1i4o4RrVpUg3L4@gremlin>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=LVgpjWqn
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 8529E1A1888;
+	Mon, 30 Nov 2026 12:28:45 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 491106007C;
+	Mon, 30 Nov 2026 12:28:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4B18211EA0222;
+	Mon, 30 Nov 2026 13:28:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796041724; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=BmfhWQepL4r0rUInHLUE7jCiVod7len4V/bs+t69cK0=;
+	b=LVgpjWqnqtMS8feZC9BtDkKR9xly7cQgV1gfDyAC9UW2NlWm8vSt1n6HZlH+qLFRxLhk3V
+	bwAO5JBge5gMYnO7EtsDo2NUZEY9jB41u7IX55Z++GVM8scOfAtjWveBxse7ffyM9V8pXk
+	sx61P/xR0hyx4ntGvFuEGUx0VVybpzWxQpHx8uTzi/0PSyfM65rQ4PwaxVRmGl2fsKyDIE
+	AMkSxK/aGoop0AyQJtNzU+VfWBPWOu+NfwwwkaDGKMcRX+15XLTRlap/gYDmQ3caQW5eYs
+	UuyxpFi00lDwxRw2LcDx4HpRxxYYBR5St0wJIDSxvG7CYANJGYSoASm9/B/mjw==
+From: Paul Cercueil <paul.cercueil@bootlin.com>
+To: "Rafael J . Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	Pawel Chmielewski <pawel.chmielewski@intel.com>
+Cc: linux-acpi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	acpica-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Paul Cercueil <paul.cercueil@bootlin.com>
+Subject: [PATCH v6 0/2] ACPI: Add ACPI 6.5 fixed clock support
+Date: Mon, 30 Nov 2026 13:28:25 +0100
+Message-ID: <20261130122827.157946-1-paul.cercueil@bootlin.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -74,57 +74,61 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw1i4o4RrVpUg3L4@gremlin>
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, Nov 30, 2026 at 11:51:02AM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Fri, Nov 27, 2026 at 06:01:17PM -0500, Yury Norov wrote:
-> > Nodemasks have a compile-time capacity of MAX_NUMNODES, and
-> > nr_node_ids describes the runtime node ID usage.
-> >
-> > Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
-> > actual number of nodes is typically smaller. All nodemask functions
-> > currently refer to the MAX_NUMNODES, which adds a substantial overhead
-> > on every traversing operation.
-> >
-> > This series switches the kernel to runtime length of nodemasks, which
-> > also saves up to 8K of .text for minimal config, and accelerates basic
-> > nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
+Hi Rafael, Russell,
 
-Also, in general, this cover letter is pretty incomplete.
+Here's the v6 of my patchset that adds partial support for ACPI 6.5
+clock resources.
 
-What is the motivation here? Is it purely cleanup? I mean I don't think
-anybody's hitting perf hot paths because of this? Or did you encounter something
-in a real workload that was impacted somehow?
+This v6 adds a patch to clkdev, which updates clk_get() to use the ACPI
+companion device if available, and fall back to the regular path if the
+clock wasn't found there.
 
-8K of .text being saved is also surely neither here nor there also? I think if
-it's a cleanup it should say so because 'saves 8K and speeds up operations
-nobody cares about' isn't hugely motivating.
+It also reworks the main patch, with quite a lot of changes, most
+notably the switch from using devm functions which can't be used there.
 
-What are the user-visible changes?
+This patchset was tested both for devices that are probed at boot, and
+also through hot-plugging of ACPI tables using configfs. The ACPI
+clocks are correctly probed when a new ACPI device is discovered, before
+the driver probes, and are correctly unregistered when the hot-plugged
+ACPI table is unloaded, after the driver is removed.
 
-Is MAX_NUMNODES retained and used for something else? How do the configs change?
+Changes in v6:
 
-What testing did you do? I do worry about somebody somewhere making assumptions
-about MAX_NR_NODES that this potentially breaks.
+- [1/2]:
+  - Return -EFAULT instead of -EINVAL on bad firmware data
+  - Invert condition "res->type != ACPI_RESOURCE_TYPE_CLOCK_INPUT"
+  - Rename acpi_platform_init_clocks() to acpi_dev_init_clocks(), and
+    move it to drivers/acpi/resource.c
+  - Make sure clock index is incremented even for non-fixed clocks
+  - Use non-devm variants of the clk/clkdev APIs
+  - Keep a list of the acpi_device's clk/clkdev data so that they can be
+    unregistered on device removal
+  - acpi_dev_init_clocks() is now called from acpi_bus_attach()
+  - Add function acpi_dev_remove_clocks() to unregister the ACPI clocks,
+    called on ACPI device removal
+  - Add documentation for these two functions
+  - Use acpi_handle_info() instead of dev_warn()
 
-Also can hot-onlining CPUs or weird CXL stuff break anything here? Do the locks
-suffice etc.?
+- [2/2]:
+  - New patch
 
-Asking claude to dig in it seems like it doesn't touch anything like that, also
-probably worth saying that in the cover letter too.
+Cheers,
+-Paul
 
->
-> Thanks, given the current AI-generated fix onslaught I'm not quite sure if we're
-> looking to take anything non-fixy further this cycle ([0]).
->
-> David, what do you reckon?
->
-> --
-> Cheers, Lorenzo
->
-> [0]: https://lore.kernel.org/linux-mm/a2f584f6-e382-4876-aa6d-d5a34de6ee59@kernel.org/
+Paul Cercueil (2):
+  ACPI: Add basic support for ACPI 6.5 fixed clock resources
+  clk: Search clocks of ACPI device with its companion device
 
---
-Cheers, Lorenzo
+ drivers/acpi/resource.c | 132 ++++++++++++++++++++++++++++++++++++++++
+ drivers/acpi/scan.c     |   6 ++
+ drivers/clk/clkdev.c    |  10 +++
+ include/acpi/acpi_bus.h |   1 +
+ include/linux/acpi.h    |   3 +
+ 5 files changed, 152 insertions(+)
+
+-- 
+2.47.3
+
