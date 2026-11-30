@@ -1,86 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057097;
-	b=HkYfHmVLe1+1iVl8TcQ+BnMZngTEcNaeiZ4duprSnz1gtsW/jdnPy9UNptPzD1W0UI+o
-	 LOJRk+xQ+6EIEXOjW73x5fQTZaffVQrp6FMXTBuIu4lJE1D7v867OuVT/IUDubPzxpfN3
-	 hCgavTQLu0i1DRyg3lgGpaIVvfVtf7H7P8kJSDiFN+PUBaphHVn3xfiFsaxbu+DKPA5LH
-	 OirSfd2f0F4nLgiHsXYzXoq6KCxw2O54kUlhMmiR9rtuRu2QlzpC6axHa+kP/+LQEtDHa
-	 8MVV7bD9idqkfDxCGga86lb9PFTpHJ9nElL45jK1TdwEvgVujTV+sOtuhH/qX8XIFvA==
+	t=1796057306;
+	b=DIBVF77sIYR1SWL2Mq0tlwSdFDOUaPeIaH49fkiTZRffRthuZR2Sg4CnGIVGxnTL1qVl
+	 OK/pFPEltsjNayOBiWWOzFim0IFekm36bIdUV7fuq2IDUKvDrXhO5Js+v/XchWrj+NJ0i
+	 zLzrJnapXjhoizhD36WReELmXsm+rL76E1h6g7bnh9grb4cwTtnWOJGk3SUiTcpFHNBGH
+	 8XJNq4pwKDlDr9KsSkuIR8xtB+1xgMGlu+HF+57IeyAdEntN1nl53yDqkJhm5x7SfTt6t
+	 DHdMDwX3oMD+rklNUa/4EoCjMb1UOxzp5voTOkIS+B9FmoN4MfMBT0xIIUYw66yEkcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057097;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ZjqGnLn3kvNIq1ZfD2RTAGbYfaVLcrN+XyuSIt2Ae3o=;
-	b=HCxx1J2QHTy7Y1CKO8krj112KKNhzjrJqDKVLK1zRub/mKam0K9uoLUMzHnV8QAD7oL/
-	 HDUxI6PssFRGmM3vBXdG0UOuVlzwOEZnxjkhEcW/Sdcd2yMGwwjnkYCFwaXEljr+qpUIb
-	 KlTEvABe4GGgQH2NQy7NEolB4le9b9cRN//9i4smikli1eGr17aRwm8G2aWX1GEEtljwt
-	 ALqZ6nqrdtCI3bicEuJyNYMn0fRSG+hmkS6+ITqKGtUlVl5MnrqaFhnqufVndJkW5z8pU
-	 a3Ean3COcc9C+CeRWpX/0mxmuZpbizttj9OcpxvVICOQ6KehzBu5GUCJN/jCrBJHcDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057306;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=3vM0Ibb9B5+5rZNLG8AguoS6Ud8rB3eN7IxDxLTucMM=;
+	b=fLGemQU25LyuQ66JNuyJalKmVslFPkV6P0GFsba6/lf4MpN9k9/JF6L6RrW/hJbTPYTD
+	 IGiQjJfV6gf5jdelbxx5Pg8fMYM0D6sInUnbYW98FUdzdqQf/kBt3iBofDE6zI/q1HUd6
+	 zHRgdZVkKLMKUdyWL4/eZ9M7ISYvKTIzz9cfo5sJJMOSrIQv73p7pxgHju8olbds7iFBm
+	 EL6R3HFslhNH5T74v16Vl8FYmOSi7xVVXkpk5TyEU5AXNGYLTJVrrxWbtAU1TSgbSxm5u
+	 vttzbfCKCgN5IBoezc3tc3FxFwcPHCG+BEd5qCQbjJwBdryXgjdsgyws/Jz8LhJL0ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eqy+qoQL;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0NfThiaK;
+	arc=none smtp.remote-ip=209.85.167.181
+Received: from mail-oi1-f181.google.com (mail-oi1-f181.google.com [209.85.167.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3402606A325;
-	Mon, 30 Nov 2026 16:44:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3402606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73925606A31C
+	for <linux-acpi@vger.kernel.org>; Mon, 30 Nov 2026 16:48:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73925606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eqy+qoQL
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0NfThiaK
+Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-4af81963f35so7642033b6e.0
+        for <linux-acpi@vger.kernel.org>; Mon, 30 Nov 2026 08:48:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796057097; x=1827593097;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ZjqGnLn3kvNIq1ZfD2RTAGbYfaVLcrN+XyuSIt2Ae3o=;
-  b=eqy+qoQLb1xq5K+MtlN9cDjP+kp5vqoCmKrkBDuprsHk1b7PfXsFBEgg
-   UlL5vybgVF6yg3edVnZkNnhikF2iTWaxPzuiYzC9jKBukxvosRNwS26kG
-   SQeVrq1QZcqPN6EmIEvoroqFhIfX5P3mQzkvMuBskovMNxh7T6nIUW7Li
-   LHWt3Sg+sXKn03fTLKwsIQSHAM51UJQioXRcmEwU1SJxGlJ6IM3yqWji4
-   UvXF+TpsSp8ClRtjk0HutbJwAXBzm97Ngv2uKJimLf4kSHriPKNuyuFew
-   KXHu6SfIjvUTKzTB1vLKCZ8r9Ajdm2LwidpvSTH3eBqQFHwX67MBVvC7x
-   A==;
-X-CSE-ConnectionGUID: ArI4FABOSdWSI9/Wg5x7OA==
-X-CSE-MsgGUID: Yzo8matbSqKnRblZg3D8yw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4862238"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4862238"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:44:56 -0800
-X-CSE-ConnectionGUID: PlX77PWdQziu+9lwjAqdXQ==
-X-CSE-MsgGUID: rZKmiKTJSiKkCZkGxLfFRw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4478265"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa010.jf.intel.com with ESMTP; 30 Nov 2026 08:44:53 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xY4Uk-00000001bAR-1350;
-	Mon, 30 Nov 2026 16:44:50 +0000
-Date: Tue, 1 Dec 2026 00:44:19 +0800
-From: kernel test robot <lkp@intel.com>
-To: Paul Cercueil <paul.cercueil@bootlin.com>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Russell King <linux@armlinux.org.uk>,
-	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
-	Pawel Chmielewski <pawel.chmielewski@intel.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-acpi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	acpica-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: Re: [PATCH v6 2/2] clk: Search clocks of ACPI device with its
- companion device
-Message-ID: <20261201003418.VGtmNGd5-lkp@intel.com>
-References: <20261130122827.157946-3-paul.cercueil@bootlin.com>
+        d=gmail.com; s=20260707; t=1796057305; x=1796662105; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3vM0Ibb9B5+5rZNLG8AguoS6Ud8rB3eN7IxDxLTucMM=;
+        b=0NfThiaK6dr4krpNlciB2KV3QyrqpTtZGVS5oAfsNyckGEq15iozNu4OGbC4qf+QtD
+         wk3xF+9QthUl0FCbOvW1oq0mg8gWvF/2aJ5Shd/OV0I/yOD5cYAJ06rCKpRsv60ebDJ+
+         6gPKp0xXtQb2JfTS1Fg8AcrMXQFRahPZuaQWdrkkazTHWanzvlhRXcHfpk6n44XcfXnV
+         Jx9Ins9I+8NLRWZOqRmYjXDHbz5WKuc7haIrfYW0D9AIpRDr0V7/MLQYmxqoJ1ELAXWB
+         SBU/iMhkeEWlgHk80W2cmj/SUGCOXo8ugjdntaQmu9rkli+J5hCPX9LlbFe4jfx9mUJF
+         zrdA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796057305; x=1796662105;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=3vM0Ibb9B5+5rZNLG8AguoS6Ud8rB3eN7IxDxLTucMM=;
+        b=vcT8pToxFxOt2aGxCzPK39KfQPqc9Su+zwjraBPQfHeAs/uvnwW5C4OtSMyZC1eBb/
+         QuZXfOD9RKLEv78KTJR17s85YhPbCHnV5xZ55BAeKdxVNDyxqDsPj3XW7iXgDsZ/n5aS
+         5DufCYJjCyLERDEwdkpYThjJ12/iCj9+J3gbXSgFRpnAAq72CRQAjvQnuGVjnaic20K0
+         ObBtUCvG8TvBot7qU1Vyevi9zEAkYo6YjUWxV/KZ2vvRVGDcgE5CarnFQQTJId3Yur+0
+         ljfX7PcJoz8OiUKQ/3pIQ3TaVC9RcJkVnCs2VWnMYxEkiityi2GRnYW33LXUC1+Nraew
+         3KAg==
+X-Forwarded-Encrypted: i=1; AL+hErH/faYcBJrIKyiDjx+uPxy4e+8uGUedH6PvaUrlZwEpES6JOii21JbIwLi0au7e+u7op5kgvFldXa11@vger.kernel.org
+X-Gm-Message-State: APuU4Z9EP5Z86W5UWeK52sRnAWAksE917ZlCgv9Ue0sZKRQFpazspOvI
+	euQLTz50JtNTYHvxXFi20725E3LIZfQBSxB6NlMQvfmo0PGjv/5FuJzs
+X-Gm-Gg: AZFdTZeKSQ8+LotafUxosiVDqqCJ5rw6tC09yfdIGwPdGGkoy3Q80ba2i/q9mB2QLj9
+	dAirxf7Lem1S3nHBtv9kD5QrJhK/7MylfkFXDtTMbeCbzugFMyknanx5Dhz266fIHBCaH6y13vD
+	2CMt0ztaPde6tMhoyWk9RvQd5so21jskonGyfKEdd39SFgHljwMjiEAZV/Liix2zxiQlPwYL8Ic
+	BsMNa2tXyugGRCbgH6/vj5YLbjHOuQkaMj5KHxahnIORt2XLjGxTxtKZy7ptofzH+88e59gdu6e
+	QgDwhteIEQ4yGuUge8RfXuVQee1Fogx2F3zS80JIfA5co93tv6RD4l2PR/wKLXfJGNt8UeZWk4z
+	yddSlKrkgqWyRMSmnWKyzHMw6UWd05HEB+BCxd1RH6CvmyGrpKS7tcOVJU13SDTna75X1JYQCoH
+	iLdJ/ENCnsuSyMfzVXm0unTmkCCvdQSWqdRg2+FFJjTjKGGipvaDXBSxyMN9wNsdudENOdjO+61
+	gVarFkGYvG0wCTFesyittkTsBBslW1cbxQ5BQn6xDuXVmwaXfo08bpAKnyEiRAPCWm/yUPFiOD7
+	dE2UvvYBOd++OxdG8a0Lr8TJZcUeCpyotb6imgLBB2vtJqKFS7qD5F3TfwL2/kzKHUdzeJt5mUs
+	Qs5x/tA==
+X-Received: by 2002:a05:6808:4fca:b0:572:e0b1:18f4 with SMTP id 5614622812f47-57a0a405395mr36392452b6e.20.1796057305169;
+        Mon, 30 Nov 2026 08:48:25 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:56::])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a34252251sm26279822b6e.6.2026.11.30.08.48.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 08:48:24 -0800 (PST)
+Date: Mon, 30 Nov 2026 08:48:24 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: Yury Norov <ynorov@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+	David Hildenbrand <david@kernel.org>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
+	Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>, 
+	Thomas Bogendoerfer <tsbogend@alpha.franken.de>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, 
+	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
+Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
+Message-ID: <aw2hQb-p5emr8fmo@devbig011.atn3.facebook.com>
+Mail-Followup-To: Yury Norov <ynorov@nvidia.com>, 
+	linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>, David Hildenbrand <david@kernel.org>, 
+	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, Rakie Kim <rakie.kim@sk.com>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Muchun Song <muchun.song@linux.dev>, 
+	Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Kairui Song <kasong@tencent.com>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Barry Song <baohua@kernel.org>, Linus Torvalds <torvalds@linux-foundation.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>, 
+	Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -92,71 +135,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130122827.157946-3-paul.cercueil@bootlin.com>
+In-Reply-To: <20261127230128.111933-1-ynorov@nvidia.com>
 
-Hi Paul,
+On Fri, Nov 27, 2026 at 06:01:17PM -0500, Yury Norov wrote:
+> Nodemasks have a compile-time capacity of MAX_NUMNODES, and
+> nr_node_ids describes the runtime node ID usage.
+> 
+> Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
+> actual number of nodes is typically smaller. All nodemask functions
+> currently refer to the MAX_NUMNODES, which adds a substantial overhead
+> on every traversing operation.
+> 
+> This series switches the kernel to runtime length of nodemasks, which
+> also saves up to 8K of .text for minimal config, and accelerates basic
+> nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
 
-kernel test robot noticed the following build errors:
+Hi Yury,
 
-[auto build test ERROR on rafael-pm/linux-next]
-[also build test ERROR on rafael-pm/bleeding-edge linus/master v7.4-rc5 next-20261127]
-[cannot apply to arm/for-next arm/fixes rmk-arm/clkdev]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Thanks for the series. I think it looks good and a 4x speedup on the
+nodemask operations is pretty awesome. I had a question that was a bit
+orthogonal to this series, I wanted your opinion on right-sizing
+MAX_NUMNODES.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Paul-Cercueil/ACPI-Add-basic-support-for-ACPI-6-5-fixed-clock-resources/20261130-132826
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git linux-next
-patch link:    https://lore.kernel.org/r/20261130122827.157946-3-paul.cercueil%40bootlin.com
-patch subject: [PATCH v6 2/2] clk: Search clocks of ACPI device with its companion device
-config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261201/20261201003418.VGtmNGd5-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261201/20261201003418.VGtmNGd5-lkp@intel.com/reproduce)
+Something that's been bugging me is how much memory is wasted by
+statically allocating MAX_NUMNODES sized arrays, e.g:
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261201003418.VGtmNGd5-lkp@intel.com/
+- mm/page_alloc.c: node_load[MAX_NUMNODES]
+- mm/mempolicy.c: preferred_node_policy[MAX_NUMNODES]
+- mm/hugetlb_cma.c: hugetlb_cma[MAX_NUMNODES]
+                    hugetlb_cma_size_in_node[MAX_NUMNODES]
+		    hugetlb_cma_percent_in_node[MAX_NUMNODES]
+... etc ...
 
-All errors (new ones prefixed by >>):
+In addition to the script to build the configs to match the local
+configs... I was wondering if you've thought about this side of the
+problem too. To be honest I'm not sure if there is much we can do, but
+I thought I would just bring it up : -)
 
->> drivers/clk/clkdev.c:116:22: error: incomplete definition of type 'struct acpi_device'
-     116 |                 clk = clk_get(&adev->dev, con_id);
-         |                                ~~~~^
-   include/linux/device/bus.h:222:8: note: forward declaration of 'struct acpi_device'
-     222 | struct acpi_device;
-         |        ^
-   1 error generated.
+Thanks, Yury. As for the series I agree with Lorenzo, I think some
+additional context for the cover letter would help me think about these
+changes.
 
+Have a great day!
+Joshua
 
-vim +116 drivers/clk/clkdev.c
-
-   100	
-   101	struct clk *clk_get(struct device *dev, const char *con_id)
-   102	{
-   103		const char *dev_id = dev ? dev_name(dev) : NULL;
-   104		struct acpi_device *adev;
-   105		struct clk_hw *hw;
-   106		struct clk *clk;
-   107	
-   108		if (dev && dev->of_node) {
-   109			hw = of_clk_get_hw(dev->of_node, 0, con_id);
-   110			if (!IS_ERR(hw) || PTR_ERR(hw) == -EPROBE_DEFER)
-   111				return clk_hw_create_clk(dev, hw, dev_id, con_id, NULL);
-   112		}
-   113	
-   114		if (dev && has_acpi_companion(dev)) {
-   115			adev = ACPI_COMPANION(dev);
- > 116			clk = clk_get(&adev->dev, con_id);
-   117			if (!IS_ERR(clk) || PTR_ERR(clk) != -ENOENT)
-   118				return clk;
-   119		}
-   120	
-   121		return __clk_get_sys(dev, dev_id, con_id);
-   122	}
-   123	EXPORT_SYMBOL(clk_get);
-   124	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+> Yury Norov (11):
+>   nodemask: add 'small' and 'large' compile-time sizes
+>   nodemask: pass nodemask length to node search functions
+>   mm/mempolicy: reject migrate_pages source IDs beyond nr_node_ids
+>   mm/mempolicy: preserve full-width userspace nodemasks
+>   mm: switch to runtime nodemask length
+>   MIPS: IP27: switch nmi_dump to runtime nodemask length
+>   ACPI: NUMA: switch acpi_map_pxm_to_node to runtime nodemask length
+>   mtip32xx: switch next_online_node() to runtime nodemask length
+>   nodemask: add nodes_copy_and_extend()
+>   sched/numa: bound cpuset trace masks by nr_node_ids
+>   nodemask: add cpumask-style operation size bounds
+> 
+>  arch/mips/sgi-ip27/ip27-nmi.c     |   2 +-
+>  drivers/acpi/numa/srat.c          |   2 +-
+>  drivers/block/mtip32xx/mtip32xx.c |   2 +-
+>  include/linux/nodemask.h          | 122 +++++++++++++++++++-----------
+>  include/trace/events/sched.h      |   7 +-
+>  mm/hugetlb_internal.h             |   2 +-
+>  mm/mempolicy.c                    |  55 +++++++++-----
+>  mm/mmzone.c                       |   2 +-
+>  mm/vmscan.c                       |   2 +-
+>  9 files changed, 123 insertions(+), 73 deletions(-)
+> 
+> -- 
+> 2.53.0
+> 
+> 
