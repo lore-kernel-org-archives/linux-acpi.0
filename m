@@ -1,98 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796036277;
-	b=m48rjhdh3VIl8keS7P7L3onY0+PP7phPEk8vpvS+wLfpBQyvaXrf38iAaVGDpb4sWT1n
-	 e9qtY+lKdZbIJnrwQPGa1D252t1zZYvwKbZ+eWON5PDvfy1wcnn7xhfIwvJULK4bPAAUF
-	 qMLYrgeEogva4grR7kl/xi5Eea4IsRPFnoPWnhzQyhNVOJBCiOP7SWfWIxeRQRgedj07E
-	 VZVDP11/MeXZdy6fJImST9q4K3ykbHPplcnzj+qGjQr5YLjOc80jBJxFrS+5X3pMKjICS
-	 uEetO+gPWuO5YKDhVQSQwmBC0u2TINbSr2O/pwlyC6tjfgBiaIRzOd1kU7gqwUh14fw==
+	t=1796036839;
+	b=emYDHh2Q45ZacmpYR64B0/DR8J7PsXdJBWSABvbhBwIVR4RS0/QjZIjq3TVizL6WN6gh
+	 z8OdJ4zLfM2mzRNg481nBu5XBE0rdNDeVFu2MlvWBRrZt5Rz/kY2LN6ZYGrNNLDIpIEep
+	 3SqbNi0yKjO79pu5nkpD1AQWDjoGR4aXj8akekKHDv1W8wgkYbftKzdnsWdrAKSee1b6D
+	 fEfjZVIWsnfdToPjQ0SNdTCSqtpNO5tOxEc2pfR3mRtoFmwr9survaeIef/Hp+1dlwdlg
+	 RmeWB8V1xHVBzA97Ub6F8lBU5e3oaXTe1jYgI/7SJH1PAmz+0CmlSeRjw1SDDAYGIXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796036277;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=00TwEx3qVVwU7sDqwyO5SGyla5VzQRvr2GX8TFJMIrM=;
-	b=B9Dzs8PvkS8qLe1XryDIex/vnzBhuA7nZ2XBbdL5EZUmFTH2aeUAdYimmPuGV3nC+QlL
-	 62+5f7oqIOhmefFl3L+gPIv0SIpvTjsmP5PHnDgZ0Dc2V4IE0oMceBwPtSAWf19iHlHeb
-	 6ta5Hx6/ulrXImhOWJO9c90ma7qZQXhrEaFr88h6P1s1eA9e3q4H7G07vRCcD3vCzj5Mp
-	 cDIVuiXhW96ESVS74/poltOulchSEwOCId8/up235ZVGLxRLNCn0D+subY7c5/Zc6MymK
-	 rlRcGD//3cnWceVN4nD6BZf76f9Zjie7/5p0fd7nUI+FL3w30OmtwYw02RXDUzA8LQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796036839;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Reply-To:Subject:
+	 To:Cc:Date:Message-ID:MIME-Version:Content-Type;
+	bh=c6p9YCJF2P4nVJx6HnGFONlofsr+y7LtlyfhaE88zmc=;
+	b=txqfICMS68hXlGOHZG5Kj3W402S4v74IPBCjvwMuHbltN4XNoPJElaO4OBbkUEj+7NC3
+	 haO95yU86DRBRVYiVYypgF8gfY4giopegzZqWieS9UBFmLfbjQ49xqgxAFjzUqEFe1sPG
+	 p6xTVO5ZZoEKnJhM8Y3nQikaK2S+HHce+ygwPaSnuF+kKyClDez0v85EhKmotZIBb5WuT
+	 mz0VQz27rMCZj1Z4GCP99SkX/7bhKkMlSb7I202hOsrghYth/HDGTHg1JYWLcnSwKWz+A
+	 QbkkiIWjrzYCLW0Fe+UmcAi5vlXNq07M6Y2mz1Px0q1q5ooBY/MhWHlCG1V/d+TZjTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="eyad/c+u";
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mahirsn.net;
+	spf=pass smtp.mailfrom=mahirsn.net;
+	dkim=pass header.d=mahirsn.net header.i=@mahirsn.net header.a=rsa-sha256 header.s=protonmail header.b=bJbA9cuN;
+	arc=none smtp.remote-ip=109.224.244.106
+Received: from mail-244106.protonmail.ch (mail-244106.protonmail.ch [109.224.244.106])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E80C606A329
-	for <linux-acpi@vger.kernel.org>; Mon, 30 Nov 2026 10:57:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E80C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4120E606A31C;
+	Mon, 30 Nov 2026 11:07:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4120E606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mahirsn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mahirsn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eyad/c+u
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so93559055e9.1
-        for <linux-acpi@vger.kernel.org>; Mon, 30 Nov 2026 02:57:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796036276; x=1796641076; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=00TwEx3qVVwU7sDqwyO5SGyla5VzQRvr2GX8TFJMIrM=;
-        b=eyad/c+ueYLPYqrXhx/uSz17q7UAdy6eXQ1NTU0/VUNVeu7nQJ4TF/qpGFUG3HYBJ4
-         FTFOatMuoQI/q5AvfPVC8I+JLPc6HPB7L8YmomqKcq4eb94GbuHPL0OE2laxM81z5mjx
-         k9VuIvBPLGincTqPgu2VPhygGRNvSPkXYE2MMZjhGNzrg0dA8u+2xyWeiKblZrJGsVGr
-         jv4kC8nkNuiDPJO+ii25g0agZrE/Y/a6WaN77ukABsrykqnBPFhM9dAkL0dSH3daFurg
-         HkZsjlB89uV3bs1Uw6MsLulEIzeCCM3YaIjF1UqqDPfKf258W2mtBQoLWwwY6Smqb8TE
-         nv6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796036276; x=1796641076;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=00TwEx3qVVwU7sDqwyO5SGyla5VzQRvr2GX8TFJMIrM=;
-        b=kIhWj4XO936hgHGGl8znl1pwa1GEmbMrlnIuOSSjYLlt1C5ViNRteVXDADpoSbhagN
-         RExSB6WfW8BHZYAe2vMIgKrfaNz2f5JLKAWam6F0XOWHRkoZLJz5seQFAW2d2LyP4+Rq
-         k4pmeOjA/IJjztS4G4XTnHhc817N4H+qA7FwcxeZlKPuAofjDDPM/bFhb1t57El+g9H4
-         tI0gmOhKLk9PXBaZZoSed9yolwnBFR/dsanWFspFAqVmlZuMGhpF4zu8EWfBYvwgbRch
-         6XK1O05hqqzl+qW5BrvtfkWzcLtLO13e94e8Vp+FuafzfXiqUMkewQAVZBlRyuFSczga
-         VD9g==
-X-Forwarded-Encrypted: i=1; AL+hErFeZMxmlbjjLS7f9hEAzEDzFxwf/Ed49Bhmktrj8Hphsvz2ayBZ60z8UjsAmg/cDC80eubdLu2KQByZ@vger.kernel.org
-X-Gm-Message-State: APuU4Z8MVivvX4d3Qd/3O08XHVk1CooCFbO1TOczctNWJk06ay0bviM7
-	SJMzcPku6iX93RAMqC7NYwhvjUPx3UNNDmYyY8jfZgRT1cVrw4ZKB1Pu
-X-Gm-Gg: AZFdTZePkPLLrwleGVCjSsBbqBDqLrt5kSj+vcjB3qan8adRQvUy42FBngI+AlzFGp5
-	R+CH1juzPrtcAQHtKEzjjbQ33T6uhy+yFEpVtoBBVIpu4+A83WApkkhpBh9nXsB8ZapCLLr6tRp
-	7z2iVr9XR+U8QucbSpWhxdK/RwJAlklGk0pGPaSHwW/hph/UJKr8siwRqjbaFqqiwD3OerSCULT
-	xO7h5S0oRc9IRItfUbQQsYyUn1PeMn0uPRcI1pf8kZcnKz/wLvxovPcGsmfIRgmvmsvvKson3ih
-	+wuCFm90jNJ8gQbzEvC1kHyqITcTJ753D1KwKKHKQBHycsJM0iahxiY0SLxZ8tvAQ/sOro/4ghe
-	/KOxjj3Gb/8Je2PvpfEESJEDhGhDG1py6OIoLECY++23fhrG98M9n9wrxmNKHAIY/jl2HcQd3cc
-	rCmC6dnq2z7+RRpEiC6qEKOz6/Aqcrsz8/qB0oyYMNYW9h+4kboYveLLNfEepQ5pS3txDHDhNnW
-	Ex7DxjsY63iBtkMsKi+gkybuvYrkUwCF71xGNzTQpLwA4JDfP1/SSSZhfiM57AXbA2Au1wfAKC7
-	5sNQ+7PKBw5Cj4Ak43+BleITQLrVTOzrkaoGI1E=
-X-Received: by 2002:a05:600c:37c6:b0:4bb:7033:c938 with SMTP id 5b1f17b1804b1-4bb888147b7mr662722265e9.14.1796036275686;
-        Mon, 30 Nov 2026 02:57:55 -0800 (PST)
-Received: from foxbook (bfj60.neoplus.adsl.tpnet.pl. [83.28.47.60])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8960068fsm372314855e9.4.2026.11.30.02.57.54
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Mon, 30 Nov 2026 02:57:55 -0800 (PST)
-Date: Mon, 30 Nov 2026 11:57:53 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: Mario Limonciello <superm1@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, "Rafael J.
- Wysocki" <rafael@kernel.org>, Mika Westerberg
- <mika.westerberg@linux.intel.com>, linux-acpi@vger.kernel.org, "Chia-Lin
- Kao (AceLan)" <acelan.kao@canonical.com>, Alan Stern
- <stern@rowland.harvard.edu>
-Subject: Re: [PATCH v3] USB: hub: call ACPI _PRR reset during port
- power-cycle on enumeration failure
-Message-ID: <20261130115753.5cb59dd2.michal.pecio@gmail.com>
-In-Reply-To: <20260706080117.3754550-1-v3-1-0e3069228fe9@kernel.org>
-References: <20260706080117.3754550-1-v3-1-0e3069228fe9@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=mahirsn.net header.i=@mahirsn.net header.a=rsa-sha256 header.s=protonmail header.b=bJbA9cuN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mahirsn.net;
+	s=protonmail; t=1796036834; x=1796296034;
+	bh=c6p9YCJF2P4nVJx6HnGFONlofsr+y7LtlyfhaE88zmc=;
+	h=From:Reply-To:Subject:To:Cc:Date:Message-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=bJbA9cuNLO3bL8Prk+nBn8XyXK/jQUUjnHGEL3rfGePJV7/Xx53falUBM9L5S86V1
+	 nrt6s4Nd6/kUiDy75M/TJ/ea3VA5ndILczh/8VLKRbnLQYW7SlbhpGU+HUUhJkZPbF
+	 LGazHZ39fdG6bO1ojYnLABg7JwzX2cetB33DgtZePiS3IoDrMW7T5sHuICf7HylOPP
+	 c4o6Qvr6i4zCCVUH6pi12tSsjG39qu4Dy9YzREHi5S8daKA3Hr4EWBm6E/qhBk0qCs
+	 l6a9/nK/166Dt+Rlbf5x7Ne1bwmCGne8ZGYOHGo5ilXK7yqrxBQDPEheXnU3K4U2oS
+	 nIseucPrgqVTA==
+X-Pm-Submission-Id: 4jdLnr0qWzz1DFF2
+From: Mahir <mail@mahirsn.net>
+Reply-To: mail@mahirsn.net
+Subject: ACPI/PCI: GPU and HDMI audio inaccessible on FA608PP s2idle resume
+To: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+    platform-driver-x86@vger.kernel.org
+Cc: Rafael J. Wysocki <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+    Bjorn Helgaas <bhelgaas@google.com>, linux-acpi@vger.kernel.org,
+    linux-pci@vger.kernel.org, linux-pm@vger.kernel.org,
+    linux-kernel@vger.kernel.org
+Date: Mon, 30 Nov 2026 11:06:22 +0000
+Message-ID: <fa608pp-s2idle-e6-45cd908b6f5d453eba38ed7bec0abcf4@mahirsn.net>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -102,252 +64,312 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/mixed; boundary="===============4451575554078428839=="
 
-On Tue, 03 Nov 2026 00:08:43 -0600, Mario Limonciello wrote:
-> Some USB-connected devices (e.g. MT7925 Bluetooth on Dell laptops) expose
-> their hardware reset line via an ACPI Power Resource for Reset (_PRR)
-> rather than relying solely on VBUS cycling for recovery.  When the reset
-> GPIO gets stuck low the device stops responding on USB; a VBUS power-cycle
-> alone cannot recover it because the chip remains in reset regardless of
-> VBUS state.
+--===============4451575554078428839==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 
-Could this be the widely-known "onboard Bluetooth fails to enumerate
-causing boot delays" issue affecting many different machines?
+Hi,
 
-> Add usb_acpi_port_prr_reset() in usb-acpi.c that, given a hub device and
-> one-based port number, looks up the port's ACPI companion handle, evaluat=
-es
-> _PRR to obtain the power-resource reference, and then calls _RST on that
-> reference to toggle the reset line.  The function is a no-op if the port
-> has no ACPI handle or no _PRR method, so it is safe to call unconditional=
-ly
-> for every port.
->=20
-> Wire it into hub_port_connect() during the mid-retry VBUS power-cycle
-> (at (PORT_INIT_TRIES-1)/2 iterations), calling usb_acpi_port_prr_reset()
-> *after* VBUS goes off and *before* VBUS comes back on.  The ordering is
-> critical: on the tested hardware the ACPI _RST method (MBTR._RST) drives
-> BT_RST low for 200 ms then high again.  If _RST is called after VBUS is
-> already restored the GPIO pulse races with device enumeration starting on
-> the live bus; the device begins asserting USB signals while still held in
-> reset and enumeration fails.  Performing the reset while the port is
-> de-powered ensures the GPIO pulse completes fully before the device is
-> given power and time to initialise.
->=20
-> After VBUS is restored, add an msleep(100) conditional on _PRR._RST having
-> succeeded.  USB 2.0 spec =C2=A77.1.7.3 (Fig. 7-29) mandates a minimum of =
-100 ms
-> between VBUS power-on and the first reset signalling for power settling.
-> On root hubs, hub_power_on_good_delay() returns bPwrOn2PwrGood * 2 with
-> no minimum floor; on the tested xHCI root hub bPwrOn2PwrGood =3D 10, yiel=
-ding
-> only 20 ms =E2=80=94 well below the spec minimum.  (External hubs already=
- enforce
-> a 100 ms minimum via hub_power_on_good_delay().)  When _PRR._RST has been
-> exercised the device must also complete its full power-on sequence (GPIO
-> de-assertion, internal oscillator start, firmware load) before USB
-> enumeration begins.  The 100 ms sleep enforces the spec minimum and gives
-> the device adequate settling time.
->=20
-> Tested on a Dell laptop with MT7925 Bluetooth (idVendor=3D0489,
-> idProduct=3De139) whose BT_RST GPIO was stuck low.  With this fix the
-> device recovers autonomously at boot without requiring a G3
-> (mechanical power-off) cycle.  The relevant dmesg sequence:
->=20
->   [    1.448491] usb 3-10: new high-speed USB device number 4 using xhci_=
-hcd
->   [    6.813942] usb 3-10: device descriptor read/64, error -110
->   [   22.685978] usb 3-10: device descriptor read/64, error -110
->   [   22.901715] usb 3-10: new high-speed USB device number 5 using xhci_=
-hcd
->   [   28.317963] usb 3-10: device descriptor read/64, error -110
->   [   44.189949] usb 3-10: device descriptor read/64, error -110
->   [   44.294065] usb usb3-port10: attempt power cycle
->   [   44.872709] usb 3-10: new high-speed USB device number 6 using xhci_=
-hcd
->   [   44.888293] usb 3-10: New USB device found, idVendor=3D0489, idProdu=
-ct=3De139, bcdDevice=3D 1.00
->   [   44.888318] usb 3-10: Manufacturer: MediaTek Inc.
->=20
-> Signed-off-by: Chia-Lin Kao (AceLan) <acelan.kao@canonical.com>
-> Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-> Link: https://patch.msgid.link/20260706080117.3754550-1-acelan.kao@canoni=
-cal.com
-> Signed-off-by: Mario Limonciello (AMD) <superm1@kernel.org>
-> ---
-> This was sent last cycle but got no feedback except for my review comment.
-> I think we should bring it forward this cycle.
->=20
-> Changes from v2:
-> * Rebase on 7.4-rc1
-> * Link to v2: https://lore.kernel.org/linux-usb/20260706080117.3754550-1-=
-acelan.kao@canonical.com/
-> ---
->  drivers/usb/core/hub.c      | 14 ++++++++++
->  drivers/usb/core/usb-acpi.c | 68 +++++++++++++++++++++++++++++++++++++++=
-++++++
->  drivers/usb/core/usb.h      |  3 ++
->  3 files changed, 85 insertions(+)
->=20
-> diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
-> index 199d3f535a891..72da7aea94cc4 100644
-> --- a/drivers/usb/core/hub.c
-> +++ b/drivers/usb/core/hub.c
-> @@ -5621,11 +5621,25 @@ static void hub_port_connect(struct usb_hub *hub,=
- int port1, u16 portstatus,
-> =20
->  		/* When halfway through our retry count, power-cycle the port */
->  		if (i =3D=3D (PORT_INIT_TRIES - 1) / 2) {
-> +			int prr_reset;
-> +
->  			dev_info(&port_dev->dev, "attempt power cycle\n");
->  			usb_hub_set_port_power(hdev, hub, port1, false);
->  			msleep(2 * hub_power_on_good_delay(hub));
-> +			prr_reset =3D usb_acpi_port_prr_reset(hdev, port1);
->  			usb_hub_set_port_power(hdev, hub, port1, true);
->  			msleep(hub_power_on_good_delay(hub));
-> +			/*
-> +			 * USB 2.0 spec =C2=A77.1.7.3 requires at least 100 ms
-> +			 * between VBUS power-on and the first reset for power
-> +			 * settling.  hub_power_on_good_delay() on an xHCI root
-> +			 * hub returns bPwrOn2PwrGood * 2 with no minimum floor,
-> +			 * which can be as little as 20 ms.  When _PRR _RST was
-> +			 * also exercised the device must complete its power-on
-> +			 * sequence before enumeration; enforce the spec minimum.
-> +			 */
+On an ASUS TUF Gaming A16 FA608PP, the RTX 5070 and its HDMI audio
+function become inaccessible during real s2idle resume. Both functions
+are below Root Port 0000:00:01.1. The display stays black. An Ethernet
+collector saved the E6 trace after resume.
 
-Nothing xHCI-specific about it. It seems hub_power_on_good_delay()
-used to enforce this, but that has been disabled on root hubs for some
-reason by 90d28fb53d4a5 without updating this caller.
+The failure occurred on Arch Linux 7.3.6-arch1-1 and an instrumented
+build, 7.3.6-arch1-1-pwtrace1. The Arch source base was commit
+bba1a17262fbcd7bbc9c40220391c0765ff09c08. Reproduction on current
+vanilla mainline has not been verified. No known-good kernel or
+regression range is known. I am asking which evidence would best
+separate the hypotheses.
 
-If next iteration resets the port before 100ms passes then it's a USB
-spec violation in all cases, not only for this device, isn't it? And
-I suspect that nobody who reaches this point would mind an extra 80ms
-of delay by default - this is not a "fast path".
+Hardware and configuration
 
-Was the delay seen to make a difference for this device?
+- BIOS FA608PP.311, Ryzen 9 8940HX, AMD PMC AMDI0008:00.
+- Root Port 1022:14db at 0000:00:01.1, GPU 10de:2d58 at
+  0000:01:00.0, HDMI audio 10de:22eb at 0000:01:00.1.
+- Discrete-GPU MUX mode, Hyprland, NVIDIA open kernel modules 620.73.04.
+- VRAM preservation and kernel suspend notifiers enabled. NVIDIA S0ix
+  and runtime D3 disabled. AMD IOMMU enabled.
+- Boot options include nvme_core.default_ps_max_latency_us=0 and
+  pcie_port_pm=off. The Kioxia BG6 has previously disappeared with
+  power management.
 
-Regards,
-Michal
+Steps used to reproduce
 
-> +			if (prr_reset =3D=3D 0)
-> +				msleep(100);
->  		}
->  	}
->  	if (hub->hdev->parent ||
-> diff --git a/drivers/usb/core/usb-acpi.c b/drivers/usb/core/usb-acpi.c
-> index 489dbdc96f94a..bb1b5e8cdc15e 100644
-> --- a/drivers/usb/core/usb-acpi.c
-> +++ b/drivers/usb/core/usb-acpi.c
-> @@ -142,6 +142,74 @@ int usb_acpi_set_power_state(struct usb_device *hdev=
-, int index, bool enable)
->  }
->  EXPORT_SYMBOL_GPL(usb_acpi_set_power_state);
-> =20
-> +/**
-> + * usb_acpi_port_prr_reset - issue an ACPI _PRR reset on a hub port
-> + * @hdev: USB device belonging to the usb hub
-> + * @port1: port number (one-based)
-> + *
-> + * Some devices expose their hardware reset line via an ACPI Power Resou=
-rce for
-> + * Reset (_PRR).  When such a device fails to enumerate (e.g. because th=
-e reset
-> + * GPIO is stuck low), the USB power-cycle alone is not enough; the firm=
-ware
-> + * reset path must also be exercised.
-> + *
-> + * This function evaluates _PRR on the port's ACPI companion to obtain t=
-he
-> + * power-resource reference and then calls _RST on that resource to togg=
-le the
-> + * reset line.  It is intended to be called alongside the mid-retry VBUS
-> + * power-cycle already performed by hub_port_connect().
-> + *
-> + * Returns 0 on success, -ENODEV if the port has no ACPI handle or no _P=
-RR
-> + * method, or a negative error code on failure.
-> + */
-> +int usb_acpi_port_prr_reset(struct usb_device *hdev, int port1)
-> +{
-> +	acpi_handle port_handle;
-> +	struct acpi_buffer buffer =3D { ACPI_ALLOCATE_BUFFER, NULL };
-> +	union acpi_object *pkg, *ref;
-> +	acpi_status status;
-> +	int ret =3D 0;
-> +
-> +	port_handle =3D usb_get_hub_port_acpi_handle(hdev, port1);
-> +	if (!port_handle)
-> +		return -ENODEV;
-> +
-> +	if (!acpi_has_method(port_handle, "_PRR"))
-> +		return -ENODEV;
-> +
-> +	status =3D acpi_evaluate_object(port_handle, "_PRR", NULL, &buffer);
-> +	if (ACPI_FAILURE(status)) {
-> +		dev_dbg(&hdev->dev, "port%d: _PRR evaluation failed: %s\n",
-> +			port1, acpi_format_exception(status));
-> +		return -ENODEV;
-> +	}
-> +
-> +	pkg =3D buffer.pointer;
-> +	if (!pkg || pkg->type !=3D ACPI_TYPE_PACKAGE || pkg->package.count !=3D=
- 1) {
-> +		dev_dbg(&hdev->dev, "port%d: _PRR returned unexpected object\n",
-> +			port1);
-> +		ret =3D -EINVAL;
-> +		goto out;
-> +	}
-> +
-> +	ref =3D &pkg->package.elements[0];
-> +	if (ref->type !=3D ACPI_TYPE_LOCAL_REFERENCE || !ref->reference.handle)=
- {
-> +		dev_dbg(&hdev->dev, "port%d: _PRR element is not a reference\n",
-> +			port1);
-> +		ret =3D -EINVAL;
-> +		goto out;
-> +	}
-> +
-> +	status =3D acpi_evaluate_object(ref->reference.handle, "_RST", NULL, NU=
-LL);
-> +	if (ACPI_FAILURE(status)) {
-> +		dev_dbg(&hdev->dev, "port%d: _RST evaluation failed: %s\n",
-> +			port1, acpi_format_exception(status));
-> +		ret =3D -EIO;
-> +	}
-> +
-> +out:
-> +	kfree(buffer.pointer);
-> +	return ret;
-> +}
-> +
->  /**
->   * usb_acpi_add_usb4_devlink - add device link to USB4 Host Interface fo=
-r tunneled USB3 devices
->   *
-> diff --git a/drivers/usb/core/usb.h b/drivers/usb/core/usb.h
-> index a9b37aeb515be..4d3dc3bd881b2 100644
-> --- a/drivers/usb/core/usb.h
-> +++ b/drivers/usb/core/usb.h
-> @@ -211,7 +211,10 @@ extern int usb_acpi_register(void);
->  extern void usb_acpi_unregister(void);
->  extern acpi_handle usb_get_hub_port_acpi_handle(struct usb_device *hdev,
->  	int port1);
-> +extern int usb_acpi_port_prr_reset(struct usb_device *hdev, int port1);
->  #else
->  static inline int usb_acpi_register(void) { return 0; };
->  static inline void usb_acpi_unregister(void) { };
-> +static inline int usb_acpi_port_prr_reset(struct usb_device *hdev,
-> +					  int port1) { return -ENODEV; }
->  #endif
->=20
-> ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> change-id: 20260706080117.3754550-1-acelan.kao@canonical.com
->=20
-> Best regards,
-> -- =20
-> Mario Limonciello <superm1@kernel.org>
->=20
+1. Boot the above configuration on AC power with amd_pmc bound.
+2. Confirm /sys/power/mem_sleep selects s2idle and
+   /sys/power/pm_test selects none.
+3. Set an RTC wake alarm for 120 seconds. Start suspend.target
+   once with systemctl and allow the system to wake.
+4. Check the kernel log for D3hot-to-D0 access errors at 01:00.0
+   and 01:00.1. Both functions should resume and the display should
+   return.
+
+E5 used the stock Arch kernel. It woke near the RTC alarm and
+reproduced the failure. In E6, IRQ 7 woke the system before the alarm.
+Kernel timekeeping reported 1.312 s asleep. The PMC reported 163,543 us
+in S0i3. Both PCI functions became inaccessible again.
+
+The only PMC-unbound run, E4, resumed successfully. This single
+observation supports an association with the bound platform path.
+Unbinding changes several callbacks. The sample cannot identify the
+driver as the cause or establish a failure rate. The PMC-bound
+pm_test=platform run passed late/noirq without a real s2idle loop.
+
+E6 trace
+
+Times are relative to the end of machine_suspend. Alignment between
+kernel messages and ftrace is approximate.
+
+ -1.854084 s  AMD PMC entry hint (0x03, argument 1) returned 0.
+ +0.000088 s  AMD PMC exit hint (0x03, argument 0) returned 0.
+ +0.000809 s  ACPI LPS0 exit completed.
+ +0.001560 s  ACPI Modern Standby exit completed.
+ +0.003396 s  Root Port 00:01.1 noirq callback returned 0.
+ +0.004197 s  GPU: D3hot, platform_ret=0, config_ret=0, PMCSR=0xffff.
+ +0.007271 s  Audio: D3hot, platform_ret=-22, config_ret=0, PMCSR=0xffff.
+ +5.073452 s  First NVMe AMD-Vi I/O page fault trace event.
++35.555333 s  NVIDIA Xid 79.
++65.558380 s  NVIDIA Xid 154.
++65.558415 s  NVIDIA Xid 143.
++65.568055 s  Oops in nvEvoDisableVblankSemControl [nvidia_modeset].
+
+The Root Port callback took 9 us. Its end preceded the first GPU
+PMCSR event by 801 us. The system-wide noirq phase took 5.070411 s.
+The trace filtered callbacks to three PCI functions, so it cannot
+attribute the remaining time. The first NVMe IOMMU event appeared
+43 us after the noirq end marker. That marker precedes
+resume_device_irqs(). The originating DMA request time is unknown.
+
+The x86 Type 1 config-access return code is 0, but the data is all
+ones. The PCI core rejects that value before the D0 write and the
+D3hot readiness wait. The audio platform return of -EINVAL also
+occurred before suspend, with readable PMCSR 0x000b. Its ACPI
+companion NHDA has no _PS0 or _PR0.
+
+PCIe access loss predates the NVIDIA Oops. Shutdown later stalled and
+required the power button. Further suspend tests are paused.
+
+Questions for maintainers
+
+Does the SMU exit acknowledgment guarantee downstream PCIe readiness
+on this platform? The trace captured the mailbox response. It did not
+measure physical power, reset or link state. Successful ACPI LPS0 exits
+do not show whether PG00._ON or PEGP._PS0 ran. Which existing traces
+or firmware evidence could clarify the Root Port resume path and the
+power-resource sequence without extra config reads?
+
+Attachments and tool disclosure
+
+e6-linux-excerpt.txt contains selected events with host identifiers
+removed. amd-pmc-pci-trace.patch is the diagnostic diff used in E6.
+It records existing AMD PMC and PCI operations. It adds no hardware
+reads, waits, retries or power changes. It is attached for diagnostic
+context only. I am not proposing it as an upstream fix.
+
+OpenAI Codex (GPT-6 family) helped inspect the source and trace,
+calculate event intervals and draft this report. It also helped
+design and write the two diagnostic tracepoints. The requests were
+to trace the existing SMU hint and first PMCSR read without changing
+their behavior, then document the captured failure. The instrumented
+Arch build booted and captured E6. An independent review checked
+the submission files and timing. No fix was developed or tested.
+
+Thanks.
+
+--===============4451575554078428839==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="e6-linux-excerpt.txt"
+MIME-Version: 1.0
+
+E6 excerpt. Origin: machine_suspend[1] end. Trace/journal alignment is approximate.
+Ftrace records retained: 89/89; overruns and dropped events: 0.
+
+-4.278184s [trace] pci_power_up_pmcsr: 0000:01:00.1 state=3 platform_ret=-22 config_ret=0 pmcsr=0x000b
+-1.854144s [trace] amd_pmc_s2idle_hint: message=0x03 argument=0x00000001 begin ret=0
+-1.854084s [trace] amd_pmc_s2idle_hint: message=0x03 argument=0x00000001 end ret=0
+-1.853799s [trace] suspend_resume: machine_suspend[1] begin
+-0.000130s [kmsg] PM: Triggering wakeup from IRQ 7
++0.000000s [trace] suspend_resume: machine_suspend[1] end
++0.000023s [trace] amd_pmc_s2idle_hint: message=0x03 argument=0x00000000 begin ret=0
++0.000088s [trace] amd_pmc_s2idle_hint: message=0x03 argument=0x00000000 end ret=0
++0.000809s [kmsg] ACPI: \_SB_.PEP_: Successfully transitioned to state lps0 exit
++0.001560s [kmsg] ACPI: \_SB_.PEP_: Successfully transitioned to state lps0 ms exit
++0.002998s [trace] suspend_resume: dpm_resume_noirq[16] begin
++0.003387s [trace] device_pm_callback_start: pcieport 0000:00:01.1, parent: pci0000:00, noirq bus [resume]
++0.003396s [trace] device_pm_callback_end: pcieport 0000:00:01.1, err=0
++0.003577s [trace] device_pm_callback_start: nvidia 0000:01:00.0, parent: 0000:00:01.1, noirq bus [resume]
++0.004163s [kmsg] nvidia 0000:01:00.0: Unable to change power state from D3hot to D0, device inaccessible
++0.004197s [trace] pci_power_up_pmcsr: 0000:01:00.0 state=3 platform_ret=0 config_ret=0 pmcsr=0xffff
++0.007220s [trace] device_pm_callback_end: nvidia 0000:01:00.0, err=0
++0.007224s [trace] device_pm_callback_start: snd_hda_intel 0000:01:00.1, parent: 0000:00:01.1, noirq bus [resume]
++0.007236s [kmsg] snd_hda_intel 0000:01:00.1: Unable to change power state from D3hot to D0, device inaccessible
++0.007271s [trace] pci_power_up_pmcsr: 0000:01:00.1 state=3 platform_ret=-22 config_ret=0 pmcsr=0xffff
++0.009395s [trace] device_pm_callback_end: snd_hda_intel 0000:01:00.1, err=0
++5.062578s [kmsg] PM: Triggering wakeup from IRQ 9
++5.073409s [trace] suspend_resume: dpm_resume_noirq[16] end
++5.073452s [trace] io_page_fault: IOMMU:nvme 0000:02:00.0 iova=0x000000800004b000 flags=0x0000
++5.073464s [trace] io_page_fault: IOMMU:nvme 0000:02:00.0 iova=0x000000800004c000 flags=0x0001
+
+Deltas calculated within the same ftrace clock:
+- Root Port noirq callback: 9 us.
+- Root Port callback end to first GPU PMCSR event: 801 us.
+- System-wide dpm_resume_noirq span: 5.070411 s.
+- Noirq end marker to first NVMe IOMMU event: 43 us (DMA request time unknown).
+
+--===============4451575554078428839==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment; filename="amd-pmc-pci-trace.patch"
+MIME-Version: 1.0
+
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -35,6 +35,7 @@
+ #include <linux/aer.h>
+ #include <linux/bitfield.h>
+ #include <linux/suspend.h>
++#include <trace/events/power.h>
+ #include "pci.h"
+ 
+ DEFINE_MUTEX(pci_slot_mutex);
+@@ -1331,7 +1332,7 @@
+ 	bool need_restore;
+ 	pci_power_t state;
+ 	u16 pmcsr;
+-	int ret;
++	int ret, platform_ret, config_ret;
+ 
+ 	/*
+ 	 * When setting power state to D0, platform_pci_set_power_state()
+@@ -1343,7 +1344,7 @@
+ 	 * In all cases, the device is either Configuration-Ready or
+ 	 * inaccessible upon return.
+ 	 */
+-	platform_pci_set_power_state(dev, PCI_D0);
++	platform_ret = platform_pci_set_power_state(dev, PCI_D0);
+ 
+ 	if (!dev->pm_cap) {
+ 		state = platform_pci_get_power_state(dev);
+@@ -1360,7 +1361,9 @@
+ 		return -EIO;
+ 	}
+ 
+-	pci_read_config_word(dev, dev->pm_cap + PCI_PM_CTRL, &pmcsr);
++	config_ret = pci_read_config_word(dev, dev->pm_cap + PCI_PM_CTRL, &pmcsr);
++	trace_pci_power_up_pmcsr(pci_name(dev), dev->current_state, platform_ret,
++				 config_ret, pmcsr);
+ 	if (PCI_POSSIBLE_ERROR(pmcsr)) {
+ 		pci_err(dev, "Unable to change power state from %s to D0, device inaccessible\n",
+ 			pci_power_name(dev->current_state));
+diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/pmc/pmc.c
+--- a/drivers/platform/x86/amd/pmc/pmc.c
++++ b/drivers/platform/x86/amd/pmc/pmc.c
+@@ -31,6 +31,7 @@
+ #include <linux/uaccess.h>
+ 
+ #include <asm/amd/node.h>
++#include <trace/events/power.h>
+ 
+ #include "pmc.h"
+ 
+@@ -775,7 +776,9 @@
+ 		}
+ 	}
+ 
++	trace_amd_pmc_s2idle_hint(pdev->cpu_info->os_hint, arg, true, 0);
+ 	rc = amd_pmc_send_cmd(pdev, arg, NULL, pdev->cpu_info->os_hint, false);
++	trace_amd_pmc_s2idle_hint(pdev->cpu_info->os_hint, arg, false, rc);
+ 	if (rc) {
+ 		dev_err(pdev->dev, "suspend failed: %d\n", rc);
+ 		return;
+@@ -819,7 +822,9 @@
+ 	struct amd_pmc_dev *pdev = &pmc;
+ 	int rc;
+ 
++	trace_amd_pmc_s2idle_hint(pdev->cpu_info->os_hint, 0, true, 0);
+ 	rc = amd_pmc_send_cmd(pdev, 0, NULL, pdev->cpu_info->os_hint, false);
++	trace_amd_pmc_s2idle_hint(pdev->cpu_info->os_hint, 0, false, rc);
+ 	if (rc)
+ 		dev_err(pdev->dev, "resume failed: %d\n", rc);
+ 
+diff --git a/include/trace/events/power.h b/include/trace/events/power.h
+--- a/include/trace/events/power.h
++++ b/include/trace/events/power.h
+@@ -286,6 +286,59 @@
+ 		(__entry->start)?"begin":"end")
+ );
+ 
++TRACE_EVENT(amd_pmc_s2idle_hint,
++
++	TP_PROTO(u8 message, u32 argument, bool start, int ret),
++
++	TP_ARGS(message, argument, start, ret),
++
++	TP_STRUCT__entry(
++		__field(u8, message)
++		__field(u32, argument)
++		__field(bool, start)
++		__field(int, ret)
++	),
++
++	TP_fast_assign(
++		__entry->message = message;
++		__entry->argument = argument;
++		__entry->start = start;
++		__entry->ret = ret;
++	),
++
++	TP_printk("message=0x%02x argument=0x%08x %s ret=%d",
++		  __entry->message, __entry->argument,
++		  __entry->start ? "begin" : "end", __entry->ret)
++);
++
++TRACE_EVENT(pci_power_up_pmcsr,
++
++	TP_PROTO(const char *device, int state, int platform_ret,
++		 int config_ret, u16 pmcsr),
++
++	TP_ARGS(device, state, platform_ret, config_ret, pmcsr),
++
++	TP_STRUCT__entry(
++		__string(device, device)
++		__field(int, state)
++		__field(int, platform_ret)
++		__field(int, config_ret)
++		__field(u16, pmcsr)
++	),
++
++	TP_fast_assign(
++		__assign_str(device);
++		__entry->state = state;
++		__entry->platform_ret = platform_ret;
++		__entry->config_ret = config_ret;
++		__entry->pmcsr = pmcsr;
++	),
++
++	TP_printk("%s state=%d platform_ret=%d config_ret=%d pmcsr=0x%04x",
++		  __get_str(device), __entry->state, __entry->platform_ret,
++		  __entry->config_ret, __entry->pmcsr)
++);
++
+ DECLARE_EVENT_CLASS(wakeup_source,
+ 
+ 	TP_PROTO(const char *name, unsigned int state),
+diff --git a/kernel/trace/power-traces.c b/kernel/trace/power-traces.c
+--- a/kernel/trace/power-traces.c
++++ b/kernel/trace/power-traces.c
+@@ -15,6 +15,7 @@
+ #include <trace/events/power.h>
+ 
+ EXPORT_TRACEPOINT_SYMBOL_GPL(suspend_resume);
++EXPORT_TRACEPOINT_SYMBOL_GPL(amd_pmc_s2idle_hint);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(cpu_idle);
+ EXPORT_TRACEPOINT_SYMBOL_GPL(cpu_frequency);
+ 
+
+--===============4451575554078428839==--
