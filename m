@@ -1,78 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796109192;
-	b=nrDxmICnqaDSvRhgkvbyizVNmn8TcCSedyoR6SZGhBGnfakz4d88/e/68iHCLPnRX8+t
-	 AE+ha+T8HOjGZXD913FUJX69+JdD0zHKYbE/hFujxExTMOg0zsiucc5OaghbcvNgRWOs6
-	 bYtylmHX9Kcf+FwwHldgLshLn5Xwk62qZunRmD1g0dDm9apGZi2+cBcDh9yOeBtk9HLpt
-	 ACe+/gPZgh6wN0nfX9D+xTT2DjRnlGluendrliqrLGttkQxshGAI/GSZVlISl/pJi9m4o
-	 9a746DHw17oeTlw9x5jiiEhM2hujuDnV0/9fbm5q3LNCBNpvu2RaupdrGNscacWD5Jw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796109192;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=n3IcRWB0zxX+ARf2EBe2/izo3htc6Xoh7H5jqIVv7TM=;
-	b=fGSzRm2bY6QPwk+eSwQmUYULwKg3NlDuTIXnNQq8ysVPUI+vvV+CupTjjg42WMCv32AB
-	 01DQYddtP3v24wyhR5NkFrXWBgK3Wj70vDGtD8WrJcDOZTDcnpu+SnfRY/rzAquhzsqEW
-	 W2BmWBGnz3JPE/jxSLbjxviFpUynij/nJVPDkI31JCaRtSAIX7OdioS8NRqm0EeHYKTfj
-	 yWUtomiphr2gMj802DYXMrE00xkeAhMFmyJdfkDKiPlRaFCGLWe0M5MYze+DjAMzVgb1K
-	 J8wIbpQ8MRZY5Fnh/QfdYWsTv37RBd5fw7emq3FVbAG/IkoHJyUI8dL7gzO8eo3eHOA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yiz6oZou;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796119093;
+	b=UbFLQovy9Zd9fHq7RDbYvQKmkVmbVbdsHlvpmnrZgfO2k2idKxghyAFMpCTxJlc2x13r
+	 T2UsfL1cvvfDqzvgkD8EQiBSqtbIGcE8IDwBlZ7z8CIng1XtBCiY2YgyUH1GfE+7BjRl0
+	 bHSskYGXGl3apd/H6pH4KG8mQasXa0tAZNfkIVkOGUoJdh+D4WxVY+FO2i/gPYX2fL+qs
+	 22Kzzlw12dphxvtdk7y7RMnrFW9DApxg4gnQgIAUXlrMx2tr3htVlYqxsdjP4C77rBFWF
+	 ZF1D8R8H+DiLCLzIGxRLpkowwMhvMIHGsgnYjs6HydY2/U8VpSS3lK95LXIiLsqhokg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796119093;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=GneqzAsXfxj+Wlch5uF5QWfAFIumbgBv7pHrEbcDBHc=;
+	b=5TiRlTIG4mKYIkmtwV/ZSS45bNcEQq0by7TZ0dFa00+fpfrZOyTdiZ5QExq67fY8lVjX
+	 ud2pWQC1GBuCLhio1A9gNQ93GAuCJwnuRvpXkmhbfm+nxGHRYpTTpQ24JDIbCayGw7qxT
+	 QcnGMTy0ndotupmfRT8lkoZY2HgNjTOzgdd3o8F5ps5h9rhkC4IWmnixpd0Amgv78Uda+
+	 m/bOH8BZ4XsIVVBXHanbuw1j8EQnQ6LRTsdGX88XsQUxcyvHE/Q8kz5+WpTpFT3/+TzKm
+	 bEgHzwOwQp8owsVAOCcfXoyAK9eolK/Rbw0o5wz9t6ouVPwIY/goJdTDvJf55UtQaPQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c/CUPp0O";
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3E46606A688;
-	Tue,  1 Dec 2026 07:13:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BDCA606A339;
+	Tue,  1 Dec 2026 09:58:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yiz6oZou
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796109192;
-	b=qCqtpnFKG21dXnlkDHEObM/nVhbz6wfpm2dnrZ+PiwMakeThVfOGVCPa8E6+onkgRUxX
-	 lm93aDt0vMxBBBAHWB3V8Srja33/51lEQFQZuyXPKdEz6x8U1gAj12B0/XJt6fABn4swf
-	 6Vqsh6tB26ou53ILLamSHoaN6by0r3kdz+Ih82n6o5s4mqCNgQKSXrhDpZQz/pV6uTk5h
-	 odU4159AB6TmI25KlpSZkV2gAGpK4Mom3bSJ+MFNDNl06EDURTkVA1PLLR994cuB6MYS8
-	 W6aWKv4pxcCmBKfmL8apQnamXWRxgYwhkgmLTFalh6fx+VsLTQx/lTAF9T3c0YFsbiQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796109192;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=n3IcRWB0zxX+ARf2EBe2/izo3htc6Xoh7H5jqIVv7TM=;
-	b=rJL9+VDl73kJS/rlX55rmVxAKHrh0kUst5rABvh98htC3oGb+tZ526JdbiSaus39rQFy
-	 L+3P7CdCLElCOodWjQYWukrVf5rOeX2yyalz/Ci2SB9isVwlFErR/KuNISddx+hVqn/hY
-	 5Opjfka0uTlB9SdyIVKfaYlvgckzuY4LQ86z/gsc+gpQrKVBbYf5svCD1T4dU1GGVhIGs
-	 17pkWQ30CjI31GgsET3DbnfkIe896GaYiDyGiEAEt753YklbIkYxXHw5GQ21aqB9XL9zn
-	 ax63J6lHfVkitMlDuh+h3Vb6WpjoGIGXExZ1wdaiqmi6zLYJVkAatZaomQ/6u2kBgNA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F21EF1F00893;
-	Tue,  1 Dec 2026 07:13:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c/CUPp0O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 961DC1F0089B;
+	Tue,  1 Dec 2026 09:57:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796109192;
-	bh=n3IcRWB0zxX+ARf2EBe2/izo3htc6Xoh7H5jqIVv7TM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Yiz6oZouexzQ1M5N/e7BXE1i/rKJkUgJrMdo91GbxeaxsESPxLltNMEHUIfvkqQdR
-	 aSio+Uu7oG+kE/fvK7NrY5FtXUixB5lA042ENSljshkzNsi9efvciEgkWAL5gGc8wf
-	 dMJSd+tTsC8wHxTL7PyMqAup+zI1Oa73NoJ7GV9VpI5osJ7AsS9YGOEAOPdvkRf1cV
-	 NpDD3ypOMVt1XNPjtRmE9tPLZeEOTKCYMW0SRL3U/D9ItXp/GAROaKwoZlO9uuNy1F
-	 wM11Aj2VVl2IZfQtDqQ3diiXvZiA7yc/skWSwVf1jc0xhsImbSp1eDLInwz7GeF+1Z
-	 gQfJp8e2YsB/Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5B9814EC31;
-	Tue,  1 Dec 2026 07:13:11 +0000 (UTC)
-From: Logan Larsen via B4 Relay <devnull+logantolarsen.gmail.com@kernel.org>
-Date: Tue, 01 Dec 2026 00:13:10 -0700
-Subject: [PATCH] i2c: acpi: Force ELAN2514 touchscreens to 100 kHz
+	s=k20260515; t=1796119093;
+	bh=GneqzAsXfxj+Wlch5uF5QWfAFIumbgBv7pHrEbcDBHc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=c/CUPp0OQR4ybga19fykdk6Og0zp191Jm9ztVXHKUQHEE+ICOJGi/gScCC2+/q/3s
+	 l3/jvH6OqCM/cscgNXOND4t64gwRA0c6eoFEE3qxvJuffvfGUb35rc2ZWAEPDJzSh1
+	 BSxkBnsbRpD6x2qG3T0Fiy12QlBnqhcV65qXO4wQ8ddtwiCMe/SkplgbdfhtmIRDqT
+	 dKiLu3uqcIzt7k9GclBsisxEKTLVjHolHtwjkCtD4iFZs6mIx4CCdiUy5psJIWqOum
+	 lc9VeefGJajitd6z0URhAS7rmUx7I23wjTKImdyPGnCQrgElXi+mgCjov93BM6jxQm
+	 btt7WDR+t7CQw==
+Message-ID: <32f27504-ca63-40e9-904c-1e4bec292184@kernel.org>
+Date: Tue, 1 Dec 2026 10:57:53 +0100
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -82,103 +51,97 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-i2c-acpi-elan2514-100khz-v1-1-6683009dadfc@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMyw7CIBBFf6WZtRMBxRh/xXQx4FDGB22gGmPTf
- xd0eW7uOQsUzsIFTt0CmV9SZEwV9KYDHykNjHKpDEaZgzZKoxiP5CdBvlMyVu9RK3WLH/TkXNg
- 5ewxsoepT5iDvX/rc/7k83ZX93Hrt4agwukzJxzaNWQZJ2weVmTOs6xfh2gmanAAAAA==
-X-Change-ID: 20261201-i2c-acpi-elan2514-100khz-cabbf3b58fe5
-To: Andi Shyti <andi.shyti@kernel.org>, 
- Mika Westerberg <westeri@kernel.org>
-Cc: linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org, 
- Logan Larsen <logantolarsen@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796109191; l=3051;
- i=logantolarsen@gmail.com; s=20261201; h=from:subject:message-id;
- bh=zUe4UuTRLOnFz7jzodAwSfprmzpTRUyWs/jZMzKgxUk=;
- b=4Xs/Lj3DehAkhP2CBgLPLp4K7Hr3/zAUki/5V84DsGcCTmxdzBWwqDUEAjDaarEgMJ74cyEgY
- Q/IFMCeYX3eCIBxnBhflmkgZVX8KjwPS42nFrPSskUcRuWVfs4FKsSI
-X-Developer-Key: i=logantolarsen@gmail.com; a=ed25519;
- pk=isX9v/tHZlhs5LrkZzQEfSNbUXQN2ktAp/84vn1vVi8=
-X-Endpoint-Received: by B4 Relay for logantolarsen@gmail.com/20261201 with
- auth_id=1709
-X-Original-From: Logan Larsen <logantolarsen@gmail.com>
-Reply-To: logantolarsen@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 05/11] mm: switch to runtime nodemask length
+To: Yury Norov <ynorov@nvidia.com>, linux-kernel@vger.kernel.org,
+ Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+ Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, Peter Zijlstra <peterz@infradead.org>,
+ Mel Gorman <mgorman@suse.de>, Steven Rostedt <rostedt@goodmis.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Cc: "Liam R. Howlett" <liam@infradead.org>,
+ Axel Rasmussen <axelrasmussen@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
+ Linus Torvalds <torvalds@linux-foundation.org>,
+ Lorenzo Stoakes <ljs@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Mike Rapoport <rppt@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Suren Baghdasaryan
+ <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Yury Norov <yury.norov@gmail.com>
+References: <20261127230128.111933-1-ynorov@nvidia.com>
+ <20261127230128.111933-6-ynorov@nvidia.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261127230128.111933-6-ynorov@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Logan Larsen <logantolarsen@gmail.com>
+On 11/28/26 00:01, Yury Norov wrote:
+> In preparation for switching nodemask API to runtime nr_node_ids,
+> update the boundary checking conditions.
+> 
+> Signed-off-by: Yury Norov <ynorov@nvidia.com>
+> ---
 
-The ELAN2514 touchscreen (HID ID 04F3:43EF) with pen support on the HP
-OmniBook X Flip Laptop 16-as0xxx (BIOS F.20, 04/27/2026) is connected
-to the Lunar Lake I2C #4 controller (8086:a850, \_SB.PC00.I2C4). The
-DSDT picks the bus speed in TPL1._INI from a BIOS NVS variable, and the
-BIOS selects 400 kHz.
+Acked-by: David Hildenbrand (Arm) <david@kernel.org>
 
-At 400 kHz pen input is badly broken. i2c-hid frequently reads a
-corrupted length header and drops the report:
+-- 
+Cheers,
 
-  i2c-ELAN2514:00: i2c_hid_get_input: incomplete report (67/7167)
-
-With Arch Linux's 7.3.6 kernel, during 45 seconds of continuous drawing
-the pen delivered 22 reports/s, with 258 gaps longer than 50 ms, 273
-position jumps of more than 4% of the screen diagonal and 102 of the
-above errors. Forcing 1 MHz was no better than 400 kHz.
-
-Add ELAN2514 to i2c_acpi_force_100khz_device_ids so that it operates at
-100 kHz.
-
-With this patch on v7.4-rc5 the kernel reports
-
-  DSDT uses known not-working I2C bus speed 400000, forcing it to 100000
-
-and the controller runs in Standard Mode (100 kHz). In the same test the
-pen delivered 150 reports/s over 17 seconds in range, with 11 gaps
-longer than 50 ms (at most 117 ms), no position jumps and none of the
-above errors. Finger input is unaffected.
-
-AI disclosure: this contribution is entirely AI-generated. The AI coding
-assistant Claude Code (model Claude Opus 5.5) did all of the technical
-work: it diagnosed the problem, wrote the test harness and an ACPI
-override used during the investigation, found the existing quirk table,
-wrote this patch, built and tested the patched kernel, analysed the
-results and wrote this changelog. The submitter did not write any of
-the code or text. They only prompted the assistant (roughly: "fix the
-pen on this laptop", "finger touch stops working after using the pen",
-"make this fix mergeable into the mainline kernel"), ran the commands
-that needed root and used the pen and the touchscreen during the
-measurements.
-
-Signed-off-by: Logan Larsen <logantolarsen@gmail.com>
----
-The 400 kHz and 100 kHz numbers in the changelog come from different
-kernels (Arch Linux 7.3.6 and v7.4-rc5 with this patch). To rule out a
-kernel-version effect: on CachyOS 7.3.6, with the bus forced to 100 kHz
-through an ACPI table override instead of this patch, the same test gave
-146 reports/s, no position jumps and 2 "incomplete report" errors over
-39 seconds of pen use.
----
- drivers/i2c/i2c-core-acpi.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/i2c/i2c-core-acpi.c b/drivers/i2c/i2c-core-acpi.c
-index 84841ed13..dc8ab57e6 100644
---- a/drivers/i2c/i2c-core-acpi.c
-+++ b/drivers/i2c/i2c-core-acpi.c
-@@ -377,6 +377,7 @@ static const struct acpi_device_id i2c_acpi_force_100khz_device_ids[] = {
- 	{ .id = "ELAN0678" },
- 	{ .id = "ELAN06FA" },
- 	{ .id = "ELAN1300" },
-+	{ .id = "ELAN2514" },
- 	{ }
- };
- 
-
----
-base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
-change-id: 20261201-i2c-acpi-elan2514-100khz-cabbf3b58fe5
-
-Best regards,
---  
-Logan Larsen <logantolarsen@gmail.com>
-
-
+David
