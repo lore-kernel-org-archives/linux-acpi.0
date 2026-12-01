@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.57
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796087777;
-	b=IssZakvoQsssKXGUPJjNIAvw86vR+pSFm2loI1MvthCA6/yevxPUr89PHq3QIIzzJFfq
-	 Di0acMGyTjHVpdWCqJUp3HrYEhC3sxF/yBn4nlbkYvQOGaKOzrDY+u5lelzc6x/M17hNz
-	 aus2QXD7ppm0oVTlZtGiIPRa8/DuFMY4QnZy369/PU5OPlATFzPpCC0R1L5M+Bocr1LXV
-	 7mUsLLgE474mGTrQIrnB+l1DG2Zo41PkToMie4du/cXIShsqp+PRPik/apCvYDdu6H+p7
-	 QeJZDmYo/lhskaUyxHtlD3pDLD7xlfkWc/k0dO7QUt6A5C236q8tOm+yF+pofv4TtmQ==
+	t=1796087902;
+	b=Va/FOhKw6c2qEfjnUOV7uSk3vpkZcYnICOLP87shNFlfBqlVULx2hu1VtinSQtupiQLZ
+	 xm7U26gjfFgBBSGe7+gAtRXE9ucVx9IKPL78z5oKhsYDYYS+LEFMCsGWE+GX54ShbJIIK
+	 n+Zo3wJreze2DZ/Zq4SDMjx8f0OPjiwgQTFA+u+FwruBVT6WoqVUOLP7IzSW1zK9KCFLU
+	 BHNA5GBBEAksrca90W0KPYUlQV2r8EBykfAL9oinOpK23HnHRhb/dRENmhhKP9ZPGuthl
+	 l/L9EyMw8YZxQZVc79YLF0LX3GsP6LRdWH98NWyccEqBcDKInY0Mr37Sdz6gE3uYgHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796087777;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=DpUvfBzORqDPTsKfPrt7KRIBFTVEVba6ms8Bpj3QsqU=;
-	b=5D50pibF8NsE7p6DSWfAPLs/ksU7vjCY0aZLwnH6//x8DnOK6Yx2AIpnBv1SkUHcYra4
-	 mJVXe6LZRiR9G6+529PzbU0LJQw8ruzUPaYUiKCc9Wr4voc+MhDpXX9+nqHy6Fh+T8/+v
-	 EJ/7hIcqplxyr4VqLD54BGkaIPAYQIZnc9rJ0c9R8nYPobeIqQGfh2nG2OMx7sJs6vWYc
-	 vqwO3M7ABLvb7vgM27hJEqRHuxo2Vldz8Ve2+GNN/GOVohw8+xy/7W03htE0Z6bf9entd
-	 kVDJL18Z1g2sIIqTeVdDVjo/7WbjU7HsPHoGasWqmyU7RA/s5McpdZklAfC3R6AMTDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796087902;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:In-Reply-To:
+	 Message-ID:References:MIME-Version:Content-Type;
+	bh=Vajjx3G917y+HHOGikE6IhwGkB8uCe3+8YFHrzHdWA8=;
+	b=V+rFNei5QepiOQxkQdDxH3NRWzlSfSKMeZ6FimfIM0eWmBlezeG/co0VCLPApnPIY6r3
+	 cHkpmDZJs11xK+I2uXRMbAmmJpsCPssQePGj///Xbi4AJuN1NpNBV9ud51RAA2sNrIN2r
+	 7VoZicDp5boO+vCE/k3uZDMUkZVpAhpmWUgnk2rX5yvMDqb/38MwXE9ocJ6yExruRUBO5
+	 orKML8E660OAqAQOmagwhqs0FFR2JmabRNTiyCnCTOcIp5rYWDIxZd5tr+TT24NHM9CWY
+	 cTcgULblMP400vXbSlRfD4Ii6Gk5XzQlEzf7XWTEtdIHciMiNvGrdaoKx8lHnjua14g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=myth5.com;
-	spf=pass smtp.mailfrom=myth5.com;
-	arc=none smtp.remote-ip=115.124.28.57
-Received: from out28-57.mail.aliyun.com (out28-57.mail.aliyun.com [115.124.28.57])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlPTjs7R;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D53606A693;
-	Tue,  1 Dec 2026 01:16:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77D53606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=myth5.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=myth5.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07566693|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_enroll_verification|0.0194628-0.0232421-0.957295;FP=12537879240380002531|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024159255;MF=myth5@myth5.com;NM=1;PH=DS;RN=11;RT=11;SR=0;TI=SMTPD_---.kDfc2pi_1796087758;
-Received: from precision-5560(mailfrom:myth5@myth5.com fp:SMTPD_---.kDfc2pi_1796087758 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 01 Dec 2026 09:16:05 +0800
-From: "fangzhong.zhou" <myth5@myth5.com>
-To: pmenzel@molgen.mpg.de
-Cc: "fangzhong . zhou" <myth5@myth5.com>,
-	mika.westerberg@linux.intel.com,
-	Mika Westerberg <westeri@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Dell.Client.Kernel@dell.com,
-	linux-i2c@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] i2c: acpi: Limit DLL0945 100 kHz quirk to Dell Precision  5560 and XPS 15 9510
-Date: Tue,  1 Dec 2026 09:15:33 +0800
-Message-ID: <20261201011549.34846-1-myth5@myth5.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <7dac94da-c783-4a17-b0de-32b3bf257cf3@molgen.mpg.de>
-References: <20261119143218.586632-2-pmenzel@molgen.mpg.de>  <20261120071924.GI229695@black.igk.intel.com>  <20261127021203.35477-1-myth5@myth5.com> <7dac94da-c783-4a17-b0de-32b3bf257cf3@molgen.mpg.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B790E606A31A;
+	Tue,  1 Dec 2026 01:18:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VlPTjs7R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 599171F0089A;
+	Tue,  1 Dec 2026 01:18:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796087902;
+	bh=Vajjx3G917y+HHOGikE6IhwGkB8uCe3+8YFHrzHdWA8=;
+	h=Date:From:To:cc:Subject:In-Reply-To:References;
+	b=VlPTjs7RWf2R1vL1z1g8anEaTXGCEC8nKZrcuHGpdV+n2C+OM+JEFiTuhJJxDFDpu
+	 x6DlesJmbEbwismjFgG1r2iNUK6ia3hMDhGH0tsLBj0+E/Ha+rPn94W3Y5F86w/b1Y
+	 WewwBkC7X0RM9PAxSw1yMZzTjpZ64BSht4XpCwqxyxsziqNF5sium+0of+4vB0MH7O
+	 lTSBMeRvPAT5FHzntAFcmmvciZB1pHwUdUGTNSkXiK424Ef7P3bmeF1Xbigs3XhC+v
+	 baOBnvK8f5TnQNklX6+HlPR+RPwIlB2g2otczGFmaqFYC4RCxm7Fw9VHRZbeD831Y9
+	 L6uYzh7Ap8XWQ==
+Date: Mon, 30 Nov 2026 18:18:16 -0700 (MST)
+From: Paul Walmsley <pjw@kernel.org>
+To: wang.yechao255@zte.com.cn
+cc: linux-acpi@vger.kernel.org, linux-riscv@lists.infradead.org, 
+    linux-kernel@vger.kernel.org, zhanjie9@hisilicon.com, 
+    aou@eecs.berkeley.edu, alex@ghiti.fr, rafael@kernel.org, 
+    viresh.kumar@linaro.org, zhenglifeng1@huawei.com, pierre.gondois@arm.com, 
+    palmer@dabbelt.com, pjw@kernel.org, lenb@kernel.org
+Subject: Re: [PATCH] ACPI: RISC-V: Fix false warning in cppc_read_ffh() for
+ same-CPU reads
+In-Reply-To: <20260609192856874Y8AaPpKL5TnmbgiWI8DI3@zte.com.cn>
+Message-ID: <b73841de-e818-a783-ac03-ed80feaf0903@kernel.org>
+References: <20260609192856874Y8AaPpKL5TnmbgiWI8DI3@zte.com.cn>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -61,94 +61,24 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 
-On Fri, 27 Nov 2026 10:45:25 +0100, Paul Menzel <pmenzel@molgen.mpg.de> wrote:
-> Dear Fangzhong,
->
->
-> Am 27.11.26 um 03:11 schrieb fangzhong.zhou:
-> > On Fri, 20 Nov 2026 08:19:24 +0100, Mika Westerberg wrote:
->
-> >> On Thu, Nov 19, 2026 at 03:32:16PM +0100, Paul Menzel wrote:
->>>> Commit 0b7c9528facd ("i2c: Force DLL0945 touchpad i2c freq to 100khz")
->>>> forces the I2C bus to 100 kHz for all devices with the ACPI ID DLL0945 to
->>>> work around a sluggish cursor on the Dell Precision 5560. But DLL0945 does
->>>> not identify a touchpad model. Dell uses it for touchpads from different
->>>> vendors:
->>>>
->>>>      System                Touchpad
->>>>      Dell Precision 5560   ELAN 04F3:311C
->>>>      Dell XPS 15 9510      ELAN 04F3:311C (bugzilla #214597)
->>>>      Dell XPS 13 9310      Synaptics 06CB:CDE6
->>>>
->>>> The ELAN touchpads are the ones known to need 100 kHz, but the Synaptics
->>>> touchpad of the Dell XPS 13 9310 is slowed down without need. Its DSDT
->>>> specifies 400 kHz, and Linux logs:
->>>>
->>>>      i2c_designware i2c_designware.0: [Firmware Bug]: DSDT uses known not-working I2C bus speed 400000, forcing it to 100000
->>>>
->>>> The touchpad scans every 7.1 ms (scan time field in the input report), and
->>>> i2c-hid reads wMaxInputLength (64 bytes) for each report. Tracing the I2C
->>>> transfers for 30 seconds of moving a finger on the touchpad shows:
->>>>
->>>>                               100 kHz   400 kHz
->>>>      read time (median)        7.3 ms    2.5 ms
->>>>      bus busy                   87 %      36 %
->>>>      reports per second          111       140
->>>>      frames lost                18.6 %     0 %
->>>>
->>>> At 100 kHz the host cannot keep up with the touchpad, and every fifth frame
->>>> is lost. At 400 kHz all frames arrive, and no sluggish cursor was noticed.
->>>>
->>>> So, only apply the DLL0945 entry on the Dell Precision 5560 and XPS 15 9510
->>>> by pointing the entry's driver_data to a DMI table, which can be used to
->>>> restrict other entries in the same way.
->>>
->>> Yeah, we should really figure out how this works in Windows. I'm sure they
->>> don't have such a quirk list so maybe it's up to the vendor specific
->>> drivers to "tune" the bus to their needs whereas in Linux we obey the ACPI
->>> description.
->>>
->>>> Tested on the Dell XPS 13 9310.
->>>>
->>>> - The `[Firmware Bug] … forcing it to 100000` line is gone from dmesg.
->>>> - Re-probed the touchpad’s I²C controller with debug output on, and it
->>>>    reports `Bus speed: Fast Mode (400 kHz)`. The touchpad came back up
->>>>    under hid-multitouch.
->>>>
->>>> Fixes: 0b7c9528facd ("i2c: Force DLL0945 touchpad i2c freq to 100khz")
->>>> Link: https://bugzilla.kernel.org/show_bug.cgi?id=214597
->>>> Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>
->>>> Cc: Dell.Client.Kernel@dell.com
->>>> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
->>>
->>> Acked-by: Mika Westerberg (Intel) <westeri@kernel.org>
->> 
->> From my subsequent testing, the cursor lag issue still appears when the
->> laptop is under high load or any other reasons, so my earlier patch did
->> not fully resolve the problem.
->> 
->> I then replaced the original touchpad with a brand-new unit. After more
->> than one and a half months of continuous testing, the cursor lag has not
->> reappeared.
->> 
->> I will keep testing to confirm whether the issue is completely gone.
->
-> Thank you for your update. Do you know, what is different exactly in the 
-> brand-new unit? Revision or firmware?
->
-> And just to be sure, you indeed have an ELAN touchpad, right?
->
->
-> Kind regards,
->
-> Paul
+On Tue, 9 Jun 2026, wang.yechao255@zte.com.cn wrote:
 
-Bad news.
+> Commit 997c021abc6e ("cpufreq: CPPC: Update FIE arch_freq_scale in
+> ticks for non-PCC regs") changed the CPPC Frequency Invariance Engine
+> to read AMU counters directly from the scheduler tick for non-PCC
+> register spaces (like FFH), instead of deferring to a kthread. This
+> means cppc_read_ffh() is now called with IRQs disabled from the tick
+> handler, triggering the warning.
+> 
+> This is the same fix as commit df6e4ab654dc ("arm64: topology: Fix
+> false warning in counters_read_on_cpu() for same-CPU reads").
+> 
+> Fixes: 997c021abc6e ("cpufreq: CPPC: Update FIE arch_freq_scale in ticks for non-PCC regs")
+> Signed-off-by: Wang Yechao <wang.yechao255@zte.com.cn>
 
-After I replaced with a brand-new unit, could not get revision or firmware 
-information through fwupd, but the old could.
+Thanks, queued for v7.4-rc.
 
-Yes, it's a brand-new ELAN touchpad.
+
+- Paul
