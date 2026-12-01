@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796127374;
-	b=yHKk77KMsAmdZc65cn7EGnbkf2IT2vu3XeZmxPYHzYGiAiJmvYDK0wGcnDLDlggWERv5
-	 +eWPTZTCTTK1p6ytsuGiwLsMRx1QPx7egZFLIIYPL7aK7TiwitNGu3x0/Gfq5utia9qb+
-	 neE9cuzO860m+PIZuUu6X0XJUwfkVhVMX8AUOxe0zESIpBbEcP9nTc5r8voLl0fX4+hYP
-	 yAgHADeSy90r6aYnIdDwCwPhn5AY6JpzXPeP/QYK8iAn54bw4Jt+kNBaiqIAhd3CLdVxO
-	 SxW/+1bFnwlOamyfxHzhW/mNdtWvybSpuAcu5PZ7qE6GPJiW/6dOJThMcpCS4SzgXNw==
+	t=1796128912;
+	b=5lwilW6ZjITpWZLIb6apl0lHwj48besIKHJ5uvShOP+PHpPsKpqSq9839Hm4LHwcFHh6
+	 LOeIcCjNgAIkr+k/xttFumIXCEOxpteG0r37g1gn9QLCMJ0AOVND1z89XHi0QB7i5GJPR
+	 nH5vYo2B/2HChoy+wCG66p5HsaIcgH9cqg2av5/tPqR0GgeuLj679Yba0ZH6jS2LuYx9X
+	 1gdOk8/h5epObpQttuGEx5gttCZgmXi5RWM+9epPhPBG+iDSH5xNI7DOXNx5Iea9O9ePP
+	 d5F84yesXqq6a8zescanVBg4o9qW74/B5hCCDn67bUJK6gru5Yhf+0WtiflIuoljrjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796127374;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=H+Gh2+sjwSU2eskGP4wDMoPwcf/YGQ47EZKZtnDqHjc=;
-	b=iNrofWH5fXH1PfsjI1dghsMjq5YMVosMrQQSagwabfmmP7vEshkr8cJ43szxz9KfW97o
-	 UiGO1nNj8uhtGqQe56yPW9sk+6aEXdcTtl6avoUyQZMNFiUFpqxQqGbz/nAKokOq91m1X
-	 gnUkNkCg8Yd1KpB9RHISFv27xfxYAk65ck/72RQDxsYQgHkK0QsbWee2YO8mpCGOat1uB
-	 KiVkiXlX6B6yigwvQq5/iVohRMXmlnh3CuZW/3rqlH8/ahQkHWe2piR1bHb3HPAlOfdgu
-	 N3j07hzkSgF+VnN8GkdUZBHA+a8YNr4pXvOKZcgt1QJhw49kGYMzjqN1ChFwsv2gTNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796128912;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=YowJBRoOTbW/QKBVrm2auqOf8DuLdy9a/dMS1tOdQQM=;
+	b=3c973QJxGZUO/CD3F1r7an/aGgBmnpwd9HtZ1MDuhjwYn3DnentcP3o9XJHDjg2ycjxe
+	 1hRDjMnV0HG0EaoWbe9W637XMj/XLd6kmXilU2P+oBcoVxwEEiQKfuWh+eFIBIfTE0qXG
+	 doa599NQmJtyXq0YrHHMRKNZvsqsKmflyQcYZ1Tc9vBd8tSHf1ysjunNG+UDz5/muXTpN
+	 eccMit8MmiXkqe+BXeorD0DhinJEXFedxKdMECSG3lejw4VUkDnEOcUwta0pAv6GQoxCT
+	 xY9xOZUuJQMoHdFxo5L6QE3LqLefFLe/AcxXVJzPnyIdeFc5byDFgv9hAi2uyw6QSoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EFSAry7c;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2xCfiJS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1A0C606A325
-	for <linux-acpi@vger.kernel.org>; Tue,  1 Dec 2026 12:16:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1A0C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0574B606A333;
+	Tue,  1 Dec 2026 12:41:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EFSAry7c
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 44AD8C2B9C7;
-	Tue,  1 Dec 2026 12:16:22 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id BBBE2603CB;
-	Tue,  1 Dec 2026 12:16:11 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4837811EA2476;
-	Tue, 01 Dec 2026 13:15:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796127367; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=H+Gh2+sjwSU2eskGP4wDMoPwcf/YGQ47EZKZtnDqHjc=;
-	b=EFSAry7cewP+J6m3oKaEfRTm7n67ESs9pcbZ0OV9nRurN70nofPaccIRQS6lgNDdIdEHXK
-	yWgwTVVzrex9nymaYQevYGhFHbFReu4WmJjwndL/uN41EfQBBAp9Vg+e8gHihUZD/f/QKs
-	dIOk98/A0JvvCYsAXCvyLTWJCNHrRNNWKpIQu8zLAVmKkIWd/ZBacrjflLCCkbhnzU/bsZ
-	O09XFIDerUrs1m4uCPNsq8ILHUxCq0raMGgOWqjWvxOew8O80bV2zjUG/Dpi/tEdpKLyXw
-	scsxY0848/CtiDdY9Gj1httIu6HAyGv+IrbqzFgXUd4dZaEyZNL09ZLZswtWFw==
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
-	Pawel Chmielewski <pawel.chmielewski@intel.com>
-Cc: linux-acpi@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2xCfiJS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAAB71F000C1;
+	Tue,  1 Dec 2026 12:41:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796128911;
+	bh=YowJBRoOTbW/QKBVrm2auqOf8DuLdy9a/dMS1tOdQQM=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=O2xCfiJSaYePY7RJEcYVKuDjrxA86oOHAiDzAE/Ax7bekU78GRjdQO3Eud/NbedNO
+	 Uq9brAFB3i/M3xii6gQTqeNu//rOyK2k8lCkmEPeyvE7Vd+9qYl3Ltudl3jJB1+ms8
+	 UfT3H3TsgmNrio0oqlTqJfVF7Ds3VfeBugOJPtuNsh0bPZn/noUPs80Xw9VaWXwWPn
+	 FhxYPqcCL/4i8ouRVyvm27VvqCorKyko/gfWbZePOdKdeZOylFgOXLJ7HqBlPmnTar
+	 6aNjBCmzeRYj8cgy/XYjMoqObANr05NeHBXEXSWyNprfFV5x9iawm+HhRhxfCdR7oF
+	 VZNSCy6EEt4Gw==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Yeoreum Yun <yeoreum.yun@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
-	acpica-devel@lists.linux.dev,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: [PATCH v7 2/2] clk: Search clocks of ACPI device with its companion device
-Date: Tue,  1 Dec 2026 13:15:31 +0100
-Message-ID: <20261201121531.111633-2-paul.cercueil@bootlin.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201121531.111633-1-paul.cercueil@bootlin.com>
-References: <20261201121531.111633-1-paul.cercueil@bootlin.com>
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kselftest@vger.kernel.org, linux-acpi@vger.kernel.org,
+	acpica-devel@lists.linux.dev
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Suzuki Poulose <suzuki.poulose@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sami Mujawar <sami.mujawar@arm.com>, thuth@redhat.com,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	Pawel Chmielewski <pawel.chmielewski@intel.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <shuah@kernel.org>, Len Brown <lenb@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Mark Brown <broonie@kernel.org>,
+	Yeoreum Yun <yeoreum.yun@arm.com>
+Subject: Re: [PATCH RFC v3 7/8] attestation: providers: introduce CCA Guest
+ attestation provider
+In-Reply-To: <20261127-arm_cca_mr-v3-7-df3230afce8f@arm.com>
+References: <20261127-arm_cca_mr-v3-0-df3230afce8f@arm.com>
+ <20261127-arm_cca_mr-v3-7-df3230afce8f@arm.com>
+Date: Tue, 01 Dec 2026 18:11:39 +0530
+Message-ID: <yq5abj755g1o.fsf@kernel.org>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -76,74 +79,110 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain
 
-If the device passed as argument to clk_get() has a companion ACPI
-device, use it to search the clocks. If we can't find our clock there,
-fall back to the regular path.
+Yeoreum Yun <yeoreum.yun@arm.com> writes:
 
-The argument for this, is that ACPI clocks are registered to clkdev
-using the companion ACPI device's name, before the regular device object
-is created.
+> Introduce CCA Realm Guest attestation provider for retrieving:
+>
+>   - RIM, REM0-REM3 measurement registers.
+>   - CCA attestation token
+>   - CCEL event log
+>
+> used for CCA Realm Guest attestation.
+>
+> Signed-off-by: Yeoreum Yun <yeoreum.yun@arm.com>
+> ---
+>  drivers/attestation/Kconfig               |  10 +
+>  drivers/attestation/Makefile              |   5 +
+>  drivers/attestation/providers/cca_guest.c | 582 ++++++++++++++++++++++++++++++
+>  3 files changed, 597 insertions(+)
+>
 
-Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
----
+ [ ... 507 lines skipped ... ] 
 
-v7:
-- Search for the ACPI clock after the regular path.
-- Do not recurse with the ACPI device, as we want to create the clk with
-  the regular device and not the ACPI companion device.
-- Only search clocks with the ACPI companion device if its name differs
-  from the main device
+> +static int cca_guest_attest_drv_probe(struct arm_smccc_device *sdev)
+> +{
+> +	int ret, objects_count = 0;
+> +	unsigned long lower, upper, digest_size;
+> +	long max_token_size;
+> +	void *eventlog;
+> +	size_t eventlog_size;
+> +	struct cca_guest_attestation *cca_guest_att;
+> +	int ccel_obj_idx = 0;
+> +
+> +	ret = rsi_request_version(RSI_ABI_VERSION, &lower, &upper);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = cca_guest_hash_init(&digest_size);
+> +	if (ret)
+> +		return ret;
+> +
+> +	max_token_size = cca_guest_get_max_token_size();
+> +	if (max_token_size <= 0)
+> +		return -EINVAL;
+> +
+> +	eventlog = cca_guest_ccel_init(&eventlog_size);
+> +	if (IS_ERR(eventlog))
+> +		return PTR_ERR(eventlog);
+> +
+> +	pr_info("CCA Realm guest RSI version %lu.%lu\n",
+> +		RSI_ABI_VERSION_GET_MAJOR(RSI_ABI_VERSION),
+> +		RSI_ABI_VERSION_GET_MINOR(RSI_ABI_VERSION));
+> +	pr_info("Maximum Attestation token size: 0x%lx\n", max_token_size);
+> +	pr_info("Eventlog Size: 0x%zx\n", eventlog_size);
+> +
+> +	cca_guest_attestation_evidence_objects[objects_count++].max_length = max_token_size;
+> +
+> +	if (eventlog && eventlog_size > 0) {
+> +		ccel_obj_idx = objects_count;
+> +		cca_guest_attestation_evidence_objects[objects_count++].max_length = eventlog_size;
+> +	}
+> +
+> +	if (WARN_ON_ONCE(objects_count > ARRAY_SIZE(cca_guest_attestation_evidence_objects)))
+> +		return -EINVAL;
+> +
+> +	cca_guest_attestation_evidence_caps.objects_count = objects_count;
+> +
+> +	cca_guest_att = attestation_alloc(&sdev->dev,
+> +					  &cca_guest_attestation_provider,
+> +					  &ctlv_attestation_cca_guest_family,
+> +					  struct cca_guest_attestation, att);
+> +	if (IS_ERR(cca_guest_att)) {
+> +		ret = PTR_ERR(cca_guest_att);
+> +		goto free_eventlog;
+> +	}
+> +
+> +	cca_guest_att->version = RSI_ABI_VERSION;
+> +	cca_guest_att->digest_size = digest_size;
+> +	cca_guest_att->max_token_size = max_token_size;
+> +	cca_guest_att->ccel_obj_idx = ccel_obj_idx;
+> +	cca_guest_att->ccel_eventlog = eventlog;
+> +	cca_guest_att->ccel_eventlog_size = eventlog_size;
+> +	INIT_WORK(&cca_guest_att->state_work, cca_guest_state_workfn);
+> +
+> +	ret = attestation_register(&cca_guest_att->att);
+> +	if (ret) {
+> +		attestation_put(&cca_guest_att->att);
+> +		goto free_eventlog;
+> +	}
+> +
+> +	dev_set_drvdata(&sdev->dev, cca_guest_att);
+> +
+> +	pr_info("CCA Realm Guest attestation ctlvdev is registered\n");
+> +
+> +	return 0;
+> +
+> +free_eventlog:
+> +	if (eventlog)
+> +		kvfree(eventlog);
+> +	return ret;
+> +}
+> +
 
-v6: New patch
----
- drivers/clk/clkdev.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/clk/clkdev.c b/drivers/clk/clkdev.c
-index 919fc680ae4d..8bd7cd9b25e0 100644
---- a/drivers/clk/clkdev.c
-+++ b/drivers/clk/clkdev.c
-@@ -6,6 +6,7 @@
-  *
-  * Helper for the clk API to assist looking up a struct clk.
-  */
-+#include <linux/acpi.h>
- #include <linux/module.h>
- #include <linux/kernel.h>
- #include <linux/device.h>
-@@ -100,7 +101,10 @@ EXPORT_SYMBOL(clk_get_sys);
- struct clk *clk_get(struct device *dev, const char *con_id)
- {
- 	const char *dev_id = dev ? dev_name(dev) : NULL;
-+	struct acpi_device *adev;
-+	const char *acpi_dev_id;
- 	struct clk_hw *hw;
-+	struct clk *clk;
- 
- 	if (dev && dev->of_node) {
- 		hw = of_clk_get_hw(dev->of_node, 0, con_id);
-@@ -108,7 +112,17 @@ struct clk *clk_get(struct device *dev, const char *con_id)
- 			return clk_hw_create_clk(dev, hw, dev_id, con_id, NULL);
- 	}
- 
--	return __clk_get_sys(dev, dev_id, con_id);
-+	clk = __clk_get_sys(dev, dev_id, con_id);
-+
-+	if (PTR_ERR(clk) == -ENOENT && dev && has_acpi_companion(dev)) {
-+		adev = ACPI_COMPANION(dev);
-+		acpi_dev_id = acpi_dev_name(adev);
-+
-+		if (strcmp(dev_id, acpi_dev_id))
-+			clk = __clk_get_sys(dev, acpi_dev_id, con_id);
-+	}
-+
-+	return clk;
- }
- EXPORT_SYMBOL(clk_get);
- 
--- 
-2.47.3
+Could you make the above a helper that can be called from
+arm-cca-guest.ko instead of making it an SMCCC driver?
 
+-aneesh
