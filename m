@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796239811;
-	b=v9hz2C8Hr7AyHDgJeU534Pe0Gh0BxC/+Fy7CQ2PuJqahrtk0i0yUIlkafR/4Hhh3tgwy
-	 PxNhflcKTzZgSqRXpP4wwa7InWHSWTJyW42hpPQCHDHL1uPqlY55vm8k/nLMnXLY4C6Ir
-	 xIqGTleofr7y+fWsZ6jKClNehLNx1r9jn3e2zW7G0kYAK+j6UJktTEw7/jtqD6GC4r9GX
-	 qByxWf8c8QhfrDfa6mkoQ+f6lDi1dpApshL4qJo8/TfTLfqypDQniStoVff1XNwBJRIMQ
-	 Od6q8aXNE0LmZE/2yE6ewN14HOz+4lw8dYLSOhyyzqnsw9G0M1VVSfIX8f6rmqEk3bQ==
+	t=1796240237;
+	b=HsVTB3qmRYwxH/g+lni9Qi72leFpXNzcAT1uUfKswEz4K8l+6Gn4H39kox/Q5NFgA4tV
+	 BkcHJG7fUw9SpFsCXINbNuCzwHfY0etnrqGd/4U34tOcGbwCHfq8CqwQ4PxNF2qkJ9jRE
+	 FraiZvZt+w5nXEO/K0gsVOhxL4t91mlMSKwQG06fS93XV02HXb0+E4iQHwBSu02Y143O+
+	 zjpy1QSdkxEY4BPzjSCy7TId2g/CBuKovNnm5ZHzWse57KPh62AI+WW4Cx/K6TPIGOOJ1
+	 tSdYmNnXCdNqMdGwWic34ARzqA3RD5+bN3Msr0/OmJvtLt8wdXsGhW2B/04xrc0SOnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796239811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796240237;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=hUfLUvc80hThbU5xtS9LCckgEdIgwG0I/bUvUSnE1sg=;
-	b=tJ2eabnjlzyXYO+sr+zDOK2+v6f+L5MbAwFTP0u71kT1opKs0To0GEFC/xmaqp6H3nzO
-	 6aihAb0hJMOyYt3egla5MDx0rUEHhiYdC9N5gooDA71FLz696/1YDSZe2pWRFGvSs+S5b
-	 B4TBGhy1/o6Tl44qUEJoeNh7yGO9jMI/IbHo41NmLetks8oSEc25XRgk6V1dneq4YUKjl
-	 ttP3t6EiOSIDdU5oCQMuQBa1jL+2+l4jwhD7nwRAv2P+x43jbTY844TrZIcIHp0n3Uxfo
-	 cmaj+scmo4R344xM5u3GpGBJWFt+W7q7MN4Zdqo+epJJ5APKEDqmj3Ou0FWjNRccmXQ==
+	bh=bAG4TH+P7pPuwAYsalg1MRQ8dCRWmY6LKmnq1cepLRM=;
+	b=fgy8krBCq8FGkmj/HZoTWCvKy9C+jNu+++iLSlljEz1AEf8Z7Lr2Nc3vAZItovbvlGSZ
+	 VXmWfOAKTZyVwrm6ZjRlTRT6+uxxNhTQ6dL9TK9gcJRossugaAA+sv8auOuKwlR0zsibK
+	 Ad0ZM60BXJio0ufya9ICTwkbGH5gfaWBveFuiWzmaqJEpz7WsdVNqsUmcnHMTcMIuBssO
+	 IEVQSG4HIZ/WlddsYtWIJ63bB/tZff4qHxU0p9/MXnP6qJuTMC7q3ExWHTqEmuQGrBQYP
+	 /a/tfa26IZGAEBLs11zmd41yfzP4hH24kWddNloGAQSXKejTdYG/ckhSy1OnaMmXvuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJBio5AO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KaxG3ujV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D7EE606A32D
-	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 19:30:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37F1F606A32C
+	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 19:37:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJBio5AO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 237901F00899
-	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 19:30:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KaxG3ujV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7CF61F00899
+	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 19:37:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796239811;
-	bh=hUfLUvc80hThbU5xtS9LCckgEdIgwG0I/bUvUSnE1sg=;
+	s=k20260515; t=1796240236;
+	bh=bAG4TH+P7pPuwAYsalg1MRQ8dCRWmY6LKmnq1cepLRM=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mJBio5AO5sHBkRZlru4Gh3qw8kcdsd0V2jrmRshK77UCebboLVPH0SteV8hQ9I2Bg
-	 Da1jeS0s8AO2GfgG3eg0VORB/wcJ1+f1r8UXQkFzfZFbXMjgbqLI9eVvqIyppVNdhI
-	 8D4poquuVBaZLG4nACGh47axZMObrH+oU9AF1Z+TKLdtiHsEDHsPN2oJCqR8RqeM9s
-	 MD384d6p75J+7VweRpXymOBrkQQe2XqkWmn6ORr2r6aZvjqJLme62F8VWWhUmqD1/I
-	 ydhNRD2yBHwnikN358ToTiQadmgsfjt6y76/XQA9NuO/crEqXrr27eGn74+NJvkdgr
-	 UlYsIPwAqdavg==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c158c4c15fso239836e87.1
-        for <linux-acpi@vger.kernel.org>; Wed, 02 Dec 2026 11:30:11 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEFwRpmLeOhuCfT61hiCUbqmDwNqOcsQMS9jdEGgdSik6vEZ5eK+RAZFmLKPXs1d/ynWbuQege9/bUm@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ktHRsg2ru9QCY2Zj/9H9JH024E4Kyq0X45+8Zjw+zw59GX9sv
-	dB8EIF7/4rXZSvI/vmZNVToSV/rHHd8o3tJIr7EXnd2Lm1xGWEosvpp0N3rj/Q9cnTrb8uiymHe
-	Nt8KJHrkYQteoTYiOifqIDNclwAw3Xew=
-X-Received: by 2002:a05:6512:104f:b0:5bf:ca51:e25d with SMTP id
- 2adb3069b0e04-5c1bc85debcmr11281641e87.11.1796239809495; Wed, 02 Dec 2026
- 11:30:09 -0800 (PST)
+	b=KaxG3ujVRkXOmMuKonQ4hsSuFSt2lC+Em2g84MD8Kmjhb54JfPZOPPpGkdcjV5X4D
+	 2+bxm65rqWLM9eaukF0Z5Qm6jyCygspCAgMYDEhU9CHITQSsJ1vAu+fzUgV1ZKQthh
+	 oS/Byf253YnE4rhzDAKvzEEqZ+d6DYMub9kKAplO4ORsru8ud0NR7u7PSTqQ86aSit
+	 hd9ER/hPhofrxWSJIb06odbfkyLqDVzx9ztqqRo8KBJPTtxZphz7DbpDSU3r78pOmN
+	 a1c2mwRfn6vP+m1b9LLJ1/AC5MuBomOTkY6PKz4gxb86PFEKQ191I2b7OpI41bKfT2
+	 bkrCsLTYbvD/A==
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c31cdbeec9so6417649e87.2
+        for <linux-acpi@vger.kernel.org>; Wed, 02 Dec 2026 11:37:16 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF8rQV1jt2nW9dSegd7ElJuU03hjxGXiqqbvFDFrOhHdbzTz//fFkxe66QRiAj0VWHQukrz5s5jkmNv@vger.kernel.org
+X-Gm-Message-State: APuU4Z+mqHFIjzG2eHXX1Lf6mWgUKcN7bp4FBkRPQgfau7B9KESGDmNN
+	bMaBsNi0UNSslt426X615+kazFKNTjBbWcG0oCC5Z67MJs0OWwHC+WX8xUt73AApIG+i/lb9+Q6
+	cT2LG8cnXtBnECjHEO/+eCzpdR4+7QMk=
+X-Received: by 2002:a05:6512:684:b0:5bf:b945:2c54 with SMTP id
+ 2adb3069b0e04-5c1bc86c546mr11322914e87.66.1796240235332; Wed, 02 Dec 2026
+ 11:37:15 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -59,110 +59,302 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126-ssd-fix-v2-1-32c91f6532e3@beagleboard.org>
-In-Reply-To: <20261126-ssd-fix-v2-1-32c91f6532e3@beagleboard.org>
+References: <20261127171801.5814-1-elijah@elijahmock.com>
+In-Reply-To: <20261127171801.5814-1-elijah@elijahmock.com>
 From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Wed, 2 Dec 2026 20:29:55 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hDfmVNPVoJ+HOpRGjTh-4_OY6+eQtmToJGuvSsT1LEcA@mail.gmail.com>
-X-Gm-Features: Aa3M54oCSBVbsKUy3WRs-dNc1XXl8d2mjAkrADtUbZJByMPye8O8C3XE0rsF5QE
-Message-ID: <CAJZ5v0hDfmVNPVoJ+HOpRGjTh-4_OY6+eQtmToJGuvSsT1LEcA@mail.gmail.com>
-Subject: Re: [PATCH v2] ACPI: power: Evaluate power resource _ON methods exclusively
-To: Ayush Singh <ayush@beagleboard.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, linux-acpi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+Date: Wed, 2 Dec 2026 20:37:02 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0ipD048pHKXe=8Dq4m_nmpAmF5QEDsxA_2jDDs3PKOw1g@mail.gmail.com>
+X-Gm-Features: Aa3M54pzfPke9HTSk3-V3uAGKSAI5GsEU3zHJ39K3npAHJcGguvEvGVnIKudXLI
+Message-ID: <CAJZ5v0ipD048pHKXe=8Dq4m_nmpAmF5QEDsxA_2jDDs3PKOw1g@mail.gmail.com>
+Subject: Re: [PATCH v2] ACPI: button: Disable default lid wakeup on MSI MS-15FK
+To: Elijah Mock <elijah@elijahmock.com>
+Cc: "Rafael J . Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, linux-acpi@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 26, 2026 at 6:21=E2=80=AFPM Ayush Singh <ayush@beagleboard.org>=
+On Fri, Nov 27, 2026 at 6:18=E2=80=AFPM Elijah Mock <elijah@elijahmock.com>=
  wrote:
 >
-> On the Lenovo Yoga Pro 7 14AKP10 (83KG, AMD Krackan), the NVMe drive in
-> the second M.2 slot is frequently lost after resuming from s2idle:
+> On the MSI Creator A16 AI+ A3HVFG (board MS-15FK), the system fails to
+> enter s2idle hardware sleep due to a firmware quirk exposed in v7.0.
 >
->   pcieport 0000:00:02.1: broken device, retraining non-functional downstr=
-eam link at 2.5GT/s
->   pcieport 0000:00:02.1: retraining failed
->   pcieport 0000:00:02.1: Data Link Layer Link Active not set in 100 msec
->   nvme nvme1: Disabling device after reset failure: -19
+> ACPI behavior of the device: LID0 (PNP0C0D) defines a _PRW package
+> referencing GPE 0x03 with wake state S0 and no AML handler (_L03/_E03);
+> the status bit for GPE 0x03 remains 1 regardless of the physical lid
+> state. Lid open/close detection via the Embedded Controller (GPE 0x0A)
+> functions correctly.
 >
-> The _ON methods of the two M.2 slots' power resources update a clock
-> control register shared by both slots without any locking, and sleep in
-> the middle of the update. Since the root ports are resumed
-> asynchronously, the two methods can run concurrently, and one of them
-> can undo the other's change, leaving that slot's reference clock
-> disabled. Its link then never trains.
+> Following commit 52d864019636 ("ACPI: button: Convert the driver to a
+> platform one") and commit 57c31e6d620f ("ACPI: scan: Use
+> acpi_setup_gpe_for_wake() for buttons"), GPE 0x03 is armed for wakeup
+> during suspend, which immediately causes a spurious wakeup (regardless
+> of whether the lid is open or closed) [1].
 >
-> The same symptom has been reported on the closely related IdeaPad Pro 5
-> 14AKP10 (83JL) [0], which likely has the same problem and should be
-> fixed by this as well.
+> To prevent this issue, add a DMI quirk for board MS-15FK so that
+> devm_acpi_button_init_wakeup() marks LID0 as wakeup-capable via
+> device_set_wakeup_capable(dev, true) but does not enable wakeup by
+> default with device_init_wakeup(dev, true); instead, the EC lid
+> detection delivers necessary wakeup events. This fixes
+> suspend-to-idle while preserving normal lid state reporting and
+> preserving the lid wakeup event handler for user space.
 >
-> Evaluate power resource _ON methods one at a time using the
-> acpi_evaluate_object_exclusive() helper. With this, 20/20
-> s2idle cycles succeeded, versus failure within 1-2 cycles before.
-> Also tested in normal laptop usage for a few days.
->
-> [0]: https://ratatoskr.run/linux-pci/2026/04/6586201/t
->
-> Suggested-by: Rafael J. Wysocki <rafael@kernel.org>
-> Assisted-by: claude-opus-5-5
-> Signed-off-by: Ayush Singh <ayush@beagleboard.org>
-> ---
-> On the Lenovo Yoga Pro 7 14AKP10 (83KG, AMD Krackan, BIOS QFCN29WW),
-> the NVMe drive behind root port 00:02.1 (ACPI GPP3) is lost on nearly
-> every s2idle resume, while the drive in the other M.2 slot (GP10) always
-> comes back. Updating to the latest BIOS did not help, and neither did
-> disabling SSD power management via kernel parameters or recovering the
-> device from userspace.
->
-> The "broken device, retraining non-functional downstream link at
-> 2.5GT/s" / "retraining failed" messages come from the Target Speed quirk
-> reacting to a link that cannot train at all. The actual cause is a race
-> between the two slots' power resource _ON methods in firmware, which
-> can leave one slot's reference clock disabled, as described in the
-> patch. I can share the relevant AML and debug logs if useful.
->
-> Testing: 20/20 s2idle cycles with real S0i3 residency, versus failure
-> within 1-2 cycles without the patch. I have also done normal daily use
-> testing outside of synthetic suspend.
->
-> The IdeaPad Pro 5 14AKP10 (83JL) appears to have the same problem on
-> the same root port [0].
->
-> As suggested, we now use acpi_evaluate_object_exclusive
-> unconditionally.
->
-> [0]: https://ratatoskr.run/linux-pci/2026/04/6586201/t
-> ---
-> Changes in v2:
-> - Switch to using acpi_evaluate_object_exclusive() unconditionally
-> - Link to v1: https://lore.kernel.org/r/20261124-ssd-fix-v1-1-ee8ef43190b=
-1@beagleboard.org
-> ---
->  drivers/acpi/power.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/drivers/acpi/power.c b/drivers/acpi/power.c
-> index 23a4e207a01e..82c8af6f8c7a 100644
-> --- a/drivers/acpi/power.c
-> +++ b/drivers/acpi/power.c
-> @@ -368,7 +368,7 @@ static int __acpi_power_on(struct acpi_power_resource=
- *resource)
->         struct acpi_power_dependent_device *dep;
->         acpi_status status =3D AE_OK;
->
-> -       status =3D acpi_evaluate_object(handle, "_ON", NULL, NULL);
-> +       status =3D acpi_evaluate_object_exclusive(handle, "_ON", NULL, NU=
-LL);
->         if (ACPI_FAILURE(status)) {
->                 resource->state =3D ACPI_POWER_RESOURCE_STATE_UNKNOWN;
->                 return -ENODEV;
->
-> ---
+> Fixes: 52d864019636 ("ACPI: button: Convert the driver to a platform one"=
+)
+> Fixes: 57c31e6d620f ("ACPI: scan: Use acpi_setup_gpe_for_wake() for butto=
+ns")
+> Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/5283 [1]
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Elijah Mock <elijah@elijahmock.com>
 
-Unfortunately, this doesn't work for reasons explained by Sashiko:
+Please see Sashiko's feedback:
 
-https://sashiko.dev/#/patchset/20261126-ssd-fix-v2-1-32c91f6532e3%40beagleb=
-oard.org
+https://sashiko.dev/#/patchset/20261127171801.5814-1-elijah%40elijahmock.co=
+m
 
-So after all, using a separate lock around _ON and _OFF evaluation is
-a better approach.
+Clearing adev->wakeup.flags.valid on the lid's ACPI companion while
+still calling device_init_wakeup(dev, true) for it sounds like a good
+idea to me.  Can you please check if this works for you?
+
+> ---
+> v1 -> v2: Added new quirk into existing quirk array, using a struct to
+> specify lid init state and wakeup overrides. Only one DMI check via a
+> static var to track lid_no_wakeup. (Per review feedback.)
+>
+> v1: https://lore.kernel.org/linux-acpi/20261124182046.33252-1-elijah@elij=
+ahmock.com/
+>
+> Testing:
+> - Tested on MSI Creator A16 AI+ A3HVFG (BIOS E15FKAMS.321, 09/17/2026)
+>   on top of mainline (v7.4-rc4+)
+> - Verified hardware sleep with lid open and lid closed, using amd-s2idle
+>   test
+> - Verified awake lid state reporting (/proc/acpi/button/lid/LID0/state)
+>
+> Notes for reviewers:
+> - I am supposing that this is a firmware quirk matching MS-15FK (largely
+>   due to this issue not being widely reported) and not a generic ACPI
+>   kernel issue
+> - The Fixes: tags reference the commits that exposed this firmware
+>   quirk; let me know if they are not appropriate
+>
+>  drivers/acpi/button.c | 81 +++++++++++++++++++++++++++++++++----------
+>  1 file changed, 62 insertions(+), 19 deletions(-)
+>
+> diff --git a/drivers/acpi/button.c b/drivers/acpi/button.c
+> index 91a4e9698f7..962e08b2c2a 100644
+> --- a/drivers/acpi/button.c
+> +++ b/drivers/acpi/button.c
+> @@ -48,6 +48,24 @@ enum {
+>         ACPI_BUTTON_LID_INIT_DISABLED,
+>  };
+>
+> +struct acpi_lid_quirk {
+> +       long init_state;
+> +       bool no_wakeup;
+> +};
+> +
+> +static const struct acpi_lid_quirk lid_quirk_disabled =3D {
+> +       .init_state =3D ACPI_BUTTON_LID_INIT_DISABLED,
+> +};
+> +
+> +static const struct acpi_lid_quirk lid_quirk_open =3D {
+> +       .init_state =3D ACPI_BUTTON_LID_INIT_OPEN,
+> +};
+> +
+> +static const struct acpi_lid_quirk lid_quirk_no_wakeup =3D {
+> +       .init_state =3D ACPI_BUTTON_LID_INIT_METHOD,
+> +       .no_wakeup =3D true,
+> +};
+> +
+>  static const char * const lid_init_state_str[] =3D {
+>         [ACPI_BUTTON_LID_INIT_IGNORE]           =3D "ignore",
+>         [ACPI_BUTTON_LID_INIT_OPEN]             =3D "open",
+> @@ -78,7 +96,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =3D =
+{
+>                         DMI_MATCH(DMI_PRODUCT_NAME, "T701"),
+>                         DMI_MATCH(DMI_BIOS_VERSION, "BYT70A.YNCHENG.WIN.0=
+07"),
+>                 },
+> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_DISAB=
+LED,
+> +               .driver_data =3D (void *)&lid_quirk_disabled,
+>         },
+>         {
+>                 /* Nextbook Ares 8A tablet, _LID device always reports li=
+d closed */
+> @@ -87,7 +105,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =3D=
+ {
+>                         DMI_MATCH(DMI_PRODUCT_NAME, "CherryTrail"),
+>                         DMI_MATCH(DMI_BIOS_VERSION, "M882"),
+>                 },
+> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_DISAB=
+LED,
+> +               .driver_data =3D (void *)&lid_quirk_disabled,
+>         },
+>         {
+>                 /*
+> @@ -98,7 +116,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =3D=
+ {
+>                         DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
+>                         DMI_MATCH(DMI_PRODUCT_NAME, "82BG"),
+>                 },
+> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
+> +               .driver_data =3D (void *)&lid_quirk_open,
+>         },
+>         {
+>                 /*
+> @@ -109,7 +127,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =
+=3D {
+>                         DMI_MATCH(DMI_SYS_VENDOR, "MEDION"),
+>                         DMI_MATCH(DMI_PRODUCT_NAME, "E2215T"),
+>                 },
+> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
+> +               .driver_data =3D (void *)&lid_quirk_open,
+>         },
+>         {
+>                 /*
+> @@ -120,7 +138,21 @@ static const struct dmi_system_id dmi_lid_quirks[] =
+=3D {
+>                         DMI_MATCH(DMI_SYS_VENDOR, "MEDION"),
+>                         DMI_MATCH(DMI_PRODUCT_NAME, "E2228T"),
+>                 },
+> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
+> +               .driver_data =3D (void *)&lid_quirk_open,
+> +       },
+> +       {
+> +               /*
+> +                * MSI Creator A16 AI+ A3HVFG (MS-15FK): LID0 declares a
+> +                * handlerless _PRW GPE (0x03) with S0 wake state whose s=
+tatus
+> +                * bit stays asserted regardless of lid state, aborting s=
+2idle
+> +                * immediately when armed for wakeup.
+> +                */
+> +               .matches =3D {
+> +                       DMI_MATCH(DMI_BOARD_VENDOR,
+> +                                 "Micro-Star International Co., Ltd."),
+> +                       DMI_MATCH(DMI_BOARD_NAME, "MS-15FK"),
+> +               },
+> +               .driver_data =3D (void *)&lid_quirk_no_wakeup,
+>         },
+>         {
+>                 /*
+> @@ -131,7 +163,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =
+=3D {
+>                         DMI_MATCH(DMI_SYS_VENDOR, "Razer"),
+>                         DMI_MATCH(DMI_PRODUCT_NAME, "Razer Blade Stealth =
+13 Late 2019"),
+>                 },
+> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
+> +               .driver_data =3D (void *)&lid_quirk_open,
+>         },
+>         {
+>                 /*
+> @@ -142,7 +174,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =
+=3D {
+>                         DMI_MATCH(DMI_SYS_VENDOR, "Razer"),
+>                         DMI_MATCH(DMI_PRODUCT_NAME, "Blade Pro 17 (Early =
+2020) - RZ09-0329"),
+>                 },
+> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
+> +               .driver_data =3D (void *)&lid_quirk_open,
+>         },
+>         {
+>                 /*
+> @@ -154,7 +186,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =
+=3D {
+>                         DMI_MATCH(DMI_SYS_VENDOR, "Razer"),
+>                         DMI_MATCH(DMI_PRODUCT_NAME, "Blade Stealth 13 (Ea=
+rly 2020) - RZ09-0310"),
+>                 },
+> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
+> +               .driver_data =3D (void *)&lid_quirk_open,
+>         },
+>         {
+>                 /*
+> @@ -165,7 +197,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =
+=3D {
+>                         DMI_MATCH(DMI_SYS_VENDOR, "SAMSUNG ELECTRONICS CO=
+., LTD."),
+>                         DMI_MATCH(DMI_PRODUCT_NAME, "750XED"),
+>                 },
+> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
+> +               .driver_data =3D (void *)&lid_quirk_open,
+>         },
+>         {}
+>  };
+> @@ -209,6 +241,8 @@ struct acpi_button {
+>
+>  static long lid_init_state =3D -1;
+>
+> +static bool lid_no_wakeup;
+> +
+>  static unsigned long lid_report_interval __read_mostly =3D 500;
+>  module_param(lid_report_interval, ulong, 0644);
+>  MODULE_PARM_DESC(lid_report_interval, "Interval (ms) between lid key eve=
+nts");
+> @@ -570,9 +604,14 @@ static void acpi_button_wakeup_cleanup(void *data)
+>         device_init_wakeup(data, false);
+>  }
+>
+> -static int devm_acpi_button_init_wakeup(struct device *dev)
+> +static int devm_acpi_button_init_wakeup(struct device *dev, u8 button_ty=
+pe)
+>  {
+> -       device_init_wakeup(dev, true);
+> +       if (lid_no_wakeup && button_type =3D=3D ACPI_BUTTON_TYPE_LID) {
+> +               dev_info(dev, "Disabling default wakeup due to DMI quirk\=
+n");
+> +               device_set_wakeup_capable(dev, true);
+> +       } else {
+> +               device_init_wakeup(dev, true);
+> +       }
+>         return devm_add_action_or_reset(dev, acpi_button_wakeup_cleanup, =
+dev);
+>  }
+>
+> @@ -747,7 +786,7 @@ static int acpi_button_probe(struct platform_device *=
+pdev)
+>         if (error)
+>                 return error;
+>
+> -       error =3D devm_acpi_button_init_wakeup(dev);
+> +       error =3D devm_acpi_button_init_wakeup(dev, button_type);
+>         if (error)
+>                 return error;
+>
+> @@ -812,14 +851,18 @@ MODULE_PARM_DESC(lid_init_state, "Behavior for repo=
+rting LID initial state");
+>
+>  static int __init acpi_button_init(void)
+>  {
+> -       const struct dmi_system_id *dmi_id;
+> +       const struct dmi_system_id *dmi_id =3D dmi_first_match(dmi_lid_qu=
+irks);
+>
+> -       if (lid_init_state =3D=3D -1) {
+> -               dmi_id =3D dmi_first_match(dmi_lid_quirks);
+> -               if (dmi_id)
+> -                       lid_init_state =3D (long)dmi_id->driver_data;
+> -               else
+> -                       lid_init_state =3D ACPI_BUTTON_LID_INIT_METHOD;
+> +       if (dmi_id) {
+> +               const struct acpi_lid_quirk *quirk =3D dmi_id->driver_dat=
+a;
+> +
+> +               if (quirk->no_wakeup)
+> +                       lid_no_wakeup =3D true;
+> +
+> +               if (lid_init_state =3D=3D -1)
+> +                       lid_init_state =3D quirk->init_state;
+> +       } else if (lid_init_state =3D=3D -1) {
+> +               lid_init_state =3D ACPI_BUTTON_LID_INIT_METHOD;
+>         }
+>
+>         /*
+>
+> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+> --
+> 2.56.1
+>
+>
