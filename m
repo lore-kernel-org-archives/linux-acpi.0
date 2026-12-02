@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238849;
-	b=UBjr2IJ04t9xKeU99K7/x0lz3mKrQWzhps662vw/ngJVVaGptn2HKJmBwAv8ZQIlRL34
-	 sStYL2HTrVhEhcv1MhmwtFFsmNxZ/cWH3cfvwD+DAeaDKg93Ju8Y9ACgoqupN2MGwRLzL
-	 tqZlwaxAoDyKKQDjQY2H+FkE8jIIHSukcfI0C8DDhwtq6m6iyE5dyMuH+2HpzXBNkA2rQ
-	 BfNoyeOGmUJ0hpWVg+j8PMopexhcyixgkWn/vsO6w/d/n8nX5HNXHp6WeDTY4yknQrZu5
-	 kjrj+UttkxSf6qAcaVG+zwehGxyqg+whFpaJK9mcCl6tmwWCHap/HoZdyMP9peCTE3A==
+	t=1796239152;
+	b=TW0JJfmZnlSVy+HXPRe9K+8rwbG3GyN3OyflasrAD1NuwKEfQ9qo6Yj077lm7hprd/+p
+	 COPPwakMGK3G2yP+RdpTVx6CROcZo5/hW5mKkyydBydQeQVNLlLoNMmuxgGKM8PiOsFAZ
+	 K5w/ZV7MgYwp61NABYfI2iscRL8UY/d+vMkB16KRUjaBy1nYPcdoicPS60sBc5juR5ExR
+	 Z4ssTL0sswkIse25PB6D8vR4zOG6hpRHODwvrtPe9IXivcBmz59DQ7B/mKSFtDRuhRrgN
+	 YYsq0uB9cdzPwux6PWOQeWXUs9oHEw80aMOy3XZaBPgqMWc9WcvOobzDcdx/NRoKGjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238849;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796239152;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ytNje5twMYQDP5QYosRffjPhj6YIg9QgHDArNARcPpQ=;
-	b=za48F4Qaw5wYHplLD4YERG+16Loek/7MYjVrlFQ86VCbil8XBl51eKbprRuebboezoZa
-	 eBicoi9yBq+DSEGTlAqx+i8ZgQIjiGNzJqKRPg7piiOiVECC665yJ7vMVYWTzBzDnPHox
-	 pC7rQSyMW/DD/z3ODLNlj0r6USTG1iy92B0Q0arKKiIiwKt2umhBri7p0wT0CMX4FyUzF
-	 7fz0nWWBlAFhxRHNrycKHSuj/FTBRGdb8sKKfNutEo1LfojtNYD9xolxA+nu/FZ2Mfb+a
-	 d3/eKX4XnbuuBYiaX4WzIXN8Jv2dw3GW5fXPE4TCrC4jitIqG9LZ4j5VBfgarMVK2Ag==
+	bh=kdnJM4VV9PveEnSvSQ8CrsK/3dUPOb+KKuG/jh2DKa4=;
+	b=2RW6gXc+JGseoXNKBQBKMvhQjTt7P8++pfzGXgoOk7jQK73iBr/f1PXkZk3Lk0oNbTmI
+	 NQ/OKUTwFl/f7FkwjKaFzlkdOw4HgqyVmrQuD3q7aF2KH3CHtHKTF5U6LWgpX5klJDRit
+	 R7dN1zegX4SGDmqDkoxDZNarZjKdJBSVUm4uUbl1XiIYZ10IWik+qYRL5zEQqG53Ci6qf
+	 mTqAZM2lrkVtt9vwwDHE6XldxDAFaN4aWKpo1Jg8DbOiwVePSMPDi6QVJOmKI5AO98+KO
+	 i0zX0zh1xu56Q7GJY2D1rDTeFncAVpPyg/D9T+ntdwGFGsDTSVAnILTedP9Lst6Sdgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="al73/WWI";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtd9uchU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F3A8606A32C
-	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 19:14:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59750606A322
+	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 19:19:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=al73/WWI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4108A1F0089A
-	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 19:14:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtd9uchU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 329031F00897
+	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 19:19:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796238849;
-	bh=ytNje5twMYQDP5QYosRffjPhj6YIg9QgHDArNARcPpQ=;
+	s=k20260515; t=1796239152;
+	bh=kdnJM4VV9PveEnSvSQ8CrsK/3dUPOb+KKuG/jh2DKa4=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=al73/WWI/S3IVXlFFwqW56zZnOg/tErfQHB37pvQYkLi7lL9i1L9V3jTsq7Tw7n7V
-	 /6/OiAGvk3/nqGGsc5M5B85LdXbZZt8WKEuKymZqhz/mzlkHvIy+vNuv3rctJpk0sj
-	 9BCAQmG/uCy2EzOxjA3Z2QNgkMwAm2LhD/aRv2EhlKZsizLRRiaPBJnImTlgin6RcZ
-	 nDtk5cJHHxhUl1ttwgotMMoG+aAc4xoihQBlvKO2LX11zRIy+dUUaoE/jeJSeunabZ
-	 NTwTvlXAIjIVHp2trkSNVN4A0/1XLl5LVckLUO47HhykioYYqA3vadGJ/1QR8qFxF1
-	 KMrerXWpegSzg==
-Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c344258d79so132232e87.0
-        for <linux-acpi@vger.kernel.org>; Wed, 02 Dec 2026 11:14:09 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHU8DqxN4IFfonoMvX2gl7xZs681phJqLWfeRNAOcPT6AeFKlwCN8T4vOrTsJB8S5f98xu7Ny8LO6oR@vger.kernel.org
-X-Gm-Message-State: APuU4Z9MalcCuDEq5Pu4u7WTBG8eQbzm0dfI1LiahmMuSBw3X/tDeASB
-	edwp43BP/YxMpbOl2L9oOufl4oRtAYVk8HcS7/P8aaqggX/jwHIEUg6cwpLt94trd3oIW+lgPHC
-	nJUD4d1aOrEPwEgRjdxtVrxlkNvLJffQ=
-X-Received: by 2002:a05:6512:85c6:10b0:5c3:182f:bac5 with SMTP id
- 2adb3069b0e04-5c3182fbd1fmr5102611e87.0.1796238847720; Wed, 02 Dec 2026
- 11:14:07 -0800 (PST)
+	b=dtd9uchUPDW3CREce1h2lnF6zhM6kCUFNGJ9+rrz7yLlWYfDQS3iNuUqsDAF5v5g9
+	 56MGj9dqXLDCL7iZ24WcPRrG+5lWwXsHsR0dxfKoIun6zFu4j27fBkUUXJv3WrdrZQ
+	 sUzU59G6FWrKw5DQ7ejYvylGb9vuUnpPIB9RkA+3dYV+dv0QMVNg8dwSEGSGgA3b4r
+	 8kU0E92u/vZruWEz1g+FXwvxAnPEa3ZGWW5Z8B3aKwewGF5/dvR5GCkknw+erTPXwa
+	 VFuPdA3ifX1Ag1LP31I462cf4hCtqDYn17QLyV8k8pEWHs31LMIx3s7CA+sK215wMW
+	 v/yH3kKH2gXMA==
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c08539c827so10687165e87.2
+        for <linux-acpi@vger.kernel.org>; Wed, 02 Dec 2026 11:19:12 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH6Jqb5mPJiv++YYXfAVnCutUZsvjrzXtuoXXAsU5ZFQOR6jlrHuBI0HLRWUFPGzMr7Wxq3rad6F7QO@vger.kernel.org
+X-Gm-Message-State: APuU4Z8+fkXiuZ7NX7/DqWMR24px5JU/g3OYdj7f6lBsh/6kXUuCP++E
+	LA3vGhyKsBQ9lpqkmn/ssw4bBMl9gIXAmOsjQwMH2NyEw4U8A0VC2c1/Lqqt+p1vch2HyGchW0r
+	gfT9y7sv+iZIi2XKAdIfX4TGD/OaUHX8=
+X-Received: by 2002:a05:6512:32c7:b0:5c3:5fb0:8519 with SMTP id
+ 2adb3069b0e04-5c35fb08739mr2565313e87.27.1796239150576; Wed, 02 Dec 2026
+ 11:19:10 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -59,70 +59,130 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123-acpi-mechrevo-gm6xg0x-v1-1-8ad76455267e@gmail.com>
-In-Reply-To: <20261123-acpi-mechrevo-gm6xg0x-v1-1-8ad76455267e@gmail.com>
+References: <20261123120920.2569882-2-u.kleine-koenig@baylibre.com>
+In-Reply-To: <20261123120920.2569882-2-u.kleine-koenig@baylibre.com>
 From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Wed, 2 Dec 2026 20:13:51 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0h3ODz8=JEaG_Ah5-DvLnN4BpoQGZcFNJBR4Ez50_ffVw@mail.gmail.com>
-X-Gm-Features: Aa3M54oRG08FrzfXaf-c88ec1-k6PNk4z9hpp6ZgVpta82S88ymSVLykZVl_H2E
-Message-ID: <CAJZ5v0h3ODz8=JEaG_Ah5-DvLnN4BpoQGZcFNJBR4Ez50_ffVw@mail.gmail.com>
-Subject: Re: [PATCH] ACPI: resource: Do IRQ override on MECHREVO GM6XG0X
-To: cagedbird043@gmail.com
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
-	Mario Limonciello <mario.limonciello@amd.com>, Chuanhong Guo <gch981213@gmail.com>, 
-	linux-acpi@vger.kernel.org, stable@vger.kernel.org
+Date: Wed, 2 Dec 2026 20:18:57 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hPjUO90jZhXeHN1t2U_-RFY0394tZL8QSjcuEohyQEbA@mail.gmail.com>
+X-Gm-Features: Aa3M54qQSlz-ukvqletp9MvcBrcxf1M6WoTccbkJ8XMWEnBghTklyAzhYcZKQ-s
+Message-ID: <CAJZ5v0hPjUO90jZhXeHN1t2U_-RFY0394tZL8QSjcuEohyQEbA@mail.gmail.com>
+Subject: Re: [PATCH v1 RESEND] pnp: Documentation improvements
+To: =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org, 
+	Randy Dunlap <rdunlap@infradead.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 23, 2026 at 8:52=E2=80=AFAM Xiuqi Xu via B4 Relay
-<devnull+cagedbird043.gmail.com@kernel.org> wrote:
+On Mon, Nov 23, 2026 at 1:09=E2=80=AFPM Uwe Kleine-K=C3=B6nig (The Capable =
+Hub)
+<u.kleine-koenig@baylibre.com> wrote:
 >
-> From: Xiuqi Xu <cagedbird043@gmail.com>
+>  - Consistently use named initializers and simplify sentinel
+>  - Skip assignment to .driver_data if all are 0
+>  - Use consistent spacing to match Linux coding style
+>  - Fix prototype of probe function
+>  - s/pnp_id/pnp_device_id/
+>  - Drop non-existing .card_id_table
 >
-> The MECHREVO Jiaolong16S Series laptop (board name GM6XG0X) has the
-> same problem as the Jiaolong17KS (GM7XG0M) already listed: the DSDT
-> describes the keyboard IRQ as Edge, ActiveLow, Shared, so the internal
-> keyboard does not work.
->
-> Add it to irq1_edge_low_force_override[] to make the internal keyboard
-> work.
->
-> Tested on a GM6XG0X (AMD Ryzen 7 7840H, BIOS N.1.24MRO14) with a DSDT
-> override that changes the PS2K IRQ descriptor to Edge, ActiveHigh, which
-> is what this override does. The keyboard works with no other kernel
-> parameters.
->
-> Fixes: 9946e39fe8d0 ("ACPI: resource: skip IRQ override on AMD Zen platfo=
-rms")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Xiuqi Xu <cagedbird043@gmail.com>
+> Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
+> Signed-off-by: Uwe Kleine-K=C3=B6nig (The Capable Hub) <u.kleine-koenig@b=
+aylibre.com>
 > ---
-> I used an AI assistant to find that this board was missing from the list
-> and to draft this commit message. I have reviewed the change and the
-> message.
-> ---
->  drivers/acpi/resource.c | 6 ++++++
->  1 file changed, 6 insertions(+)
+> Hello,
 >
-> diff --git a/drivers/acpi/resource.c b/drivers/acpi/resource.c
-> index 56df4599d360..144173f2c272 100644
-> --- a/drivers/acpi/resource.c
-> +++ b/drivers/acpi/resource.c
-> @@ -553,6 +553,12 @@ static const struct dmi_system_id irq1_edge_low_forc=
-e_override[] =3D {
->                         DMI_MATCH(DMI_BOARD_NAME, "GM7XG0M"),
->                 },
->         },
-> +       {
-> +               /* MECHREVO Jiaolong16S Series GM6XG0X */
-> +               .matches =3D {
-> +                       DMI_MATCH(DMI_BOARD_NAME, "GM6XG0X"),
-> +               },
-> +       },
->         {
->                 /* XMG APEX 17 (M23) */
->                 .matches =3D {
+> this patch was already send before[1], Rafael replied "I'll pick it up,
+> but please send it to linux-acpi@vger.kernel.org for easier processing."
+> which I failed to do until now.
 >
-> ---
+> This is a clean rebase to next-20261120, the file didn't change in 2026
+> yet, so it's essentially the same patch.
 
-Applied as 7.5 material, thanks!
+But have you looked at Sashiko's feedback?
+
+https://sashiko.dev/#/patchset/20261123120920.2569882-2-u.kleine-koenig%40b=
+aylibre.com
+
+> [1] https://lore.kernel.org/20260609145117.1355753-2-u.kleine-koenig@bayl=
+ibre.com
+>
+>  Documentation/admin-guide/pnp.rst | 22 ++++++++++------------
+>  1 file changed, 10 insertions(+), 12 deletions(-)
+>
+> diff --git a/Documentation/admin-guide/pnp.rst b/Documentation/admin-guid=
+e/pnp.rst
+> index 24d80e3eb309..14a0bf400d2d 100644
+> --- a/Documentation/admin-guide/pnp.rst
+> +++ b/Documentation/admin-guide/pnp.rst
+> @@ -203,12 +203,12 @@ The New Way
+>
+>     ex::
+>
+> -       static const struct pnp_id pnp_dev_table[] =3D {
+> +       static const struct pnp_device_id pnp_dev_table[] =3D {
+>                 /* Standard LPT Printer Port */
+> -               {.id =3D "PNP0400", .driver_data =3D 0},
+> +               { .id =3D "PNP0400" },
+>                 /* ECP Printer Port */
+> -               {.id =3D "PNP0401", .driver_data =3D 0},
+> -               {.id =3D ""}
+> +               { .id =3D "PNP0401" },
+> +               { }
+>         };
+>
+>     Please note that the character 'X' can be used as a wild card in the =
+function
+> @@ -217,14 +217,14 @@ The New Way
+>     ex::
+>
+>         /* Unknown PnP modems */
+> -       {       "PNPCXXX",              UNKNOWN_DEV     },
+> +       { .id =3D "PNPCXXX", .driver_data =3D UNKNOWN_DEV },
+>
+>     Supported PnP card IDs can optionally be defined.
+>     ex::
+>
+> -       static const struct pnp_id pnp_card_table[] =3D {
+> -               {       "ANYDEVS",              0       },
+> -               {       "",                     0       }
+> +       static const struct pnp_device_id pnp_card_table[] =3D {
+> +               { .id =3D "ANYDEVS" },
+> +               { }
+>         };
+>
+>  2. Optionally define probe and remove functions.  It may make sense not =
+to
+> @@ -234,14 +234,13 @@ The New Way
+>     ex::
+>
+>         static int
+> -       serial_pnp_probe(struct pnp_dev * dev, const struct pnp_id *card_=
+id, const
+> -                       struct pnp_id *dev_id)
+> +       serial_pnp_probe(struct pnp_dev *dev, const struct pnp_device_id =
+*dev_id)
+>         {
+>         . . .
+>
+>     ex::
+>
+> -       static void serial_pnp_remove(struct pnp_dev * dev)
+> +       static void serial_pnp_remove(struct pnp_dev *dev)
+>         {
+>         . . .
+>
+> @@ -253,7 +252,6 @@ The New Way
+>
+>         static struct pnp_driver serial_pnp_driver =3D {
+>                 .name           =3D "serial",
+> -               .card_id_table  =3D pnp_card_table,
+>                 .id_table       =3D pnp_dev_table,
+>                 .probe          =3D serial_pnp_probe,
+>                 .remove         =3D serial_pnp_remove,
+>
+> base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
+> --
+> 2.56.0.rc1
+>
+>
