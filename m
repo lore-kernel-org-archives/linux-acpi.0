@@ -1,58 +1,34 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796182536;
-	b=suQQHGHZc2wlOFCDU65+m4W4Pz9IYQz1YIhUCjlrDP6l7rlmWZfe6+bUk6lhM5/2/mQ4
-	 E9hOSEYkp32JhafzRzqHVB8XkhVV7p4OW9llVCqsQ0zn5HD5FBPAwkw2Rn+uCf6RtFVpr
-	 XkGPD0grNERKBqiJIvEEemBXfDjbKMSSueVfUGEly+v1W4Yn6PcXXYxNZWxfYLELiVJL4
-	 h/s+DK8YpQmoH4Wk0zTVpptCFIYSI/WIHJWxTU5fiTdZCPIvyX9Fx7IbYApiQ9zyglX2q
-	 uQkU4hjXkN0cGJlYZfcMf3z/c3BXblwTOizZ8ac7CAZbyTVajw6BaKhZQWt9s0f0Kjw==
+	t=1796188907;
+	b=t5oX0judOODJ/SH7TmHGjNYOBtc39p83c+i7Tc0ohmoQxrLrPOuY1T8FMzJZ+K8RVCJs
+	 cRHkZPaUAAf15Va15j6L2oeh6tgHUZs4K5wfJFvQdrQYBo9qZ0BnpKYyyJI/awVxQixdU
+	 Y3h7/M9j4kRPLRnLEcPF6A/BHQlhounKENqyJqZsC2dtBQdAIi/rzXeAn/x7yhbRED5Nn
+	 mkVRPpkLKaQqGqOWRJKN48V0Pdh6sn7T4h/w4bR/VXZDCewdu5JlkeG2dDkMUHAe+1Mcr
+	 IibmoCRMgMToeGrkfiJuT17EQzG4PEW5oHQyCOPBenCseSaQFi5/GrLLctGdlW4go+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796182536;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=smLebVQ1MitWp2zFD8eC/4Z7mvPA9wdeS/1Xgr9Yf8Q=;
-	b=OL2mMWCRZUpYLXsDsfzczJzepwnXz6hhHSwxi0UK5vNQVbPYG1dW6fuzp97Rcs27g6PN
-	 GsqxOzAakZ0i5aOFuVeUwMjZyGNHNG7QCvajPu8hopC+i78DtOwaA5EN+5FHa/lAjc5aO
-	 skCDxFbXKdUh5oX9qeyLccMyJxlYuRAeefWBrPWunlTKuhCQhEqtAUaQ6NhRjQNwIGkam
-	 k2uQgwiOf7pRByUlN2T+yG3QNavBUe2xnhGLrLJBwpkngHZ5VkfExCo0tO/QHyjbW1O7K
-	 9ws4dV4aCKyiOZnyOnXxDPK3Jg/nSDE2fJYpntCC4DmbW3S6ZSMf+5SCRzVCzMdZ4Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796188907;
+	h=Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=oRsRlrGNG6U1FyVsRr4x0VQiq8tab1pKHRtluzKpjhg=;
+	b=HSfWTbs4DMjbl6I/Xg6fZ5xRP2osT6XlvczH8pfBwDCTanyOK5cFgooHZ36xhGm23pmc
+	 pEz7beu27lWaxEIY1rCIptQ+q4L4dnxcGBDVZLiHRFOKiXsEreesc/FcuTFP1nAHSBtiW
+	 hWXkk7oabq1428v620dth5vN9gTjC5jb/2t6yqoIpEapoYz7gWl7LVQ/TGSiwgFLycXRv
+	 Pu7QshoULbsStLCaCuFoIPd6BvbOiniOeGGfE7GhKxTfq1f/Ba4pDRwNAplCTJTZxhNzv
+	 wfitCAMePHnsUgI5OurF/5x9kHM97DVJg67zlmac85JSbMKX0gnheSp7vEBqs79FNzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="K5/Rb8s6";
-	arc=none smtp.remote-ip=113.46.200.216
-Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 610A5606A323;
-	Wed,  2 Dec 2026 03:35:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 610A5606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=K5/Rb8s6
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=smLebVQ1MitWp2zFD8eC/4Z7mvPA9wdeS/1Xgr9Yf8Q=;
-	b=K5/Rb8s62/vzLb/lOLKYnW7Yy21e53peGJN5F8IeuHYqkw2vDANWp4UIATiqjYtXbrGavhZkf
-	sCkvzRrdy5QlrS201Cyd86Nr9hq0pPQyh0wwSgkFNH636nvYCBBvWtMeB8Px47/lZaA9C02oMu/
-	lPpbvV5CCjlc4zTJ66BM8eE=
-Received: from mail.maildlp.com (unknown [172.19.162.223])
-	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jfNfV2y8wz1T4GK;
-	Wed,  2 Dec 2026 11:34:26 +0800 (CST)
-Received: from kwepemo100017.china.huawei.com (unknown [7.202.195.215])
-	by mail.maildlp.com (Postfix) with ESMTPS id C702340577;
-	Wed,  2 Dec 2026 11:35:25 +0800 (CST)
-Received: from [10.67.120.228] (10.67.120.228) by
- kwepemo100017.china.huawei.com (7.202.195.215) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 2 Dec 2026 11:35:25 +0800
-Message-ID: <733904f1-d3ad-4dec-a2c0-9ab01fb42bf0@huawei.com>
-Date: Wed, 2 Dec 2026 11:35:24 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B444B606A31A;
+	Wed,  2 Dec 2026 05:21:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 858A41F00893;
+	Wed,  2 Dec 2026 05:21:40 +0000 (UTC)
+Message-ID: <877f7259-6065-42ef-9d25-2788c126ab11@linux-m68k.org>
+Date: Wed, 2 Dec 2026 15:21:37 +1000
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -63,149 +39,215 @@ List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ACPI: platform: Assign names to MEM resources from _DSD
- "reg-names"
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-CC: <linuxarm@huawei.com>, <linux-acpi@vger.kernel.org>, <lenb@kernel.org>,
-	<linux-kernel@vger.kernel.org>, <zhanjie9@hisilicon.com>,
-	<prime.zeng@hisilicon.com>, <wanghuiqiang@huawei.com>, <xuwei5@huawei.com>,
-	<ouyiyong1@huawei.com>, <dengtao44@huawei.com>, <tangbin55@huawei.com>,
-	<mojunjun4@huawei.com>, <wuzhanlong@h-partners.com>
-References: <20261105030450.1946871-1-yubowen8@huawei.com>
- <CAJZ5v0hJh+DiWhFOUTGqK20FEP-n1uW7n0RbJqyEZqyH-wBUjg@mail.gmail.com>
-From: "yubowen (H)" <yubowen8@huawei.com>
-In-Reply-To: <CAJZ5v0hJh+DiWhFOUTGqK20FEP-n1uW7n0RbJqyEZqyH-wBUjg@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
+Subject: Re: [PATCH v3 01/17] PCI: Add pci_bus_size_and_assign_resources()
+To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
+ Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, Rob Herring
+ <robh@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kw@linux.com>,
+ David Matlack <dmatlack@google.com>, "Rafael J . Wysocki"
+ <rafael@kernel.org>, Russell King <linux@armlinux.org.uk>,
+ Geert Uytterhoeven <geert@linux-m68k.org>,
+ Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
+ Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
+ John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ Helge Deller <deller@gmx.de>, Len Brown <lenb@kernel.org>,
+ Dominik Brodowski <linux@dominikbrodowski.net>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-m68k@lists.linux-m68k.org, linux-mips@vger.kernel.org,
+ linux-sh@vger.kernel.org, linux-parisc@vger.kernel.org,
+ linux-acpi@vger.kernel.org
+Cc: stable@vger.kernel.org
+References: <20261125230925.2441-1-ilpo.jarvinen@linux.intel.com>
+ <20261125230925.2441-2-ilpo.jarvinen@linux.intel.com>
+Content-Language: en-US
+From: Greg Ungerer <gerg@linux-m68k.org>
+In-Reply-To: <20261125230925.2441-2-ilpo.jarvinen@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- kwepemo100017.china.huawei.com (7.202.195.215)
 
 
-在 2026/11/20 20:56, Rafael J. Wysocki (Intel) 写道:
-> On Thu, Nov 5, 2026 at 4:05 AM Bowen Yu <yubowen8@huawei.com> wrote:
->> ACPI _CRS resources carry no names, so platform_get_resource_byname()
->> always fails for ACPI-created platform devices -- it skips any resource
->> whose name is NULL. This prevents drivers shared between Device Tree
->> and ACPI (via PRP0001) from using byname resource lookup.
->>
->> Add a new helper, acpi_platform_set_resource_names(), that reads the
->> "reg-names" string array from _DSD and assigns names to MEM resources
->> in the order they appear in _CRS. This mirrors the Device Tree
->> "reg-names" property semantics. This property is optional, if absent
->> the behavior will be unchanged.
->>
->> Tested on arm64 by injecting an SSDT through the initrd table upgrade
->> mechanism that describes a PRP0001 test device with three MMIO
->> resources and a matching "reg-names" package: a test driver using
->> platform_get_resource_byname() resolved all three regions, and
->> /proc/iomem shows the assigned names:
->>
->>    f0000000-f0000fff : reg0
->>    f0001000-f0001fff : reg1
->>    f0002000-f0002fff : reg2
->>
->> Signed-off-by: Bowen Yu <yubowen8@huawei.com>
-> This is essentially an ACPI specification extension that would be
-> Linux-specific and introduced without asking the ACPI Specification
-> Working Group for feedback.  Let alone documenting it properly.
->
-> I'm not going to apply this, sorry.
->
->> ---
->>   drivers/acpi/acpi_platform.c | 37 ++++++++++++++++++++++++++++++++++++
->>   1 file changed, 37 insertions(+)
->>
->> diff --git a/drivers/acpi/acpi_platform.c b/drivers/acpi/acpi_platform.c
->> index 80ea7121744d..61f04eacc2f0 100644
->> --- a/drivers/acpi/acpi_platform.c
->> +++ b/drivers/acpi/acpi_platform.c
->> @@ -108,6 +108,39 @@ static unsigned int acpi_platform_adjust_resources(struct acpi_device *adev,
->>          return count;
->>   }
->>
->> +static void acpi_platform_set_resource_names(struct acpi_device *adev,
->> +                                            struct resource *resources,
->> +                                            int count)
->> +{
->> +       const char **names;
->> +       int mem_count = 0, mem_idx = 0;
->> +       int i, num;
->> +
->> +       /* reg-names is optional; skip entirely if not present in _DSD */
->> +       if (!fwnode_property_present(acpi_fwnode_handle(adev), "reg-names"))
->> +               return;
->> +
->> +       for (i = 0; i < count; i++)
->> +               if (resource_type(&resources[i]) == IORESOURCE_MEM)
->> +                       mem_count++;
->> +       if (mem_count == 0)
->> +               return;
->> +
->> +       names = kcalloc(mem_count, sizeof(*names), GFP_KERNEL);
->> +       if (!names)
->> +               return;
->> +
->> +       num = fwnode_property_read_string_array(acpi_fwnode_handle(adev),
->> +                                               "reg-names", names, mem_count);
->> +       if (num == mem_count) {
->> +               for (i = 0; i < count; i++) {
->> +                       if (resource_type(&resources[i]) == IORESOURCE_MEM)
->> +                               resources[i].name = names[mem_idx++];
->> +               }
->> +       }
->> +       kfree(names);
->> +}
->> +
->>   static void acpi_platform_fill_resource(struct device *parent,
->>                                          const struct resource *src,
->>                                          struct resource *dest)
->> @@ -194,6 +227,10 @@ struct platform_device *acpi_create_platform_device(struct acpi_device *adev,
->>                                  acpi_platform_fill_resource(parent, rentry->res,
->>                                                              &resources[count++]);
->>                          }
->> +
->> +                       acpi_platform_set_resource_names(adev, resources,
->> +                                                        count);
->> +
->>                          acpi_dev_free_resource_list(&resource_list);
->>                  }
->>          }
->> --
->> 2.33.0
->>
->>
-Hi Rafael,
 
-Thank you for taking a look. The ACPI core was the wrong place for
-this. Let me restate the problem.
+On 26/11/26 09:09, Ilpo Järvinen wrote:
+> Bridge window sizing and resource assignment must not run concurrently
+> with another sizing and assignment pass or with device removal.
+> Preventing that requires holding locks across both phases. Many callers
+> outside of PCI core call pci_bus_size_bridges() immediately followed by
+> pci_bus_assign_resources() and cannot hold the PCI core internal locks
+> across the two calls.
+> 
+> Add pci_bus_size_and_assign_resources() into PCI core which combines
+> these two operations and convert the callers that call them back to
+> back.
+> 
+> Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+> Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
+> Cc: stable@vger.kernel.org
 
-PRP0001 lets a device be described by its Device Tree binding, with
-the binding properties carried in _DSD (see
-Documentation/firmware-guide/acpi/enumeration.rst, "Device Tree
-namespace link device ID"). Drivers written against such bindings
-use by-name lookups, but ACPI has no native notion of named
-resources. For IRQs this has already been adapted:
-platform_get_irq_byname() resolves "interrupt-names" from _DSD into
-the Interrupt() resources of _CRS via fwnode_irq_get_byname()
-(ca0acb511c21, d4ad017d6345). platform_get_resource_byname() has no
-counterpart yet: drivers like m_can whose bindings require reg-names
-cannot be supported at all.
+For the coldfire changes:
 
-I see two ways out:
+Acked-by: Greg Ungerer <gerg@linux-m68k.org>
 
-1. rework v1 to only affect PRP0001 devices, filling resource names
-    at device creation time only for devices described by a DT
-    binding;
-2. keep the ACPI core out of this and resolve the name at lookup
-    time, in platform_get_resource_byname() itself -- this may not be
-    as clean as the IRQ update since the resource concept is
-    different in ACPI and DT, so it would be guarded by
-    is_acpi_device_node() and nothing would change for OF.
+Regards
+Greg
 
-Either way this would be documented next to "Named Interrupts" in
-enumeration.rst.
 
-Would one of these approaches be acceptable?
 
-Thanks,
-Bowen
+> ---
+>  arch/arm/kernel/bios32.c           | 5 ++---
+>  arch/m68k/coldfire/pci.c           | 3 +--
+>  arch/mips/pci/pci-legacy.c         | 5 ++---
+>  arch/sh/drivers/pci/pci.c          | 3 +--
+>  drivers/parisc/lba_pci.c           | 7 ++-----
+>  drivers/pci/hotplug/acpiphp_glue.c | 3 +--
+>  drivers/pci/setup-bus.c            | 7 +++++++
+>  drivers/pcmcia/cardbus.c           | 3 +--
+>  include/linux/pci.h                | 1 +
+>  9 files changed, 18 insertions(+), 19 deletions(-)
+> 
+> diff --git a/arch/arm/kernel/bios32.c b/arch/arm/kernel/bios32.c
+> index ac0e890510da..555bfb091d30 100644
+> --- a/arch/arm/kernel/bios32.c
+> +++ b/arch/arm/kernel/bios32.c
+> @@ -510,15 +510,14 @@ void pci_common_init_dev(struct device *parent, struct hw_pci *hw)
+>  		/*
+>  		 * We insert PCI resources into the iomem_resource and
+>  		 * ioport_resource trees in either pci_bus_claim_resources()
+> -		 * or pci_bus_assign_resources().
+> +		 * or pci_bus_size_and_assign_resources().
+>  		 */
+>  		if (pci_has_flag(PCI_PROBE_ONLY)) {
+>  			pci_bus_claim_resources(bus);
+>  		} else {
+>  			struct pci_bus *child;
+>  
+> -			pci_bus_size_bridges(bus);
+> -			pci_bus_assign_resources(bus);
+> +			pci_bus_size_and_assign_resources(bus);
+>  
+>  			list_for_each_entry(child, &bus->children, node)
+>  				pcie_bus_configure_settings(child);
+> diff --git a/arch/m68k/coldfire/pci.c b/arch/m68k/coldfire/pci.c
+> index 5afb207ccc51..dd21c77c43a6 100644
+> --- a/arch/m68k/coldfire/pci.c
+> +++ b/arch/m68k/coldfire/pci.c
+> @@ -250,8 +250,7 @@ static int __init mcf_pci_init(void)
+>  	rootbus->resource[0] = &mcf_pci_io;
+>  	rootbus->resource[1] = &mcf_pci_mem;
+>  
+> -	pci_bus_size_bridges(rootbus);
+> -	pci_bus_assign_resources(rootbus);
+> +	pci_bus_size_and_assign_resources(rootbus);
+>  	pci_bus_add_devices(rootbus);
+>  	return 0;
+>  }
+> diff --git a/arch/mips/pci/pci-legacy.c b/arch/mips/pci/pci-legacy.c
+> index dae6dafdd6e0..ec0e42d9a895 100644
+> --- a/arch/mips/pci/pci-legacy.c
+> +++ b/arch/mips/pci/pci-legacy.c
+> @@ -129,15 +129,14 @@ static void pcibios_scanbus(struct pci_controller *hose)
+>  	/*
+>  	 * We insert PCI resources into the iomem_resource and
+>  	 * ioport_resource trees in either pci_bus_claim_resources()
+> -	 * or pci_bus_assign_resources().
+> +	 * or pci_bus_size_and_assign_resources().
+>  	 */
+>  	if (pci_has_flag(PCI_PROBE_ONLY)) {
+>  		pci_bus_claim_resources(bus);
+>  	} else {
+>  		struct pci_bus *child;
+>  
+> -		pci_bus_size_bridges(bus);
+> -		pci_bus_assign_resources(bus);
+> +		pci_bus_size_and_assign_resources(bus);
+>  		list_for_each_entry(child, &bus->children, node)
+>  			pcie_bus_configure_settings(child);
+>  	}
+> diff --git a/arch/sh/drivers/pci/pci.c b/arch/sh/drivers/pci/pci.c
+> index 878a27a1acfb..c91ca8f4cb1c 100644
+> --- a/arch/sh/drivers/pci/pci.c
+> +++ b/arch/sh/drivers/pci/pci.c
+> @@ -81,8 +81,7 @@ static void pcibios_scanbus(struct pci_channel *hose)
+>  		need_domain_info = 1;
+>  	}
+>  
+> -	pci_bus_size_bridges(hose->bus);
+> -	pci_bus_assign_resources(hose->bus);
+> +	pci_bus_size_and_assign_resources(hose->bus);
+>  	pci_bus_add_devices(hose->bus);
+>  }
+>  
+> diff --git a/drivers/parisc/lba_pci.c b/drivers/parisc/lba_pci.c
+> index 5197a3c93c70..39ab93ba458b 100644
+> --- a/drivers/parisc/lba_pci.c
+> +++ b/drivers/parisc/lba_pci.c
+> @@ -1639,11 +1639,8 @@ lba_driver_probe(struct parisc_device *dev)
+>  	if (is_pdc_pat()) {
+>  		/* assign resources to un-initialized devices */
+>  
+> -		DBG_PAT("LBA pci_bus_size_bridges()\n");
+> -		pci_bus_size_bridges(lba_bus);
+> -
+> -		DBG_PAT("LBA pci_bus_assign_resources()\n");
+> -		pci_bus_assign_resources(lba_bus);
+> +		DBG_PAT("LBA pci_bus_size_and_assign_resources()\n");
+> +		pci_bus_size_and_assign_resources(lba_bus);
+>  
+>  #ifdef DEBUG_LBA_PAT
+>  		DBG_PAT("\nLBA PIOP resource tree\n");
+> diff --git a/drivers/pci/hotplug/acpiphp_glue.c b/drivers/pci/hotplug/acpiphp_glue.c
+> index 78e3effbb32d..632344f34cae 100644
+> --- a/drivers/pci/hotplug/acpiphp_glue.c
+> +++ b/drivers/pci/hotplug/acpiphp_glue.c
+> @@ -465,8 +465,7 @@ static void acpiphp_native_scan_bridge(struct pci_dev *bridge)
+>  		max = pci_scan_bridge(bus, dev, max, 1);
+>  		if (dev->subordinate) {
+>  			pcibios_resource_survey_bus(dev->subordinate);
+> -			pci_bus_size_bridges(dev->subordinate);
+> -			pci_bus_assign_resources(dev->subordinate);
+> +			pci_bus_size_and_assign_resources(dev->subordinate);
+>  		}
+>  	}
+>  }
+> diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
+> index ed16ef7c26fa..29ec9ba59d92 100644
+> --- a/drivers/pci/setup-bus.c
+> +++ b/drivers/pci/setup-bus.c
+> @@ -2492,3 +2492,10 @@ void pci_assign_unassigned_bus_resources(struct pci_bus *bus)
+>  	__pci_bus_assign_resources(bus, &add_list, NULL);
+>  }
+>  EXPORT_SYMBOL_GPL(pci_assign_unassigned_bus_resources);
+> +
+> +void pci_bus_size_and_assign_resources(struct pci_bus *bus)
+> +{
+> +	pci_bus_size_bridges(bus);
+> +	__pci_bus_assign_resources(bus, NULL, NULL);
+> +}
+> +EXPORT_SYMBOL_GPL(pci_bus_size_and_assign_resources);
+> diff --git a/drivers/pcmcia/cardbus.c b/drivers/pcmcia/cardbus.c
+> index 5e5cf2c3e2c8..19df3f9228a7 100644
+> --- a/drivers/pcmcia/cardbus.c
+> +++ b/drivers/pcmcia/cardbus.c
+> @@ -81,8 +81,7 @@ int __ref cb_alloc(struct pcmcia_socket *s)
+>  	/*
+>  	 * Size all resources below the CardBus controller.
+>  	 */
+> -	pci_bus_size_bridges(bus);
+> -	pci_bus_assign_resources(bus);
+> +	pci_bus_size_and_assign_resources(bus);
+>  	cardbus_config_irq_and_cls(bus, s->pci_irq);
+>  
+>  	/* socket specific tune function */
+> diff --git a/include/linux/pci.h b/include/linux/pci.h
+> index aa3765a20a96..d89aeb7c9ff7 100644
+> --- a/include/linux/pci.h
+> +++ b/include/linux/pci.h
+> @@ -1569,6 +1569,7 @@ resource_size_t pcibios_retrieve_fw_addr(struct pci_dev *dev, int idx);
+>  void pci_bus_assign_resources(const struct pci_bus *bus);
+>  void pci_bus_claim_resources(struct pci_bus *bus);
+>  void pci_bus_size_bridges(struct pci_bus *bus);
+> +void pci_bus_size_and_assign_resources(struct pci_bus *bus);
+>  int pci_claim_resource(struct pci_dev *, int);
+>  int pci_claim_bridge_resource(struct pci_dev *bridge, int i);
+>  void pci_assign_unassigned_resources(void);
+
