@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796240237;
-	b=HsVTB3qmRYwxH/g+lni9Qi72leFpXNzcAT1uUfKswEz4K8l+6Gn4H39kox/Q5NFgA4tV
-	 BkcHJG7fUw9SpFsCXINbNuCzwHfY0etnrqGd/4U34tOcGbwCHfq8CqwQ4PxNF2qkJ9jRE
-	 FraiZvZt+w5nXEO/K0gsVOhxL4t91mlMSKwQG06fS93XV02HXb0+E4iQHwBSu02Y143O+
-	 zjpy1QSdkxEY4BPzjSCy7TId2g/CBuKovNnm5ZHzWse57KPh62AI+WW4Cx/K6TPIGOOJ1
-	 tSdYmNnXCdNqMdGwWic34ARzqA3RD5+bN3Msr0/OmJvtLt8wdXsGhW2B/04xrc0SOnQ==
+	t=1796240853;
+	b=gdNQO2cCKWVv+LCynrU9zd2LYUosmZvO2c8mYahmibjs6B5UNDgNyj02FLAw4XBUg73y
+	 Y6sNPImJRW6kGbC8FSzmmFrS+5YxnQ5xNpTkSHHGpLqcKDCL6CWRJGJbucBUkYLPzjB+u
+	 ps1HX+a+0ax/iQDn+6/+zS/4b758qkVGTS1aqbWupXltNAlnLB0VqWll/kW9P5as0e7Nn
+	 18GqivwqS9eeKhNMxsTC0FNxJA4GvzHUtcYKoet7BbAMxejQpqdjvA4hMsfxWIi61qbS+
+	 17n/09PjpLhK5bZzpQgNranmdTK+MV9RFiaP6gy9+y2W/wdYb1B8SfJ7k7u2A19zaEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796240237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796240853;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=bAG4TH+P7pPuwAYsalg1MRQ8dCRWmY6LKmnq1cepLRM=;
-	b=fgy8krBCq8FGkmj/HZoTWCvKy9C+jNu+++iLSlljEz1AEf8Z7Lr2Nc3vAZItovbvlGSZ
-	 VXmWfOAKTZyVwrm6ZjRlTRT6+uxxNhTQ6dL9TK9gcJRossugaAA+sv8auOuKwlR0zsibK
-	 Ad0ZM60BXJio0ufya9ICTwkbGH5gfaWBveFuiWzmaqJEpz7WsdVNqsUmcnHMTcMIuBssO
-	 IEVQSG4HIZ/WlddsYtWIJ63bB/tZff4qHxU0p9/MXnP6qJuTMC7q3ExWHTqEmuQGrBQYP
-	 /a/tfa26IZGAEBLs11zmd41yfzP4hH24kWddNloGAQSXKejTdYG/ckhSy1OnaMmXvuw==
+	bh=olwwR0wv5ezS2xzqfEdluLY8PVuG8INZiomkKgsSmdE=;
+	b=fHSSKzWzBaj/VRmy2TU+mSMRHXvC5JE7+ag4Xa5F95lVZB2CbYzc6xBzJVtBgV4yuS68
+	 cUcxe81Vv7ajcQhqPal6a1xBACEBsqOHFpKBIoehQLglXtu3hAOqZFRbTJBt8U7elEBZu
+	 UEp6407S6a6VimwxhjrLGdUfA2QKWS6XwG40EUF6jfbKSlyydW3xShOtMHUzsYBSsPYYy
+	 sE+Ma4G+l8j2oSF/MqTw+XFh8QaJTr6aYiWCJ2QJlp2WTbh3ErGHhte8QC6Ux7NGNU0h2
+	 C0yNJ0bpiTJ26VynSqVKnoLK050PG9QJ7ysk2c7ZZ6pAaYZbO6WDWlDjL8VT11aOZqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KaxG3ujV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MB9ZGvXi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37F1F606A32C
-	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 19:37:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1BBF606A330
+	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 19:47:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KaxG3ujV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7CF61F00899
-	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 19:37:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MB9ZGvXi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B484F1F0089A
+	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 19:47:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796240236;
-	bh=bAG4TH+P7pPuwAYsalg1MRQ8dCRWmY6LKmnq1cepLRM=;
+	s=k20260515; t=1796240852;
+	bh=olwwR0wv5ezS2xzqfEdluLY8PVuG8INZiomkKgsSmdE=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=KaxG3ujVRkXOmMuKonQ4hsSuFSt2lC+Em2g84MD8Kmjhb54JfPZOPPpGkdcjV5X4D
-	 2+bxm65rqWLM9eaukF0Z5Qm6jyCygspCAgMYDEhU9CHITQSsJ1vAu+fzUgV1ZKQthh
-	 oS/Byf253YnE4rhzDAKvzEEqZ+d6DYMub9kKAplO4ORsru8ud0NR7u7PSTqQ86aSit
-	 hd9ER/hPhofrxWSJIb06odbfkyLqDVzx9ztqqRo8KBJPTtxZphz7DbpDSU3r78pOmN
-	 a1c2mwRfn6vP+m1b9LLJ1/AC5MuBomOTkY6PKz4gxb86PFEKQ191I2b7OpI41bKfT2
-	 bkrCsLTYbvD/A==
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c31cdbeec9so6417649e87.2
-        for <linux-acpi@vger.kernel.org>; Wed, 02 Dec 2026 11:37:16 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF8rQV1jt2nW9dSegd7ElJuU03hjxGXiqqbvFDFrOhHdbzTz//fFkxe66QRiAj0VWHQukrz5s5jkmNv@vger.kernel.org
-X-Gm-Message-State: APuU4Z+mqHFIjzG2eHXX1Lf6mWgUKcN7bp4FBkRPQgfau7B9KESGDmNN
-	bMaBsNi0UNSslt426X615+kazFKNTjBbWcG0oCC5Z67MJs0OWwHC+WX8xUt73AApIG+i/lb9+Q6
-	cT2LG8cnXtBnECjHEO/+eCzpdR4+7QMk=
-X-Received: by 2002:a05:6512:684:b0:5bf:b945:2c54 with SMTP id
- 2adb3069b0e04-5c1bc86c546mr11322914e87.66.1796240235332; Wed, 02 Dec 2026
- 11:37:15 -0800 (PST)
+	b=MB9ZGvXiw+/8ukufmg1Wa2BlGmSQreVOuzNkCt7+yOKyIAkNAGZt8hipvyd3SFYEf
+	 Ae2N4KA8lnoeowQTeQJDdiQuyzDpJq7+bgdhiQaaQq0OtLEdolW/srMAOI6n9hy92o
+	 Dl6r+/HcTxcilCfN5yYQQ3PtvG9Rco9LZlGz8499b6WXdDtDaYm/kM8nNvjzrpTtkN
+	 IlGjNc7TNwbsCdl/FT+3d8h3vBANwTxXqpwhVq2O+t4pxnsifz2AEwQrLI5Z5AfNk5
+	 6TI9HrNfqih+4CVMEDiriVvxDH+06swbjED5JLy8eJvMW4mgLSpgZwBJGayvVy2o0w
+	 80yDFmfhJ6v6Q==
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c126f80426so12690182e87.1
+        for <linux-acpi@vger.kernel.org>; Wed, 02 Dec 2026 11:47:32 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFi9KtygrKNXbj1sUje/3ewkxVnpof3/0ditzT0R3K7Xe+sR6UMbOmdhmRrUAXqLEFjEUplTiBbq86y@vger.kernel.org
+X-Gm-Message-State: APuU4Z8FLX+333K/C7ArYQMGHKUOL/d5Dyf8nfWSLSEeclMWJzZ6ksfa
+	cylhFIeadCBAp3JXrvZI5IHCTi1OtMSA/GhqTUD6ss7E2ZOtF8fVef4e6/MTmTAuAv+UdTO0kwg
+	51qahSl3FKq0TWDz4dpYjPiuUixtqPpI=
+X-Received: by 2002:a05:6512:1394:b0:5bf:d004:a84d with SMTP id
+ 2adb3069b0e04-5c1bc6d11ebmr11278089e87.5.1796240851134; Wed, 02 Dec 2026
+ 11:47:31 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -59,302 +59,145 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127171801.5814-1-elijah@elijahmock.com>
-In-Reply-To: <20261127171801.5814-1-elijah@elijahmock.com>
+References: <20261130-acpi-lpit-residency-overflow-v1-1-baa9d8b085ce@gmail.com>
+In-Reply-To: <20261130-acpi-lpit-residency-overflow-v1-1-baa9d8b085ce@gmail.com>
 From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Wed, 2 Dec 2026 20:37:02 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0ipD048pHKXe=8Dq4m_nmpAmF5QEDsxA_2jDDs3PKOw1g@mail.gmail.com>
-X-Gm-Features: Aa3M54pzfPke9HTSk3-V3uAGKSAI5GsEU3zHJ39K3npAHJcGguvEvGVnIKudXLI
-Message-ID: <CAJZ5v0ipD048pHKXe=8Dq4m_nmpAmF5QEDsxA_2jDDs3PKOw1g@mail.gmail.com>
-Subject: Re: [PATCH v2] ACPI: button: Disable default lid wakeup on MSI MS-15FK
-To: Elijah Mock <elijah@elijahmock.com>
-Cc: "Rafael J . Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, linux-acpi@vger.kernel.org
+Date: Wed, 2 Dec 2026 20:47:17 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0h4qNBoV1vL5DJ_k1a--TK-zTnBzk-T7z-nGWyeiOde1A@mail.gmail.com>
+X-Gm-Features: Aa3M54qdRVe_Ofdv3S46dYRmbC_KG-jGUJiLRAy6VkA7iik7tuVoC1pGf1UG7yo
+Message-ID: <CAJZ5v0h4qNBoV1vL5DJ_k1a--TK-zTnBzk-T7z-nGWyeiOde1A@mail.gmail.com>
+Subject: Re: [PATCH] ACPI: LPIT: Avoid u64 multiplication overflow in
+ residency counters
+To: moncef.mechri@gmail.com
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, linux-acpi@vger.kernel.org, 
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 27, 2026 at 6:18=E2=80=AFPM Elijah Mock <elijah@elijahmock.com>=
- wrote:
+On Mon, Nov 30, 2026 at 6:06=E2=80=AFAM Moncef Mechri via B4 Relay
+<devnull+moncef.mechri.gmail.com@kernel.org> wrote:
 >
-> On the MSI Creator A16 AI+ A3HVFG (board MS-15FK), the system fails to
-> enter s2idle hardware sleep due to a firmware quirk exposed in v7.0.
+> From: Moncef Mechri <moncef.mechri@gmail.com>
 >
-> ACPI behavior of the device: LID0 (PNP0C0D) defines a _PRW package
-> referencing GPE 0x03 with wake state S0 and no AML handler (_L03/_E03);
-> the status bit for GPE 0x03 remains 1 regardless of the physical lid
-> state. Lid open/close detection via the Embedded Controller (GPE 0x0A)
-> functions correctly.
+> lpit_read_residency_counter_us() converts a raw residency counter to
+> microseconds as div64_u64(counter * 1000000ULL, frequency). The
+> multiplication overflows u64 once the counter exceeds U64_MAX / 1000000,
+> about 1.8e13 ticks, so a wide counter can wrap in the conversion long
+> before the hardware counter rolls over.
 >
-> Following commit 52d864019636 ("ACPI: button: Convert the driver to a
-> platform one") and commit 57c31e6d620f ("ACPI: scan: Use
-> acpi_setup_gpe_for_wake() for buttons"), GPE 0x03 is armed for wakeup
-> during suspend, which immediately causes a spurious wakeup (regardless
-> of whether the lid is open or closed) [1].
+> On a Dell XPS 13 7390 (i7-10710U), the LPIT CPU residency counter is
+> MSR 0x632, 64 bits wide, with a counter frequency of 0, so
+> lpit_update_residency() uses tsc_khz (1,599,960 kHz at that point). The
+> exported low_power_idle_cpu_residency_us therefore wraps after about
+> 11,529 s (3.2 hours) of total residency. On that laptop, MSR 0x632 read
+> 36462035739024 while the sysfs file showed 11259838786 us, which is
+> exactly ((36462035739024 * 1000000) mod 2^64) / 1599960000. The
+> correct value is 22789342070 us. Across a 20,995 s suspend-to-idle the
+> sysfs value went up by only 9,464 s, which made the package look as if
+> it had been in C10 for less than half of the suspend.
 >
-> To prevent this issue, add a DMI quirk for board MS-15FK so that
-> devm_acpi_button_init_wakeup() marks LID0 as wakeup-capable via
-> device_set_wakeup_capable(dev, true) but does not enable wakeup by
-> default with device_init_wakeup(dev, true); instead, the EC lid
-> detection delivers necessary wakeup events. This fixes
-> suspend-to-idle while preserving normal lid state reporting and
-> preserving the lid wakeup event handler for user space.
+> The memory-mapped system residency counter on this laptop is 32 bits
+> wide at 9580 Hz, so its conversion cannot overflow there.
 >
-> Fixes: 52d864019636 ("ACPI: button: Convert the driver to a platform one"=
-)
-> Fixes: 57c31e6d620f ("ACPI: scan: Use acpi_setup_gpe_for_wake() for butto=
-ns")
-> Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/5283 [1]
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Elijah Mock <elijah@elijahmock.com>
+> Convert whole seconds and the remainder separately. The remainder is
+> smaller than the frequency, so mul_u64_u64_div_u64() can scale it
+> without overflowing, and its quotient always fits in u64. Applied to
+> the full counter instead, that helper would raise #DE on x86-64 when the
+> quotient does not fit, which the frequency =3D 1 fallback in
+> lpit_update_residency() could cause. Use the new helper for both the
+> FFH and the memory-mapped counters.
+>
+> The result is now exact whenever it fits in u64. One that does not,
+> which takes a frequency below 1 MHz, still wraps modulo 2^64.
+>
+> Checked in userspace against an exact 128-bit computation, including
+> frequencies up to U64_MAX and 2 million pseudorandom inputs. On the
+> same laptop, a test module containing the same helper ran it in kernel
+> context on boundary inputs and on the live MSR value, and matched the
+> expected u64 results, including the wrap when the quotient exceeded
+> U64_MAX. The patched file was compile-tested with W=3D1 against
+> Fedora 7.3.6 x86-64 headers; a kernel with this patch has not been
+> booted.
+>
+> Fixes: eeb2d80d502a ("ACPI / LPIT: Add Low Power Idle Table (LPIT) suppor=
+t")
+> Assisted-by: Claude:claude-opus-5-5
+> Assisted-by: Codex:gpt-6.2-sol
+> Signed-off-by: Moncef Mechri <moncef.mechri@gmail.com>
 
-Please see Sashiko's feedback:
-
-https://sashiko.dev/#/patchset/20261127171801.5814-1-elijah%40elijahmock.co=
-m
-
-Clearing adev->wakeup.flags.valid on the lid's ACPI companion while
-still calling device_init_wakeup(dev, true) for it sounds like a good
-idea to me.  Can you please check if this works for you?
+Applied as 7.5 material, thanks!
 
 > ---
-> v1 -> v2: Added new quirk into existing quirk array, using a struct to
-> specify lid init state and wakeup overrides. Only one DMI check via a
-> static var to track lid_no_wakeup. (Per review feedback.)
+>  drivers/acpi/acpi_lpit.c | 20 ++++++++++++++++++--
+>  1 file changed, 18 insertions(+), 2 deletions(-)
 >
-> v1: https://lore.kernel.org/linux-acpi/20261124182046.33252-1-elijah@elij=
-ahmock.com/
+> diff --git a/drivers/acpi/acpi_lpit.c b/drivers/acpi/acpi_lpit.c
+> index b8d98b1b4..cab51d8dd 100644
+> --- a/drivers/acpi/acpi_lpit.c
+> +++ b/drivers/acpi/acpi_lpit.c
+> @@ -8,6 +8,7 @@
 >
-> Testing:
-> - Tested on MSI Creator A16 AI+ A3HVFG (BIOS E15FKAMS.321, 09/17/2026)
->   on top of mainline (v7.4-rc4+)
-> - Verified hardware sleep with lid open and lid closed, using amd-s2idle
->   test
-> - Verified awake lid state reporting (/proc/acpi/button/lid/LID0/state)
+>  #include <linux/cpu.h>
+>  #include <linux/acpi.h>
+> +#include <linux/math64.h>
+>  #include <asm/msr.h>
+>  #include <asm/tsc.h>
+>  #include "internal.h"
+> @@ -22,6 +23,21 @@ struct lpit_residency_info {
+>  static struct lpit_residency_info residency_info_mem;
+>  static struct lpit_residency_info residency_info_ffh;
 >
-> Notes for reviewers:
-> - I am supposing that this is a firmware quirk matching MS-15FK (largely
->   due to this issue not being widely reported) and not a generic ACPI
->   kernel issue
-> - The Fixes: tags reference the commits that exposed this firmware
->   quirk; let me know if they are not appropriate
->
->  drivers/acpi/button.c | 81 +++++++++++++++++++++++++++++++++----------
->  1 file changed, 62 insertions(+), 19 deletions(-)
->
-> diff --git a/drivers/acpi/button.c b/drivers/acpi/button.c
-> index 91a4e9698f7..962e08b2c2a 100644
-> --- a/drivers/acpi/button.c
-> +++ b/drivers/acpi/button.c
-> @@ -48,6 +48,24 @@ enum {
->         ACPI_BUTTON_LID_INIT_DISABLED,
->  };
->
-> +struct acpi_lid_quirk {
-> +       long init_state;
-> +       bool no_wakeup;
-> +};
+> +/*
+> + * Convert a residency counter value to microseconds. Multiplying the fu=
+ll
+> + * counter by 1000000 overflows u64 once it exceeds about 1.8e13 ticks
+> + * (about 3.2 hours at 1.6 GHz), so convert whole seconds and the
+> + * remainder separately. The remainder is below the frequency, so its
+> + * scaled quotient is below 1000000 and cannot overflow.
+> + */
+> +static u64 lpit_residency_us(u64 count, u64 frequency)
+> +{
+> +       u64 rem, sec;
 > +
-> +static const struct acpi_lid_quirk lid_quirk_disabled =3D {
-> +       .init_state =3D ACPI_BUTTON_LID_INIT_DISABLED,
-> +};
+> +       sec =3D div64_u64_rem(count, frequency, &rem);
+> +       return sec * 1000000ULL + mul_u64_u64_div_u64(rem, 1000000ULL, fr=
+equency);
+> +}
 > +
-> +static const struct acpi_lid_quirk lid_quirk_open =3D {
-> +       .init_state =3D ACPI_BUTTON_LID_INIT_OPEN,
-> +};
-> +
-> +static const struct acpi_lid_quirk lid_quirk_no_wakeup =3D {
-> +       .init_state =3D ACPI_BUTTON_LID_INIT_METHOD,
-> +       .no_wakeup =3D true,
-> +};
-> +
->  static const char * const lid_init_state_str[] =3D {
->         [ACPI_BUTTON_LID_INIT_IGNORE]           =3D "ignore",
->         [ACPI_BUTTON_LID_INIT_OPEN]             =3D "open",
-> @@ -78,7 +96,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =3D =
-{
->                         DMI_MATCH(DMI_PRODUCT_NAME, "T701"),
->                         DMI_MATCH(DMI_BIOS_VERSION, "BYT70A.YNCHENG.WIN.0=
-07"),
->                 },
-> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_DISAB=
-LED,
-> +               .driver_data =3D (void *)&lid_quirk_disabled,
->         },
->         {
->                 /* Nextbook Ares 8A tablet, _LID device always reports li=
-d closed */
-> @@ -87,7 +105,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =3D=
- {
->                         DMI_MATCH(DMI_PRODUCT_NAME, "CherryTrail"),
->                         DMI_MATCH(DMI_BIOS_VERSION, "M882"),
->                 },
-> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_DISAB=
-LED,
-> +               .driver_data =3D (void *)&lid_quirk_disabled,
->         },
->         {
->                 /*
-> @@ -98,7 +116,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =3D=
- {
->                         DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
->                         DMI_MATCH(DMI_PRODUCT_NAME, "82BG"),
->                 },
-> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
-> +               .driver_data =3D (void *)&lid_quirk_open,
->         },
->         {
->                 /*
-> @@ -109,7 +127,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =
-=3D {
->                         DMI_MATCH(DMI_SYS_VENDOR, "MEDION"),
->                         DMI_MATCH(DMI_PRODUCT_NAME, "E2215T"),
->                 },
-> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
-> +               .driver_data =3D (void *)&lid_quirk_open,
->         },
->         {
->                 /*
-> @@ -120,7 +138,21 @@ static const struct dmi_system_id dmi_lid_quirks[] =
-=3D {
->                         DMI_MATCH(DMI_SYS_VENDOR, "MEDION"),
->                         DMI_MATCH(DMI_PRODUCT_NAME, "E2228T"),
->                 },
-> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
-> +               .driver_data =3D (void *)&lid_quirk_open,
-> +       },
-> +       {
-> +               /*
-> +                * MSI Creator A16 AI+ A3HVFG (MS-15FK): LID0 declares a
-> +                * handlerless _PRW GPE (0x03) with S0 wake state whose s=
-tatus
-> +                * bit stays asserted regardless of lid state, aborting s=
-2idle
-> +                * immediately when armed for wakeup.
-> +                */
-> +               .matches =3D {
-> +                       DMI_MATCH(DMI_BOARD_VENDOR,
-> +                                 "Micro-Star International Co., Ltd."),
-> +                       DMI_MATCH(DMI_BOARD_NAME, "MS-15FK"),
-> +               },
-> +               .driver_data =3D (void *)&lid_quirk_no_wakeup,
->         },
->         {
->                 /*
-> @@ -131,7 +163,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =
-=3D {
->                         DMI_MATCH(DMI_SYS_VENDOR, "Razer"),
->                         DMI_MATCH(DMI_PRODUCT_NAME, "Razer Blade Stealth =
-13 Late 2019"),
->                 },
-> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
-> +               .driver_data =3D (void *)&lid_quirk_open,
->         },
->         {
->                 /*
-> @@ -142,7 +174,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =
-=3D {
->                         DMI_MATCH(DMI_SYS_VENDOR, "Razer"),
->                         DMI_MATCH(DMI_PRODUCT_NAME, "Blade Pro 17 (Early =
-2020) - RZ09-0329"),
->                 },
-> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
-> +               .driver_data =3D (void *)&lid_quirk_open,
->         },
->         {
->                 /*
-> @@ -154,7 +186,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =
-=3D {
->                         DMI_MATCH(DMI_SYS_VENDOR, "Razer"),
->                         DMI_MATCH(DMI_PRODUCT_NAME, "Blade Stealth 13 (Ea=
-rly 2020) - RZ09-0310"),
->                 },
-> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
-> +               .driver_data =3D (void *)&lid_quirk_open,
->         },
->         {
->                 /*
-> @@ -165,7 +197,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =
-=3D {
->                         DMI_MATCH(DMI_SYS_VENDOR, "SAMSUNG ELECTRONICS CO=
-., LTD."),
->                         DMI_MATCH(DMI_PRODUCT_NAME, "750XED"),
->                 },
-> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
-> +               .driver_data =3D (void *)&lid_quirk_open,
->         },
->         {}
->  };
-> @@ -209,6 +241,8 @@ struct acpi_button {
->
->  static long lid_init_state =3D -1;
->
-> +static bool lid_no_wakeup;
-> +
->  static unsigned long lid_report_interval __read_mostly =3D 500;
->  module_param(lid_report_interval, ulong, 0644);
->  MODULE_PARM_DESC(lid_report_interval, "Interval (ms) between lid key eve=
-nts");
-> @@ -570,9 +604,14 @@ static void acpi_button_wakeup_cleanup(void *data)
->         device_init_wakeup(data, false);
->  }
->
-> -static int devm_acpi_button_init_wakeup(struct device *dev)
-> +static int devm_acpi_button_init_wakeup(struct device *dev, u8 button_ty=
-pe)
+>  static int lpit_read_residency_counter_us(u64 *counter, bool io_mem)
 >  {
-> -       device_init_wakeup(dev, true);
-> +       if (lid_no_wakeup && button_type =3D=3D ACPI_BUTTON_TYPE_LID) {
-> +               dev_info(dev, "Disabling default wakeup due to DMI quirk\=
-n");
-> +               device_set_wakeup_capable(dev, true);
-> +       } else {
-> +               device_init_wakeup(dev, true);
-> +       }
->         return devm_add_action_or_reset(dev, acpi_button_wakeup_cleanup, =
-dev);
->  }
+>         int err;
+> @@ -35,7 +51,7 @@ static int lpit_read_residency_counter_us(u64 *counter,=
+ bool io_mem)
+>                 if (error)
+>                         return error;
 >
-> @@ -747,7 +786,7 @@ static int acpi_button_probe(struct platform_device *=
-pdev)
->         if (error)
->                 return error;
->
-> -       error =3D devm_acpi_button_init_wakeup(dev);
-> +       error =3D devm_acpi_button_init_wakeup(dev, button_type);
->         if (error)
->                 return error;
->
-> @@ -812,14 +851,18 @@ MODULE_PARM_DESC(lid_init_state, "Behavior for repo=
-rting LID initial state");
->
->  static int __init acpi_button_init(void)
->  {
-> -       const struct dmi_system_id *dmi_id;
-> +       const struct dmi_system_id *dmi_id =3D dmi_first_match(dmi_lid_qu=
-irks);
->
-> -       if (lid_init_state =3D=3D -1) {
-> -               dmi_id =3D dmi_first_match(dmi_lid_quirks);
-> -               if (dmi_id)
-> -                       lid_init_state =3D (long)dmi_id->driver_data;
-> -               else
-> -                       lid_init_state =3D ACPI_BUTTON_LID_INIT_METHOD;
-> +       if (dmi_id) {
-> +               const struct acpi_lid_quirk *quirk =3D dmi_id->driver_dat=
-a;
-> +
-> +               if (quirk->no_wakeup)
-> +                       lid_no_wakeup =3D true;
-> +
-> +               if (lid_init_state =3D=3D -1)
-> +                       lid_init_state =3D quirk->init_state;
-> +       } else if (lid_init_state =3D=3D -1) {
-> +               lid_init_state =3D ACPI_BUTTON_LID_INIT_METHOD;
+> -               *counter =3D div64_u64(count * 1000000ULL, residency_info=
+_mem.frequency);
+> +               *counter =3D lpit_residency_us(count, residency_info_mem.=
+frequency);
+>                 return 0;
 >         }
 >
->         /*
+> @@ -47,7 +63,7 @@ static int lpit_read_residency_counter_us(u64 *counter,=
+ bool io_mem)
 >
-> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+>                 *counter &=3D mask;
+>                 *counter >>=3D residency_info_ffh.gaddr.bit_offset;
+> -               *counter =3D div64_u64(*counter * 1000000ULL, residency_i=
+nfo_ffh.frequency);
+> +               *counter =3D lpit_residency_us(*counter, residency_info_f=
+fh.frequency);
+>                 return 0;
+>         }
+>
+>
+> ---
+> base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
+> change-id: 20261129-acpi-lpit-residency-overflow-62309378de7f
+>
+> Best regards,
 > --
-> 2.56.1
+> Moncef Mechri <moncef.mechri@gmail.com>
 >
 >
