@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796239152;
-	b=TW0JJfmZnlSVy+HXPRe9K+8rwbG3GyN3OyflasrAD1NuwKEfQ9qo6Yj077lm7hprd/+p
-	 COPPwakMGK3G2yP+RdpTVx6CROcZo5/hW5mKkyydBydQeQVNLlLoNMmuxgGKM8PiOsFAZ
-	 K5w/ZV7MgYwp61NABYfI2iscRL8UY/d+vMkB16KRUjaBy1nYPcdoicPS60sBc5juR5ExR
-	 Z4ssTL0sswkIse25PB6D8vR4zOG6hpRHODwvrtPe9IXivcBmz59DQ7B/mKSFtDRuhRrgN
-	 YYsq0uB9cdzPwux6PWOQeWXUs9oHEw80aMOy3XZaBPgqMWc9WcvOobzDcdx/NRoKGjA==
+	t=1796239811;
+	b=v9hz2C8Hr7AyHDgJeU534Pe0Gh0BxC/+Fy7CQ2PuJqahrtk0i0yUIlkafR/4Hhh3tgwy
+	 PxNhflcKTzZgSqRXpP4wwa7InWHSWTJyW42hpPQCHDHL1uPqlY55vm8k/nLMnXLY4C6Ir
+	 xIqGTleofr7y+fWsZ6jKClNehLNx1r9jn3e2zW7G0kYAK+j6UJktTEw7/jtqD6GC4r9GX
+	 qByxWf8c8QhfrDfa6mkoQ+f6lDi1dpApshL4qJo8/TfTLfqypDQniStoVff1XNwBJRIMQ
+	 Od6q8aXNE0LmZE/2yE6ewN14HOz+4lw8dYLSOhyyzqnsw9G0M1VVSfIX8f6rmqEk3bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796239152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796239811;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=kdnJM4VV9PveEnSvSQ8CrsK/3dUPOb+KKuG/jh2DKa4=;
-	b=2RW6gXc+JGseoXNKBQBKMvhQjTt7P8++pfzGXgoOk7jQK73iBr/f1PXkZk3Lk0oNbTmI
-	 NQ/OKUTwFl/f7FkwjKaFzlkdOw4HgqyVmrQuD3q7aF2KH3CHtHKTF5U6LWgpX5klJDRit
-	 R7dN1zegX4SGDmqDkoxDZNarZjKdJBSVUm4uUbl1XiIYZ10IWik+qYRL5zEQqG53Ci6qf
-	 mTqAZM2lrkVtt9vwwDHE6XldxDAFaN4aWKpo1Jg8DbOiwVePSMPDi6QVJOmKI5AO98+KO
-	 i0zX0zh1xu56Q7GJY2D1rDTeFncAVpPyg/D9T+ntdwGFGsDTSVAnILTedP9Lst6Sdgg==
+	bh=hUfLUvc80hThbU5xtS9LCckgEdIgwG0I/bUvUSnE1sg=;
+	b=tJ2eabnjlzyXYO+sr+zDOK2+v6f+L5MbAwFTP0u71kT1opKs0To0GEFC/xmaqp6H3nzO
+	 6aihAb0hJMOyYt3egla5MDx0rUEHhiYdC9N5gooDA71FLz696/1YDSZe2pWRFGvSs+S5b
+	 B4TBGhy1/o6Tl44qUEJoeNh7yGO9jMI/IbHo41NmLetks8oSEc25XRgk6V1dneq4YUKjl
+	 ttP3t6EiOSIDdU5oCQMuQBa1jL+2+l4jwhD7nwRAv2P+x43jbTY844TrZIcIHp0n3Uxfo
+	 cmaj+scmo4R344xM5u3GpGBJWFt+W7q7MN4Zdqo+epJJ5APKEDqmj3Ou0FWjNRccmXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtd9uchU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJBio5AO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59750606A322
-	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 19:19:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D7EE606A32D
+	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 19:30:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtd9uchU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 329031F00897
-	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 19:19:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJBio5AO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 237901F00899
+	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 19:30:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796239152;
-	bh=kdnJM4VV9PveEnSvSQ8CrsK/3dUPOb+KKuG/jh2DKa4=;
+	s=k20260515; t=1796239811;
+	bh=hUfLUvc80hThbU5xtS9LCckgEdIgwG0I/bUvUSnE1sg=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=dtd9uchUPDW3CREce1h2lnF6zhM6kCUFNGJ9+rrz7yLlWYfDQS3iNuUqsDAF5v5g9
-	 56MGj9dqXLDCL7iZ24WcPRrG+5lWwXsHsR0dxfKoIun6zFu4j27fBkUUXJv3WrdrZQ
-	 sUzU59G6FWrKw5DQ7ejYvylGb9vuUnpPIB9RkA+3dYV+dv0QMVNg8dwSEGSGgA3b4r
-	 8kU0E92u/vZruWEz1g+FXwvxAnPEa3ZGWW5Z8B3aKwewGF5/dvR5GCkknw+erTPXwa
-	 VFuPdA3ifX1Ag1LP31I462cf4hCtqDYn17QLyV8k8pEWHs31LMIx3s7CA+sK215wMW
-	 v/yH3kKH2gXMA==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c08539c827so10687165e87.2
-        for <linux-acpi@vger.kernel.org>; Wed, 02 Dec 2026 11:19:12 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH6Jqb5mPJiv++YYXfAVnCutUZsvjrzXtuoXXAsU5ZFQOR6jlrHuBI0HLRWUFPGzMr7Wxq3rad6F7QO@vger.kernel.org
-X-Gm-Message-State: APuU4Z8+fkXiuZ7NX7/DqWMR24px5JU/g3OYdj7f6lBsh/6kXUuCP++E
-	LA3vGhyKsBQ9lpqkmn/ssw4bBMl9gIXAmOsjQwMH2NyEw4U8A0VC2c1/Lqqt+p1vch2HyGchW0r
-	gfT9y7sv+iZIi2XKAdIfX4TGD/OaUHX8=
-X-Received: by 2002:a05:6512:32c7:b0:5c3:5fb0:8519 with SMTP id
- 2adb3069b0e04-5c35fb08739mr2565313e87.27.1796239150576; Wed, 02 Dec 2026
- 11:19:10 -0800 (PST)
+	b=mJBio5AO5sHBkRZlru4Gh3qw8kcdsd0V2jrmRshK77UCebboLVPH0SteV8hQ9I2Bg
+	 Da1jeS0s8AO2GfgG3eg0VORB/wcJ1+f1r8UXQkFzfZFbXMjgbqLI9eVvqIyppVNdhI
+	 8D4poquuVBaZLG4nACGh47axZMObrH+oU9AF1Z+TKLdtiHsEDHsPN2oJCqR8RqeM9s
+	 MD384d6p75J+7VweRpXymOBrkQQe2XqkWmn6ORr2r6aZvjqJLme62F8VWWhUmqD1/I
+	 ydhNRD2yBHwnikN358ToTiQadmgsfjt6y76/XQA9NuO/crEqXrr27eGn74+NJvkdgr
+	 UlYsIPwAqdavg==
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c158c4c15fso239836e87.1
+        for <linux-acpi@vger.kernel.org>; Wed, 02 Dec 2026 11:30:11 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEFwRpmLeOhuCfT61hiCUbqmDwNqOcsQMS9jdEGgdSik6vEZ5eK+RAZFmLKPXs1d/ynWbuQege9/bUm@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ktHRsg2ru9QCY2Zj/9H9JH024E4Kyq0X45+8Zjw+zw59GX9sv
+	dB8EIF7/4rXZSvI/vmZNVToSV/rHHd8o3tJIr7EXnd2Lm1xGWEosvpp0N3rj/Q9cnTrb8uiymHe
+	Nt8KJHrkYQteoTYiOifqIDNclwAw3Xew=
+X-Received: by 2002:a05:6512:104f:b0:5bf:ca51:e25d with SMTP id
+ 2adb3069b0e04-5c1bc85debcmr11281641e87.11.1796239809495; Wed, 02 Dec 2026
+ 11:30:09 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -59,130 +59,110 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261123120920.2569882-2-u.kleine-koenig@baylibre.com>
-In-Reply-To: <20261123120920.2569882-2-u.kleine-koenig@baylibre.com>
+References: <20261126-ssd-fix-v2-1-32c91f6532e3@beagleboard.org>
+In-Reply-To: <20261126-ssd-fix-v2-1-32c91f6532e3@beagleboard.org>
 From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Wed, 2 Dec 2026 20:18:57 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hPjUO90jZhXeHN1t2U_-RFY0394tZL8QSjcuEohyQEbA@mail.gmail.com>
-X-Gm-Features: Aa3M54qQSlz-ukvqletp9MvcBrcxf1M6WoTccbkJ8XMWEnBghTklyAzhYcZKQ-s
-Message-ID: <CAJZ5v0hPjUO90jZhXeHN1t2U_-RFY0394tZL8QSjcuEohyQEbA@mail.gmail.com>
-Subject: Re: [PATCH v1 RESEND] pnp: Documentation improvements
-To: =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	Randy Dunlap <rdunlap@infradead.org>
+Date: Wed, 2 Dec 2026 20:29:55 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hDfmVNPVoJ+HOpRGjTh-4_OY6+eQtmToJGuvSsT1LEcA@mail.gmail.com>
+X-Gm-Features: Aa3M54oCSBVbsKUy3WRs-dNc1XXl8d2mjAkrADtUbZJByMPye8O8C3XE0rsF5QE
+Message-ID: <CAJZ5v0hDfmVNPVoJ+HOpRGjTh-4_OY6+eQtmToJGuvSsT1LEcA@mail.gmail.com>
+Subject: Re: [PATCH v2] ACPI: power: Evaluate power resource _ON methods exclusively
+To: Ayush Singh <ayush@beagleboard.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, linux-acpi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 23, 2026 at 1:09=E2=80=AFPM Uwe Kleine-K=C3=B6nig (The Capable =
-Hub)
-<u.kleine-koenig@baylibre.com> wrote:
+On Thu, Nov 26, 2026 at 6:21=E2=80=AFPM Ayush Singh <ayush@beagleboard.org>=
+ wrote:
 >
->  - Consistently use named initializers and simplify sentinel
->  - Skip assignment to .driver_data if all are 0
->  - Use consistent spacing to match Linux coding style
->  - Fix prototype of probe function
->  - s/pnp_id/pnp_device_id/
->  - Drop non-existing .card_id_table
+> On the Lenovo Yoga Pro 7 14AKP10 (83KG, AMD Krackan), the NVMe drive in
+> the second M.2 slot is frequently lost after resuming from s2idle:
 >
-> Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
-> Signed-off-by: Uwe Kleine-K=C3=B6nig (The Capable Hub) <u.kleine-koenig@b=
-aylibre.com>
+>   pcieport 0000:00:02.1: broken device, retraining non-functional downstr=
+eam link at 2.5GT/s
+>   pcieport 0000:00:02.1: retraining failed
+>   pcieport 0000:00:02.1: Data Link Layer Link Active not set in 100 msec
+>   nvme nvme1: Disabling device after reset failure: -19
+>
+> The _ON methods of the two M.2 slots' power resources update a clock
+> control register shared by both slots without any locking, and sleep in
+> the middle of the update. Since the root ports are resumed
+> asynchronously, the two methods can run concurrently, and one of them
+> can undo the other's change, leaving that slot's reference clock
+> disabled. Its link then never trains.
+>
+> The same symptom has been reported on the closely related IdeaPad Pro 5
+> 14AKP10 (83JL) [0], which likely has the same problem and should be
+> fixed by this as well.
+>
+> Evaluate power resource _ON methods one at a time using the
+> acpi_evaluate_object_exclusive() helper. With this, 20/20
+> s2idle cycles succeeded, versus failure within 1-2 cycles before.
+> Also tested in normal laptop usage for a few days.
+>
+> [0]: https://ratatoskr.run/linux-pci/2026/04/6586201/t
+>
+> Suggested-by: Rafael J. Wysocki <rafael@kernel.org>
+> Assisted-by: claude-opus-5-5
+> Signed-off-by: Ayush Singh <ayush@beagleboard.org>
 > ---
-> Hello,
+> On the Lenovo Yoga Pro 7 14AKP10 (83KG, AMD Krackan, BIOS QFCN29WW),
+> the NVMe drive behind root port 00:02.1 (ACPI GPP3) is lost on nearly
+> every s2idle resume, while the drive in the other M.2 slot (GP10) always
+> comes back. Updating to the latest BIOS did not help, and neither did
+> disabling SSD power management via kernel parameters or recovering the
+> device from userspace.
 >
-> this patch was already send before[1], Rafael replied "I'll pick it up,
-> but please send it to linux-acpi@vger.kernel.org for easier processing."
-> which I failed to do until now.
+> The "broken device, retraining non-functional downstream link at
+> 2.5GT/s" / "retraining failed" messages come from the Target Speed quirk
+> reacting to a link that cannot train at all. The actual cause is a race
+> between the two slots' power resource _ON methods in firmware, which
+> can leave one slot's reference clock disabled, as described in the
+> patch. I can share the relevant AML and debug logs if useful.
 >
-> This is a clean rebase to next-20261120, the file didn't change in 2026
-> yet, so it's essentially the same patch.
+> Testing: 20/20 s2idle cycles with real S0i3 residency, versus failure
+> within 1-2 cycles without the patch. I have also done normal daily use
+> testing outside of synthetic suspend.
+>
+> The IdeaPad Pro 5 14AKP10 (83JL) appears to have the same problem on
+> the same root port [0].
+>
+> As suggested, we now use acpi_evaluate_object_exclusive
+> unconditionally.
+>
+> [0]: https://ratatoskr.run/linux-pci/2026/04/6586201/t
+> ---
+> Changes in v2:
+> - Switch to using acpi_evaluate_object_exclusive() unconditionally
+> - Link to v1: https://lore.kernel.org/r/20261124-ssd-fix-v1-1-ee8ef43190b=
+1@beagleboard.org
+> ---
+>  drivers/acpi/power.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/drivers/acpi/power.c b/drivers/acpi/power.c
+> index 23a4e207a01e..82c8af6f8c7a 100644
+> --- a/drivers/acpi/power.c
+> +++ b/drivers/acpi/power.c
+> @@ -368,7 +368,7 @@ static int __acpi_power_on(struct acpi_power_resource=
+ *resource)
+>         struct acpi_power_dependent_device *dep;
+>         acpi_status status =3D AE_OK;
+>
+> -       status =3D acpi_evaluate_object(handle, "_ON", NULL, NULL);
+> +       status =3D acpi_evaluate_object_exclusive(handle, "_ON", NULL, NU=
+LL);
+>         if (ACPI_FAILURE(status)) {
+>                 resource->state =3D ACPI_POWER_RESOURCE_STATE_UNKNOWN;
+>                 return -ENODEV;
+>
+> ---
 
-But have you looked at Sashiko's feedback?
+Unfortunately, this doesn't work for reasons explained by Sashiko:
 
-https://sashiko.dev/#/patchset/20261123120920.2569882-2-u.kleine-koenig%40b=
-aylibre.com
+https://sashiko.dev/#/patchset/20261126-ssd-fix-v2-1-32c91f6532e3%40beagleb=
+oard.org
 
-> [1] https://lore.kernel.org/20260609145117.1355753-2-u.kleine-koenig@bayl=
-ibre.com
->
->  Documentation/admin-guide/pnp.rst | 22 ++++++++++------------
->  1 file changed, 10 insertions(+), 12 deletions(-)
->
-> diff --git a/Documentation/admin-guide/pnp.rst b/Documentation/admin-guid=
-e/pnp.rst
-> index 24d80e3eb309..14a0bf400d2d 100644
-> --- a/Documentation/admin-guide/pnp.rst
-> +++ b/Documentation/admin-guide/pnp.rst
-> @@ -203,12 +203,12 @@ The New Way
->
->     ex::
->
-> -       static const struct pnp_id pnp_dev_table[] =3D {
-> +       static const struct pnp_device_id pnp_dev_table[] =3D {
->                 /* Standard LPT Printer Port */
-> -               {.id =3D "PNP0400", .driver_data =3D 0},
-> +               { .id =3D "PNP0400" },
->                 /* ECP Printer Port */
-> -               {.id =3D "PNP0401", .driver_data =3D 0},
-> -               {.id =3D ""}
-> +               { .id =3D "PNP0401" },
-> +               { }
->         };
->
->     Please note that the character 'X' can be used as a wild card in the =
-function
-> @@ -217,14 +217,14 @@ The New Way
->     ex::
->
->         /* Unknown PnP modems */
-> -       {       "PNPCXXX",              UNKNOWN_DEV     },
-> +       { .id =3D "PNPCXXX", .driver_data =3D UNKNOWN_DEV },
->
->     Supported PnP card IDs can optionally be defined.
->     ex::
->
-> -       static const struct pnp_id pnp_card_table[] =3D {
-> -               {       "ANYDEVS",              0       },
-> -               {       "",                     0       }
-> +       static const struct pnp_device_id pnp_card_table[] =3D {
-> +               { .id =3D "ANYDEVS" },
-> +               { }
->         };
->
->  2. Optionally define probe and remove functions.  It may make sense not =
-to
-> @@ -234,14 +234,13 @@ The New Way
->     ex::
->
->         static int
-> -       serial_pnp_probe(struct pnp_dev * dev, const struct pnp_id *card_=
-id, const
-> -                       struct pnp_id *dev_id)
-> +       serial_pnp_probe(struct pnp_dev *dev, const struct pnp_device_id =
-*dev_id)
->         {
->         . . .
->
->     ex::
->
-> -       static void serial_pnp_remove(struct pnp_dev * dev)
-> +       static void serial_pnp_remove(struct pnp_dev *dev)
->         {
->         . . .
->
-> @@ -253,7 +252,6 @@ The New Way
->
->         static struct pnp_driver serial_pnp_driver =3D {
->                 .name           =3D "serial",
-> -               .card_id_table  =3D pnp_card_table,
->                 .id_table       =3D pnp_dev_table,
->                 .probe          =3D serial_pnp_probe,
->                 .remove         =3D serial_pnp_remove,
->
-> base-commit: 909ef7a9a30fa139e69e555e3606680f5cca7726
-> --
-> 2.56.0.rc1
->
->
+So after all, using a separate lock around _ON and _OFF evaluation is
+a better approach.
