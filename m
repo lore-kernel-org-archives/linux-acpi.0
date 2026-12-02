@@ -1,64 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796176394;
-	b=NfBZRa/LI9hZ15UD6hVmQxicKfRxIgNDMD3dxVwptuerfg9UIohuJYUmuM7xA3Jivsfn
-	 sMb1ejoB26Iynzr5CtjyWZs86JY8f6M2LuLLRefINELuhTxXr4VXnBbD9bexRqtWrIEoZ
-	 jk+S3CsRZi4biXrQKFVdkCXn9NMx+dja1DeH/JO2T+O3HspV/zduOvbHjy4ktef4ZA3iA
-	 trfSevwashlAEyKS1L0hVz6zbAYNWb8YAsww0wI7Icd3xUnKAVF8DzFy0Is1o6yzpw4xm
-	 DcjCR4XyvYOS9gpJ8g5YFsZ7ujWa9RVfyUzS9/j+Xk25GfSgnI3sfVBxw81DWQAtdxg==
+	t=1796178134;
+	b=e7mJC+mCgLNge48XNsIHeMFL3BzLfQlbqJPwI3+tiQbp6IuNainRnQgTv+qVNDMJj3P7
+	 MwWggaC6+dJUuQnGMNOTbJTgQhun7RV/LeY04YppJ2ftmsOM/eOS7+T5hJMPigdDIzH+m
+	 WSFrzUn6ftTRAMACB+ld9BcKumdt3A1BDvMmpRi/ooXzM6rahzc3kyqTjGvtA8OI3BBHc
+	 4LR5a68DstobOSe/Bqz0FP+QXlOS0cEpHMg84G1EXhVfySkp0ELFOp7WdVFvkYrcFmrmV
+	 fgTBRQtLqBLkPew9zhr2N+WGFk1scKumhsGLGLoh9NHMpqA5OnYSwgOSijcXFOw655Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796176394;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=mWXNOvhboE28uuw8KmsuRmOH/B4uUZFEHKsYuEYtdWM=;
-	b=bzPXVg4rmI+mItbDVogDBwNWaau2SXE3xmzaKVXw3UJbVHMIe2szue8REbe6aWgGy3tc
-	 eoEzmh1OUaPLjXZrb+TS1ccJLiEbWRQtZBA2+BF1GgsK2p5yi00fryPBROCWtx3/hDr6g
-	 c2Slbl1bGYOhPABC/EjNNQzabCq9f5qCx+l6OM0pvrPi69I3lRsEOi3t8uYDxlYB44V8h
-	 8VVwFSTm5yAAKmogx48ziD76KKyDl17Ht0JWTfCUlm6FwhcztZaHO1cDql1A3yrrgmbe5
-	 gVpySl1QI85gG2mqEomIaRIE9JdVa/hWcrgxqHYsYgxi8kNad4jZ+uaRl/8gq7xc+Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796178134;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Zmail-LocalSMTP:X-ZMAIL-USEORIGINALEMLTOOUTBOUND:
+	 X-Zmail-RealSender:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=VyAxsQgCgqKVvc0rDQLF3b+ueym3WldtcAOKdwtX9F4=;
+	b=FE3N84YZhb1OZ9zkavvbq+Erbn1vQH9AU3J9PmbhkuIoZspWdXRbNmgfk4xG2+dx3Oos
+	 aQ7HhbTAjWE2oPIyQzbM7s8ij3OCyt94FtYDipDN1zSn9He8T1DfSpf7vACI69sv/rKzN
+	 iaz7lphzNY2de3GAP3PO0LZf5SmA9/AhN/8Gie14VAlPqf1/0uZ20EOSRr5qLO/AeiSQo
+	 +XubwhPk0I1wnT/pUFkGBXv0WmHnC9WOm1fva8FKgSuAS803eLpcpua8eu5y0NIvn0v4b
+	 FC2ffOqxI7PhIhukfyFNuNgbEpwPYH8vHGRZdmBm018VZPPYJbjxnHPXUoqoxudVohQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Y5I6hodG;
-	arc=none smtp.remote-ip=115.124.30.98
-Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=hUT4Ghij;
+	arc=none smtp.remote-ip=160.30.148.34
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83F09606A337;
-	Wed,  2 Dec 2026 01:53:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83F09606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB421606A31A;
+	Wed,  2 Dec 2026 02:22:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB421606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Y5I6hodG
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796176388; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=mWXNOvhboE28uuw8KmsuRmOH/B4uUZFEHKsYuEYtdWM=;
-	b=Y5I6hodGMnfdBP4w6dv5xhivlmVXVZPbNCfP3CzijYLwvgAQz3pzSKo5EbaE39V9LzkSQBF3tA44qsM/wYSAsRvqLJamH04XdLl8TM4HXlHVmYl9rBZf7zsPmQqefr7gZjgG8h+OznLbaOLF2oXtz7JoE47JFoWsA37dDUPN8MU=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=jianjun.wang@linux.alibaba.com;NM=1;PH=DS;RN=12;SR=0;TI=SMTPD_---0XG53H4O_1796176386;
-Received: from L-F9NL024XF6(mailfrom:jianjun.wang@linux.alibaba.com fp:SMTPD_---0XG53H4O_1796176386 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 09:53:07 +0800
-From: Jianjun Wang <jianjun.wang@linux.alibaba.com>
-To: Sunil V L <sunilvl@ventanamicro.com>
-Cc: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	linux-acpi@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	jianjun.wang@linux.alibaba.com,
-	yanhui.wjj@alibaba-inc.com
-Subject: [PATCH] ACPI: RISC-V: Set up DMA ranges from _DMA
-Date: Wed,  2 Dec 2026 09:53:03 +0800
-Message-ID: <20261202015303.5695-1-jianjun.wang@linux.alibaba.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=hUT4Ghij
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jfM3013PCz4yjjB;
+	Wed, 02 Dec 2026 10:22:04 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1796178124;
+	bh=AWyHGe5tF1WTIJdzXCPfsKH6Ucbip1//D/fLCP27zCk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=hUT4Ghijw+xFu0++EG7/ztupbKbA9E1VtfDehhj9jmJeF4YuPgd/zTq557EC1Ziqw
+	 DKHuHZNydvBcbm5/77fe7AisNNdIK/Pv2O2vvxHQuj5rA23KqVjVEkOu4QsQJlKqr5
+	 S2zl4p8ZJaCejmTx91LbfVhM7SYIvnv0y9oHVk+9Mv1k8uaOGdT5wFtmOcBXj7RG50
+	 a/PlUrpoeDCbOqHWKP0Jya+nBGQPDm9AgKh7VKlmOa2CJMkBVoBP7kTz701GTnbcXO
+	 u+yGMAH2m0N08sBjR7P29DRvRila0p87CpRqAr9BwQ0QlWjNhoqgOd1rctjsr3YxXN
+	 L4a7WHCqdcwCA==
+Received: from szxlzmapp04.zte.com.cn ([10.5.231.166])
+	by mse-fl2.zte.com.cn with SMTP id 6B22Lt3X034336;
+	Wed, 2 Dec 2026 10:21:55 +0800 (+08)
+	(envelope-from wang.yechao255@zte.com.cn)
+Received: from localhost.localdomain (unknown [10.234.74.162])
+	by smtp (Zmail) with SMTP;
+	Wed, 2 Dec 2026 10:21:56 +0800
+X-Zmail-TransId: 3e816b0f80c3033-e9ca2
+X-Zmail-LocalSMTP: 1
+X-ZMAIL-USEORIGINALEMLTOOUTBOUND: 1
+X-Zmail-RealSender: wang.yechao255@zte.com.cn
+From: Wang Yechao <wang.yechao255@zte.com.cn>
+To: pjw@kernel.org, nathan@kernel.org
+Cc: alex@ghiti.fr, aou@eecs.berkeley.edu, lenb@kernel.org,
+        linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-riscv@lists.infradead.org, palmer@dabbelt.com,
+        pierre.gondois@arm.com, rafael@kernel.org, viresh.kumar@linaro.org,
+        wang.yechao255@zte.com.cn, zhanjie9@hisilicon.com,
+        zhenglifeng1@huawei.com
+Subject: Re: [PATCH] ACPI: RISC-V: Fix false warning in cppc_read_ffh() for same-CPU reads
+Date: Wed,  2 Dec 2026 10:16:45 +0800
+Message-ID: <20261202021653.1296890-1-wang.yechao255@zte.com.cn>
+X-Mailer: git-send-email 2.41.0
+In-Reply-To: <20261201205809.GA1860806@ax162>
+References: <20261201205809.GA1860806@ax162>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -68,91 +86,62 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
+X-MAIL:mse-fl2.zte.com.cn 6B22Lt3X034336
+X-TLS: YES
+X-ENVELOPE-SENDER: wang.yechao255@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Wed, 02 Dec 2026 10:22:04 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B0F80CC.001/4jfM3013PCz4yjjB
 
-RISC-V uses the empty acpi_arch_dma_setup() stub and does not install
-DMA range maps from _DMA. On systems where a host bridge translates
-DMA addresses, dma-direct therefore lacks the translation between
-CPU physical addresses and device-visible DMA addresses.
+Hi, Paul
 
-Implement the RISC-V hook using acpi_dma_get_range(). Install the
-returned map, set bus_dma_limit to the highest DMA address covered
-by the windows, and constrain the existing streaming and coherent
-DMA masks without widening them.
+This patch may need to be updated as follows (Put the ret check inside the else branch):
 
-Preserve an existing map across repeated DMA configuration calls.
-Leave the addressing configuration unchanged when no map is returned.
-
-Signed-off-by: Jianjun Wang <jianjun.wang@linux.alibaba.com>
----
- drivers/acpi/riscv/Makefile |  2 +-
- drivers/acpi/riscv/dma.c    | 32 ++++++++++++++++++++++++++++++++
- include/linux/acpi.h        |  2 +-
- 3 files changed, 34 insertions(+), 2 deletions(-)
- create mode 100644 drivers/acpi/riscv/dma.c
-
-diff --git a/drivers/acpi/riscv/Makefile b/drivers/acpi/riscv/Makefile
-index 1284a076fa88..779d654bb0ee 100644
---- a/drivers/acpi/riscv/Makefile
-+++ b/drivers/acpi/riscv/Makefile
-@@ -1,5 +1,5 @@
- # SPDX-License-Identifier: GPL-2.0-only
--obj-y					+= rhct.o init.o irq.o
-+obj-y					+= rhct.o init.o irq.o dma.o
- obj-$(CONFIG_ACPI_PROCESSOR_IDLE)	+= cpuidle.o
- obj-$(CONFIG_ACPI_CPPC_LIB)		+= cppc.o
- obj-$(CONFIG_ACPI_RIMT)			+= rimt.o
-diff --git a/drivers/acpi/riscv/dma.c b/drivers/acpi/riscv/dma.c
-new file mode 100644
-index 000000000000..7caac6f56fe4
---- /dev/null
-+++ b/drivers/acpi/riscv/dma.c
-@@ -0,0 +1,32 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include <linux/acpi.h>
-+#include <linux/device.h>
-+#include <linux/dma-direct.h>
-+
-+void acpi_arch_dma_setup(struct device *dev)
-+{
-+	const struct bus_dma_region *map = NULL;
-+	u64 end, mask;
-+	int ret;
-+
-+	if (dev->dma_range_map) {
-+		dev_dbg(dev, "dma_range_map already set\n");
-+		return;
-+	}
-+
-+	ret = acpi_dma_get_range(dev, &map);
-+	if (ret || !map)
-+		return;
-+
-+	if (!dev->dma_mask) {
-+		dev_warn(dev, "DMA mask not set\n");
-+		dev->dma_mask = &dev->coherent_dma_mask;
-+	}
-+
-+	end = dma_range_map_max(map);
-+	mask = DMA_BIT_MASK(ilog2(end) + 1);
-+	dev->bus_dma_limit = end;
-+	dev->dma_range_map = map;
-+	dev->coherent_dma_mask = min(dev->coherent_dma_mask, mask);
-+	*dev->dma_mask = min(*dev->dma_mask, mask);
-+}
-diff --git a/include/linux/acpi.h b/include/linux/acpi.h
-index 9d3f039ebd94..ecca64f2cdd4 100644
---- a/include/linux/acpi.h
-+++ b/include/linux/acpi.h
-@@ -266,7 +266,7 @@ acpi_numa_processor_affinity_init(struct acpi_srat_cpu_affinity *pa) { }
+diff --git a/drivers/acpi/riscv/cppc.c b/drivers/acpi/riscv/cppc.c
+index 74a5e484f809..f33724c1bb76 100644
+--- a/drivers/acpi/riscv/cppc.c
++++ b/drivers/acpi/riscv/cppc.c
+@@ -108,9 +108,17 @@ int cpc_read_ffh(int cpu, struct cpc_reg *reg, u64 *val)
  
- void acpi_numa_x2apic_affinity_init(struct acpi_srat_x2apic_cpu_affinity *pa);
+                data.reg = FFH_CPPC_SBI_REG(reg->address);
  
--#if defined(CONFIG_ARM64) || defined(CONFIG_LOONGARCH)
-+#if defined(CONFIG_ARM64) || defined(CONFIG_LOONGARCH) || defined(CONFIG_RISCV)
- void acpi_arch_dma_setup(struct device *dev);
- #else
- static inline void acpi_arch_dma_setup(struct device *dev) { }
--- 
-2.25.1
-
+-               ret = smp_call_function_single(cpu, sbi_cppc_read, &data, 1);
+-               if (ret)
+-                       return ret;
++               if (irqs_disabled()) {
++                       if (WARN_ON_ONCE(cpu != smp_processor_id()))
++                               return -EPERM;
++
++                       sbi_cppc_read(&data);
++               } else {
++                       ret = smp_call_function_single(cpu, sbi_cppc_read, &data, 1);
++                       if (ret)
++                               return ret;
++               }
++
+                if (data.ret.error)
+                        return sbi_err_map_linux_errno(data.ret.error);
+ 
+@@ -120,9 +128,17 @@ int cpc_read_ffh(int cpu, struct cpc_reg *reg, u64 *val)
+        } else if (FFH_CPPC_TYPE(reg->address) == FFH_CPPC_CSR) {
+                data.reg = FFH_CPPC_CSR_NUM(reg->address);
+ 
+-               ret = smp_call_function_single(cpu, cppc_ffh_csr_read, &data, 1);
+-               if (ret)
+-                       return ret;
++               if (irqs_disabled()) {
++                       if (WARN_ON_ONCE(cpu != smp_processor_id()))
++                               return -EPERM;
++
++                       cppc_ffh_csr_read(&data);
++               } else {
++                       ret = smp_call_function_single(cpu, cppc_ffh_csr_read, &data, 1);
++                       if (ret)
++                               return ret;
++               }
++
+                if (data.ret.error)
+                        return data.ret.error;
