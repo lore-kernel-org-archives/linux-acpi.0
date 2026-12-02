@@ -1,163 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229749;
-	b=Tx9rpUll9sZQIR5h7oABgB6U6Qcb/fymYuHNMbhuT39mBDr8ujoRVwjOGjh7SQF+5u5y
-	 IeFwIZrH0Qlygrh98MF+chsPo5GZM9GOUxKTQDNJzIgOx8517vGCfjinORXa6qVJxOW+g
-	 VDgmSuzYi7DGxz6DpyhfXO73SwllIkD76QOPb44JZNc60hkTpb0pAY5mUyYOnh+yWVWmg
-	 cQkeIfwgCt5GOeiLOQmQa3nETJfOA8TcYp6lnVAf24ZDtMCnuzmXrvNinVzm9ifkj8FZ+
-	 0X/enmPKJF6i2NqmWV2bouxDmR8Dd7trYfSmf7wdWv9U2udVziH6YDR3ROjtHbsQ7rA==
+	t=1796230503;
+	b=Ojm7YNg3LcCLOCQU4byrjQdZUJpt47QijZzyLv9WMKj7iizVT/29PkHtucrhx/xnqOFe
+	 G25ht7QGjW9a/LYZEbKC7uxv8b7HwC+lre0JKomYY4hb01nB4zu8MLsqi44cRauq5RjMZ
+	 EoV4fVIQmFkEXa2OG4/fHNKm/fUgF2jxdY1FTh5dguPl5l7y5P35HKnmdMv/yhx9BzIlL
+	 2ZxgH+leScCHK91gCLq3FQitOe4G+BMq1cW+GQxx8TMP01gBL0LGObT97NfbqloPfiHQo
+	 Xxog0eDJZnFkhwCtF62PNCMY1criLKep6I9/bZTtVf7Fz6UXoE77SfbX+th4l1NfeVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229749;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
-	b=2bvMXEnRUVPAXLjv6thnJ/T+cbRu4BI6aALX4Z8vwibGWkig74VvhjhuMbKvPTcYEm+v
-	 thANQOL7YutTnc9pwnQSciWg2Sh5ArItEf+MshKQLz9L0CUoUainAziDvf/xvI4FGEmKb
-	 Ou7sgyIrrUQUIoX7q+zWJG8FIiYndhXd23abmAuvqVx9e8WSgcULlGSI+hJQlPjdvUXOB
-	 39P/lUduDxlfEGWacTWGhHN4DOCE1501OXLGcWbuH+ACeCU87AZqOmUznSIWvl8uN6Wy3
-	 ZDs8fNANJRmQ9QEaqSQj9eG4yfZd0kz+hfLCkFEZcHDUazlp1FaRPbNQzuqWsl3tphg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230503;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=J84X0aUK4moH0ZAexioShORa63kz3Hf329yNIM0z+3k=;
+	b=uLt9ppY1wAXBjTJ4GviNvLD+ap8Ud4kMG/mZcJ0k7oAQZpmZN/8u13QyzGmEjU+A5m+B
+	 AZR3+M4BzKK6PcZqnDzgMkWd+0zNKUWEq6As2NFAfVkCC78/rzrdi7NkdJECD77IEIUPK
+	 SO52Gb2TnV64wP+nlBWGBBCRkVdUkdYKOegsJmMHbsSPZIh1mb0x/P0zMdEOFHWPnV3Ns
+	 2cfnz6iCuJ0tpNZAB0TeI+eul4EQEOFS8FK3Tqaxsl9kJeGIKQj3cxWNbGro4KyztUhle
+	 2OecKlEnVDVsJuN24FwQXA7ZaX/5g8Xi9RZUoxjHsstds1ZB3LTV3jEuSdrUe9UecdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDSq6Qbm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C34C606A322
-	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 16:42:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C34C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D0F606A325
+	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 16:55:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JRy129g7;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1BnnpanJ
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 7ED762267B;
-	Wed,  2 Dec 2026 16:42:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796229746; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
-	b=JRy129g7B5xUbJqAoFRIbMxIJ92NaE1qBqYQDx/9v+l5PrkWIl3mcbUpWW5X6H1Ti2KwcR
-	yRooB9bSKM/qOapJauNLeKS+WVfUaQZ3Uv5icRSxUhFwP6GAFBnqW7hmeIr7uOr252tcwp
-	dr/D5SlkQrklQJNlB2rXCBtBaOYI6G8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796229746;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
-	b=1BnnpanJ4qbxeK/O2HQ5SbzqyRabZKD5YFbXxAC+xnpXlQLJ+OvJBl5U/ss45YVX1WFTmd
-	wBJ6v6OeZ+2uuZAw==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796229746; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
-	b=JRy129g7B5xUbJqAoFRIbMxIJ92NaE1qBqYQDx/9v+l5PrkWIl3mcbUpWW5X6H1Ti2KwcR
-	yRooB9bSKM/qOapJauNLeKS+WVfUaQZ3Uv5icRSxUhFwP6GAFBnqW7hmeIr7uOr252tcwp
-	dr/D5SlkQrklQJNlB2rXCBtBaOYI6G8=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796229746;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=1ZWt+H0Bhh9geJENp/9FInAUrDFLnv+HbCM4WxxSja8=;
-	b=1BnnpanJ4qbxeK/O2HQ5SbzqyRabZKD5YFbXxAC+xnpXlQLJ+OvJBl5U/ss45YVX1WFTmd
-	wBJ6v6OeZ+2uuZAw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id CB76B13505;
-	Wed,  2 Dec 2026 16:42:24 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id teo+KHBKEGuLbAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 16:42:24 +0000
-Date: Wed, 02 Dec 2026 17:42:24 +0100
-Message-ID: <8733sfws5r.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>,
-	Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>,
-	Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev,
-	linux-coco@lists.linux.dev,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>,
-	linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v4 09/33] ALSA: usb-audio: Release interface claims when probe fails
-In-Reply-To: <20261124-device-trust-core-v4-9-037eb0d17b1f@nvidia.com>
-References: <20261124-device-trust-core-v4-0-037eb0d17b1f@nvidia.com>
-	<20261124-device-trust-core-v4-9-037eb0d17b1f@nvidia.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDSq6Qbm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CDAF1F00923
+	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 16:55:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796230503;
+	bh=J84X0aUK4moH0ZAexioShORa63kz3Hf329yNIM0z+3k=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=jDSq6QbmvOEYzlUzu75qq/8QZE7/AogU8gz7PGLm3sj259O9swMW/d3A7P6c8wow5
+	 +A0N9rx6yXoVRmCylVOSs0kubs63r9GUUxbGHA45afEnnSb+X9aekPDjcalx7yQQOM
+	 3SenaY1iqlq2IoxOeIr4/wW/LbEHcsXPQxWjPlNzBwdH3Nq8/JAUOchjdmXtlHFtYO
+	 l4wDcAHjEs0M5T1wxgGMKIWWNs0U+PjfgFxutKezUn+X8g4+n8AXSwFLERjEN+BwA6
+	 JNeHtsKoh9v44IzRL6tAhJrQ+5MzR7D/4kpPesoxszYq/1M6oOh6mcbwEr9CV7bD+g
+	 pHa8UZKncXqlw==
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c14f7768acso10805790e87.3
+        for <linux-acpi@vger.kernel.org>; Wed, 02 Dec 2026 08:55:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFFxC1+nySaF6k+z7tcmwQ6S8efHTPNGdzAwf49UgFW7FSshr1EPtDA+xxPXVZ2g2mDi5/n2QvLCmca@vger.kernel.org
+X-Gm-Message-State: APuU4Z9+rYPruLNACbVE/p88SXPAotinrLWsYtZs8BN0dtRWQJi581vB
+	X+TUzZYgMkyvtAt923F9YWkbm/KsGImLtlWyHeowM9BfgYnAq9y8FCv9ILpDhUV6LKhYPjFSQcE
+	ZuMIkpWyO0qtiNqLr/9+gwuoFDmnd8QE=
+X-Received: by 2002:ac2:568b:0:b0:5c1:57dd:513e with SMTP id
+ 2adb3069b0e04-5c357b250bfmr3588242e87.42.1796230501337; Wed, 02 Dec 2026
+ 08:55:01 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -166,83 +58,115 @@ List-Subscribe: <mailto:linux-acpi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-10.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TO_DN_SOME(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	ARC_NA(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[linuxfoundation.org,kernel.org,gmail.com,lunn.ch,armlinux.org.uk,davemloft.net,redhat.com,sipsolutions.net,lwn.net,infradead.org,google.com,8bytes.org,amd.com,arm.com,linux.intel.com,holtmann.org,mediatek.com,mansr.com,rowland.harvard.edu,perex.cz,suse.com,linux-foundation.org,de.ibm.com,osdl.org,garzik.org,intel.com,acm.org,vger.kernel.org,lists.linux.dev,suse.de,ziepe.ca];
-	R_RATELIMIT(0.00)[to_ip_from(RL1dqoan3pgwcfehz76nsa44dt)];
-	TO_MATCH_ENVRCPT_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	RCPT_COUNT_GT_50(0.00)[60];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,imap1.dmz-prg2.suse.org:helo,nvidia.com:email]
-X-Spam-Score: -10.80
+MIME-Version: 1.0
+References: <20261202031233.171555-1-linux@slensky.com> <20261202031233.171555-3-linux@slensky.com>
+In-Reply-To: <20261202031233.171555-3-linux@slensky.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Wed, 2 Dec 2026 17:54:48 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hUT4r6ccCDLEkeB8EUw+L3duTPynex0OZ-t4R4gqLzRg@mail.gmail.com>
+X-Gm-Features: Aa3M54ohpHH27MI-gm9PB2bBfubRfBtMjY2Ny1CQFsddvCeODwA7__hW6NNLkvM
+Message-ID: <CAJZ5v0hUT4r6ccCDLEkeB8EUw+L3duTPynex0OZ-t4R4gqLzRg@mail.gmail.com>
+Subject: Re: [PATCH 2/4] ACPI/platform: Add MAX98390 to serial-multi-instantiate
+To: Stephan Lensky <linux@slensky.com>
+Cc: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>, Mark Brown <broonie@kernel.org>, 
+	Liam Girdwood <lgirdwood@gmail.com>, "Rafael J . Wysocki" <rafael@kernel.org>, 
+	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	Hans de Goede <hansg@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Kevin Cuperus <cuperus.kevin@hotmail.com>, linux-sound@vger.kernel.org, 
+	linux-acpi@vger.kernel.org, platform-driver-x86@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 24 Nov 2026 10:43:40 +0100,
-Leon Romanovsky wrote:
-> 
-> From: Leon Romanovsky <leonro@nvidia.com>
-> 
-> If the first control-interface probe fails after claiming streaming or
-> MIDI interfaces, freeing the card leaves those claims behind. Module
-> unload can then race with registration of the claimed interfaces and
-> leave dangling driver pointers.
-> 
-> Release auxiliary claims when discarding a newly created card. Preserve
-> them when a failed secondary probe leaves an existing card in use.
-> 
-> Fixes: 9ad3d6ccf5ee ("[PATCH] USB: Remove USB private semaphore")
-> Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+On Wed, Dec 2, 2026 at 4:13=E2=80=AFAM Stephan Lensky <linux@slensky.com> w=
+rote:
+>
+> From: Kevin Cuperus <cuperus.kevin@hotmail.com>
+>
+> The Samsung Galaxy Book4 Pro 360 (NP960QGK) describes its four MAX98390
+> speaker amplifiers with a single ACPI device, _HID "MAX98390"
+> (\_SB.PC00.I2C2.MX98), which has one I2cSerialBusV2 resource per
+> amplifier at addresses 0x38, 0x39, 0x3c and 0x3d. "MAX98390" is not a
+> valid ACPI or PNP ID, but it ships in the laptop's firmware, so list it
+> with the other non-conforming IDs.
+>
+> Register the "MAX98390" hardware ID with the serial-multi-instantiate
+> driver and add it to the ACPI scan ignore list so that the ACPI core
+> creates a platform device for serial-multi-instantiate, which
+> instantiates one I2C client named "max98390-hda" per amplifier, instead
+> of a single I2C client for the first resource. The amplifiers have no
+> interrupt lines, so the instances use IRQ_RESOURCE_NONE.
+>
+> The ASoC max98390 driver matches the "MX98390" ID used on Chromebooks
+> and is not affected.
+>
+> Signed-off-by: Kevin Cuperus <cuperus.kevin@hotmail.com>
+> [stephan: moved the ID to a non-conforming _HID section]
+> Signed-off-by: Stephan Lensky <linux@slensky.com>
+> ---
+> The scan.c hunk conflicts with commit 7a3eb8c45ff1 ("ACPI: Use named
+> initializers for acpi_device_id arrays") in linux-pm's linux-next
+> branch. The resolution is to add the entry as { .id =3D "MAX98390" }.
 
-Reviewed-by: Takashi Iwai <tiwai@suse.de>
+The change in scan.c is generally fine with me, so with the above
+taken into account
 
-
-thanks,
-
-Takashi
-
+Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
 
 > ---
->  sound/usb/card.c | 7 +++++++
->  1 file changed, 7 insertions(+)
-> 
-> diff --git a/sound/usb/card.c b/sound/usb/card.c
-> index 59979b793fe91..56ebdd61f72e7 100644
-> --- a/sound/usb/card.c
-> +++ b/sound/usb/card.c
-> @@ -1090,6 +1090,13 @@ static int usb_audio_probe(struct usb_interface *intf,
->  		atomic_dec(&chip->active);
->  		if (!chip->num_interfaces) {
->  			usb_audio_disconnect_components(chip);
-> +			for (i = 0; i < dev->actconfig->desc.bNumInterfaces; i++) {
-> +				struct usb_interface *iface = dev->actconfig->interface[i];
+>  drivers/acpi/scan.c                             |  2 ++
+>  drivers/platform/x86/serial-multi-instantiate.c | 13 +++++++++++++
+>  2 files changed, 15 insertions(+)
+>
+> diff --git a/drivers/acpi/scan.c b/drivers/acpi/scan.c
+> index 9218264f8da1..88fc8de61690 100644
+> --- a/drivers/acpi/scan.c
+> +++ b/drivers/acpi/scan.c
+> @@ -1835,6 +1835,8 @@ static bool acpi_device_enumeration_by_parent(struc=
+t acpi_device *device)
+>                 {"CLSA0100", },
+>                 {"CLSA0101", },
+>                 {"CLSA0102", },
+> +               /* Non-conforming _HID for MAX98390 already released by S=
+amsung */
+> +               {"MAX98390", },
+>         /*
+>          * Some ACPI devs contain SerialBus resources even though they ar=
+e not
+>          * attached to a serial bus at all.
+> diff --git a/drivers/platform/x86/serial-multi-instantiate.c b/drivers/pl=
+atform/x86/serial-multi-instantiate.c
+> index ffec4f0a4992..f958136beb16 100644
+> --- a/drivers/platform/x86/serial-multi-instantiate.c
+> +++ b/drivers/platform/x86/serial-multi-instantiate.c
+> @@ -409,6 +409,17 @@ static const struct smi_node tas2781_hda =3D {
+>         .bus_type =3D SMI_AUTO_DETECT,
+>  };
+>
+> +static const struct smi_node max98390_hda =3D {
+> +       .instances =3D {
+> +               { "max98390-hda", IRQ_RESOURCE_NONE, 0 },
+> +               { "max98390-hda", IRQ_RESOURCE_NONE, 0 },
+> +               { "max98390-hda", IRQ_RESOURCE_NONE, 0 },
+> +               { "max98390-hda", IRQ_RESOURCE_NONE, 0 },
+> +               {}
+> +       },
+> +       .bus_type =3D SMI_I2C,
+> +};
 > +
-> +				if (iface->dev.driver == &usb_audio_driver.driver &&
-> +				    usb_get_intfdata(iface) == USB_AUDIO_IFACE_UNUSED)
-> +					usb_driver_release_interface(&usb_audio_driver, iface);
-> +			}
->  			snd_card_free(chip->card);
->  		}
->  	}
-> 
-> -- 
-> 2.56.1
-> 
+>  /*
+>   * Note new device-ids must also be added to ignore_serial_bus_ids in
+>   * drivers/acpi/scan.c: acpi_device_enumeration_by_parent().
+> @@ -427,6 +438,8 @@ static const struct acpi_device_id smi_acpi_ids[] =3D=
+ {
+>         { "CLSA0100", (unsigned long)&cs35l41_hda },
+>         { "CLSA0101", (unsigned long)&cs35l41_hda },
+>         { "CLSA0102", (unsigned long)&cs35l41_hda },
+> +       /* Non-conforming _HID for MAX98390 already released by Samsung *=
+/
+> +       { "MAX98390", (unsigned long)&max98390_hda },
+>         { }
+>  };
+>  MODULE_DEVICE_TABLE(acpi, smi_acpi_ids);
+> --
+> 2.55.0
+>
