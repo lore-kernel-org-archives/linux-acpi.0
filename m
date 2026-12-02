@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238476;
-	b=YqAX1iKPm08MAH6HmGYII59EWER0s1k8LreS98KqYpONq72TveOxlSmv+jvK+y87AUs9
-	 dZzdNoEramQSs5m3R/KUAgPhhuzqZnJQUsrNOFURbzbl3aNw75r4PqECIbNUtIoICCXsP
-	 RgH8hlApC/vmg4nthDhYaJOBGoqIUIAatZD3XWrOS4FLEja4AgeM4ZKW5sUYzNkBIfA5h
-	 ALEby8SZbxgHEg3Iqy+0sElhb1w3hx0QOrwywRsGMrk+5J65WJ70NAtMJQeEfW9OBoIuD
-	 qDdRXZ3lofipCSlIa9nNwMAHDXIYiVpnvLIN8blIjza25aC4W1rj7nN+sCRUgPJqDQw==
+	t=1796238849;
+	b=UBjr2IJ04t9xKeU99K7/x0lz3mKrQWzhps662vw/ngJVVaGptn2HKJmBwAv8ZQIlRL34
+	 sStYL2HTrVhEhcv1MhmwtFFsmNxZ/cWH3cfvwD+DAeaDKg93Ju8Y9ACgoqupN2MGwRLzL
+	 tqZlwaxAoDyKKQDjQY2H+FkE8jIIHSukcfI0C8DDhwtq6m6iyE5dyMuH+2HpzXBNkA2rQ
+	 BfNoyeOGmUJ0hpWVg+j8PMopexhcyixgkWn/vsO6w/d/n8nX5HNXHp6WeDTY4yknQrZu5
+	 kjrj+UttkxSf6qAcaVG+zwehGxyqg+whFpaJK9mcCl6tmwWCHap/HoZdyMP9peCTE3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238476;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238849;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=2phGB1Vxb0s7SuypSwRybs3PJtgjnZ2PifIeiGO7LAQ=;
-	b=gZpvihICRG3ocVxp2eKTiPD4p6qTh0OOSSpqntNB2H6swKuLzoWQi763oi2RNYa06+bd
-	 LR1lyVPuZYVsMHFOiBOTZlDeonENjza/xv9PNLetaxMiRjsaxdbXyXN38su0l/pVUqLJZ
-	 q08kSoyB+IEkDFXUy5RL5fdj9CiFoqZcG2bKGXXXwBIwcxWZtOmpH5N+Bpg9XmSPiiYNI
-	 RUbl0SZ3RdnBigCebPbwHB+bHyukIw5N2ZM2VprAs0/ZZtNG8qWN94dEXtdAPUp8uGZ9S
-	 lThqbmaHxqxg/UT0ky5kExHuX3danpxdqsCS/SGQU6+Bt7ch/8OVDGv9b8rkndHEtIQ==
+	bh=ytNje5twMYQDP5QYosRffjPhj6YIg9QgHDArNARcPpQ=;
+	b=za48F4Qaw5wYHplLD4YERG+16Loek/7MYjVrlFQ86VCbil8XBl51eKbprRuebboezoZa
+	 eBicoi9yBq+DSEGTlAqx+i8ZgQIjiGNzJqKRPg7piiOiVECC665yJ7vMVYWTzBzDnPHox
+	 pC7rQSyMW/DD/z3ODLNlj0r6USTG1iy92B0Q0arKKiIiwKt2umhBri7p0wT0CMX4FyUzF
+	 7fz0nWWBlAFhxRHNrycKHSuj/FTBRGdb8sKKfNutEo1LfojtNYD9xolxA+nu/FZ2Mfb+a
+	 d3/eKX4XnbuuBYiaX4WzIXN8Jv2dw3GW5fXPE4TCrC4jitIqG9LZ4j5VBfgarMVK2Ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jHJaIME0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="al73/WWI";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5761F606A32D
-	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 19:07:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F3A8606A32C
+	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 19:14:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jHJaIME0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8F0B1F000C1
-	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 19:07:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=al73/WWI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4108A1F0089A
+	for <linux-acpi@vger.kernel.org>; Wed,  2 Dec 2026 19:14:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796238476;
-	bh=2phGB1Vxb0s7SuypSwRybs3PJtgjnZ2PifIeiGO7LAQ=;
+	s=k20260515; t=1796238849;
+	bh=ytNje5twMYQDP5QYosRffjPhj6YIg9QgHDArNARcPpQ=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=jHJaIME0IsNQ0axUQcdnwNON5gPWjbeXdX42fSU4xve2or4m9yQA6RG10Nzj6fEGB
-	 M9Sxs1E67hyySH+ZHcFQEVDtZc/EHPbEStDj9Z6MdSUAP/tLHUscPV0VxhCsZ4zgbD
-	 DHz68xmksb9JUnB2mQMOwv871slz0YIqvKsT64X2uY7seDmvToL0Ozr9ZAd+QLfxT2
-	 BZ8+BZ+nqxBYDofc74CtTIOwOFvYsTAAemcQ55iTlRFCn4vvsCPU9ODEL6LWnPLq7C
-	 OrtFJD2XvhjAn3IKE7wy/aI5buQpK3b6fwmO70HZF9Crhns9dJLJHbw9HghT7v61AX
-	 HpW4TnyQ83tCA==
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c10dc41270so13905424e87.2
-        for <linux-acpi@vger.kernel.org>; Wed, 02 Dec 2026 11:07:55 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEP0/c6KPfPo3qjikYQIJRVRGT9Fj6VhNRZkanvi95M3tjc/Ch5iBaHvrxGMgwymVI3Z8hnOIryWgOQ@vger.kernel.org
-X-Gm-Message-State: APuU4Z/S/3cT90lJIDPy5ni6G/6haoMYxTWZPEM0xQuY6DJG2yTuLPgQ
-	x4eLApQkEc+uTQdh2pGaIVGHtNsuWnn0iEd+C1lOjqut/rXqqXVkeOO5tHuILt8CI6iTjXM30Q4
-	YXgyz+sm0dSGF4KODHv0LnPouot5GUTQ=
-X-Received: by 2002:a05:6512:a351:b0:5c1:c192:906 with SMTP id
- 2adb3069b0e04-5c1c1920e40mr8187429e87.4.1796238474469; Wed, 02 Dec 2026
- 11:07:54 -0800 (PST)
+	b=al73/WWI/S3IVXlFFwqW56zZnOg/tErfQHB37pvQYkLi7lL9i1L9V3jTsq7Tw7n7V
+	 /6/OiAGvk3/nqGGsc5M5B85LdXbZZt8WKEuKymZqhz/mzlkHvIy+vNuv3rctJpk0sj
+	 9BCAQmG/uCy2EzOxjA3Z2QNgkMwAm2LhD/aRv2EhlKZsizLRRiaPBJnImTlgin6RcZ
+	 nDtk5cJHHxhUl1ttwgotMMoG+aAc4xoihQBlvKO2LX11zRIy+dUUaoE/jeJSeunabZ
+	 NTwTvlXAIjIVHp2trkSNVN4A0/1XLl5LVckLUO47HhykioYYqA3vadGJ/1QR8qFxF1
+	 KMrerXWpegSzg==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c344258d79so132232e87.0
+        for <linux-acpi@vger.kernel.org>; Wed, 02 Dec 2026 11:14:09 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHU8DqxN4IFfonoMvX2gl7xZs681phJqLWfeRNAOcPT6AeFKlwCN8T4vOrTsJB8S5f98xu7Ny8LO6oR@vger.kernel.org
+X-Gm-Message-State: APuU4Z9MalcCuDEq5Pu4u7WTBG8eQbzm0dfI1LiahmMuSBw3X/tDeASB
+	edwp43BP/YxMpbOl2L9oOufl4oRtAYVk8HcS7/P8aaqggX/jwHIEUg6cwpLt94trd3oIW+lgPHC
+	nJUD4d1aOrEPwEgRjdxtVrxlkNvLJffQ=
+X-Received: by 2002:a05:6512:85c6:10b0:5c3:182f:bac5 with SMTP id
+ 2adb3069b0e04-5c3182fbd1fmr5102611e87.0.1796238847720; Wed, 02 Dec 2026
+ 11:14:07 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -59,32 +59,70 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261121215841.1286-1-atharvatiwarilinuxdev@gmail.com> <20261130085251.1268-1-atharvatiwarilinuxdev@gmail.com>
-In-Reply-To: <20261130085251.1268-1-atharvatiwarilinuxdev@gmail.com>
+References: <20261123-acpi-mechrevo-gm6xg0x-v1-1-8ad76455267e@gmail.com>
+In-Reply-To: <20261123-acpi-mechrevo-gm6xg0x-v1-1-8ad76455267e@gmail.com>
 From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Wed, 2 Dec 2026 20:07:41 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0juz_3WO1U+hzf_btNMsAjyy77ijOAbKFVOuWeCy08_8Q@mail.gmail.com>
-X-Gm-Features: Aa3M54rSbqXMhC_IKeQV3J_4fQa3n4UYKBqqhaA5Y9haVCAQaEtNzV8l5jIL6MY
-Message-ID: <CAJZ5v0juz_3WO1U+hzf_btNMsAjyy77ijOAbKFVOuWeCy08_8Q@mail.gmail.com>
-Subject: Re: [PATCH v3] ACPI: processor: Use Apple-specific methods for P/C-states
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: lenb@kernel.org, linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	rafael@kernel.org, sidemantoine@gmail.com
+Date: Wed, 2 Dec 2026 20:13:51 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0h3ODz8=JEaG_Ah5-DvLnN4BpoQGZcFNJBR4Ez50_ffVw@mail.gmail.com>
+X-Gm-Features: Aa3M54oRG08FrzfXaf-c88ec1-k6PNk4z9hpp6ZgVpta82S88ymSVLykZVl_H2E
+Message-ID: <CAJZ5v0h3ODz8=JEaG_Ah5-DvLnN4BpoQGZcFNJBR4Ez50_ffVw@mail.gmail.com>
+Subject: Re: [PATCH] ACPI: resource: Do IRQ override on MECHREVO GM6XG0X
+To: cagedbird043@gmail.com
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Mario Limonciello <mario.limonciello@amd.com>, Chuanhong Guo <gch981213@gmail.com>, 
+	linux-acpi@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 30, 2026 at 9:53=E2=80=AFAM Atharva Tiwari
-<atharvatiwarilinuxdev@gmail.com> wrote:
+On Mon, Nov 23, 2026 at 8:52=E2=80=AFAM Xiuqi Xu via B4 Relay
+<devnull+cagedbird043.gmail.com@kernel.org> wrote:
 >
-> Hi,
+> From: Xiuqi Xu <cagedbird043@gmail.com>
 >
-> Can I get an update on this, please?
+> The MECHREVO Jiaolong16S Series laptop (board name GM6XG0X) has the
+> same problem as the Jiaolong17KS (GM7XG0M) already listed: the DSDT
+> describes the keyboard IRQ as Edge, ActiveLow, Shared, so the internal
+> keyboard does not work.
+>
+> Add it to irq1_edge_low_force_override[] to make the internal keyboard
+> work.
+>
+> Tested on a GM6XG0X (AMD Ryzen 7 7840H, BIOS N.1.24MRO14) with a DSDT
+> override that changes the PS2K IRQ descriptor to Edge, ActiveHigh, which
+> is what this override does. The keyboard works with no other kernel
+> parameters.
+>
+> Fixes: 9946e39fe8d0 ("ACPI: resource: skip IRQ override on AMD Zen platfo=
+rms")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Xiuqi Xu <cagedbird043@gmail.com>
+> ---
+> I used an AI assistant to find that this board was missing from the list
+> and to draft this commit message. I have reviewed the change and the
+> message.
+> ---
+>  drivers/acpi/resource.c | 6 ++++++
+>  1 file changed, 6 insertions(+)
+>
+> diff --git a/drivers/acpi/resource.c b/drivers/acpi/resource.c
+> index 56df4599d360..144173f2c272 100644
+> --- a/drivers/acpi/resource.c
+> +++ b/drivers/acpi/resource.c
+> @@ -553,6 +553,12 @@ static const struct dmi_system_id irq1_edge_low_forc=
+e_override[] =3D {
+>                         DMI_MATCH(DMI_BOARD_NAME, "GM7XG0M"),
+>                 },
+>         },
+> +       {
+> +               /* MECHREVO Jiaolong16S Series GM6XG0X */
+> +               .matches =3D {
+> +                       DMI_MATCH(DMI_BOARD_NAME, "GM6XG0X"),
+> +               },
+> +       },
+>         {
+>                 /* XMG APEX 17 (M23) */
+>                 .matches =3D {
+>
+> ---
 
-There is Sashiko's feedback that is readily available:
-
-https://sashiko.dev/#/patchset/20261121215841.1286-1-atharvatiwarilinuxdev%=
-40gmail.com
-
-It makes sense to me, at least the second part regarding cx.type.
-
-Thanks!
+Applied as 7.5 material, thanks!
