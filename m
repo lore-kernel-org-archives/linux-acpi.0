@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181227;
-	b=JvpROCTUG39rF7JsqKmET8E9n9s1nvzgT25Alr+fX9fFia4ppvb3tVjr4bWNZ2SKBjTD
-	 xx4eY9ovI1UnwWEaFyv+137eRgCPi9nDOB4qOb0y1sys+hw2OFZ+ptT18bGQLAXv1Z/QB
-	 iGK/7RRo85Lj2+yMtoUwrJhxN4YGYjQNotRvWngG2JNFsn2VEiD4GnGLvnSdJjBMBku6u
-	 NNiK6p7P1s7DumwBTr3DkOabg6wP7XfkX0hHOoBzkcvDJVNPQO+GlqtnebPboOTclWbgk
-	 nIy6NfnI1Wdqd/W1OfVkg5JkA6X+LLilfrpAT4RCLOgKUfW76Jel4LgHyCzhhHRVhtQ==
+	t=1796181231;
+	b=f5OJQEBiRG2AIImAYAb9LS0992MP3iVNC6uXDNi9cOSY22BYKK9pqYYwyVhp+3v5TcAh
+	 U6h3DdQXlFw80vD+s7IlxMax06aVLy0/OO7PuelU0YxnCHf91Z2UG/VX90VjatDLDydOu
+	 B7AB49o7iENcVpxOOmh9VVbtxm33GNYo+z0ViR27I3wWPj4uMCnKtciwZlDrL0aiOSHKe
+	 AFdVclxunxy2QozBk1VcAtk2WIIxGwy/UtwYtFBpiWnDvnYjQtOSZNsaE0wpP2PF9qaNn
+	 mAoPNXzU5ZNLns9uBzi4Peo/8iMilOTlKNluoT7y04x6y9KwJ8qSHJl59thIWWP4XIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181231;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=ypyigs7rGf9KlXTUblEFyhlWKH9bSVMieNGO0v6O77s=;
-	b=Yrd8wlw2qgJNrv9YYknkax3+joUgZmjtYBbBVAZbglTypHYMv8c6SCFHQXjgVaXMLQhB
-	 DxKxOQs51ppQ6xc24Xf8kiJyePFK/OQYGM8a8E0rUvR+XKu2Lv/Rs2yewtFHAhZ5a7bnX
-	 7XtJEe1gHqTTFul0deiSUDPiuxtmabpThf1SY7AtlloMOn+pu/p7nL+o3dYHV4WgLGhQf
-	 TFEZvaW6RimHB7D19UUJZn/h19iOA3kxtXU+H5TcFEnGMpmPsqahErI/z8XshsdsFyNRt
-	 uwWpYMRpFsqlsDDlbKK0E4PA3jSL7qLtkdemBZXmz1hd+jle4ApCSKaYPS/YQ/euFvQ==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=bvkNooUwk/NFxL71NidW9zKhErqfHpg+j4epmNSVchM=;
+	b=zNMVxPU8/VaSTsG9eMzSDgheOd0taidqaz9W63hCoAaFCHWlDXCIYO0otJSzFDkxBVHc
+	 57WuMIbDgYt8XcSMjO71fQuwtFgMGt/tOF2PW5cNuV2Iwnq8l08pNFINUAJdPNrz7C9Za
+	 IEtA9IBmoBLt/sGA09tda3sFlt+SXp+CbE1RCwnM4rJSL/S1SPEXexyvORLelGJXqRcSZ
+	 t+jSBe9FIWdJ3AHhVJW/hX+RxsyyeDP1Jmu5c936gYXKDVaAEERTLO2c+9JtNFnLtNBty
+	 lTHwy61JhmIr4C42he2LaeyDv8V/nDM+Za1WD7aBSgpcmHcNzk+OwNYG1xyBS1ZshEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=slensky.com;
 	spf=pass smtp.mailfrom=slensky.com;
-	dkim=pass header.d=slensky.com header.i=@slensky.com header.a=rsa-sha256 header.s=MBO0001 header.b=QnWTLdd3;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	dkim=pass header.d=slensky.com header.i=@slensky.com header.a=rsa-sha256 header.s=MBO0001 header.b=rnicopJO;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C1E606A32A;
-	Wed,  2 Dec 2026 03:13:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98C1E606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E177E606A31A;
+	Wed,  2 Dec 2026 03:13:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E177E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=slensky.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=slensky.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=slensky.com header.i=@slensky.com header.a=rsa-sha256 header.s=MBO0001 header.b=QnWTLdd3
+	dkim=pass (2048-bit key, unprotected) header.d=slensky.com header.i=@slensky.com header.a=rsa-sha256 header.s=MBO0001 header.b=rnicopJO
 Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jfNBV3B8QzKnnr;
-	Wed, 02 Dec 2026 04:13:38 +0100 (CET)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jfNBh4HtyzKvnk;
+	Wed, 02 Dec 2026 04:13:48 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=slensky.com; s=MBO0001;
-	t=1796181218;
+	t=1796181228;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=ypyigs7rGf9KlXTUblEFyhlWKH9bSVMieNGO0v6O77s=;
-	b=QnWTLdd3pGYRUXiRlOS0s2xZI8p7IhWyqp5gW9FT5ysh5iJ0wJAVrfiA8dAgLi1PIjAYhB
-	Ntn6B7wvalbQUM4Mm4rM749P4EjaWIB3w98bRfmwcZ4NrhD6VYePrulVcNIErtMzxVtoUc
-	vjOezp4rg5oJhJQ+Mq9+8UdSBs7DSBq43AhHVfwU3diqaTg0gQ7pVcPLirwWTUwPOwm1MI
-	ybfBmVZKDaUBbIQUko97oHlTtKQBtUMt7aFlT+PwFXhjPSuW9Lp3Pxye29Z/52bVh4SAOC
-	BZFxv1phlk/ZbAx4JDVrbTo6QoB4G8Fa8ml1wX8kGHOy4bNREoav1s4isE30xA==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bvkNooUwk/NFxL71NidW9zKhErqfHpg+j4epmNSVchM=;
+	b=rnicopJOdUz0OCCm6eSQiCh9MjG0846YKiRCt4b/KUpgvrxUKSgKQYKxtX1GHhnc/a7k7f
+	oVZPkteVoPzBaly58fOKm9Y1HSp/tLj7Q+wAIvDdYBeSL+fACbwfXxHHvQsu4bf7kDgPnq
+	tfLIAYGErSPKp8Ylgr/BflDUCb10v7qjmypBLRNRFRj2jW89q2x1ST+0yua9AfNRxbj3rw
+	Ophbbku4jjpBud4zq5rLqd5FUCLjVB0c4w7tdjTXRpu53iAC5S3z65fMiV7NCl08Xtvsik
+	ghLZ9e/jjObr/y56HEeNOcBNik++MPIYf06eF8qrXyGgzF6i/4yRQldLaDqDYA==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of linux@slensky.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=linux@slensky.com
@@ -67,10 +68,12 @@ Cc: Jaroslav Kysela <perex@perex.cz>,
 	linux-acpi@vger.kernel.org,
 	platform-driver-x86@vger.kernel.org,
 	Stephan Lensky <linux@slensky.com>
-Subject: [PATCH 0/4] ALSA: hda: Add MAX98390 side codec support for Samsung Galaxy Book4 Pro 360
-Date: Tue,  1 Dec 2026 22:12:29 -0500
-Message-ID: <20261202031233.171555-1-linux@slensky.com>
+Subject: [PATCH 4/4] ALSA: hda/realtek: Add MAX98390 fixup for Samsung Galaxy Book4 Pro 360
+Date: Tue,  1 Dec 2026 22:12:33 -0500
+Message-ID: <20261202031233.171555-5-linux@slensky.com>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261202031233.171555-1-linux@slensky.com>
+References: <20261202031233.171555-1-linux@slensky.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -81,120 +84,85 @@ List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jfNBV3B8QzKnnr
+X-Rspamd-Queue-Id: 4jfNBh4HtyzKvnk
 
-Hi!
+From: Kevin Cuperus <cuperus.kevin@hotmail.com>
 
-This is my first kernel contribution. It fixes the internal speakers
-on my laptop, a Samsung Galaxy Book4 Pro 360 (NP960QGK), which produce
-no sound on Linux. The laptop pairs a Realtek ALC298 HDA codec with four
-MAX98390 boosted class-D amplifiers on I2C, a woofer and a tweeter per
-channel, which the platform firmware leaves unconfigured.
+The internal speakers of the Samsung Galaxy Book4 Pro 360 (NP960QGK,
+PCI SSID 144d:c892) produce no sound. The laptop pairs an ALC298 codec
+with four MAX98390 amplifiers on I2C, which need to be configured by
+the host.
 
-This series adds an HDA side codec driver for the MAX98390, modeled on
-the existing CS35L41, TAS2781 and AW88399 side codec drivers, and
-enables it on the NP960QGK.
+Add ALC298_FIXUP_SAMSUNG_MAX98390_4_AMPS, which registers the four
+"max98390-hda" instances created by serial-multi-instantiate as HDA
+components using comp_generic_fixup, and apply it to the NP960QGK. The
+fixup is also selectable as the "alc298-samsung-max98390-4-amps"
+model.
 
-Patch 1 touches the ASoC max98390 driver, and patch 2 touches
-drivers/acpi and drivers/platform/x86. I would like the whole series to
-go through the sound tree, as the serial-multi-instantiate changes for
-the TAS2781 and AW88399 HDA drivers did, so acks from the ASoC, ACPI
-and platform/x86 maintainers would be appreciated.
+Other Galaxy Book4 and Book5 models are reported to use the same
+amplifier configuration and will be added once they have been tested.
 
-Speaker tuning
---------------
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=220808
+Link: https://github.com/thesofproject/linux/issues/5606
+Signed-off-by: Kevin Cuperus <cuperus.kevin@hotmail.com>
+[stephan: limited the quirk to the tested NP960QGK]
+Signed-off-by: Stephan Lensky <linux@slensky.com>
+---
+ sound/hda/codecs/realtek/alc269.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-Samsung's Windows tuning for the MAX98390's DSM block is not available
-under a license that would allow distributing it. The driver instead
-loads optional per-amplifier tuning files keyed by the codec subsystem
-ID, in the format the ASoC driver uses for dsm_param.bin.
-
-No tuning files exist yet, so the driver always programs a conservative
-default that I wrote from scratch and writes a tuning file on top of
-it: a high-pass filter on each speaker and a -7.5 dB volume cap, since
-speaker protection stays off without measured parameters. A measured
-tuning with protection for this model can follow as a firmware file.
-
-Testing
--------
-
-Tested on a Galaxy Book4 Pro 360 (NP960QGK, SSID 144d:c892, BIOS
-P14RHB.460.250425.04) on top of sound.git for-next. Checked:
-
-  - all four amplifiers bind and play
-  - stereo and woofer/tweeter split
-  - switching between speakers and headphones
-  - no pops or clicks when streams start and stop
-  - s2idle suspend/resume while idle and during playback
-  - loading tuning files, both full-range and partial-range, and
-    reapplying them after resume
-  - reloading the module
-
-Every patch builds cleanly with W=1 and sparse (C=1).
-
-Tools
------
-
-I used an AI coding assistant, Claude Code (Anthropic), throughout this
-series, including for the commit messages and this cover letter. The
-default EQ coefficients come from a small Python script implementing
-the Audio EQ Cookbook formulas, which I can share on request. I
-reviewed every change and tested each version on the laptop.
-
-Other models
-------------
-
-The Galaxy Book4 Pro (NP940XGK, 144d:ca07; NP960XGK, 144d:c890), Galaxy
-Book4 Ultra (NP960XGL, 144d:c1d8) and Galaxy Book5 Pro 360 (NP960QHA,
-144d:c1da) are reported to use the same configuration. I left them out
-until owners of those models confirm this series works. I will send
-follow-up quirks once they have been tested.
-
-History
--------
-
-The driver is based on Kevin Cuperus' (BreadJS on GitHub) work in an
-SOF pull request [1], which got these speakers working for the first
-time. Kevin has agreed to my reworking and submitting it [2] (given to
-my previous address). The main changes are that the DSM register data,
-which was derived from other vendors' tuning, is replaced by firmware
-loading and the default above, and that the driver no longer depends on
-the ASoC driver or on I2C addresses.
-
-Thanks also to slaschinski, Lyapsus and Emilian Miron for the testing
-and debugging that led to the original patch.
-
-[1] https://github.com/thesofproject/linux/pull/5616
-[2] https://github.com/thesofproject/linux/pull/5616#issuecomment-7329189152
-    (archived: https://web.archive.org/web/20261202024420/https://github.com/thesofproject/linux/pull/5616)
-
-Kevin Cuperus (2):
-  ACPI/platform: Add MAX98390 to serial-multi-instantiate
-  ALSA: hda/realtek: Add MAX98390 fixup for Samsung Galaxy Book4 Pro 360
-
-Stephan Lensky (2):
-  ASoC: max98390: Move register definitions to include/sound
-  ALSA: hda: Add MAX98390 side codec driver
-
- MAINTAINERS                                   |   6 +
- drivers/acpi/scan.c                           |   2 +
- .../platform/x86/serial-multi-instantiate.c   |  13 +
- include/sound/max98390.h                      | 656 ++++++++++++++++++
- sound/hda/codecs/realtek/alc269.c             |  13 +
- sound/hda/codecs/side-codecs/Kconfig          |  18 +
- sound/hda/codecs/side-codecs/Makefile         |   4 +
- sound/hda/codecs/side-codecs/max98390_hda.c   | 435 ++++++++++++
- sound/hda/codecs/side-codecs/max98390_hda.h   |  18 +
- .../hda/codecs/side-codecs/max98390_hda_i2c.c |  80 +++
- sound/soc/codecs/max98390.h                   | 647 +----------------
- 11 files changed, 1246 insertions(+), 646 deletions(-)
- create mode 100644 include/sound/max98390.h
- create mode 100644 sound/hda/codecs/side-codecs/max98390_hda.c
- create mode 100644 sound/hda/codecs/side-codecs/max98390_hda.h
- create mode 100644 sound/hda/codecs/side-codecs/max98390_hda_i2c.c
-
-
-base-commit: 250eb16dcd515b1f03601828c316bda9e1dd5f8e
+diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
+index a4b433387889..624cb882fa4a 100644
+--- a/sound/hda/codecs/realtek/alc269.c
++++ b/sound/hda/codecs/realtek/alc269.c
+@@ -3609,6 +3609,12 @@ static void cs35l41_fixup_spi_four(struct hda_codec *codec, const struct hda_fix
+ 	comp_generic_fixup(codec, action, "spi", "CSC3551", "-%s:00-cs35l41-hda.%d", 4);
+ }
+ 
++static void max98390_fixup_i2c_four(struct hda_codec *codec, const struct hda_fixup *fix,
++				    int action)
++{
++	comp_generic_fixup(codec, action, "i2c", "MAX98390", "-%s:00-max98390-hda.%d", 4);
++}
++
+ static void alc287_fixup_legion_16achg6_speakers(struct hda_codec *cdc, const struct hda_fixup *fix,
+ 						 int action)
+ {
+@@ -4505,6 +4511,7 @@ enum {
+ 	ALC298_FIXUP_MSI_GE66_ALC1316_AMP,
+ 	ALC298_FIXUP_SAMSUNG_AMP_V2_2_AMPS,
+ 	ALC298_FIXUP_SAMSUNG_AMP_V2_4_AMPS,
++	ALC298_FIXUP_SAMSUNG_MAX98390_4_AMPS,
+ 	ALC298_FIXUP_LG_GRAM_STYLE_14,
+ 	ALC298_FIXUP_RAZER_BLADE16_2025_PINS,
+ 	ALC298_FIXUP_RAZER_BLADE16_2025,
+@@ -6460,6 +6467,10 @@ static const struct hda_fixup alc269_fixups[] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc298_fixup_samsung_amp_v2_4_amps
+ 	},
++	[ALC298_FIXUP_SAMSUNG_MAX98390_4_AMPS] = {
++		.type = HDA_FIXUP_FUNC,
++		.v.func = max98390_fixup_i2c_four
++	},
+ 	[ALC298_FIXUP_LG_GRAM_STYLE_14] = {
+ 		.type = HDA_FIXUP_FUNC,
+ 		.v.func = alc298_fixup_lg_gram_style_14
+@@ -8492,6 +8503,7 @@ static const struct hda_quirk alc269_fixup_tbl[] = {
+ 	SND_PCI_QUIRK(0x144d, 0xc870, "Samsung Galaxy Book2 Pro (NP950XED)", ALC298_FIXUP_SAMSUNG_AMP_V2_2_AMPS),
+ 	SND_PCI_QUIRK(0x144d, 0xc872, "Samsung Galaxy Book2 Pro (NP950XEE)", ALC298_FIXUP_SAMSUNG_AMP_V2_2_AMPS),
+ 	SND_PCI_QUIRK(0x144d, 0xc886, "Samsung Galaxy Book3 Pro (NP964XFG)", ALC298_FIXUP_SAMSUNG_AMP_V2_4_AMPS),
++	SND_PCI_QUIRK(0x144d, 0xc892, "Samsung Galaxy Book4 Pro 360 (NP960QGK)", ALC298_FIXUP_SAMSUNG_MAX98390_4_AMPS),
+ 	SND_PCI_QUIRK(0x144d, 0xc902, "Samsung Galaxy Book5 360 (NP750QHA)", ALC256_FIXUP_SAMSUNG_HEADPHONE_VERY_QUIET),
+ 	SND_PCI_QUIRK(0x144d, 0xc1ca, "Samsung Galaxy Book3 Pro 360 (NP960QFG)", ALC298_FIXUP_SAMSUNG_AMP_V2_4_AMPS),
+ 	SND_PCI_QUIRK(0x144d, 0xc1cb, "Samsung Galaxy Book3 Pro 360 (NP965QFG)", ALC298_FIXUP_SAMSUNG_AMP_V2_4_AMPS),
+@@ -9120,6 +9132,7 @@ static const struct hda_model_fixup alc269_fixup_models[] = {
+ 	{.id = ALC298_FIXUP_MSI_GE66_ALC1316_AMP, .name = "alc298-alc1316-amp"},
+ 	{.id = ALC298_FIXUP_SAMSUNG_AMP_V2_2_AMPS, .name = "alc298-samsung-amp-v2-2-amps"},
+ 	{.id = ALC298_FIXUP_SAMSUNG_AMP_V2_4_AMPS, .name = "alc298-samsung-amp-v2-4-amps"},
++	{.id = ALC298_FIXUP_SAMSUNG_MAX98390_4_AMPS, .name = "alc298-samsung-max98390-4-amps"},
+ 	{.id = ALC256_FIXUP_SAMSUNG_HEADPHONE_VERY_QUIET, .name = "alc256-samsung-headphone"},
+ 	{.id = ALC255_FIXUP_XIAOMI_HEADSET_MIC, .name = "alc255-xiaomi-headset"},
+ 	{.id = ALC274_FIXUP_HP_MIC, .name = "alc274-hp-mic-detect"},
 -- 
 2.55.0
 
