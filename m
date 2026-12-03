@@ -1,82 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796297717;
-	b=tBI2PwD+yrBSpYEc34QacqhMbyfiMw03OtZ9YAsAhM1ZxYi5L/e8MbUyKG6ixY/6cS9/
-	 UaUTmXvxo32AxFJraYS3rTvBEqXzs8au1kie5gLOHbP9Put8AJG8EeCYsWfkzNKOk8+NK
-	 4YSfouD+Vyn4qtv2ByxxDEIzp1dU+WWbOEwvpzwgfqj5laZy0ffW51Haj5UgrqyIFR5X/
-	 2nS9/wyXEksILRhK3BgVv4+NSzLhaL1K/8Vc/vCg2IlYNDiLwdBh4Pkd3b5L2icwSIxkI
-	 5pLYnETuvbM7uUR0sdIf/TXAOfbSDwUIgx1TPRPqQIHNgF0Yo2v1zHLyQVtc4cMe4Fw==
+	t=1796298131;
+	b=S+85UquZ1rrF0KqJyI0FhszAkWTvIMXGlRGNmBzLCFVhVrR1Ghz6h0vUnt9U9rlV6z/U
+	 X6DOXji7JHL/YNtZEjhuNs8oX47VC+bEUBpG1DggvUQ63KPqCdR+Qhy3l4BgpGhrqTXAP
+	 qJnuWXZve1PQqq0sRUqGEOGu7MuSKI/qno+ice5CsOtTmimYVYwuSITa2N8YwLd1Q91nd
+	 Tf8YDInOV7U7j1yLDR+abllZpV5YLrytOTNgsLbjGXJYuCyDx0hoHKePTnlZ2heIYqBR3
+	 ihfq6FhrjbrCa5V58e2lLFn1lECAMg33C8/JMlo4Gt3S6CHZBvlvFqu5CadV7pOMYew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796297717;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=HUzrne0gGuUtWJ2dWIT9egSVrdiS9irM92POsUbe9K8=;
-	b=UX/faSscoTOlf6QK1/LoNmGnCJJqR0GEeb4cLOvauNR7NLMP7Iin+2qqf/cKEbO8KUNt
-	 Mz0XFmhFi3mBgYLYQOFAl2WhT3dHKi/eqPIhcsDOyHCc6qO/foK9Vs8w59a+VvY9Ra8N2
-	 x9k5xlanRc4mDQR4d9wC95JLYjZvxcW93fQ26wQD24/Xkx6AqTTqvxGEcXLHO/bANMmhj
-	 9FF+I2BZGRe3QT6KpJIJIRNciKE8I8cA+YKyDF0kHLjGv3meNb5CBR/0cn8RxPpmYGs4m
-	 YNuOhtc8IyI4fZ/Fl894n2LsKbbMSsN335L9bGdY1y/+V4JqYYdU8ZuEO6Hp8T6HMPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298131;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=nNw86f0FHiEE0bONuwJtub5+RVXBPgsNLoUpW2ERZ70=;
+	b=OPU9lWfozyIjW4ufVk7e3/Ay6E07uSZyVVdrHtNLGLNwSBjQjZwOTNlxsyHP3E0cYv2q
+	 YQ+NJiUIXnwjdlGM2tJjyKpCBf27aU9/KErcggI5z8gMN8grkVn67EdxQMPAQ+plNDn+C
+	 mpwuVEkabdiW2OR9MM6izr9xse6Dm8V4vjMhSJl+nzLNYeVpeAniFInPyFJ87hjhiz//m
+	 kg0hwz47/HxhMhrZjB3s1kh+RuAuC9AsmtCGU9p8pPCJIlj7fwQL3bpxLigk9dY6hBXT4
+	 QRg2CUodbqdoiKz5mIgoBxT/MvLn/FSHr1z1BxJMhT1CbPSnN8OmzL4S/IK06uMMRhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eSpLDkEE;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSkQD5R+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBC51606A32C;
-	Thu,  3 Dec 2026 11:35:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBC51606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0822E606A338
+	for <linux-acpi@vger.kernel.org>; Thu,  3 Dec 2026 11:42:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=eSpLDkEE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796297716; x=1827833716;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=HUzrne0gGuUtWJ2dWIT9egSVrdiS9irM92POsUbe9K8=;
-  b=eSpLDkEEPfwmVSNfxV4bOWQwciZwGa4Hz6ItxmHjB4YnoNd7FJS97Ugp
-   F3JDnZSe8/q41a0mVJyKCUXh0NbUuCOIZWePtqMDFkfiLeZJw1qFH6CXw
-   0FuXR7+uvUEEQexpF1FS/zzJTS/jzuQewKSFvjikRQMtPd28AanRtKi6H
-   tUJFNJvSPqMOq2gLNefpRkQarDMKWlsD5bUM65TG9NWu2X3cajFoOP4Eu
-   eu3vPHTsNQWcU85jgPNrxUWv4pm5zXqOHz+OH7ABjTAacnP4FGxYwhelS
-   7uTseGNIcUtz/tPoL7Om67nyVGVGI3UHWlcTCgU1DH0cFNcUToeM9CiB/
-   g==;
-X-CSE-ConnectionGUID: 7PEkS60lQFeR0asDsZcE8A==
-X-CSE-MsgGUID: kLTd8qFYRwKgW7axz+okmA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5191195"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5191195"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:35:16 -0800
-X-CSE-ConnectionGUID: 0AcrtjmgS4mbLHnuYI9tCQ==
-X-CSE-MsgGUID: r5ndvbuPSj+LFqbMWTivvw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="14296679"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:35:13 -0800
-Date: Thu, 3 Dec 2026 13:35:09 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Daniel Scally <djrscally@gmail.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Bartosz Golaszewski <brgl@kernel.org>, driver-core@lists.linux.dev,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 0/3] driver core: swnode: fix release with shared primary
- fwnode
-Message-ID: <axFT7b6flK3IKSBx@ashevche-desk.local>
-References: <20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jSkQD5R+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D79181F00926
+	for <linux-acpi@vger.kernel.org>; Thu,  3 Dec 2026 11:42:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796298130;
+	bh=nNw86f0FHiEE0bONuwJtub5+RVXBPgsNLoUpW2ERZ70=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=jSkQD5R+4bQMUlNpQ0pJshIqxCQpQkyLV9xkAgTJAPvtUcizztT0lRXvTfrJxqagz
+	 vji7H+OrC+1Mxb7jUtOEAWpiDq7AmvATgecvitnn3sZqjVMQ3QVpW1hFGdgFFcKY0y
+	 k/okVnEX03sCsYStnR/tAnCMStiL1xn5vTPYCgz81RraN5xZX0XIIoHTUEd9ySaYpp
+	 qsGIbZu/JXDGK0AnEVsDYfxqVAui3VHfLSzo95gZUwpMQ7l2pN/mQbM/ARgrY/hdLM
+	 SR4NlhyXrrYDXwV4eTQSy+dOHtCLlgtWv8IZ4uIQ3GnwpVE3/rgvGtzmCtLpD8IgpG
+	 ETpNQgnrAlKuw==
+Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3ae2fb3fe2fso130718621fa.2
+        for <linux-acpi@vger.kernel.org>; Thu, 03 Dec 2026 03:42:10 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEsXQkBEHCqw5nOscLyZjgo1oApVs30m3j4/eKYLmwEtIRbFyCJ+UN5X6lgyuq8Rg2T+eFWugJ5SVtj@vger.kernel.org
+X-Gm-Message-State: APuU4Z8SytFEpZGajMoeyxEFlzeQMZDEN89mmQc5fvnNKEK3VJrAkok6
+	FFjNycWenZ+49NotsNNO8SvXSLSE05dYPAZfvZozXCxSpA71goSNn1NEw2G/W+mUZl4Xheqxs3v
+	oo3ASKjQDysusg/vfGKjewXagy4ZNIYo=
+X-Received: by 2002:a05:6512:2313:b0:5c1:a403:60f with SMTP id
+ 2adb3069b0e04-5c1bc802107mr14362204e87.39.1796298129182; Thu, 03 Dec 2026
+ 03:42:09 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -86,37 +59,65 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <CAGyO31sRCoq3LXVAM2fMbQR5HUv5X0_g+NMW3poOEVqc2h9=4g@mail.gmail.com>
+ <2026-12-01-1-daily-reply-0028@kernel.org> <CAGyO31viq_3Eh1hq_4EEOL24WHZNomH8P=9HojzSoJbVdpBZGA@mail.gmail.com>
+ <CAGyO31s6PVLZsAKZZVnAGEO43bYY9T6phmVizAz3_t3uiwK6fw@mail.gmail.com>
+In-Reply-To: <CAGyO31s6PVLZsAKZZVnAGEO43bYY9T6phmVizAz3_t3uiwK6fw@mail.gmail.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Thu, 3 Dec 2026 12:41:56 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0gTmDTNnRTaqH_v=KQQwHZB7AP6scRCA2HTA=5CCZGgMw@mail.gmail.com>
+X-Gm-Features: Aa3M54pG3fP4NmW7vpJvgDEmBZGmSVTzoPNL1uS5PcIk71l_IzdH9K1MnhF3Fxc
+Message-ID: <CAJZ5v0gTmDTNnRTaqH_v=KQQwHZB7AP6scRCA2HTA=5CCZGgMw@mail.gmail.com>
+Subject: Re: [REGRESSION] linux 7.3.6 adds +8.03s stall before start_kernel()
+ / first printk on MSI Modern 15 H AI C1MG (worked in 7.3.5)
+To: V SS KARTHIK <vsskartheek@gmail.com>
+Cc: Sasha Levin <sashal@kernel.org>, Greg KH <gregkh@linuxfoundation.org>, 
+	linux-efi@vger.kernel.org, stable@vger.kernel.org, x86@kernel.org, 
+	regressions@lists.linux.dev, rafael@kernel.org, linux-acpi@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 05:34:48PM -0800, Dmitry Torokhov wrote:
+On Thu, Dec 3, 2026 at 5:27=E2=80=AFAM V SS KARTHIK <vsskartheek@gmail.com>=
+ wrote:
+>
+> Hi all,
+> The full dmesg report is attached below.
 
-...
+Did you apply b91ad39f29ce on top of 7.3.6 as Sasha asked?
 
-> This series is intentionally kept minimal for stable backporting.
-> Storing the secondary pointer directly on the shared struct
-> fwnode_handle still leaves broader limitations unaddressed:
-> set_primary_fwnode() only detects direct parent sharing (not grandparent
-> or sibling sharing), parent and child or sibling devices sharing a
-> primary node still contend for a single secondary slot, and cross-device
-> lookups of fwnode->secondary are not synchronized against concurrent
-> removal. A separate follow-up (such as an immutable composite
-> fwnode_handle) would be needed to address those cleanly.
+If so, please send a boot log from the same kernel with dyndbg=3D"file
+device_pm.c +p" in the command line.
 
-Yeah, shared fwnodes is PITA. The proper solution is to have a proper list of
-the fwnodes (and not just primary + secondary) and have another list of shared
-devices. With that the tracking is a matter of atomic add and delete a device
-from the respective list.
-
-Thanks for the series, I have looked into the series (not carefully into the
-test cases but I always welcome them),
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+> On Wed, Dec 2, 2026 at 9:03=E2=80=AFPM V SS KARTHIK <vsskartheek@gmail.co=
+m> wrote:
+> >
+> > Hi Sasha,
+> > I will look into it
+> >
+> > Thanks
+> > Karthik
+> >
+> > On Wed, Dec 2, 2026 at 7:19=E2=80=AFPM Sasha Levin <sashal@kernel.org> =
+wrote:
+> > >
+> > > > git bisect between v7.3.5 and v7.3.6 points to:
+> > > >
+> > > >   d201427d0319 ("ACPI: scan: Stop calling acpi_bus_init_power() ear=
+ly")
+> > > >   (upstream 2f4ddf2bd1ba)
+> > >
+> > > b91ad39f29ce ("ACPI: PM: Avoid initializing power management for abse=
+nt
+> > > devices") is a fix for the commit you bisected to, and it is queued f=
+or
+> > > the next 7.3.y release. Could you test it on top of 7.3.6?
+> > >
+> > > If the delay is still there with it, please send the full dmesg of a
+> > > boot with initcall_debug (the journal log doesn't show where the 8
+> > > seconds go), and try mainline as well.
+> > >
+> > > Adding Rafael and linux-acpi.
+> > >
+> > > --
+> > > Thanks,
+> > > Sasha
