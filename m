@@ -1,72 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288559;
-	b=a4PWAuwDNuXTkhKxd2LAJwu1OaFywiK86+f6knn0cPh4gA3hCoDHCRxgFFBxtRcOc7sX
-	 jPKknsqAK+G+Zej5XdyTnAStjTijKUNsiEdTZ4hWdS+ez1LLq5FADGRNsW8zdzdzgbrVj
-	 /BB9TO/jMgmB4Vu6Z3XnbhkvNxiNn/yeJrCSN4dchp/anD5ICW68dixBmEyMT+UlgM+YN
-	 yWIeZyUfdQAGyw4IL0x+4x2XnqWZOC86g2DUh7pC1RjVaiHW8xFPj+8dLf7gzDOUjAb1T
-	 c3xbD/hB273ZGhGX4UrTzSVTHC2wAMZ4zxiqwxa+j31zoU1k2diSARXPTAAq1nrFJtw==
+	t=1796290724;
+	b=MhzGtfsbopWr6GyWkZh7wiX7ldGbLJ7jZiInwvDgeZ6HJP7/9SN6Z6auY5YRdYU1U6+t
+	 wYHxaN8E+C/ePgzmJEpWWkl74gsZYEqgBeELCGxJQmUOBIS1BpQ7ABUD6EKyTRcYdnLnA
+	 B39XW8g/8FBzXcE9C1BXogWYFjMiDRppA/mo0hr6GFZTOMu5nc0VzZ/jzc48EbRB//4rC
+	 YmoBZdVgVBZN03IPD1ioo+8iykPREjXzoZODt6AxvzvcN19tf4HTfnYiYWKr2mj3yKBga
+	 9X9EOAJaMxf08p1ap/Seu9bvlR7CLVMvwPS42OGekqO3pbyXShfNinWkf4uKacEnMZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288559;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=xA49NAlbubeqty5blvyVl0OTcJM0rtsA0+MCsqCPayI=;
-	b=ITb3wdidDB4Woi0gm1xXMN//BUT5cH4nwzpBg7lLYY5CIHL9n3fkSlZvqkBYk/0ybvmh
-	 W7SRVt/0SSNW2Bs01cWjeHoXx+VOh8BBLgVpJz6ZeJVunIC7dBms76nBlEq7NGvPbI/Vy
-	 990GJRKwcFiN3Ps1q4aGdXvl4N9ConOFB7Fo60WuFrgLQ9De1Hp1PNbL88JKbizs6N/Tt
-	 OjnqTP6UzD3w0WAXZqyIN1zd4qioBFws4HtAWSqYSpRvSoxLVrDt59aXvSLB8BlnNiIYf
-	 SAPs/pOOwNHNK9K4Nln89shANJnD4GTWOivp6vb6lSy2EWNHVEfKfecFvQ0FIjTpkig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290724;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=j7ZL6iUCsoltAibJ7a3edGkOnDfEOIvrAIDUxs4NDVI=;
+	b=JLPgldXn1FmFXxfwyOY4xVKj1/MejzYgIG7xiPv4UFZFT7JiJaRwHD3PvsSWVOGbFZLy
+	 czlSKRTYp3x0Xr0L52XLlJ1jAQH8TGL25CvJPoPPKJ2/QN+xaLwcvpOZOvg1bCMsXdUAV
+	 4xvZHjr5c9JC7Mu6nsrCyTGmxhSxnjUyA35aiXpVo9YcvnIOPcllbC99UhgI8jxlo3Bjf
+	 hglZGmFOU6lepi8o7yIBgVUehtsahxgVYpnPS3R7R3DXKSfA0RJrM1/OpU1djyz567Yua
+	 h+RpX01zaLnbxy8TcJvjvgi1HwfouX780zo9k062xjclvq5WQWlijat2oMy21cn4wbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hYiNNreV;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNELY8l6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA86A606A32D
-	for <linux-acpi@vger.kernel.org>; Thu,  3 Dec 2026 09:02:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA86A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE05606A335;
+	Thu,  3 Dec 2026 09:38:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hYiNNreV
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 314DD1A190F;
-	Thu,  3 Dec 2026 09:02:36 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 01527604ED;
-	Thu,  3 Dec 2026 09:02:36 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CCB3C11EA1D22;
-	Thu, 03 Dec 2026 10:02:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796288555; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=xA49NAlbubeqty5blvyVl0OTcJM0rtsA0+MCsqCPayI=;
-	b=hYiNNreVSYo51iESGvQE3ddhyIMXxDuJ85xKsm9nDUKVqfMBki+FHQuNdNdWPSZ1mXroan
-	zDMTYlHEnDyCIaaLbHCW3fwpuLDOVHQGwhF1HOYC3Pn7fTedJxin+F3tMWCIFHhDd6j8bC
-	JjQD15UAovxW0bmK1ZraPxitHmSwoIrFdWdq71DlC5LhwNnKg2ZbkW4ZmIzjXHE8gj+LZF
-	tnXf3EeAr1VpC/RZn8tC1ytTQl4Ct4RmoOZAtlnR3/C4v2+SCiIEiKNWytXb0PIiZjZckH
-	gmtknKA+bAixiQy5NpiDEpbNpZJ0KOzoyPByLGqcRBD65wcezELriQU/wKwN1w==
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNELY8l6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFB2D1F00896;
+	Thu,  3 Dec 2026 09:38:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796290724;
+	bh=j7ZL6iUCsoltAibJ7a3edGkOnDfEOIvrAIDUxs4NDVI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NNELY8l6D788F8YWY0rCb25LAwmIAhUVcgfxOV7TlwTJKSpBON3KTxH3fPaf9I37/
+	 JLtt+fRh6EHAp8FOpEOgmwoVD1iGjG6nfrfn7/3tKIERsqLB97GUx20yxkCi/NCM38
+	 wBASxIhK/vpC9RdNTCUKDS65Xkf4D25WvNqzWW4mOgymDsnfrW5MuM9WLjK4nALK/u
+	 e65id9QokjjeXZOh6tjnTrfXnA6Ih65yVkNkdZEACe6bVL+mW6n5jaLJ/L0NoxiPbQ
+	 AEK5LbnqdjiiGpj8pKQJvA7MfVW0KGD872VlxBTXtMXJviBt5A7lhSY5xEz9+g1eE7
+	 eqbJ3yfTBGulQ==
+Date: Thu, 3 Dec 2026 11:38:39 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
 	Russell King <linux@armlinux.org.uk>,
-	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
-	Pawel Chmielewski <pawel.chmielewski@intel.com>
-Cc: linux-acpi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	acpica-devel@lists.linux.dev,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: [PATCH v8 2/2] clk: Search clocks of ACPI device with its companion device
-Date: Thu,  3 Dec 2026 10:02:21 +0100
-Message-ID: <20261203090221.8601-2-paul.cercueil@bootlin.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203090221.8601-1-paul.cercueil@bootlin.com>
-References: <20261203090221.8601-1-paul.cercueil@bootlin.com>
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-input@vger.kernel.org,
+	netdev@vger.kernel.org, linux-wireless@vger.kernel.org,
+	linux-usb@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-pci@vger.kernel.org, iommu@lists.linux.dev,
+	linux-coco@lists.linux.dev,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v4 21/33] driver core: Introduce a generic device trust
+ level
+Message-ID: <20261203093839.GO31440@unreal>
+References: <20261124-device-trust-core-v4-0-037eb0d17b1f@nvidia.com>
+ <20261124-device-trust-core-v4-21-037eb0d17b1f@nvidia.com>
+ <1ef0e056-779f-4ac4-9346-b38de6419d50@amd.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -76,80 +103,91 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+In-Reply-To: <1ef0e056-779f-4ac4-9346-b38de6419d50@amd.com>
 
-If the device passed as argument to clk_get() has a companion ACPI
-device, use it to search the clocks, if we can't find the clock using
-the regular path.
+On Tue, Dec 01, 2026 at 10:11:29PM +1100, Alexey Kardashevskiy wrote:
+> On 24/11/26 20:43, Leon Romanovsky wrote:
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> > 
+> > Attestation needs to hold devices before driver probing and DMA setup.
+> > Authorization on individual buses does not provide a common policy that
+> > drivers and infrastructure can use.
+> > 
+> > Introduce a shared admission policy and operating trust level. Keep the
+> > accepted level fixed for the device's lifetime because unbind or failed
+> > setup does not necessarily undo hardware configuration. Retain active trust
+> > through teardown so cleanup uses the same assumptions as setup. Preserve
+> > existing behavior when no trust boot options are supplied.
+> > 
+> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+> 
+> 
+> Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
 
-The argument for this, is that ACPI clocks are registered to clkdev
-using the companion ACPI device's name, before the regular device object
-is created.
+Thanks
 
-Note that a wildcard clkdev entry with dev_id == NULL shadowing a clock
-registered for the ACPI companion device is not really a concern: those
-clocks are named "acpi-clkX" so if it happens it would be on purpose.
+<...>
 
-Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
----
+> >   #define to_driver(obj) container_of(obj, struct driver_private, kobj)
+> > +/**
+> > + * enum device_trust_state - Device trust authorization and commitment
+> > + * @DEVICE_TRUST_SELECTABLE: No authorization or commitment. When runtime
+> > + *	policy changes are enabled, any policy can be selected. Selecting
+> > + *	blocked enters %DEVICE_TRUST_WAITING.
+> > + * @DEVICE_TRUST_WAITING: Blocked policy without commitment. Runtime
+> > + *	authorization requires adversarial or unrestricted and enters
+> > + *	%DEVICE_TRUST_AUTHORIZED; selecting default is rejected.
+> > + * @DEVICE_TRUST_AUTHORIZED: Adversarial or unrestricted selected from
+> > + *	%DEVICE_TRUST_WAITING. Policy is fixed, but no operating level has
+> > + *	been committed.
+> > + * @DEVICE_TRUST_COMMITTED: Policy and operating level accepted before
+> > + *	driver setup. Both remain fixed through setup failure and unbind.
+> 
+> 
+> My AI says that binding a driver is possible in all of them except WAITING so it is quite exceptional but the name is not. Dunno, may be add the note about drivers binding in this comment.
 
-v8: Reword commit message
+I don't think so. This is internal state required by the trust_state logic
+and its corresponding KUnit tests.
 
-v7:
-- Search for the ACPI clock after the regular path.
-- Do not recurse with the ACPI device, as we want to create the clk with
-  the regular device and not the ACPI companion device.
-- Only search clocks with the ACPI companion device if its name differs
-  from the main device
+<...>
 
-v6: New patch
----
- drivers/clk/clkdev.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+> > +/**
+> > + * device_is_adversarial - Test whether a device is operated as an adversary
+> > + * @dev: device to inspect
+> > + *
+> > + * Return: True when the active trust level is %DEVICE_TRUST_ADVERSARIAL.
+> > + */
+> > +bool device_is_adversarial(const struct device *dev)
+> > +{
+> > +	return device_get_trust_level(dev) == DEVICE_TRUST_ADVERSARIAL;
+> > +}
+> > +EXPORT_SYMBOL_GPL(device_is_adversarial);
+> 
+> Can be static inline.
 
-diff --git a/drivers/clk/clkdev.c b/drivers/clk/clkdev.c
-index 919fc680ae4d..8bd7cd9b25e0 100644
---- a/drivers/clk/clkdev.c
-+++ b/drivers/clk/clkdev.c
-@@ -6,6 +6,7 @@
-  *
-  * Helper for the clk API to assist looking up a struct clk.
-  */
-+#include <linux/acpi.h>
- #include <linux/module.h>
- #include <linux/kernel.h>
- #include <linux/device.h>
-@@ -100,7 +101,10 @@ EXPORT_SYMBOL(clk_get_sys);
- struct clk *clk_get(struct device *dev, const char *con_id)
- {
- 	const char *dev_id = dev ? dev_name(dev) : NULL;
-+	struct acpi_device *adev;
-+	const char *acpi_dev_id;
- 	struct clk_hw *hw;
-+	struct clk *clk;
- 
- 	if (dev && dev->of_node) {
- 		hw = of_clk_get_hw(dev->of_node, 0, con_id);
-@@ -108,7 +112,17 @@ struct clk *clk_get(struct device *dev, const char *con_id)
- 			return clk_hw_create_clk(dev, hw, dev_id, con_id, NULL);
- 	}
- 
--	return __clk_get_sys(dev, dev_id, con_id);
-+	clk = __clk_get_sys(dev, dev_id, con_id);
-+
-+	if (PTR_ERR(clk) == -ENOENT && dev && has_acpi_companion(dev)) {
-+		adev = ACPI_COMPANION(dev);
-+		acpi_dev_id = acpi_dev_name(adev);
-+
-+		if (strcmp(dev_id, acpi_dev_id))
-+			clk = __clk_get_sys(dev, acpi_dev_id, con_id);
-+	}
-+
-+	return clk;
- }
- EXPORT_SYMBOL(clk_get);
- 
--- 
-2.47.3
+This function is used later in the patch "iommu: Use device trust for
+DMA restrictions".
 
+> 
+> > +
+> > +static const char * const device_trust_policy_names[] = {
+> > +	[DEVICE_TRUST_POLICY_DEFAULT] = "default",
+> 
+> This "default" is a bus-specific default? 
+
+Yes. default means “don’t override” - each device keeps whatever its bus decides.
+
+> I'd probably call it "bus":
+> 
+> device_trust.default=bus
+
+Sure, let's change.
+
+> 
+> 
+> Seeing device_trust.default=default makes my brain explode :) Thanks,
+
+Thanks
