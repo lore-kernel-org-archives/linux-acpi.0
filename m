@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299528;
-	b=D3t+iQiyczctVJ9J168wS1o9jHwiv/xlFRcbyM5xCi1+tBM7L5MZ16hyR/ormr9v67hr
-	 jrtAvHuvBYr7rghTOMI3B4L65DRihm3PYFGfVSXEg+MZVBxTf42PTwxDQSXrAX3qLJGAC
-	 uGVvEVoZIf+Prqiu4pgjuBDPbykc4QXGLfJ6IggnYftiJCHrj6XGXlKOMKu/ZNtJ0xIxy
-	 ie5vbkrehGoHMV97Jon9xw3f9gm155VsSEGIv0MH+ZvNN77V6meS1/o5rk2tXabRoARm0
-	 K3oeCok5vT1BBQ3ldwwDE6XKv/EbdvfuzqU076aWgUnKvwbpLK2ea71cI7dXnkCRL2g==
+	t=1796299535;
+	b=UswMiThGklMPowtUgSEYbtUm1sUjrOJA3CWuIcr6HRkGaGaaulxBGI3lyW/kGZdEu47t
+	 D3VOZhP/4SBVUbXm8KPy7P88/BDziZsV3dHyhvdZ++RzZnf6jml+EygjH1MHX7V1o3uyY
+	 msycuLPjgpwmkxXMXGNNcDI6Pk7spL7d40AMlkd8dMjRSw2HeMLj5WuupGXTaq9+FFH/a
+	 rzKjuBQzGvNM+dzRm3yy40bxqcF2YJvpKKmk4rSvDiIm7/RsNSaoPS35Gek7Qe6MHMn7G
+	 87Z7cM9Nq48GKvRLICkR9rNxWc6xGTfH7BDO8+tcP5Owhj/OPzlmYsaymJ0BId1kmYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299528;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299535;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=kt2m9427XsVYDKnB8EuHsoyWj6rXM5RG2skHoGKQKrI=;
-	b=WDl2VzOvDyc/+d9aoBxLYmgDhELfaz+jkngkqunp2xIsyb+m+R2KPwLL2QNJ/lfLv+aq
-	 fi5vgDWRNtfoXYd1Nu7BgjgMG/dKfaSUFjQYkW5rMYwvPjKcg9id2ELVclWBH4Dr1VEz7
-	 8LSdymO81YO1eKEzOt/rZHttCgtxokKOOEkfZIbR2/PmxyhU0t2tlpng1ypHW3m3YhGSC
-	 PH9fF1GbwkEaQfVuquZpWdmLvuu8gjQp/1gGd7YKJx0U0O5YRlnM1WpGDfgmsUPfegQLf
-	 t2HIdTk3+BbOWHJla+bT6+mpfzw2igclXaa9T3l3H8PJ+Zhj08B0bOnL+wJNm0++S1A==
+	bh=cwf3r85ZZQ4dQFBUbB7R1mqtLuwg531HdWJJlZTABxQ=;
+	b=WGYx4oxzudX003OMC42/4VL5XxNrr4JbV021iqbVjM9x4PkTrLCDxGSj8eZK6afXiI5t
+	 bAHi1deAM/fCZfgV9HVdOibmk0TdLd+zc7vqAF0JxqVlfgYvUzvuBmkexqFKlPwSRE/GZ
+	 4SKmr4A2XsW1gbWrTGxhiFVacBPEI+IA8KAJvRgQwzv8l6T7C86RJczqabCQZYP7GuURY
+	 LiWP9cBDitLwqsREVu1hu+dni8M3litoniQIsxl/gQhe3pAok0dSJ+3WUm5ijJa1GXi9k
+	 rmgjErg3ZJO2hniGSBeD4nXc2W8Llz/3BbwTHXd9GCc0CWcDCpV9F1FeL+1A6VqAudg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOoCMLQE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYNAM+S0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D09606B1EB;
-	Thu,  3 Dec 2026 12:05:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F19E6606BB9B;
+	Thu,  3 Dec 2026 12:05:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mOoCMLQE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EC4E1F00924;
-	Thu,  3 Dec 2026 12:05:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IYNAM+S0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5DB91F0089B;
+	Thu,  3 Dec 2026 12:05:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299528;
-	bh=kt2m9427XsVYDKnB8EuHsoyWj6rXM5RG2skHoGKQKrI=;
+	s=k20260515; t=1796299534;
+	bh=cwf3r85ZZQ4dQFBUbB7R1mqtLuwg531HdWJJlZTABxQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mOoCMLQECvax1IFd/ybnYzcIc8F1xGT57yCgi8sJl3DLQ8FjzGEHfEDv14z+pH2sS
-	 yuqs072y67JsLT8gjuAplSWlv525tG4Xap/48Z7DXI44tuXloCqp59UooVOx6zyD/q
-	 orjiZGLzAvA0lvU1o2TmkrSmgVaKudTIeJc/dX2qzv0EeCHCdD74qUwHPB7MaBnFLk
-	 7eTr25WU9WLAfH2fDg5Z08uXJzyuEgwz9LNZKD4tVz10xXstyuTpI9Yp6yecUNYBj0
-	 PDxv6J7cUA4w7WaDzjfPCaelW7bc31MJfrl9UL8+kZMOEDqUBvIjPe9DQ+Mf7roeS7
-	 OBYPX6rrYo4dA==
+	b=IYNAM+S0bQNcFk76XHdYeamksJT66YPgJXFhSDzjUJ6zmwCBVk2QWvsK3lphzYrAE
+	 ccdFEdfJ7sEPCKShbZAaamFYUAQmtSybCRtsIzbBoCjUQbqNVnojcO1ZQpT2/tJsA1
+	 cEhTk6IdqP/XBA5MhOtR2mt/2+jhBb3UBWoG6h99wWP7BRI3qq/c05p0PCrj4q2hGY
+	 sPm/gDvy1magPWXhBGO4YRUVx7wJsZPDYFoRvvtN/4n5Q0762l8VZPLA+P252609jf
+	 va5AtopCbO+eeQHTVNrIPpISmcey0aP7Mbo0Yxy06E1zeAM3DsmLHU1jjQai0Sk/cQ
+	 a77CZnEBnaP2w==
 From: Leon Romanovsky <leon@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
@@ -101,9 +101,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Greg Kroah-Hartman <gregkh@suse.de>,
 	linux-sound@vger.kernel.org,
 	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: [PATCH v5 28/33] PCI: Use device trust for platform restrictions
-Date: Thu,  3 Dec 2026 14:03:50 +0200
-Message-ID: <20261203-device-trust-core-v5-28-485cc6eddd46@nvidia.com>
+Subject: [PATCH v5 30/33] driver core: Allow driver attachment with the device lock held
+Date: Thu,  3 Dec 2026 14:03:52 +0200
+Message-ID: <20261203-device-trust-core-v5-30-485cc6eddd46@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
@@ -122,190 +122,101 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-PCI topology already identifies devices that need restricted operation.
-Generic trust policy must inherit that classification so authorization
-and PCI restrictions use the same policy.
+USB authorization needs to keep driver attachment and its configuration
+result under the same device lock. Dropping the lock to call
+device_attach() would let another request change that result before the
+authorizing caller can inspect it.
 
-Resolve discovery-time restrictions from the requested policy, since active
-trust is established only before driver setup. Retain the untrusted flag
-for IOMMU consumers until their conversion. The initial target is
-confidential computing guests without an IOMMU; synchronizing later
-authorization with IOMMU domains and ATS remains follow-up work.
+Provide synchronous attachment for callers that already hold the device
+lock. Keep asynchronous scheduling outside the lock in the existing path.
 
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- .../driver-api/driver-model/device-trust.rst          |  6 +++---
- drivers/pci/ats.c                                     |  4 ++--
- drivers/pci/pci.c                                     |  5 +++--
- drivers/pci/probe.c                                   | 19 +++++++++----------
- drivers/pci/quirks.c                                  |  7 ++++---
- include/linux/device.h                                |  5 +++++
- include/linux/pci.h                                   | 10 ++++++++++
- 7 files changed, 36 insertions(+), 20 deletions(-)
+ drivers/base/dd.c      | 34 ++++++++++++++++++++++++++++++----
+ include/linux/device.h |  1 +
+ 2 files changed, 31 insertions(+), 4 deletions(-)
 
-diff --git a/Documentation/driver-api/driver-model/device-trust.rst b/Documentation/driver-api/driver-model/device-trust.rst
-index de26a2cf049e..a3dab9534460 100644
---- a/Documentation/driver-api/driver-model/device-trust.rst
-+++ b/Documentation/driver-api/driver-model/device-trust.rst
-@@ -204,9 +204,9 @@ binding uses the platform's normal DMA setup. Drivers that manage DMA
- themselves must provide their own containment. Drivers that do not use
- DMA need no domain.
- 
--Device trust does not change DMA handling, IOMMU domain selection or
--ATS based on the active level; existing bus and platform code still
--decides them. Connecting them is separate work. If setup fails after
-+The first target is confidential computing guests without an IOMMU. On
-+systems with an IOMMU, policy changes after discovery do not yet update
-+domain selection or ATS; that is follow-up work. If setup fails after
- commitment, the device keeps the committed level and cannot fall back to
- ``unrestricted``.
- 
-diff --git a/drivers/pci/ats.c b/drivers/pci/ats.c
-index 9cb23780093d..c8c96acc2634 100644
---- a/drivers/pci/ats.c
-+++ b/drivers/pci/ats.c
-@@ -21,7 +21,7 @@ void pci_ats_init(struct pci_dev *dev)
- {
- 	int pos;
- 
--	if (pci_ats_disabled())
-+	if (pci_ats_disabled() || pci_dev_default_is_restricted(dev))
- 		return;
- 
- 	pos = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_ATS);
-@@ -40,7 +40,7 @@ void pci_ats_init(struct pci_dev *dev)
-  */
- bool pci_ats_supported(struct pci_dev *dev)
- {
--	if (!dev->ats_cap || dev->untrusted)
-+	if (!dev->ats_cap)
- 		return false;
- 
- 	if (dev->is_virtfn)
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 7c6f2aba8144..a60701bdece4 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -1016,8 +1016,9 @@ static void pci_std_enable_acs(struct pci_dev *dev, struct pci_acs *caps)
- 	/* Upstream Forwarding */
- 	caps->ctrl |= (dev->acs_capabilities & PCI_ACS_UF);
- 
--	/* Enable Translation Blocking for external devices and noats */
--	if (pci_ats_disabled() || dev->external_facing || dev->untrusted)
-+	/* Enable Translation Blocking when ATS is unavailable or restricted. */
-+	if (pci_ats_disabled() || dev->external_facing ||
-+	    pci_dev_default_is_restricted(dev))
- 		caps->ctrl |= (dev->acs_capabilities & PCI_ACS_TB);
+diff --git a/drivers/base/dd.c b/drivers/base/dd.c
+index 4c4723384dc6..2f45b53e5ba9 100644
+--- a/drivers/base/dd.c
++++ b/drivers/base/dd.c
+@@ -1222,12 +1222,11 @@ static void __device_attach_async_helper(void *_dev, async_cookie_t cookie)
+ 	put_device(dev);
  }
  
-diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-index 9a178e0e5f7f..606ab8a3aa8e 100644
---- a/drivers/pci/probe.c
-+++ b/drivers/pci/probe.c
-@@ -1738,24 +1738,21 @@ static void set_pcie_cxl(struct pci_dev *dev)
- 
- }
- 
--static void set_pcie_untrusted(struct pci_dev *dev)
-+static void pci_set_default_trust_policy(struct pci_dev *dev)
+-static int __device_attach(struct device *dev, bool allow_async)
++static int __device_attach_locked(struct device *dev, bool allow_async,
++				  bool *async)
  {
- 	struct pci_dev *parent = pci_upstream_bridge(dev);
+ 	int ret = 0;
+-	bool async = false;
  
- 	if (!parent)
- 		return;
--	/*
--	 * If the upstream bridge is untrusted we treat this device as
--	 * untrusted as well.
--	 */
--	if (parent->untrusted) {
--		dev->untrusted = true;
+-	device_lock(dev);
+ 	mutex_lock(&dev->p->driver_lock);
+ 	if (dev->p->dead) {
+ 		goto out_unlock;
+@@ -1265,7 +1264,7 @@ static int __device_attach(struct device *dev, bool allow_async)
+ 			 */
+ 			dev_dbg(dev, "scheduling asynchronous probe\n");
+ 			get_device(dev);
+-			async = true;
++			*async = true;
+ 		} else {
+ 			pm_request_idle(dev);
+ 		}
+@@ -1275,6 +1274,16 @@ static int __device_attach(struct device *dev, bool allow_async)
+ 	}
+ out_unlock:
+ 	mutex_unlock(&dev->p->driver_lock);
++	return ret;
++}
 +
-+	if (device_policy_is_adversarial(&parent->dev)) {
-+		dev->dev.trust_policy = DEVICE_TRUST_POLICY_ADVERSARIAL;
- 		return;
- 	}
- 
- 	if (arch_pci_dev_is_removable(dev)) {
--		pci_dbg(dev, "marking as untrusted\n");
--		dev->untrusted = true;
-+		pci_dbg(dev, "setting adversarial trust policy\n");
-+		dev->dev.trust_policy = DEVICE_TRUST_POLICY_ADVERSARIAL;
- 	}
++static int __device_attach(struct device *dev, bool allow_async)
++{
++	bool async = false;
++	int ret;
++
++	device_lock(dev);
++	ret = __device_attach_locked(dev, allow_async, &async);
+ 	device_unlock(dev);
+ 	if (async && !async_schedule_dev_nocall(__device_attach_async_helper, dev)) {
+ 		put_device(dev);
+@@ -1284,6 +1293,23 @@ static int __device_attach(struct device *dev, bool allow_async)
+ 	return ret;
  }
  
-@@ -2082,7 +2079,9 @@ int pci_setup_device(struct pci_dev *dev)
- 
- 	set_pcie_cxl(dev);
- 
--	set_pcie_untrusted(dev);
-+	pci_set_default_trust_policy(dev);
-+	dev->untrusted = device_policy_is_adversarial(&dev->dev);
-+	device_trust_init(&dev->dev);
- 
- 	/* "Unknown power state" */
- 	dev->current_state = PCI_UNKNOWN;
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
-index 7f1f47ea2ee4..1afad28d1b5e 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -5525,8 +5525,8 @@ static void pci_quirk_enable_intel_rp_mpc_acs(struct pci_dev *dev)
-  * Currently this quirk does the equivalent of
-  * PCI_ACS_SV | PCI_ACS_RR | PCI_ACS_CR | PCI_ACS_UF
-  *
-- * TODO: This quirk also needs to do equivalent of PCI_ACS_TB,
-- * if dev->external_facing || dev->untrusted
-+ * TODO: This quirk also needs to do the equivalent of PCI_ACS_TB when the
-+ * device is external-facing or ATS is restricted by trust policy.
-  */
- static int pci_quirk_enable_intel_pch_acs(struct pci_dev *dev)
- {
-@@ -5567,7 +5567,8 @@ static int pci_quirk_enable_intel_spt_pch_acs(struct pci_dev *dev)
- 	ctrl |= (cap & PCI_ACS_CR);
- 	ctrl |= (cap & PCI_ACS_UF);
- 
--	if (pci_ats_disabled() || dev->external_facing || dev->untrusted)
-+	if (pci_ats_disabled() || dev->external_facing ||
-+	    pci_dev_default_is_restricted(dev))
- 		ctrl |= (cap & PCI_ACS_TB);
- 
- 	pci_write_config_dword(dev, pos + INTEL_SPT_ACS_CTRL, ctrl);
++/**
++ * device_attach_locked - try to attach a driver with the device locked
++ * @dev: device to attach
++ *
++ * Synchronous device_attach() with the device lock held by the caller.
++ * When called for a USB interface, the parent lock must also be held.
++ * The device lock remains held on return.
++ *
++ * Return: 1 if bound, 0 if no driver bound, or a negative error.
++ */
++int device_attach_locked(struct device *dev)
++{
++	device_lock_assert(dev);
++	return __device_attach_locked(dev, false, NULL);
++}
++EXPORT_SYMBOL_GPL(device_attach_locked);
++
+ /**
+  * device_attach - try to attach device to a driver.
+  * @dev: device.
 diff --git a/include/linux/device.h b/include/linux/device.h
-index 2914b7191d34..5c86e7a19e47 100644
+index 5c86e7a19e47..3857545f67df 100644
 --- a/include/linux/device.h
 +++ b/include/linux/device.h
-@@ -933,6 +933,11 @@ static inline bool device_iommu_mapped(struct device *dev)
- 	return (dev->iommu_group != NULL);
- }
- 
-+static inline bool device_policy_is_adversarial(const struct device *dev)
-+{
-+	return READ_ONCE(dev->trust_policy) == DEVICE_TRUST_POLICY_ADVERSARIAL;
-+}
-+
- static inline bool device_policy_is_blocked(const struct device *dev)
- {
- 	return READ_ONCE(dev->trust_policy) == DEVICE_TRUST_POLICY_BLOCKED;
-diff --git a/include/linux/pci.h b/include/linux/pci.h
-index aa3765a20a96..5da9f7fabf1e 100644
---- a/include/linux/pci.h
-+++ b/include/linux/pci.h
-@@ -616,6 +616,16 @@ static inline struct pci_dev *to_pci_dev(const struct device *dev)
- {
- 	return container_of(dev, struct pci_dev, dev);
- }
-+
-+static inline bool
-+pci_dev_default_is_restricted(const struct pci_dev *pdev)
-+{
-+	enum device_trust_policy policy = READ_ONCE(pdev->dev.trust_policy);
-+
-+	return policy == DEVICE_TRUST_POLICY_BLOCKED ||
-+	       policy == DEVICE_TRUST_POLICY_ADVERSARIAL;
-+}
-+
- #define for_each_pci_dev(d) while ((d = pci_get_device(PCI_ANY_ID, PCI_ANY_ID, d)) != NULL)
- #define for_each_pci_dev_reverse(d) \
- 	while ((d = pci_get_device_reverse(PCI_ANY_ID, PCI_ANY_ID, d)) != NULL)
+@@ -1337,6 +1337,7 @@ int __must_check device_driver_attach_unrestricted(
+ int __must_check device_bind_driver(struct device *dev);
+ void device_release_driver(struct device *dev);
+ int  __must_check device_attach(struct device *dev);
++int __must_check device_attach_locked(struct device *dev);
+ int __must_check driver_attach(const struct device_driver *drv);
+ void device_initial_probe(struct device *dev);
+ int __must_check device_reprobe(struct device *dev);
 
 -- 
 2.56.1
