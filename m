@@ -1,122 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.16
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796248955;
-	b=G8aMoRpmGqM8q+sBPquw2E6ezD1UFLA482d0wfcgRju2PNHyzZwRIWUimptpn4ye/qv8
-	 B0C1LyKc++e0naQJGKJ1O2irOmaAaG2yqaG/jZlQ7dmxUw5R9QbfrtEz7HuuUinUFSYhr
-	 o+wbqZihJU5YD7EMARIfL6v2biIpR1NGt3NZVvAxtMMgofkAIw5Tt+1RQOj0vztjin73k
-	 pop7f1nKY0UlcEpREPGqILxOdcnKbYV2R8Fex1L0qpxyrN7bLa0wK5vo2x3njfHZ7GO8x
-	 o1wzeeLaQ++fAqp8pp99P6gFyuPP4Dr+kPzDAkAsLSCdGc2LKvfrmCiyBD0i/ABoNCQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796248955;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7R+tdk4HmJn3zqPpMElIj43f7AFXvsVITbfiFtFq+UI=;
-	b=EW3CY+H514mEoQhypQaLCWjEBzTmYmsuxOPyHZ16liqxAme1roFHHIS5T9JWNnJs71CY
-	 L7YzfPbsAhJYcwdyffeOw4GA7iTJbuWU5pTiio0PMuaqNjgM5VqsEHYDer/veJmYRL+Oy
-	 X6Cy147s/q2PbbJK52IZb2RwtwNZfbZ+0omejP01XJl9VlKMdT5XEvBXG7CtMIP/R+qMu
-	 VDTetKXf7cFOWL+mN1bM0YYQcnm68rLBDq+C0lhuzY3+jGR4Bp1C/DF6i0Z/E0JvVpCBf
-	 MSAooVWlRmkn8+Sy4j8Vxsd5ZSnrWUpp5tBdCbAmiH/UMm4Ax4lkV2U/GQNUWftLjtQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YwmGjOsp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.16
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011016.outbound.protection.outlook.com [52.101.57.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796261744;
+	b=XMs4fbmWm1iRrN2oFRbLQHH9oQ5G4k+0h3WFeKQGznDKIStLIMdnhsM8OAOntOxDtqWH
+	 /4B8DDHbTCX/sHQfbxBDk+ydFxWGuufjAJNDq8x9jvJB2dvusOYD0f4+yGJ3TFcDNOgj7
+	 lw5S+YU1geSIWw1U+WvC5fOnDICsC0tjQxKvxOQcEy0I8aNIrQFlRBuDGz/o//edTLZFa
+	 d7MLymqOymyf/FvhK9ZleCm+CdnVBZAhEB5pUnz3xUdhgnhD/lengobrtzOGsEKVqywT1
+	 LbzFFQKqTw9LzeRPbPkyvgA6zm+JgjSzEtlf7yx5UfH95U+i56jypP3V3704KwQZ+tQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796261744;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=1eCHTCdSl5/UN1ohzVRb2Qvx8AtvUeorVvMWUM6MLWs=;
+	b=40nGG6D3w2aEv6LvpE9bkalPcBtxRDlI/Cu8fT3pl8E5hz0tfpXHl0Ye89vpyCphPtnZ
+	 0UZloRvxa7E6VZbjQs0LcCnR9wu+Y8tkoaIaWijKjNqiBBhJHqc9DvKia45NAg8h9hjj2
+	 4CY1NTHU4Y2falg9zw7V6SxSqn5g+wwH6AMYubWQUz52UTq5GtVeEfAXizKtVQh05fcky
+	 KSOfjyCwygWAgRVgd4/6jI4mmGQr+WEYMThJdV2VSOdd44nH8TDnTdpgWK7kOl8bY5/AI
+	 9pHIHnNJYQtHB9MsxTBVgBfNoyUjUeq3+HKxMFY3JKcuPwIbqyBF4wmGoAQx8AtRdTA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="P/PsNcgP";
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0C0F606A322;
-	Wed,  2 Dec 2026 22:02:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0C0F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76A47606A32F
+	for <linux-acpi@vger.kernel.org>; Thu,  3 Dec 2026 01:35:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76A47606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YwmGjOsp
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HFPJlQlbt49sv4OaQmGWwWp+Y9jUrlNTlwCj7s7RvyP6UQ2KojxCWkkFd4q2tcJhKtROpjBuOXUrr9wjdNJwX6Nj6QzZmTj5SbUUhIXzYXBrVf/PIGY8Z4OIQ0a5mAs0JM0XZrXFIwL2NWDI5Xv7NNPX5m8x7IU8Aal+66r152QBUfqUTUFHKIubhb6HBndhdSbCVSZU7YvvRhGkuyUpgp+3+upUAYx3bFaGJ8QeY7ufx5wvAKcjOGmkWazXo62I2DnaYw9U4zlfSm580x4yS4mRdwlc51Woqgu0G9d2gK5QDGtPsLGSaLLZZPHF5p3/+pCRZCA7GTDCqToEnHp6lA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7R+tdk4HmJn3zqPpMElIj43f7AFXvsVITbfiFtFq+UI=;
- b=l2Z7EJXo1ovYDKgETCcoYS8fXAatzhZ4+5Bwr540y5Nm1ar9KCIDRAqGl7ozBYMsD9E25T9AtxSgPSkzc3AbNtK4JLiHb3U8dh0xdaTLOLq4iUiB01UVCAH1Zp8QUNDGjy8baxELxhYAVE7h4hnzolAkOpcRuFog11R4AxUIeu2abU7rPIwIKySJvwmeKlXKbH6VhoevMUgT049tnjAHFwPTzsYXL+w/5Yk578abTPpw8xSWU3RHGD6V4JjVqay7Om/l8NgRA0OaZNIa8lFGaHfEpq2cYcOtZn6sPOXYnWB7+68i/BDZDGWel5f8abQ2ll+5w0O06XWiCkWL0vmYfw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7R+tdk4HmJn3zqPpMElIj43f7AFXvsVITbfiFtFq+UI=;
- b=YwmGjOspK6XSG/x7xjilzic43/UgjiNSCcsRlfs2+4RqM56QTUTaR2dnQL5liKTfI3IdkvvaNUiC5U0mHNNB5CGSY7lmLwq5IuJxrvz/iGH8MABRdLz8mxtwEHr5MsK2R3MB4cKzIbZzMsQzZ5lJGOQAVghnAw48aBPza1Or/jmZW/CcNe6cOIgDvQ81q+HBIgIn/DEovjA8KUovtHgk4Z/x3xk1b9/BpzrswkHqS0+VHSyCg5K9Jtv1dDRXnBajuz43nWHUm0IITA44ytZ1mG79Sg6oFcWgrpf0SPpOux0JuXBNkKNSlhlflwSeF4icgCdonQvrbP2zH2XIul9Jgg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
- by CY3PR12MB9554.namprd12.prod.outlook.com (2603:10b6:930:109::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 22:02:28 +0000
-Received: from SN6PR12MB2814.namprd12.prod.outlook.com
- ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
- ([fe80::9a18:413c:9702:8f59%6]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
- 22:02:28 +0000
-Date: Wed, 2 Dec 2026 17:02:25 -0500
-From: Yury Norov <ynorov@nvidia.com>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
-	linux-mm@kvack.org, Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	David Hildenbrand <david@kernel.org>,
-	Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Muchun Song <muchun.song@linux.dev>,
-	Oscar Salvador <osalvador@suse.de>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Kairui Song <kasong@tencent.com>,
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Peter Zijlstra <peterz@infradead.org>, Mel Gorman <mgorman@suse.de>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-mips@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-block@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Michal Hocko <mhocko@suse.com>, Mike Rapoport <rppt@kernel.org>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Wei Xu <weixugc@google.com>,
-	Yuanchu Xie <yuanchu@google.com>, Yury Norov <yury.norov@gmail.com>
-Subject: Re: [PATCH 00/11] nodemask: switch to runtime nr_node_ids
-Message-ID: <axCVcR5O9JY8cQUi@yury>
-References: <20261127230128.111933-1-ynorov@nvidia.com>
- <aw1i4o4RrVpUg3L4@gremlin>
- <aw1lKtNfLdFQpm9b@gremlin>
- <axCEQ6dTrixtVh14@gremlin>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axCEQ6dTrixtVh14@gremlin>
-X-ClientProxiedBy: BL1PR10CA0002.namprd10.prod.outlook.com
- (2603:10b6:208:362::27) To SN6PR12MB2814.namprd12.prod.outlook.com
- (2603:10b6:805:72::33)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P/PsNcgP
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-386c71feeeaso11773407eec.0
+        for <linux-acpi@vger.kernel.org>; Wed, 02 Dec 2026 17:35:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796261743; x=1796866543; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1eCHTCdSl5/UN1ohzVRb2Qvx8AtvUeorVvMWUM6MLWs=;
+        b=P/PsNcgPJ7E5yzRNNP4Y1keTW1mYRp4q2j4C/cfKM/B5snPtVB3kpllG0Pc/JySNJz
+         XxtRoLWSNxDzqFRfOZe/EtnoTKkW6kZDtPVT3PCnp/NoKsGtraIVssDaKYQ9TTzcIzN1
+         /jUHLqjjmeUM8b46Vl1GjhSJz7Vk/XfRS6lMwBn6oGBNg+UL4LY5dfZ594g0YPZXDvcL
+         GpnI8l9GcaJm9GfL1CSeessFtfZKTAnfpEUP3tajcb7VDNzRN5ZwT+Og4tDvHRNDkQ2z
+         L3VERUGj2xaVRrK3C6z40uncvhVAmxi1FBb1EaiNgw/p6KHb86fjVkHrMp2+CfuZBxRK
+         T5Ow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796261743; x=1796866543;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1eCHTCdSl5/UN1ohzVRb2Qvx8AtvUeorVvMWUM6MLWs=;
+        b=w22pP9/0fWqr+wArmN4NiA8Qngx5mRSAmSRbDbrnG/nooXPVQVcNW1JIOcYbvsp4Hr
+         Atj+otMFhfoV2iXAYZ1ZaA37j1gp24Nehok1AYk7XxYs82sjaFJMF2ZFZkvKvPBBxX1c
+         g8PPIpOl6CPFERco/6x2p0Qg1F++i63xaenXocfNhURP12cuVZ247ZWCYmTtapchvfgI
+         Du1RCmrw4TZmG2PdFNOYYVtSF291cEm29E+NsqNNwwBDnFjgk68FvYt+bEUlkYPKxL0f
+         hVP8tJVo7vtAOWbOl353Gw2O0qi0SzgAq0rbQVzrOiSnoTgRdTifW+yFku5mHccbU/4o
+         uWdQ==
+X-Forwarded-Encrypted: i=1; AL+hErH2zHxZm13Qj0BRLphGoJql7P0yceZCgO1fDeWn1WFFuAoahkExG5ZntKZhpw66zh5asAUuGqn7VE3E@vger.kernel.org
+X-Gm-Message-State: APuU4Z8s9PYILXAFVWep57g7wsaXeG5SuskQgyQipjZ1lD0hSd8aJwOc
+	/7VUZOGCrRGkNMEuRffUQJ5BsoPQ5Cvlhe/9tqfKecfrayyIAgcRh1KP
+X-Gm-Gg: AZFdTZfPNv+dXKyMlAZE2HZ9qySWofYm016ObSNHmLBL05lHnHW/NnzZcJ8o9vABP1+
+	5LcYGY1y+z3aERZZd+RUJClw1lo3HLlSj1LYUzjTIpSxnmE3KVb2VEtApfDpzQTQP9E2nk8XkzC
+	IJ6TEM6Pu9eTY2qC9XZmpiZUEcVLcpbpuz+o0PwI9MIoHqVyvbbbiToqI6c0FhMxOSdyxgzxbBo
+	Kg78ejmGsaIQxdkHPyZE98ex1pBEsqh3+0D16KSl+1ETTlxn0iu6d2k3PyMRjX4diO88Q9d/DUM
+	E6xSzNyvVbFW+yLc2n8cRny4b2KCnKX+M/a7dci4RQNaR+kIVSxfckOKH7qEoLsrhwi/gqIJkcK
+	SCimXnZy/LWJImlzJYq/xteuHSeoc2PwG4f3H+Lt0wUbQGUWoelQFqJsZ9EFX0ljHqagN9diLnA
+	LHeiXVcXSIbKl6M+LhFpmJCiHntlSSDLobasmgb/Q9vh9OauQzK53kqNrI2Cq1n9X9P72XeXg+e
+	UBft/A0y9Jjfe4i0cuyQ0OEJVRTiOER3vmG6GS1fE9PzQRa0Bu+SA69n6YgSbWN56cuFtT7JOmM
+	cc7w7230z4FyCp1Dte/f4Z81tKe1nIzAmTReN6PrF7L13ZZDsl+mM7tBdarNO0jYDXmsb0OBDdz
+	+jZO88JfnvRNijhYB
+X-Received: by 2002:a05:693c:41c3:20b0:387:cb1:2214 with SMTP id 5a478bee46e88-3870cb12290mr12098851eec.22.1796261743175;
+        Wed, 02 Dec 2026 17:35:43 -0800 (PST)
+Received: from dtor-ws.sjc.corp.google.com ([2a00:79e0:2ebe:8:5b9e:6509:7a57:220])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm155432860eec.11.2026.12.02.17.35.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 17:35:42 -0800 (PST)
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Subject: [PATCH 0/3] driver core: swnode: fix release with shared primary
+ fwnode
+Date: Wed, 02 Dec 2026 17:34:48 -0800
+Message-Id: <20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -126,175 +93,92 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|CY3PR12MB9554:EE_
-X-MS-Office365-Filtering-Correlation-Id: ed3008cd-3750-498b-e3db-08df50bff46b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|10070799003|1800799024|23010399003|7416014|261028144727099003|10067099003|56012099006|261022115727099003|261022075727099003|261026140227099003|261021135927099003|261021121427099003|261022105027099003|261026121527099003|261021123027099003|261009223027099003|261102123227099003|22082099003|18002099003|4143699003|11063799006|6133799003|13003099007;
-X-Microsoft-Antispam-Message-Info:
-	hWw2hF0z3zMU+iA2vYV0IWzdWmkbnzdG9cBNUFb8AZ1lHJtVFnpDdsVx4Kw2MyhYPfGre7yKcW0kRN5MberJN0hz/uo0s/B35NlCNI97bNUauBVlf60XB/INPGMf0RXUPwG9w64QRArWJYvz0JqcV6wd8rlu34Pg3YRlyr9GTw/pIvOVg02FUjc17X5K2v05pm/wc+5QnXtakUKMxpMxSFKMU70JAjTcbRUrchh0ZKhHaeFTSTYSpUo7qrpzFmKM5fMA+kX/DldZ1w3ZLb0dUj855KszC0sOtvGOhypCouU0CmgplGuJ3mURD973SYJqW/1iQaFsuVtHss3cGcKSYbdTziJlfSruJjsQx8xKXGaPeUcG87WSlqMzbPhYf50nIEHBp9n01tLz9YuwB8/T5FbBjPrQY7OYmUz53itSFOjP5yBiXfnMBMMrxe/ZCXZwvOmEyBcaj4y6/u1sZQ6N1XHKgUCzWm/SO2aiNepN46HP/iY2tcJcJkj+f+/NjE1c/hDo32iER/gmM7tTlx09B2anR3wdomRG2Fqh5YLL6cmatWYDLGIPtzIuZHvzGe+1NLSNrPK8gnMbX0ggm0PKHvGR1X8WnTQeaf3kJKcr4MCPw2/YsOQ+Z/2w9GsGbbn43XwHW4WDLAK/fK4WNn/tNln3Ok0Taagu1/sIUZkh+x4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(10070799003)(1800799024)(23010399003)(7416014)(261028144727099003)(10067099003)(56012099006)(261022115727099003)(261022075727099003)(261026140227099003)(261021135927099003)(261021121427099003)(261022105027099003)(261026121527099003)(261021123027099003)(261009223027099003)(261102123227099003)(22082099003)(18002099003)(4143699003)(11063799006)(6133799003)(13003099007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?TrLc/0CTRx3zx0xHYiu2dy/IW7k8l9Rp6AcgV5V3j0DHjmmFi0WgQ70CLNu6?=
- =?us-ascii?Q?w1636LjvgSW5LEoTKd4Rw01HIycWYmDcKyOyOp7qlsXDqG6GW0EIkOUBJaZ8?=
- =?us-ascii?Q?pWMYRxNOtiJmrursUJhUP1C7VF4CQz/l2hZDqGsv4bZFZzyW9q8ikz5xJTNp?=
- =?us-ascii?Q?17CJtfLOS6AFGShERZeg32wd8RtdG+PC0WYaMpGl0UERPAnl9OaN/kJ4r0nU?=
- =?us-ascii?Q?bpDGeyS4Yn0Z8OL3to2tFg2LNxTvXdiMnS501G8ZHiJ5Y0qdh+qrw0irBi18?=
- =?us-ascii?Q?YLW1fISVnnpPonJoeCcJGO2+Bqo3FK682I0JQuMcldHLarwu48tSXst8DVed?=
- =?us-ascii?Q?8T2FtZu4ALjndIw1ytzo6Smhdwo77HXSlnQKHC9kjz6eyXy+gX/yNKPKDkk5?=
- =?us-ascii?Q?JvR6Z3nJeNAZmk2Y0zjkp6cqL0MMbiH3tmELAE7pZ/5MDAzP7ddS8+vwgqSA?=
- =?us-ascii?Q?aEH612jnj2BQ73OFtebUc1LJPyqxqvkrWjuJyy29dO06WkqufMsU0lpbjS6+?=
- =?us-ascii?Q?RCxtYjv2Qo/axMCsPbgbQOVusiathG1a5cxc73l2DgvEhzzdMtbBZqFyyg+6?=
- =?us-ascii?Q?BSgtxCGkmikRI/pLR9Q1hoWKElYGsDNFkRojTa0QKjhOvemLXPZnuCUztDI9?=
- =?us-ascii?Q?jrGhHQTP0NP3NQ42Gq2cLN/eyFe/JlDlD5C9ZS21PshLEu3z9qE5rXSv1/tQ?=
- =?us-ascii?Q?H2Fb24CE6tdkTb/P3RyLJ6Gk5hR1duMd1mfUEy3t+4adieCG/Y7hXN/0urj9?=
- =?us-ascii?Q?JiOvkSBVXrMVpw7QOtkqja/8KKoLzckgNxoVU0iKp7i4idZVtg0XBzOEM6jc?=
- =?us-ascii?Q?Si10zcweWmLZpJ+9de4GW6d0r7/rfE8Z3N+WyGnvHsmp/HKpeiV7Or8E/jQW?=
- =?us-ascii?Q?UEyZJMBkQoF4WiG7BFSnATC/sTni9pQCt/pNZR+HG+L/1KPuL5+Kf+y/soy0?=
- =?us-ascii?Q?htNEvOxCB74+hWXjSxd1P4h0EkyV1rKfFMTmNmyMSEqLrOdTcwT3i0Bbvzc8?=
- =?us-ascii?Q?foDa9S/0TujtO7NJG1/6R+S8+hJWJOOLMdEzMJwqQJpACsiq/kLm+tDJ7hoV?=
- =?us-ascii?Q?PFtAu2QM19FJKUzjyLkMXZSPk1n1E6BpDkorJfiDXnPJx5a2+WpSRssf6bo1?=
- =?us-ascii?Q?ZFxMkIRutC46Yw9ajG8en1wAZcC9ltc3NpmnkhWDRS5VnSJsiVsJOFFWjWnh?=
- =?us-ascii?Q?6mVuP7+MXLd7NWr9mnbgeJ7dzbRfaPZNKbNroCnwVv41UZo00qvnPSBal1V5?=
- =?us-ascii?Q?cI2O9Az/CshlszluKOXICQ67dY85F3bkK4MsDRNCUnjLBncg56bYJVSrnnK7?=
- =?us-ascii?Q?6K1okj4m2ivcgtKtT5JakSl2n8F7br/AqFCyMDnruL4jBTkQ0bU6EWj322C5?=
- =?us-ascii?Q?9LTo0pJKfqj9oe0148QJRwXasinHnZ5AywAIUS2wcuQBaJSx58gPZ7/10HYN?=
- =?us-ascii?Q?cAWX/FneyeDLEJMi0X5sWk51vrB3fSY/lK55wGG4Fb4BoT1cq1iAu1KU9gEG?=
- =?us-ascii?Q?AUelE2tbkAVRnQqGcGCJ4eZfyjtFRQMF/SIQcK59qCMsQAVoJSuqBk5l3qWC?=
- =?us-ascii?Q?3n73PqxBhuXVJW3QwExKNyDZvvvsW4dL+jG2u0utE7axbGmbTydKs1UxHdIf?=
- =?us-ascii?Q?M20Z7LMEEL7qPh/adtjbxWMrt0pQu6+Wh2FI3S6g47jKJB+okmM66u/me4RF?=
- =?us-ascii?Q?MmB6lFxRpqepLxUsdroqAlK0ihv2Zm3yqmbiNInR23ZaBKvptWrV04XxQFkc?=
- =?us-ascii?Q?QVuyUXFctB0zLYb8unbxEY3EQYRE1DvP3aWL9cHgaXMBlpgqlqie?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ed3008cd-3750-498b-e3db-08df50bff46b
-X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 22:02:28.1131
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: /N3lmdT82xKuSYUD5CYM89lcffwTV0HGXc0f292z7SIIn74qKsjhynyy5nsCwc0LKhFq3CHiC4zEB6wUFrxj/Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY3PR12MB9554
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADnHEGsC/yXMQQ6CQAyF4auQrm3CjCNEr2JYVKZITRxIC4Ih3
+ N1Rl99L3r+BsQobXIoNlF9iMqQMdyig7SndGSVmgy995Xzp0JY0REbrSTniqPIkfWMnKxIFd+q
+ OIdC5hvwflfP8a1+bv22+PbidvkHY9w9PbgONfQAAAA==
+X-Change-ID: 20261201-swnode-shared-primary-fix-aa415f344a97
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>
+Cc: Johan Hovold <johan@kernel.org>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Daniel Scally <djrscally@gmail.com>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Bartosz Golaszewski <brgl@kernel.org>, driver-core@lists.linux.dev, 
+ linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.17-dev
 
-On Wed, Dec 02, 2026 at 08:50:25PM +0000, Lorenzo Stoakes (ARM) wrote:
-> Yuri - you may have missed the below because it was sent as a follow up to
-> original feedback, thanks.
+This series fixes secondary software node reference count corruption
+and premature detachment when a child device shares its parent's
+primary firmware node that has a secondary software node attached,
+causing reference count underflow and use-after-free in the ACPI case
+or early detachment and a leaked reference and sysfs link in the
+non-ACPI case.
 
-I tried to answer this and some other questions, and summarized it in the
-html here:
+The issue came up while converting Windows ACPI GPIO lookups in
+drivers/mfd/arizona-spi.c to a secondary software node, and also
+affects existing ACPI MFD parents sharing their companion fwnode with
+child platform devices such as
+drivers/platform/x86/x86-android-tablets/lenovo.c.
 
-https://lore.kernel.org/all/aw8XThqaTZg_yJWR@yury/
+When an ACPI-shared primary firmware node is detached from a child via
+set_primary_fwnode(..., NULL), the child's firmware node pointer is
+still left pointing to the parent's secondary software node, and
+platform_device_release() drops an extra reference per child via
+device_remove_software_node() or fwnode_handle_put(). When a non-ACPI
+shared primary node stays attached through release,
+device_remove_software_node() unconditionally clears the shared
+secondary link and drops one of the parent's references, leaving the
+other reference and sysfs link leaked.
 
-I'll walk through your questions inplace.
+The first patch adds a per-device flag tracking whether the device
+attached a secondary software node, uses it in set_primary_fwnode() to
+avoid leaving a shared primary node's secondary node on the child or
+modifying the secondary link unless owned by the device, and gates
+secondary software node removal and managed creation reference release
+on that flag.
 
-Thanks,
-Yury
- 
-> On Mon, Nov 30, 2026 at 12:20:00PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > On Mon, Nov 30, 2026 at 11:51:02AM +0000, Lorenzo Stoakes (ARM) wrote:
-> > > On Fri, Nov 27, 2026 at 06:01:17PM -0500, Yury Norov wrote:
-> > > > Nodemasks have a compile-time capacity of MAX_NUMNODES, and
-> > > > nr_node_ids describes the runtime node ID usage.
-> > > >
-> > > > Modern distros, like my Ubuntu, default MAX_NUMNODES to 1024, while the
-> > > > actual number of nodes is typically smaller. All nodemask functions
-> > > > currently refer to the MAX_NUMNODES, which adds a substantial overhead
-> > > > on every traversing operation.
-> > > >
-> > > > This series switches the kernel to runtime length of nodemasks, which
-> > > > also saves up to 8K of .text for minimal config, and accelerates basic
-> > > > nodemask operations ~4x if MAX_NUMNODES == 1024 and nr_node_ids == 2.
-> >
-> > Also, in general, this cover letter is pretty incomplete.
-> >
-> > What is the motivation here? Is it purely cleanup?
+The second patch replaces the un-refcounted owner pointer in struct
+swnode with a managed bitfield now that per-device ownership is tracked
+via the new device flag.
 
-Cleanup, performance and consistency considerations - all are on the
-table.
+The third patch adds KUnit regression tests covering shared primary
+fwnodes with unmanaged and managed secondary software nodes, detachment
+before release, child-owned secondary nodes on shared primary fwnodes,
+release of unregistered devices with managed software nodes, and
+device_remove_software_node() on a registered managed device.
 
-> I mean I don't think
-> > anybody's hitting perf hot paths because of this? Or did you encounter something
-> > in a real workload that was impacted somehow?
+This series is intentionally kept minimal for stable backporting.
+Storing the secondary pointer directly on the shared struct
+fwnode_handle still leaves broader limitations unaddressed:
+set_primary_fwnode() only detects direct parent sharing (not grandparent
+or sibling sharing), parent and child or sibling devices sharing a
+primary node still contend for a single secondary slot, and cross-device
+lookups of fwnode->secondary are not synchronized against concurrent
+removal. A separate follow-up (such as an immutable composite
+fwnode_handle) would be needed to address those cleanly.
 
-It's 4x faster in microbenchmark, and 5% faster in set_mempolicy(MPOL_BIND)
-test.
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+---
+Dmitry Torokhov (3):
+      driver core: swnode: only release owned secondary software nodes
+      software node: replace owner pointer with managed bitfield
+      driver core: platform: tests: add shared primary fwnode swnode tests
 
-> > 8K of .text being saved is also surely neither here nor there also?
+ drivers/base/core.c                      |  15 +-
+ drivers/base/swnode.c                    |  19 +-
+ drivers/base/test/platform-device-test.c | 328 +++++++++++++++++++++++++++++++
+ include/linux/device.h                   |   7 +
+ 4 files changed, 358 insertions(+), 11 deletions(-)
+---
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+change-id: 20261201-swnode-shared-primary-fix-aa415f344a97
 
-It's 8K of kernel image, which means L1 cache memory almost
-automatically. To me it's definitely 'here'.
+Thanks.
 
-> > I think if
-> > it's a cleanup it should say so because 'saves 8K and speeds up operations
-> > nobody cares about' isn't hugely motivating.
-
-I'm OK if you consider it as a cleanup because it's a nice cleanup
-after all. Some other people, including me, find the performance and
-memory improvements significant.
-
-'Nobody cares' is not a strong argument, can't address it.
-
-> > What are the user-visible changes?
-
-I tested the performance of the obvious target: set_mempolicy(MPOL_BIND),
-and it's 5% faster. LMK if you have other tests in mind
-
-The other user-visible change is on the ABI side. It was discussed in
-the other subthread, here's the summary:
-
-Consider a machine with MAX_NUMNODES == 1K and NR_CPUS == 8K. The
-actual number of CPUs and nodes is 2.
-
-Then when you pass cpulist "0-3:1/4" to the kernel, it will correctly
-reject it because it refers non-possible CPUs. When you pass the same
-as nodelist, the kernel would accept the request because it checks user
-input against (quite random) MAX_NUMNODES, not nr_node_ids.
-
-The worst part is that if you decide to trim MAX_NUMNODES to the
-actual number of possible nodes on your machine, you'll have the same
-nodelist rejected after reboot.
-
-> > Is MAX_NUMNODES retained and used for something else? How do the configs change?
-
-In kernel it's only used for nodemasks. Kernel config is unchanged.
-
-It's not exposed to user via kernel headers, only with NODES_SHIFT
-config. User can also check Mems_allowed in /proc/<pid>/status to
-calculate the possible nodes.
-
-Before c4f392a35c4f39ebb2c ("nodemask: reduce bitmap width to nr_node_ids
-in __nodemask_pr_numnodes()") it printed the nodemask based on
-MAX_NUMNODES. Now it's switched to nr_node_ids.
-
-> > What testing did you do? I do worry about somebody somewhere making assumptions
-> > about MAX_NR_NODES that this potentially breaks.
-
-Check this for testing:
-
-https://lore.kernel.org/all/aw8XThqaTZg_yJWR@yury/
-
-I ran my AI against all popular distros and apps to check if they
-refer MAX_NUMNODES, CONFIG_NODES_SHIFT or check /proc for
-Mems_allowed.
-
-Some container (Kubernetes IIRC) refers Mems_allowed, but it's already
-switched, and nobody complained. Some apps have wrappers around cpuset
-interface etc., but nobody explicitly makes requests based on
-MAX_NUMNODES.
-
-> > Also can hot-onlining CPUs or weird CXL stuff break anything here? Do the locks
-> > suffice etc.?
-
-nr_node_ids is set at system boot. Neither hotplug nor CXL can't
-change it.
-
-> > Asking claude to dig in it seems like it doesn't touch anything like that, also
-> > probably worth saying that in the cover letter too.
-
-Codex agreed.
+-- 
+Dmitry
 
