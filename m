@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796268067;
-	b=5l+gziY0zti++fFSbmEt8anZn3LZhBFGJTvIRCMf3SGjnfIYjz36CkK+m5Qy0QYclwYt
-	 W5tdw1QuF0Xfe+4XaWcDmFR9dCVD9k36HWvQdA41uFSuaul5fA24KE8bPqzQ54vD/jUvs
-	 tq+p3abYIsKDwgD0NZm6EgNXGgYsqEbOeFdWvtpE4FVpQfUJoPgX045YHILjZwK2Ss0YZ
-	 /T6jZAkNq+NEFqlDeYdQcZgG1Bm1cQWdcHSxP6GxdAxoC9wgNwz2YJAfSERtEx1pwMeAl
-	 g9gKGNFp2Ow2eldo1voxEUs+gVLAUPiUwVHdGGNHqdSXXxHbz0KcnknH26nLTY4jIYA==
+	t=1796268226;
+	b=10JGzJV+iGj9TnEuAoQW4AVb7XyRqV5LDmdWIDG6iracn/58DMJRVYJEFyPurOqJoNBX
+	 VPNAsV/5XKSBo3oqdq5pD6Il++RhW1NDhAISi+S+EZLanTYEEkKzB3qKLs7+huWpi4tP2
+	 mU+elTL5so/ryf1MtM6F/s8Lhw6NPA9iYYoM2qtiKN5fzIH2s75lIEXxuYL/be0kPOjKP
+	 5KZtIGDEc2XHOS9ggQ39AGX0ntz1T8CTd7eLNWCejeloammCX8aeJpIJ6Jk8AAoP7gdCG
+	 365ixwuwD6vnj5entSQO8xyTXItf0SlXigEkeGpS1qx8YOdEoGoNYn2/zEp8zYNyUZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796268067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796268226;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=+uO7oRrAEyu4ZgGAyKsAQboCNNnjvmprTUxrUrLP/as=;
-	b=O1plWJRf+YGv7LstWAkMIwIvfkz40cMj7ZAFUYygz5DM9BOwqXn3B/0m0fYq9sKLQVI6
-	 u/TM6jhlf7GFcidE2AQCV/fiW1LtPYwDiIEiE2s28o+iXd2pBK/3VgDUg+gBBCX1tJo+X
-	 JcCX9ZVVzs8F0zPM0wg3GZb/LE/+HkIckU9JnkIz/AqKpDNKH02ifnCONxvW5s/WNSZ1n
-	 j3DsonCCDecRwQMbsBJWTcVnh0gBhbyZ/EttDsvQ//FnkwQT6yiqithAMIM4PPGMqmIia
-	 6vSgTI9Og0tWASzp+npMW5hZ17wudEC6yklB5WiDuxWzkxg9MXhg7DOVVSMEB9AwIAQ==
+	bh=HEMy+B6kicpl7WpsnOEJJRnCuECCpIJyXnGsA4RhmtU=;
+	b=4ojprp+oz7IDYtXsnOd7AHQbFF2XjcgGGzcYFpWY1irJVCyOy9qPvtVMpymoyUHOtpcr
+	 +6Hm1gATDT9IkDDLLtpxmizQja+lC4b+MlOUZZESWN8SY74tXRGzShdlmIiv+R/42esHf
+	 8OWI4D6shbZ7a0TPHIctvNEkeSZWY9Zeem/oV8EmHjyT+c8+YkOLZFrI0V09x7D2LBXkC
+	 XW2Apj1xHZcDZpeScn98SNbwE6FJ8xswpT3t8DORhte2CJpoasyasmIY/oypQdGRhp1Wi
+	 zIUHbpVXFqaR8xqjvnWbkqoliVC8W+FjMD3ng6EjeZIamGsBb2MeSzYp9MrlwqNunww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=iscas.ac.cn;
 	spf=pass smtp.mailfrom=iscas.ac.cn;
@@ -26,26 +26,32 @@ Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46B1A606A68C;
-	Thu,  3 Dec 2026 03:21:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46B1A606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DD21606A322;
+	Thu,  3 Dec 2026 03:23:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DD21606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
 Received: from localhost.localdomain (unknown [111.196.243.141])
-	by APP-03 (Coremail) with SMTP id rQCowAAnMZIe4BBrk25FAg--.51589S2;
-	Thu, 03 Dec 2026 11:21:02 +0800 (CST)
+	by APP-03 (Coremail) with SMTP id rQCowAC3wJG54BBrHnZFAg--.1593S2;
+	Thu, 03 Dec 2026 11:23:38 +0800 (CST)
 From: Pengpeng Hou <pengpeng@iscas.ac.cn>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+To: Hanjun Guo <guohanjun@huawei.com>
 Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
 	Len Brown <lenb@kernel.org>,
 	linux-acpi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ACPI: PRMT: validate module handler bounds
-Date: Thu,  3 Dec 2026 11:21:00 +0800
-Message-ID: <20261203032100.51783-1-pengpeng@iscas.ac.cn>
+Subject: Re: [PATCH] ACPI: APMT: validate node bounds before device registration
+Date: Thu,  3 Dec 2026 11:23:36 +0800
+Message-ID: <20261203032336.53099-1-pengpeng@iscas.ac.cn>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <CAJZ5v0jnmFWnZ-j2M2gnP0vTj_zH=4o0wA-e=WTOEXhy92mPJw@mail.gmail.com>
-References: <20260706094504.82920-1-pengpeng@iscas.ac.cn> <CAJZ5v0jnmFWnZ-j2M2gnP0vTj_zH=4o0wA-e=WTOEXhy92mPJw@mail.gmail.com>
+In-Reply-To: <e79f67b2-939a-8884-dc76-80e8c5e7278f@huawei.com>
+References: <20260706093811.81850-1-pengpeng@iscas.ac.cn> <e79f67b2-939a-8884-dc76-80e8c5e7278f@huawei.com>
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
@@ -57,38 +63,31 @@ List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:rQCowAAnMZIe4BBrk25FAg--.51589S2
-X-Coremail-Antispam: 1UD129KBjvdXoW7XryDCFyDWFWDAryxArW3GFg_yoWxZFb_W3
-	yvyFs7Gw18AFs3Ar1fKrsIvFWIgw4fW34kW395Xr17twn8trWvywnxKF1akF1xtFWayFn3
-	Krn8ZF13urySgjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbx8FF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2IYs7xG
-	6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8w
-	A2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr1j
-	6F4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r
-	xl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj
-	6xIIjxv20xvE14v26r1q6rW5McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr
-	0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7MxkF7I0En4kS14v2
-	6r126r1DMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrV
-	AFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCI
-	c40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY1x0267
-	AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j
-	6F4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x0JU2Q6
-	JUUUUU=
+X-CM-TRANSID:rQCowAC3wJG54BBrHnZFAg--.1593S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYl7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
+	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
+	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8I
+	cVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE14v26r4j6F4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v
+	4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1l42xK82IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2
+	AFwI0_Jw0_GFyl4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC2
+	0s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMI
+	IF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l
+	IxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4j6F4UMIIF0xvEx4
+	A2jsIEc7CjxVAFwI0_Gr1j6F4UJbIYCTnIWIevJa73UjIFyTuYvjfU5nmRUUUUU
 X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
-Hi Rafael,
+Hi Hanjun,
 
-I agree that checking only for a short record is insufficient.
-acpi_parse_prmt() allocates storage from handler_info_count, while
-the first input handler is located by handler_info_offset. Those
-are separate descriptions of the input; a large module length alone
-doesn't establish that the offset and all the handlers are valid.
-
-I'd validate the offset and count against the enclosing module and
-table before entering the handler loop, including the zero-handler
-case. I'd distinguish invalid additional handlers from trailing bytes
-allowed by a newer record revision rather than require an exact size
-without a specification basis.
+I don't have a failing platform table or a hardware trace to share.
+The report was based on reading the node walk, not on observing an
+APMT on a shipping system. I agree that a diagnostic for an invalid
+firmware table should identify it as a firmware issue. I wouldn't
+claim a platform regression or request a backport without an actual
+case.
 
 Thanks,
 Pengpeng
