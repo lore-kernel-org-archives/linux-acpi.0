@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299512;
-	b=40depdGh23SZb4u7d8bMMq7jm9eOZ+cobwIk4BrSAy0y0roPDGZw/LjQO1aeM54Qj5ok
-	 Ky2JU8ZOU3svbjQQjQAyHh1055uzzcCzyICc7v0k7ZnGtVMNN/HG6HA+Chts15m9a8TRj
-	 EzN9YgW7/1mWr57PkLdJsXrfRGvE1eo7GCAUr1iI2B+Cm5dZNwavh/sYFah9yOghoeEFT
-	 IsKIasujO9tfSiEFD/RkV76q0Od1VUeUmgNupf4SbwA2MBaj2da1RUMYAl5n4pIoSfeEH
-	 NyZKH3cpW2n+Cqmp1q0RdUoLSskHhjxeI5QJLKcnqMKBasaJ2Tu7tkF62hZMOIgc3kg==
+	t=1796299515;
+	b=Z93RTwWYrR0wIXZ1Oq8Tze+im9TBhbyTAHPfTooyDSt51lXsLqOaaE0TZEuRs1WQWCMJ
+	 InyGs52AY1y1kiqrR25FJ7w9NiAsRSZr6Ogqf6wHHDtMFeGCmXBEZrTu00dhgPRcJkjjQ
+	 PrN6VOObHq5MZRMoYdfpZ/1nN5+a1BoCAieqy3aITJ5nHd4PV0MEx83gc6nu665da6yQb
+	 OGdghxvDHHfSkCyBts1t0Q30HQdKCbOSi8YnWqtM9kOugpk2nzr2HfdE4gldGNosIhk0h
+	 1fryupC7M45jwuKfnz+3QSsuZkDnhiqS1H+/wmtvNouISc9QapUVhb5H5Nr252fJoOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299512;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299515;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=0VbhtGqLV1mOA/4OQR5DUwV+yaS/xz0g3TLOZt7UHq0=;
-	b=H3VCyNBj0B0JugnUkbevCk4uoOwTzIWbvUh2RX9NPrK+gVtWRLD94InsiYJX6CboGSVb
-	 u1utbdnEGiLE5aeVUYms+wAoJ3N5+z0vR30AX18iX9iOzW1TzRwtVG3fbskfeukqJEvcD
-	 RmrXaf7MPI3QfjmZg1KB2xMmfz8BR24BIi668riAjBh/n2apccb/O4E84xQHQNqyfcMqT
-	 ixyYwSTXyKJWZ5VGyG1ECc+Q8YDpBqhFO/eMv5U9CiH0gK21uv+Valzm5P6/Kpi9iAUtX
-	 dn4xK8rhk11t0YXRLwBScMxUN0BzcSaaur6YBInIskARN3zbXnAbTi3O7/QO3mtqJLA==
+	bh=Bzyk++hzdQcst0+xwMmAgaaY3d9MJxFrbI8xrW5AuAQ=;
+	b=seV3YkySU79XLqaZmVkl+V/DcPApkNcOQevA3gH6n6Drzq3ev9bq5seDrhI/ris8UzE2
+	 jAHgeYaVa4AZ0Lie450CBfG5wU8Kq/wSQMsgmk/Ad11Idncqu6zE0St1nRPCh/HUSHFoo
+	 C93VqsqYgdpAqmMXRIrsqMUIkXc+LYPf/NYi2WTJNKBaytaGYTjXn1/2KZWvju5I7NWiM
+	 Rv8t5Lll7XCwQcIFu08Hu4JobfV2aFeZ8EZ+hFFfd+eCY3dk5hbGtoWQggr7S4Ku3ruUN
+	 HiaFUBbbJY51xOuT4IqcIezU4sbTMd2EkC/DeCxfu1JO3jIqsC0vmDEhg7oS24Rb1hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNWF9CGU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CP54knP+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E001606BE85;
-	Thu,  3 Dec 2026 12:05:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D387D606BE9F;
+	Thu,  3 Dec 2026 12:05:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNWF9CGU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C6621F00893;
-	Thu,  3 Dec 2026 12:05:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CP54knP+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A99A21F0092C;
+	Thu,  3 Dec 2026 12:05:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299512;
-	bh=0VbhtGqLV1mOA/4OQR5DUwV+yaS/xz0g3TLOZt7UHq0=;
+	s=k20260515; t=1796299515;
+	bh=Bzyk++hzdQcst0+xwMmAgaaY3d9MJxFrbI8xrW5AuAQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hNWF9CGUAsrUkdQllcS8mtyW5y7cQAoSGPSzAXGBJyJJAqwFNeFFXrgmd7OaU96I/
-	 yv6B8bwn8PCgEfNxEJv8HxTO9lHntA2jkGpG+n07OXvvu/+42W8b9zL25bNu+mdGmV
-	 6/eOiKwmrRI3iCOK493A8FqwQA4hIMt0auFHy/WGh/Z5V2A6M6NBOoY8bvL787XvIF
-	 KkfqGLVDa+JSJpBJfRtDrFStJojRWxFOW+1jprlQ58vnOLfTs2GKEsszJBEiHKasxm
-	 w+aywd5DTu9aIvM65EGhCGOpMOmDyBx6VgDZuxuqEEKz7mWsgedSF2KmdiLYwkLFnh
-	 0HLPRxXuCXMUw==
+	b=CP54knP+qF+1+5fjpz0dMbbOi7VpmOJQTfHetlsK4xFVI9m4dMIVEhKRsRklzLIOC
+	 6voYUJoeVEu5JCePtbg+VaGJbuUn/1jNMHKc+oKyNBN5G/kjZkmI5idVq9PCb+o7wx
+	 3+Jzu7eO+9G1p61vzd8eQXQhFUbyr//53z2Ad9LBjIcryjD2KUtoGVIQMx4C0H/IBz
+	 irNAG7K15/aA+LtnGKSx1NVUvBiAFp/moPCjTL7dtqtCaXHWYS/UFZRgvf9b5VGoX2
+	 ILyuPsTx6jmnsJhnFF41SqnYqNBc7vPgJlbMkxVwXwmM3c4seCSREW6EBAAVZUcajc
+	 rFP+FoHrB5nLA==
 From: Leon Romanovsky <leon@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
@@ -101,9 +101,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Greg Kroah-Hartman <gregkh@suse.de>,
 	linux-sound@vger.kernel.org,
 	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: [PATCH v5 23/33] driver core: Accept device trust policy on the kernel command line
-Date: Thu,  3 Dec 2026 14:03:45 +0200
-Message-ID: <20261203-device-trust-core-v5-23-485cc6eddd46@nvidia.com>
+Subject: [PATCH v5 24/33] driver core: Accept device trust policy by driver name
+Date: Thu,  3 Dec 2026 14:03:46 +0200
+Message-ID: <20261203-device-trust-core-v5-24-485cc6eddd46@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
@@ -122,254 +122,325 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-Blocking devices until initrd attestation also blocks the hardware needed
-to reach the initrd and perform that attestation. A global policy alone
-cannot allow those dependencies while keeping other devices blocked.
+Device names can depend on enumeration order, making device-specific boot
+exceptions difficult to reuse across machines. Userspace is also too late
+to establish policy for drivers that probe during boot.
 
-Allow boot policy exceptions for specific bus devices before probing,
-including devices discovered later. Keep unmatched devices blocked unless
-the administrator explicitly chooses another default. This makes the
-exceptions usable with built-in drivers and avoids depending on userspace
-winning a race against early probing.
+Allow exceptions selected by bus and driver name, using the names published
+in sysfs so policy does not depend on module aliases. Preserve more
+specific device rules and prior authorization. Keep a matched rule fixed
+across retries so changing the candidate driver cannot replace that choice.
+When several drivers match a device, reject a later candidate whose own
+rule conflicts with that choice rather than operate the device against
+the rule.
 
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- Documentation/ABI/testing/sysfs-devices-trust   |   2 +
- Documentation/admin-guide/kernel-parameters.txt |  14 ++-
- drivers/base/base.h                             |   8 ++
- drivers/base/trust.c                            | 116 +++++++++++++++++++++++-
- include/linux/device/trust.h                    |   1 +
- 5 files changed, 134 insertions(+), 7 deletions(-)
+ Documentation/ABI/testing/sysfs-devices-trust   |   7 +-
+ Documentation/admin-guide/kernel-parameters.txt |  15 ++-
+ drivers/base/base.h                             |  14 +++
+ drivers/base/trust.c                            | 124 ++++++++++++++++++++++--
+ 4 files changed, 148 insertions(+), 12 deletions(-)
 
 diff --git a/Documentation/ABI/testing/sysfs-devices-trust b/Documentation/ABI/testing/sysfs-devices-trust
-index 54feb26ce135..e8629760a1c8 100644
+index e8629760a1c8..7ce5a2202dd7 100644
 --- a/Documentation/ABI/testing/sysfs-devices-trust
 +++ b/Documentation/ABI/testing/sysfs-devices-trust
-@@ -15,6 +15,8 @@ Description:
+@@ -15,8 +15,11 @@ Description:
  		value may be selected by the bus before the device is
  		registered; otherwise it is "bus". The policy is resolved
  		to an active trust level before the device is probed.
-+		A matching device_trust= kernel command-line entry overrides
-+		the initial requested policy before registration.
+-		A matching device_trust= kernel command-line entry overrides
+-		the initial requested policy before registration.
++		A device_trust.default= kernel command-line value other than
++		"bus" replaces the bus policy before registration. A matching
++		device_trust= entry takes precedence over both, regardless
++		of command-line order. Boot policy also applies to new devices
++		discovered after boot.
  
  		Changes through this attribute require an explicit device
  		trust boot option. Any such option selects an implicit
 diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 919000af842a..466665fc1262 100644
+index 466665fc1262..96f1a38b49b9 100644
 --- a/Documentation/admin-guide/kernel-parameters.txt
 +++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -1262,9 +1262,19 @@ Kernel parameters
- 	device_trust	[KNL]
- 			Enable device trust with blocked as the implicit default.
+@@ -1269,12 +1269,15 @@ Kernel parameters
+ 			Names match exactly as in /sys/bus/<bus>/devices/<device>.
+ 			Policies are bus, blocked, adversarial, and
+ 			unrestricted.
+-			Entries override bus policy and device_trust.default.
++			Entries override bus policy, device_trust.default, and
++			device_trust.driver.
+ 			See Documentation/driver-api/driver-model/device-trust.rst.
  
-+	device_trust=	[KNL]
-+			Set initial device trust policy before probing, including
-+			for devices added after boot.
-+			Format: <bus>:<device>=<policy>[,...]
-+			Names match exactly as in /sys/bus/<bus>/devices/<device>.
-+			Policies are bus, blocked, adversarial, and
-+			unrestricted.
-+			Entries override bus policy and device_trust.default.
-+			See Documentation/driver-api/driver-model/device-trust.rst.
-+
  	device_trust.default=
--			[KNL] Set initial trust policy for all devices, including
--			hotplugged devices.
-+			[KNL] Set initial trust policy for devices without a
-+			matching device_trust= entry, including hotplugged devices.
+ 			[KNL] Set initial trust policy for devices without a
+ 			matching device_trust= entry, including hotplugged devices.
++			A matching device_trust.driver= rule can replace this
++			initial policy at the first binding attempt.
  			Format: { bus | blocked | adversarial | unrestricted }
  			No trust options selects legacy unrestricted mode, preserving
  			bus policy and existing authorization. Otherwise blocked is the
+@@ -1283,6 +1286,16 @@ Kernel parameters
+ 			unrestricted disables runtime policy changes.
+ 			See Documentation/driver-api/driver-model/device-trust.rst.
+ 
++	device_trust.driver=
++			[KNL] Set initial device trust policy by driver name,
++			including for drivers built into the kernel.
++			Format: <bus>:<driver>=<policy>[,...]
++			Names match exactly as in /sys/bus/<bus>/drivers/<driver>.
++			Quote the option value for driver names containing spaces.
++			Policies are bus, blocked, adversarial, and
++			unrestricted.
++			Rules remain available for hotplug and modules.
++
+ 	dfltcc=		[HW,S390]
+ 			Format: { on | off | def_only | inf_only | always }
+ 			on:       s390 zlib hardware support for compression on
 diff --git a/drivers/base/base.h b/drivers/base/base.h
-index e51637ed3719..761d52f4c9ca 100644
+index 761d52f4c9ca..7e7a805885fa 100644
 --- a/drivers/base/base.h
 +++ b/drivers/base/base.h
-@@ -197,6 +197,14 @@ int device_private_init(struct device *dev);
- 
- extern const struct attribute_group device_trust_attr_group;
- 
-+#if IS_ENABLED(CONFIG_KUNIT)
-+int device_trust_parse_cmdline(const char *options, const struct device *dev,
-+			       enum device_trust_policy *policy);
-+void device_trust_apply_boot_policy(struct device *dev,
-+				    enum device_trust_policy policy,
-+				    const char *options);
-+#endif
-+
- /* Unrestricted-only manual attachment uses the caller's subsystem serialization. */
- void device_trust_init_state(struct device *dev);
- int device_trust_prepare_unrestricted(struct device *dev,
+@@ -129,6 +129,8 @@ enum device_trust_state {
+  *	    associated with.
+  * @driver_lock: serializes binding and removal, including compatibility attach
+  * @trust_state: policy admission state
++ * @trust_policy_override: explicit policy prevents deferred driver boot policy
++ * @trust_driver_rule: the explicit policy came from a driver boot rule
+  * @dead: This device is currently either in the process of or has been
+  *	  removed from the system. Any asynchronous events scheduled for this
+  *	  device should exit without taking any action.
+@@ -148,6 +150,8 @@ struct device_private {
+ 	/* Taken after the device mutex, except by compatibility attach. */
+ 	struct mutex driver_lock;
+ 	enum device_trust_state trust_state;
++	u8 trust_policy_override:1;
++	u8 trust_driver_rule:1;
+ 	u8 dead:1;
+ };
+ #define to_device_private_parent(obj)	\
+@@ -200,6 +204,16 @@ extern const struct attribute_group device_trust_attr_group;
+ #if IS_ENABLED(CONFIG_KUNIT)
+ int device_trust_parse_cmdline(const char *options, const struct device *dev,
+ 			       enum device_trust_policy *policy);
++int device_trust_parse_driver_cmdline(const char *options,
++				      const struct device_driver *drv,
++				      enum device_trust_policy *policy);
++void device_trust_apply_driver_policy(struct device *dev,
++				      const struct device_driver *drv,
++				      const char *options);
++int device_trust_select_driver_policy(struct device *dev,
++				      const struct device_driver *drv,
++				      const char *options,
++				      enum device_trust_policy *policy);
+ void device_trust_apply_boot_policy(struct device *dev,
+ 				    enum device_trust_policy policy,
+ 				    const char *options);
 diff --git a/drivers/base/trust.c b/drivers/base/trust.c
-index 684a6a7c1d8b..103b8d00eb84 100644
+index 103b8d00eb84..8ed414d6eb0e 100644
 --- a/drivers/base/trust.c
 +++ b/drivers/base/trust.c
-@@ -1,11 +1,13 @@
- // SPDX-License-Identifier: GPL-2.0
+@@ -43,6 +43,12 @@ static int __init device_trust_detect_setup(char *str)
+ }
+ __setup("device_trust", device_trust_detect_setup);
  
-+#include <linux/ctype.h>
- #include <linux/device.h>
- #include <linux/errno.h>
- #include <linux/export.h>
- #include <linux/init.h>
- #include <linux/string.h>
- #include <linux/sysfs.h>
-+#include <kunit/visibility.h>
- 
- #include "base.h"
- 
-@@ -13,6 +15,17 @@ static enum device_trust_policy device_trust_default_policy __ro_after_init =
- 	DEVICE_TRUST_POLICY_UNRESTRICTED;
- static bool device_trust_configured __ro_after_init;
- 
-+/**
-+ * device_trust_enabled - Test whether boot options enabled device trust
-+ *
-+ * Return: True if any device trust option was supplied at boot.
-+ */
-+bool device_trust_enabled(void)
-+{
-+	return device_trust_configured;
-+}
-+EXPORT_SYMBOL_GPL(device_trust_enabled);
++static bool device_trust_unrestricted_allowed(const struct device *dev);
 +
- static void __init device_trust_configure(void)
++static int device_trust_init_driver_policy(struct device *dev,
++					   const struct device_driver *drv,
++					   enum device_trust_policy *policy);
++
+ void device_trust_init_state(struct device *dev)
  {
- 	if (device_trust_configured)
-@@ -284,6 +297,88 @@ static struct attribute *device_trust_attrs[] = {
- const struct attribute_group device_trust_attr_group = {
- 	.attrs = device_trust_attrs,
+ 	if (dev->trust_committed_level != DEVICE_TRUST_BLOCKED)
+@@ -59,8 +65,9 @@ static int __device_trust_prepare(struct device *dev,
+ 	enum device_trust_level level;
+ 	int ret;
+ 
+-	policy = dev->trust_policy;
+-
++	ret = device_trust_init_driver_policy(dev, drv, &policy);
++	if (ret)
++		return ret;
+ 	if (policy == DEVICE_TRUST_POLICY_BLOCKED)
+ 		return -EPERM;
+ 	if (dev->bus && dev->bus->trust_resolve) {
+@@ -115,7 +122,7 @@ EXPORT_SYMBOL_GPL(device_trust_prepare);
+ int device_trust_prepare_unrestricted(struct device *dev,
+ 				      const struct device_driver *drv)
+ {
+-	if (device_trust_default_policy != DEVICE_TRUST_POLICY_UNRESTRICTED)
++	if (!device_trust_unrestricted_allowed(dev))
+ 		return -EPERM;
+ 
+ 	return __device_trust_prepare(dev, drv, true);
+@@ -236,6 +243,8 @@ int device_trust_set_policy_locked(struct device *dev,
+ 	}
+ set_policy:
+ 	WRITE_ONCE(dev->trust_policy, policy);
++	dev->p->trust_policy_override = true;
++	dev->p->trust_driver_rule = false;
+ 	return 0;
+ }
+ EXPORT_SYMBOL_GPL(device_trust_set_policy_locked);
+@@ -299,10 +308,11 @@ const struct attribute_group device_trust_attr_group = {
  };
-+
-+static const char *device_trust_cmdline __ro_after_init;
-+
-+static int device_trust_parse_policy(const char *options, const char *target_bus,
-+				     const char *target_name,
-+				     enum device_trust_policy *policy)
+ 
+ static const char *device_trust_cmdline __ro_after_init;
++static const char *device_trust_driver_cmdline __ro_after_init;
+ 
+ static int device_trust_parse_policy(const char *options, const char *target_bus,
+ 				     const char *target_name,
+-				     enum device_trust_policy *policy)
++				     enum device_trust_policy *policy, bool driver_name)
+ {
+ 	enum device_trust_policy selected = DEVICE_TRUST_POLICY_BUS;
+ 	const char *entry = options;
+@@ -326,7 +336,8 @@ static int device_trust_parse_policy(const char *options, const char *target_bus
+ 			return -EINVAL;
+ 
+ 		for (p = entry; p < end; p++)
+-			if (isspace(*p) || iscntrl(*p) || *p == '"')
++			if (iscntrl(*p) || *p == '"' ||
++			    (isspace(*p) && (!driver_name || p < name || p >= level)))
+ 				return -EINVAL;
+ 
+ 		for (i = 0; i < ARRAY_SIZE(device_trust_policy_names); i++)
+@@ -361,10 +372,89 @@ VISIBLE_IF_KUNIT int device_trust_parse_cmdline(const char *options,
+ 						enum device_trust_policy *policy)
+ {
+ 	return device_trust_parse_policy(options, dev && dev->bus ? dev->bus->name : NULL,
+-					 dev ? dev_name(dev) : NULL, policy);
++					 dev ? dev_name(dev) : NULL, policy, false);
+ }
+ EXPORT_SYMBOL_IF_KUNIT(device_trust_parse_cmdline);
+ 
++VISIBLE_IF_KUNIT int device_trust_parse_driver_cmdline(const char *options,
++						       const struct device_driver *drv,
++						       enum device_trust_policy *policy)
 +{
-+	enum device_trust_policy selected = DEVICE_TRUST_POLICY_BUS;
-+	const char *entry = options;
-+	bool matched = false;
++	return device_trust_parse_policy(options, drv ? drv->bus->name : NULL,
++					 drv ? kobject_name(&drv->p->kobj) : NULL,
++					 policy, true);
++}
++EXPORT_SYMBOL_IF_KUNIT(device_trust_parse_driver_cmdline);
 +
-+	if (!*entry)
-+		return -EINVAL;
++static bool device_trust_unrestricted_allowed(const struct device *dev)
++{
++	if (device_trust_default_policy != DEVICE_TRUST_POLICY_UNRESTRICTED)
++		return false;
 +
-+	for (;;) {
-+		const char *end = entry + strcspn(entry, ",");
-+		const char *bus_end, *name, *level, *p;
-+		unsigned int i;
-+
-+		bus_end = memchr(entry, ':', end - entry);
-+		if (!bus_end || bus_end == entry ||
-+		    memchr(entry, '=', bus_end - entry))
-+			return -EINVAL;
-+		name = bus_end + 1;
-+		level = memchr(name, '=', end - name);
-+		if (!level || level == name || level + 1 == end)
-+			return -EINVAL;
-+
-+		for (p = entry; p < end; p++)
-+			if (isspace(*p) || iscntrl(*p) || *p == '"')
-+				return -EINVAL;
-+
-+		for (i = 0; i < ARRAY_SIZE(device_trust_policy_names); i++)
-+			if (strlen(device_trust_policy_names[i]) == end - level - 1 &&
-+			    !strncmp(level + 1, device_trust_policy_names[i],
-+				     end - level - 1))
-+				break;
-+		if (i == ARRAY_SIZE(device_trust_policy_names))
-+			return -EINVAL;
-+
-+		if (target_bus && target_name &&
-+		    strlen(target_bus) == bus_end - entry &&
-+		    !strncmp(target_bus, entry, bus_end - entry) &&
-+		    strlen(target_name) == level - name &&
-+		    !strncmp(target_name, name, level - name)) {
-+			selected = i;
-+			matched = true;
-+		}
-+
-+		if (!*end)
-+			break;
-+		entry = end + 1;
-+	}
-+
-+	if (matched && policy)
-+		*policy = selected;
-+	return matched;
++	/* Driver rules can otherwise change policy outside subsystem locks. */
++	return !device_trust_driver_cmdline ||
++		(device_trust_cmdline &&
++		 device_trust_parse_cmdline(device_trust_cmdline, dev, NULL) > 0);
 +}
 +
-+VISIBLE_IF_KUNIT int device_trust_parse_cmdline(const char *options,
-+						const struct device *dev,
-+						enum device_trust_policy *policy)
++VISIBLE_IF_KUNIT void device_trust_apply_driver_policy(struct device *dev,
++						     const struct device_driver *drv,
++						     const char *options)
 +{
-+	return device_trust_parse_policy(options, dev && dev->bus ? dev->bus->name : NULL,
-+					 dev ? dev_name(dev) : NULL, policy);
-+}
-+EXPORT_SYMBOL_IF_KUNIT(device_trust_parse_cmdline);
++	enum device_trust_policy policy;
 +
-+static int __init device_trust_setup(char *str)
++	if (!options || dev->p->trust_policy_override ||
++	    (dev->p->trust_state != DEVICE_TRUST_SELECTABLE &&
++	     dev->p->trust_state != DEVICE_TRUST_WAITING))
++		return;
++
++	if (device_trust_parse_driver_cmdline(options, drv, &policy) <= 0)
++		return;
++
++	WRITE_ONCE(dev->trust_policy, policy);
++	dev->p->trust_state = policy == DEVICE_TRUST_POLICY_BLOCKED ?
++		DEVICE_TRUST_WAITING : DEVICE_TRUST_SELECTABLE;
++	dev->p->trust_policy_override = true;
++	dev->p->trust_driver_rule = true;
++}
++EXPORT_SYMBOL_IF_KUNIT(device_trust_apply_driver_policy);
++
++/*
++ * A policy fixed by an earlier candidate driver, through its rule or a
++ * commitment, cannot change. Reject a candidate whose own rule disagrees
++ * instead of operating the device against that rule.
++ */
++VISIBLE_IF_KUNIT int device_trust_select_driver_policy(struct device *dev,
++						       const struct device_driver *drv,
++						       const char *options,
++						       enum device_trust_policy *policy)
++{
++	enum device_trust_policy rule;
++
++	device_trust_apply_driver_policy(dev, drv, options);
++	*policy = dev->trust_policy;
++	if (!options ||
++	    (dev->p->trust_policy_override && !dev->p->trust_driver_rule) ||
++	    device_trust_parse_driver_cmdline(options, drv, &rule) <= 0)
++		return 0;
++
++	if (dev->p->trust_driver_rule)
++		return rule == *policy ? 0 : -EPERM;
++
++	/* Committed without a rule: resolution must match the commitment. */
++	*policy = rule;
++	return 0;
++}
++EXPORT_SYMBOL_IF_KUNIT(device_trust_select_driver_policy);
++
++static int device_trust_init_driver_policy(struct device *dev,
++					   const struct device_driver *drv,
++					   enum device_trust_policy *policy)
++{
++	return device_trust_select_driver_policy(dev, drv, device_trust_driver_cmdline,
++						 policy);
++}
++
+ static int __init device_trust_setup(char *str)
+ {
+ 	device_trust_configure();
+@@ -379,6 +469,19 @@ static int __init device_trust_setup(char *str)
+ }
+ __setup("device_trust=", device_trust_setup);
+ 
++static int __init device_trust_driver_setup(char *str)
 +{
 +	device_trust_configure();
-+	if (device_trust_parse_cmdline(str, NULL, NULL) < 0) {
-+		pr_warn("device_trust: ignoring invalid policy list '%s'\n", str);
++	if (device_trust_parse_driver_cmdline(str, NULL, NULL) < 0) {
++		pr_warn("device_trust: ignoring invalid driver policy list '%s'\n", str);
 +		return 1;
 +	}
 +
-+	/* The command-line buffer survives init. */
-+	device_trust_cmdline = str;
++	device_trust_driver_cmdline = str;
 +	return 1;
 +}
-+__setup("device_trust=", device_trust_setup);
++__setup("device_trust.driver=", device_trust_driver_setup);
 +
  static int __init device_trust_default_setup(char *str)
  {
  	int policy = match_string(device_trust_policy_names,
-@@ -300,17 +395,28 @@ static int __init device_trust_default_setup(char *str)
+@@ -401,8 +504,10 @@ VISIBLE_IF_KUNIT void device_trust_apply_boot_policy(struct device *dev,
+ {
+ 	if (policy != DEVICE_TRUST_POLICY_BUS)
+ 		dev->trust_policy = policy;
+-	if (options)
+-		device_trust_parse_cmdline(options, dev, &dev->trust_policy);
++	if (options &&
++	    device_trust_parse_cmdline(options, dev, &dev->trust_policy) > 0 &&
++	    dev->p)
++		dev->p->trust_policy_override = true;
  }
- __setup("device_trust.default=", device_trust_default_setup);
+ EXPORT_SYMBOL_IF_KUNIT(device_trust_apply_boot_policy);
  
-+VISIBLE_IF_KUNIT void device_trust_apply_boot_policy(struct device *dev,
-+						   enum device_trust_policy policy,
-+						   const char *options)
-+{
-+	if (policy != DEVICE_TRUST_POLICY_BUS)
-+		dev->trust_policy = policy;
-+	if (options)
-+		device_trust_parse_cmdline(options, dev, &dev->trust_policy);
-+}
-+EXPORT_SYMBOL_IF_KUNIT(device_trust_apply_boot_policy);
-+
- /**
-- * device_trust_init - Apply global boot policy before registration
-- * @dev: unregistered device with its initial policy set
-+ * device_trust_init - Apply boot policy before registration or bus policy use
-+ * @dev: unregistered device with its bus, name, and initial policy set
+@@ -412,7 +517,8 @@ EXPORT_SYMBOL_IF_KUNIT(device_trust_apply_boot_policy);
   */
  void device_trust_init(struct device *dev)
  {
- 	if (dev->trust_committed_level != DEVICE_TRUST_BLOCKED)
+-	if (dev->trust_committed_level != DEVICE_TRUST_BLOCKED)
++	if (dev->trust_committed_level != DEVICE_TRUST_BLOCKED ||
++	    (dev->p && dev->p->trust_policy_override))
  		return;
  
--	if (device_trust_configured &&
--	    device_trust_default_policy != DEVICE_TRUST_POLICY_BUS)
--		dev->trust_policy = device_trust_default_policy;
-+	if (device_trust_configured)
-+		device_trust_apply_boot_policy(dev, device_trust_default_policy,
-+					       device_trust_cmdline);
- }
- EXPORT_SYMBOL_GPL(device_trust_init);
-diff --git a/include/linux/device/trust.h b/include/linux/device/trust.h
-index 6ce0fcd00caf..f39523df03ae 100644
---- a/include/linux/device/trust.h
-+++ b/include/linux/device/trust.h
-@@ -40,6 +40,7 @@ enum device_trust_policy {
- 	DEVICE_TRUST_POLICY_UNRESTRICTED,
- };
- 
-+bool device_trust_enabled(void);
- void device_trust_init(struct device *dev);
- int device_trust_prepare(struct device *dev, const struct device_driver *drv);
- void device_trust_clear(struct device *dev);
+ 	if (device_trust_configured)
 
 -- 
 2.56.1
