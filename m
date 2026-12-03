@@ -1,135 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.44
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796269628;
-	b=VELkLFQHSH75bV9N8teXGEbHI8quKuxO1ye/7t4nuERFfbXf3uiJFU4Gk8ul75cW1ENG
-	 3K0ERP7lzJllYM1ZmweaQ+mS0t1Ft+WEq4lJeBqBuAeCdwZPN5TF6UFHxeyKLK+kNvQ6Y
-	 kIll0ECI0Gt/FowgOqcLG3IyftuTFAKYZBHWkCrDA+vRbIfaZ+jknvX3knQrQXVdHpu79
-	 KFay+W9VFkChERopw/+dUZZHNpQCuj6b6IIrmRhoQDvPnsDnBBq6elFU+LRgPy/SOroXT
-	 tay49kJ3GBa4Bn2dboadtMPNZIwtjq51EnWQ/1c2+JB3qF+SwTQsLiJSqxh5GYOM5MQ==
+	t=1796269886;
+	b=tZXhDjG6mOPuPQYLG4lDe30KbT2JveE3qQdfrSMjIcyEtrTIDOGv+/4+j/ssv8Y4rzuO
+	 +XlsDM9kZMZ7uhBaFMIMFk3qKCzJa/5qmmn2kXrvRWROcxA8CYzy72+qLM+UJtSCPp1eO
+	 ZqHtpvlVPKtPFYTVCnWDTzJXqMRO4U5nxLK0vYLcOTRc9Fqn4RzvxOnmndvDZydDdtyn3
+	 pUKk4KrTYZOHz/Duv5czhAQmwX328BzdPaqrVEkFAokFf6i/w+S4NOd3Y6xonDisR3vIv
+	 RktcVkdHofBunBRg7wbYhDjNVo8Pvu0p7IsKR/NdrV4e/ZfLzU6wDsdLpiA4qTdVC7w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269628;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=6TsseOO0/rD20au9oQfO2aR2OyW5kbV5+PCYRx2F91c=;
-	b=YDpmWGoIrJFc20aGPaXW/9RmPUv/BAb4pgPynP4x5nt76iOshEUmZEly0PHq0iWYU+Cd
-	 MksVkf5swnD0aWJ+TXpifEn0tvaQXaFEM1dOdn5G4to3aFXwROCq4sIZdKUihOcBpE3Tp
-	 m6tjDYnTk3M4LxTebJAgHyyVcN8C/4qTWAvRJakFhPCh7AABKz+awtvTBDejINUUtM6P/
-	 LM666S/24o/OTQcxiSiurp9x1+hh0VcaJd1m2pIQoWM9Iw+VYdMMGkCcfwRWsxtZ5xytH
-	 DV1KOb8MKnGTp0QBWFV8u1EnXokWUqacUDH5iEQEfQON6mLVmQU8pfdq5p4sDbuWedA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269886;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=MYKIU2yIIHGZwJSjFxJsM+DvdcQEmoUDAneCiDWxPM8=;
+	b=uJCnW9fI3zoSG+dRpKz46JOOkfjFj63t0E/ly2y3tlLFg2VF1v1Fe8heWse2hIjZFWBl
+	 KOtcsnBs9Clfvd0nkxcTJCfk1MxBb+3gJf3OLjO8JZO5Fq8NMWZeqj7nk8KdTJvc8llVK
+	 nkM5TQPenhR/bHbFhLj/L/YKuelbE90x7vQgK4zAqaXaDwHihu09hjFyztkTZwFN0Cg9x
+	 waG0enbIW/6YPH0J5ckS+ZUUmU352IAXuej1boj4VCKzBXCYnMhqQ6IX38T5G2GWR2jCq
+	 yCNV9aSTAWZUJsY+RIfsmbINib/u8ZpHQrIlTbITG6105SKziuxG0RDaA5AyT3ruJdQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BHAzM1dL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=KkgGWe3s;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.44
+Received: from mail-oo1-f44.google.com (mail-oo1-f44.google.com [209.85.161.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12925606A322;
-	Thu,  3 Dec 2026 03:47:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12925606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DE3A606A338
+	for <linux-acpi@vger.kernel.org>; Thu,  3 Dec 2026 03:51:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DE3A606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BHAzM1dL
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=KkgGWe3s
+Received: by mail-oo1-f44.google.com with SMTP id 006d021491bc7-716c0217635so641232eaf.0
+        for <linux-acpi@vger.kernel.org>; Wed, 02 Dec 2026 19:51:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796269884; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SB59CEU8X8JR1i2kGnjLTOO3UkVQVMB/jRc8P+tjweyExUtawT35l3ITBf6N3iXQDp
+         9I68Jhw3WsKXz/o04NeP32gQQEd/AZZwAWJXkgRItYqWXAGomv2syFb4i3FvRUSmhlwf
+         pkvu6ERJz2nz+eQb0Ivj/Gip+/DnYdvXVZqCxFf3GlQRlifLyb5iCehjg6b1ikCJ9ySp
+         sDsrMjMpmzAmjSeqV+d8p4cnsYsnk1rK0p3HvFU90c2rqIsrkywJ8FskC38tugkinGE7
+         llJeEjeYK33koTeAohSI8P+71R3Dj5qW/1SCmnJxE7NtpTXzk3pLZgC1k+eqcU83Z32s
+         Ds0g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=MYKIU2yIIHGZwJSjFxJsM+DvdcQEmoUDAneCiDWxPM8=;
+        fh=9BzszSbipnwSjlfoJ+PSNnq7vuLaIqdTZeH0SzbyYYc=;
+        b=YuKgBjiZLvNhY2PQKDp4ZAaWxqOAWTw3CHpXj7Mt38uuzMGF6m1S9oacT2do+tckwd
+         ytkWbOZ5KA50674bVhLCuxiji0UYYb688tGsF+QtvKOfPFvhAKSB9/F0rd1Oh3rI//jq
+         OmiLdqm0Hd9hu026DXLYQLgVNvZnbddFxMt/dEu9QODLbnai8t3r4rP7uMx0J7W803sB
+         H1lSyeQeGyz4Z01NwJpduLjZLGdNLgE6pl7Phq4O2lOt09R7WMKq6dAWMMTBhhgt58bs
+         6DPKV1pedJ4d1cNi0bTtiyJqrO+DFVGcdkuxnY2MMppsqBl2liaAmR1v4h1ASRyrcefu
+         kQdg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796269628; x=1827805628;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=6TsseOO0/rD20au9oQfO2aR2OyW5kbV5+PCYRx2F91c=;
-  b=BHAzM1dLbA7yQSByBV/1wqOX2gDwde4Um5rL/dO+L5oZIgMrQNuu9mQd
-   HclYN70/XLZJ/BZYQ1t1aHWwCxGUn+IYlAj0rgVy4KFIhRgAz7KM5NY0J
-   TVaHyj+agjaypsVg1hpKOybLHOyrQc8UYFRsexg71+xYNVunNxoqwQq9O
-   IbJVZ1Zi10pOgPg24nYE9HiI683bRC0v1hzpGMstOTEQKlIkE/zzqzIEU
-   XkjEJBFA2SyGwcCOYkwyfM3qXNxVK/yaeyfPgn72VW6EMIm37I4LMXmqj
-   ozLZYBy02E1W892UDaoYVXYHuIHCHhnATHML724xybnvuF9NONlc4F5gm
-   g==;
-X-CSE-ConnectionGUID: wLbcaTqFSgiy3R+H/5TwTw==
-X-CSE-MsgGUID: LtnbMXCVRiO+sKhpoQrcpQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5218577"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5218577"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 19:47:07 -0800
-X-CSE-ConnectionGUID: CNPpUjNzRcKuCb+3FNI+3w==
-X-CSE-MsgGUID: qvTIHSFNSl2x8NSohAVnhQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13495441"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by orviesa008.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 19:47:07 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 19:47:06 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 19:47:06 -0800
-Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.60) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 19:47:05 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UO0ccN9ydIJQuQ/4czj9xNIr/NijplfKgITeCSbEWAVij6/54neYIpHOjXNoq+HHSjE+Vqp6zxRNozqCDMT9rwii9pYIq/dO7LSSOIaC2sxzGEQROLRHR3vixF2TiYou0OikvUJkR46XcoPU9+m0wZuKm67s9X5/eGjRRNokB0YLLUAQOhlaK0u7w/w7Qe7SY/Be3rc9BlKeBxny7f48DSscajuTzBrvrQfQOmwDfAP8iyryw0QOqQHhUnJz8pqA98f5QEI1yg1iY5qdwqih4kjMiQG5Fa+AzOg1xXLKYqIDRBxsXpJ311oPIA4b85QkPozx73qVd42NyYRT3HC/HA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6TsseOO0/rD20au9oQfO2aR2OyW5kbV5+PCYRx2F91c=;
- b=jPzUAhAoa0pbf7G7VrJaBfXpaMzEbaxlbtKdym5SSALWgF5DzhioJmcP+aPgV+nDrP0Kk6N6LOxjGHzX1I90+pCtSgDJTyvd0TUjdv/k5kIDjm+TmLIGXMslEh3TgjBngtQxN2OLi2t6eX6mOrDNNdCPBT7egcNtvQkiiD3/+8nqC5sGVz8rDBPCMdQl3brSNchsCzQNcQKSe4G6I5kWUfYDEEr2m7srQqOTzZU77ljDW10cqdEFTQYYDq5Qtm8kp9olzrToHdGmrRtSdPU5d82Of60vcxPOFGsbBOjVZVFLpdUpvd8aVWE+Ak72SU59T/nLWPpr0zl40xvFDzTGLw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from IA4PR11MB8891.namprd11.prod.outlook.com (2603:10b6:208:56d::20)
- by MN2PR11MB4663.namprd11.prod.outlook.com (2603:10b6:208:26f::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 03:47:03 +0000
-Received: from IA4PR11MB8891.namprd11.prod.outlook.com
- ([fe80::1128:c90e:54:e8f1]) by IA4PR11MB8891.namprd11.prod.outlook.com
- ([fe80::1128:c90e:54:e8f1%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 03:47:03 +0000
-Date: Wed, 2 Dec 2026 19:46:58 -0800
-From: Alison Schofield <alison.schofield@intel.com>
-To: Yongxin Yang <yangyongxin@kylinos.cn>
-CC: Dave Jiang <dave.jiang@intel.com>, Jonathan Cameron <jic23@kernel.org>,
-	Davidlohr Bueso <dave@stgolabs.net>, Vishal Verma <vishal.l.verma@intel.com>,
-	Dan Williams <djbw@kernel.org>, Rafael J.Wysocki <rafael@kernel.org>, "Tony
- Luck" <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, Hanjun Guo
-	<guohanjun@huawei.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai Xue
-	<xueshuai@linux.alibaba.com>, Ira Weiny <iweiny@kernel.org>, Li Ming
-	<ming.li@zohomail.com>, Len Brown <lenb@kernel.org>,
-	<linux-cxl@vger.kernel.org>, <linux-acpi@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v8] cxl/core: Create EINJ debugfs files when EINJ is
- initialized
-Message-ID: <axDmMt8B8T0V0Gx9@aschofie-mobl2.lan>
-References: <179550361711.991197.13876815308672111616@kylinos.cn>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179550361711.991197.13876815308672111616@kylinos.cn>
-X-ClientProxiedBy: MW4PR03CA0326.namprd03.prod.outlook.com
- (2603:10b6:303:dd::31) To IA4PR11MB8891.namprd11.prod.outlook.com
- (2603:10b6:208:56d::20)
+        d=bytedance.com; s=google; t=1796269884; x=1796874684; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MYKIU2yIIHGZwJSjFxJsM+DvdcQEmoUDAneCiDWxPM8=;
+        b=KkgGWe3sNPtOWHsVcXtkBJMYW4Ro87iLQvZo3mrv7PTuOfrgJuCdJ+dqZQUexEl8Xj
+         ykqY69a+/Q5rc+Hs9pa2Kc1CIsF9heoSSRdmkrQeLN6u+BssnibiExRqfcF+M2mD2uZv
+         Yjoiw1OYOW4HRBz6TlIxvCSvq2iByiItflS6hz7crmexsYIdpHXDjLikvhAty3UOqBt/
+         NU1DZ40AiQl/tDolU7Zn7UknjkWYyHhvaNJu2qbOMEAw2dyYqxpk5OTXxCyUag4EkWEX
+         EawpmGoNRYxKybMmv0CBBjfxIGla1il3Gu7LQc9hgI+2zQvKQkWJw1mRQ9YzIxEbPhge
+         1gZA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796269884; x=1796874684;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MYKIU2yIIHGZwJSjFxJsM+DvdcQEmoUDAneCiDWxPM8=;
+        b=JiJrCkxaVp7rbDeHwjdTsxgJGFV3GDUTnzoDDLLzLXD8xQYTJiGOnF6k+pIl/NXYxG
+         7v7q3rmFGz7Zp7QG2PlJPvwKlt90rESU+seLyU1RI+Gq05s+soh/vxYGwKVEIl1D3g98
+         ipTzjWTXaeGNtHH4oRAFi3ZAZYy3OtSJ8P9h0TmIgTMF8po78KFGu6mievf9juQ7aR45
+         SwCicSUaZsbuYRATiUbZKqEnHRa8Zge5NElJG4QDkHQoPmtyeqQqb4q2pDLvT5goAqLd
+         ZbQaK88KnAhWLtb9LgNGvWlz2OtjTatM8lCCaIjGYuLEuRmuZsXoQsaVmexm8IcdQ0V2
+         ustQ==
+X-Forwarded-Encrypted: i=1; AL+hErHrBHVu1hI/C1mmJm40R+Gd0xitUcb367W6ZC2UM1EBufwCB7uiAq/NYDv+CxdAuuS1Nz1a7vBHSxru@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ypWnyfv9r4mINczd5Yb1PjD/ohmRqWqHiKdVXmyN3x97DDc01
+	1LvEDpyskAqJ1u36vZamyQPW+4H4s2SBVYEh4yB4BqEsBxQfbSt96v7EaU2Z+FcLQfT2aQfOCeH
+	9ZMw0zFgKD6xg1sYa65gtlcdta6v+z8WSA+e9UdLTWA==
+X-Gm-Gg: AZFdTZfNeJQS+e96j6YkOuZSuORQh2FigRnvcyK46Q4SLjYxVREIyCvIe49btl8HqVB
+	u8qllFXyQuX95zZRHRpCQfHNj9VUmVd9/Ph2gKpIapRp7nLuS0b7/Hk8Xtrvw7lHxw2SZgo3i1U
+	FkEDB7x/r0GXTZhZisbNumn4orgk82nh5VVOEOXC0rWBE8mhqYuLM9Tdx7+A7ODBegUkAozud39
+	jhpRUg8Hk4+3PK9C+ddnnDbgmW6AzJ0fDn69zW6SO85l88HUEazKrpEH023DnGFAaEf/FYSrb+s
+	ETOBiSGJRCtwxPHpex+T+br/nQCUzHb9pKm5DaGGqWTww2hFsiK+e5V7X1fqvLlHKvHU7wTXR7/
+	sf7udKRdnail68viKvh4KLdebAHw6fDcrnLhezTJFtaw=
+X-Received: by 2002:a05:6820:c614:20b0:712:b60d:2ed1 with SMTP id
+ 006d021491bc7-71bdf5149efmr427209eaf.10.1796269884239; Wed, 02 Dec 2026
+ 19:51:24 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -139,349 +104,364 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA4PR11MB8891:EE_|MN2PR11MB4663:EE_
-X-MS-Office365-Filtering-Correlation-Id: b6a08594-0838-4e64-a9bd-08df50f017f2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|7416014|376014|366016|23010399003|11063799006|5023799004|6133799003|22082099003|18002099003|3023799007|10067099003|56012099006|261028144727099003|261102123227099003|261102130727099003|261021123027099003|261021121427099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: kbQu9H0VoyJlCr+kMAMmcH9IaHwsaJE+jRPNuKVqwFgdApRF2ygJR+9Dab0eO7aKBw6XZ8P2m8mXQpEEBcPpVcCvG9NmGskbRikUgpgQAamjSRHF+OGn/c3CFrvEVOonvHPy3lXYPbM583/G4ut/hLvZ5cJwBzJ1KYZ78f4S066/IURyWlHfKaIJPMG9qygO/Umo837pCM1w7e49B5Q/nwNYj6UJfZmAXNlZiIGKP43innachHsjzajMJnaI8fEZQO5lreHOdKbIBJB01IY4Rx9a467n/uDuLAKJvX2HkwNy37AHVHGMD8y6XeXwmO2ux9xNeEScdo/82zXgm/1KZliemZFSN4wDDSrLeqENKD2iEZ0Xq548kPnz8ETzs37L/6QbijSnEaSk3mktZccmyA2aRGsN7cyrnXSbjuYH0CN+ik6GES2OQnLZEzIsGnP5/j4gr/+JX3E0oQW9wTezwG5709enQ55FjSa9WiNk2mebhkRhC9QGDgoOOLGJHtkhUCZqo5H2vhY7zqhUo58nEWK58JOhBSqiJcwekKXwOXeHQnG/hD7FYvFY2M4zxOhD8ELHf8e0tNcw0sW3t0wpAsTg3LpYo5YCy9i2hZUgrJyfv1/XLxxmMZqtpCwf7QLX
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR11MB8891.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(366016)(23010399003)(11063799006)(5023799004)(6133799003)(22082099003)(18002099003)(3023799007)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261102130727099003)(261021123027099003)(261021121427099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?LwSLsuXyv7pl1qNX5zddeWhC3cCs5uqJcRzQ8d9G5pvfmaio4RE/Q27OxieB?=
- =?us-ascii?Q?h6IOW7/QvwGAKO0YvwYfaNRggNqQcNceesfqwp+tdfQIB1TwAscjR5KqvQZu?=
- =?us-ascii?Q?bAxjYgGVkpBRXeZA0vaaxHGYf43KMgWxGi0uZcpd3753PWrgJYePJJV+MsDF?=
- =?us-ascii?Q?OXiQKZ27cI4g9gVUz0aYbqBfzRJrwL4UxllYVJWd0UQzrqwnSPvescd5Zzme?=
- =?us-ascii?Q?6o9+BU39DGAUYhBrSRsWZ+eOpJWmgD5+cyN/04dWQDxhBPLleSme6cm18196?=
- =?us-ascii?Q?Pr/utvdaL3HDiQAgHjIXH75EdLeQWrH9Q7g4kM8rVlyBbexOT4tgP3aaBIry?=
- =?us-ascii?Q?+X1CmdEZIuvegxvy4VnhnPDFyQ6WhzrT0eMoSSLCkU9KJmn2/1/luUXqo/dC?=
- =?us-ascii?Q?p/hY73Zl2VHb/zAUNd9nT6b+R9ZIjjDpzMyrSvSYGkVwAVUgXVgAy8jqdmyJ?=
- =?us-ascii?Q?IxBKLzQhnRMHq+Wjw1+JMMrRFL9D9DYo8oBrpoXi2fcwnwdDT3Lvuiruj8CH?=
- =?us-ascii?Q?hMWvTbc9mOQJR+1xgDntsVnowLxltMooNJrMbQdo3ykUlutuFhheesC3GPyU?=
- =?us-ascii?Q?qb9V9UhPqX2cq7WfjPlO4mziugJELb8wSYRy+Q6J5D+0duvrh8s2UQjCJVoI?=
- =?us-ascii?Q?iokwx1T79msLHrF3ArXmr/agIZru3m3rP33Pnfo269jLIHG1kChqgsOqKZjS?=
- =?us-ascii?Q?IUILLzPSxFjD/kcU5pJycWVizOSKE4nAB8/VL27GK55UVP91Hh6o9Jh+As5d?=
- =?us-ascii?Q?1ivyCZcC9Wft8vyvzSDuO6hbaR7eEJEadmK3qmY9BEgEz7mPNVSeY8ykCKco?=
- =?us-ascii?Q?GgizP4WjI1IxlnxTKcNlEL7TIg8LyKWlG6IqsToik/ocwI3TXIStfBE19BCC?=
- =?us-ascii?Q?8G8KOT/9NclfAWQECOnbFdSmc2D64KuI9DTz9m0drhmL01Ub28HDqcWrb1wO?=
- =?us-ascii?Q?36ChWoUlrwvO4jjCmHI6a1bEzcNwbha5/oA13qOEphyxCVzsz59Yyc1hX0yp?=
- =?us-ascii?Q?5h6pDobNJ8nt9n7o1gO/R6GpCTqPxbmD/RBjQ0wS+hn/e0LTubedz/TKcmKw?=
- =?us-ascii?Q?6hziQ5ttq4UNNXrKGOtJXSiC/D8iq5FdH0x9xkJw5iIaVuEGqjrZz5h+fb/5?=
- =?us-ascii?Q?Ow5ckDw6MYENQIw8b422W/gX+tS+ka2JrSgJNIS3t1ttbchdlHH0NskIWvSS?=
- =?us-ascii?Q?PcofK1U8gk8WA8X9yzZZJrr9lDN5BIzA64RNqhTsK+F45F1fQdNnTJ1toMRS?=
- =?us-ascii?Q?dzEjLFSRaoq7VsBdAxD2e5y346bCHegqwS8Jgp+g/y4WRtIkOxTCokYWylT2?=
- =?us-ascii?Q?/G1Zu2oEAhWRRG3ZRKFyTrmcEbEao04qB5C+tCCz62pTN1CQZC2XErpiDyRr?=
- =?us-ascii?Q?L2fXSOuacADKmrb/qdG8j3O/01Yq3uDRD/e5odkGZIBrfv1tMNA16maL/slQ?=
- =?us-ascii?Q?SeJaL3x4qFweePovfCCdLVqhJpvJNghdz3K/sTN+vopGcan9Qs8rulWlsb9x?=
- =?us-ascii?Q?grczCyEiB3bQGwnbFXwUk3wjRgJUDklVM4/HYGCWkV+W6gbn5MGId0ybv6co?=
- =?us-ascii?Q?Eyh051mH2HWqpXw/sHZcmkA44psrg5vAuzA8zLWlKDUEeEEE5L+5cEWznf+E?=
- =?us-ascii?Q?37A/OhOI6gMBCijxgiX70Rvf8j1LDnVUPDsrVByUrO8Fi34S7u9GZJYBnGJs?=
- =?us-ascii?Q?5SKX5012vw4kGGLmSkKk9cNg+lo5j5dmNDTurImpvOof5IFBazgcjMvSmpOO?=
- =?us-ascii?Q?P6tBAxPICzcrmfcpIWARytDfoMUI9Vc=3D?=
-X-Exchange-RoutingPolicyChecked: S4XPS72XUIxfiLuUJQ0kYQOPq8U7VokCvbF9o2Gf6KUWE67b2st5bJ6qOrd5A1qSh7/VKwdVSk5lfnTR1kgej08brZ4kl0K3xLf+7rbEMw5bjL2JYs59XbdbeYGeRNCZS6sMjX9JLI4m7y5KZm7U9neTGG/Ljviqdd446XoNWg5hBjK807SeRGpsJ0jruoQXXPmZmoBljyFDqj1DCXelG8BnFlIFlAZ+9tqY8MdYeRMyyaFeoNImQCKnl7U68mJ8C49Gu73lZZbZE++tqd8sQwgPRsGFzTaFV4fdlDRCeJKYOeoSBii2aF4IQG5+wc6BR+d7yDHKb4192qPFm+3xQw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: b6a08594-0838-4e64-a9bd-08df50f017f2
-X-MS-Exchange-CrossTenant-AuthSource: IA4PR11MB8891.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 03:47:03.5659
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: NrNAhbdubfmV4dqTDgeGoph8Z0HfO1jWrFlqvG6sdrGVAWi0WU0jN6T04l0Lo5Uw3WEIgsUUbdyupbKfmU0CsuknsoLF7Ea+xI8Z0aoMJEE=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR11MB4663
-X-OriginatorOrg: intel.com
+References: <20261117-acpi-rqsc-v1-0-381ce645751e@kernel.org> <20261117-acpi-rqsc-v1-2-381ce645751e@kernel.org>
+In-Reply-To: <20261117-acpi-rqsc-v1-2-381ce645751e@kernel.org>
+From: yunhui cui <cuiyunhui@bytedance.com>
+Date: Thu, 3 Dec 2026 11:51:12 +0800
+X-Gm-Features: Aa3M54rdrIu6q_gH4iCneHh1S6V_eHuVuXimqYjoGlLaM-CoSTTjregplqTpGmo
+Message-ID: <CAEEQ3w=C=kY4k+m5GTGDYFw6u6H5cLM7t_-E4R9aYhbytD2SJg@mail.gmail.com>
+Subject: Re: [External] [PATCH 2/3] ACPI: RISC-V: Enumerate CBQRI controllers
+ from the RQSC table
+To: "Drew Fustini (Tenstorrent)" <fustini@kernel.org>
+Cc: Sunil V L <sunilvl@oss.qualcomm.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Len Brown <lenb@kernel.org>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+	Atish Patra <atish.patra@linux.dev>, Anup Patel <anup.patel@oss.qualcomm.com>, 
+	Chen Pei <cp0613@linux.alibaba.com>, Reinette Chatre <reinette.chatre@intel.com>, 
+	=?UTF-8?B?UmFkaW0gS3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>, 
+	Zeng Heng <zengheng@picoheart.com>, Conor Dooley <conor.dooley@microchip.com>, 
+	Ben Horgan <ben.horgan@arm.com>, James Morse <james.morse@arm.com>, 
+	Tony Luck <tony.luck@intel.com>, Adrien Ricciardi <aricciardi@baylibre.com>, 
+	Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>, 
+	Gong Shuai <gong.shuai@sanechips.com.cn>, Gong Shuai <gsh517@gmail.com>, 
+	Weiwei Li <liwei1518@gmail.com>, Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
+	=?UTF-8?Q?Kornel_Dul=C4=99ba?= <mindal@semihalf.com>, 
+	Samuel Holland <samuel.holland@sifive.com>, guo.wenjia23@zte.com.cn, 
+	liu.qingtao2@zte.com.cn, Dave Martin <Dave.Martin@arm.com>, 
+	Babu Moger <babu.moger@amd.com>, Fenghua Yu <fenghuay@nvidia.com>, 
+	Peter Newman <peternewman@google.com>, Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>, 
+	Jonathan Cameron <jic23@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, linux-acpi@vger.kernel.org, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Nov 24, 2026 at 03:00:17PM +0800, Yongxin Yang wrote:
-> einj_types under /sys/kernel/debug/cxl/ and the per-port einj_inject files
-> are how ndctl learns that CXL protocol error injection is available, so
-> they must exist where it works and stay absent where it does not.
-> 
-> With cxl_core built in, cxl_core_init() runs at subsys_initcall and
-> einj_init() at device_initcall, so the is_initialized() check there
-> always reads false and einj_types is never created.  Register
-> cxl_einj_debugfs_setup() with einj_cxl_register_ready_cb(); EINJ invokes
-> it from einj_cxl_notify_ready() once it is up, which creates einj_types
-> and the dport directories skipped before that point.  The three helpers
-> check einj_cxl_is_initialized() and return -ENODEV until then.
-> 
-> Test on a host with an EINJ table.  With CONFIG_CXL_BUS=y and
-> CONFIG_ACPI_APEI_EINJ=y (CONFIG_ACPI_APEI_EINJ_CXL defaults to y),
-> einj_types and the dport directories are missing before the change and
-> appear after it, and writing a type from einj_types to a port's
-> einj_inject reaches the dport path.  With both set to m, cxl_core depends
-> on einj, so einj comes up first and the files appear when cxl_core loads.
-> On a host without an EINJ table neither file appears.
-> 
-> Link: https://lore.kernel.org/all/20261104061256.1449275-1-yangyongxin@kylinos.cn/
-> Fixes: 8039804cfa73 ("cxl/core: Add CXL EINJ debugfs files")
-> Signed-off-by: Yongxin Yang <yangyongxin@kylinos.cn>
+Hi Drew,
+
+On Wed, Nov 18, 2026 at 6:11=E2=80=AFAM Drew Fustini (Tenstorrent)
+<fustini@kernel.org> wrote:
+>
+> Walk the RQSC table at ACPI init and create a platform device for each
+> CBQRI controller, so one platform driver can serve device tree and ACPI
+> systems. Nothing selects ACPI_RQSC until the CBQRI driver can bind to
+> these devices.
+>
+> Signed-off-by: Drew Fustini (Tenstorrent) <fustini@kernel.org>
 > ---
-
-Hi Yongxin,
-
-Thanks for the update and for the 'other' reply where you explained what
-you were planning for v8.  I still though need a changelog here, the
-list of changes from v7->v8.
-
--- Alison
-
-
->  drivers/acpi/apei/apei-internal.h |  7 ++++
->  drivers/acpi/apei/einj-core.c     |  4 +-
->  drivers/acpi/apei/einj-cxl.c      | 38 +++++++++++++++++
->  drivers/cxl/core/port.c           | 70 ++++++++++++++++++++++++++++---
->  include/cxl/einj.h                |  3 ++
->  5 files changed, 115 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/acpi/apei/apei-internal.h b/drivers/acpi/apei/apei-internal.h
-> index 77c10a7a7a9f..5fb28cb4c7aa 100644
-> --- a/drivers/acpi/apei/apei-internal.h
-> +++ b/drivers/acpi/apei/apei-internal.h
-> @@ -137,6 +137,13 @@ int einj_error_inject(u32 type, u32 flags, u64 param1, u64 param2, u64 param3,
->  int einj_cxl_rch_error_inject(u32 type, u32 flags, u64 param1, u64 param2,
->  			      u64 param3, u64 param4);
->  bool einj_is_cxl_error_type(u64 type);
+>  drivers/acpi/riscv/Kconfig  |   3 +
+>  drivers/acpi/riscv/Makefile |   1 +
+>  drivers/acpi/riscv/init.c   |   2 +
+>  drivers/acpi/riscv/init.h   |   1 +
+>  drivers/acpi/riscv/rqsc.c   | 210 ++++++++++++++++++++++++++++++++++++++=
+++++++
+>  5 files changed, 217 insertions(+)
+>
+> diff --git a/drivers/acpi/riscv/Kconfig b/drivers/acpi/riscv/Kconfig
+> index 046296a18d00..2f2304bf0681 100644
+> --- a/drivers/acpi/riscv/Kconfig
+> +++ b/drivers/acpi/riscv/Kconfig
+> @@ -5,3 +5,6 @@
+>
+>  config ACPI_RIMT
+>         bool
 > +
-> +/* Notified from einj_init() once the CXL side may set up its debugfs */
-> +#if IS_ENABLED(CONFIG_ACPI_APEI_EINJ_CXL)
-> +void einj_cxl_notify_ready(void);
-> +#else
-> +static inline void einj_cxl_notify_ready(void) { }
-> +#endif
->  int einj_validate_error_type(u64 type);
->  
->  #ifndef ACPI_EINJ_CXL_CACHE_CORRECTABLE
-> diff --git a/drivers/acpi/apei/einj-core.c b/drivers/acpi/apei/einj-core.c
-> index 1f3fa2278584..a3e7185f1e5a 100644
-> --- a/drivers/acpi/apei/einj-core.c
-> +++ b/drivers/acpi/apei/einj-core.c
-> @@ -1187,8 +1187,10 @@ static int __init einj_init(void)
->  
->  	einj_dev = faux_device_create("acpi-einj", NULL, &einj_device_ops);
->  
-> -	if (einj_dev)
-> +	if (einj_dev) {
->  		einj_initialized = true;
-> +		einj_cxl_notify_ready();
-> +	}
->  
->  	return 0;
+> +config ACPI_RQSC
+> +       bool
+> diff --git a/drivers/acpi/riscv/Makefile b/drivers/acpi/riscv/Makefile
+> index 1284a076fa88..b4bcfa4826d8 100644
+> --- a/drivers/acpi/riscv/Makefile
+> +++ b/drivers/acpi/riscv/Makefile
+> @@ -3,3 +3,4 @@ obj-y                                   +=3D rhct.o init.=
+o irq.o
+>  obj-$(CONFIG_ACPI_PROCESSOR_IDLE)      +=3D cpuidle.o
+>  obj-$(CONFIG_ACPI_CPPC_LIB)            +=3D cppc.o
+>  obj-$(CONFIG_ACPI_RIMT)                        +=3D rimt.o
+> +obj-$(CONFIG_ACPI_RQSC)                        +=3D rqsc.o
+> diff --git a/drivers/acpi/riscv/init.c b/drivers/acpi/riscv/init.c
+> index 7c00f7995e86..9fdd5f1bcc5f 100644
+> --- a/drivers/acpi/riscv/init.c
+> +++ b/drivers/acpi/riscv/init.c
+> @@ -12,4 +12,6 @@ void __init acpi_arch_init(void)
+>         riscv_acpi_init_gsi_mapping();
+>         if (IS_ENABLED(CONFIG_ACPI_RIMT))
+>                 riscv_acpi_rimt_init();
+> +       if (IS_ENABLED(CONFIG_ACPI_RQSC))
+> +               riscv_acpi_rqsc_init();
 >  }
-> diff --git a/drivers/acpi/apei/einj-cxl.c b/drivers/acpi/apei/einj-cxl.c
-> index e70a416ec925..93003fe4527e 100644
-> --- a/drivers/acpi/apei/einj-cxl.c
-> +++ b/drivers/acpi/apei/einj-cxl.c
-> @@ -30,6 +30,9 @@ int einj_cxl_available_error_type_show(struct seq_file *m, void *v)
->  	int cxl_err, rc;
->  	u32 available_error_type = 0;
->  
-> +	if (!einj_cxl_is_initialized())
-> +		return -ENODEV;
-> +
->  	rc = einj_get_available_error_type(&available_error_type, ACPI_EINJ_GET_ERROR_TYPE);
->  	if (rc)
->  		return rc;
-> @@ -72,6 +75,9 @@ int einj_cxl_inject_rch_error(u64 rcrb, u64 type)
->  {
->  	int rc;
->  
-> +	if (!einj_cxl_is_initialized())
-> +		return -ENODEV;
-> +
->  	/* Only CXL error types can be specified */
->  	if (!einj_is_cxl_error_type(type))
->  		return -EINVAL;
-> @@ -90,6 +96,9 @@ int einj_cxl_inject_error(struct pci_dev *dport, u64 type)
->  	u64 param4 = 0;
->  	int rc;
->  
-> +	if (!einj_cxl_is_initialized())
-> +		return -ENODEV;
-> +
->  	/* Only CXL error types can be specified */
->  	if (!einj_is_cxl_error_type(type))
->  		return -EINVAL;
-> @@ -111,3 +120,32 @@ bool einj_cxl_is_initialized(void)
->  	return einj_initialized;
->  }
->  EXPORT_SYMBOL_NS_GPL(einj_cxl_is_initialized, "CXL");
-> +
-> +static void (*einj_cxl_ready_cb)(void);
-> +
-> +/**
-> + * einj_cxl_register_ready_cb - run a callback once EINJ is initialized
-> + * @cb: callback to invoke, or NULL to cancel a pending registration
-> + *
-> + * cxl_core cannot tell at init time whether EINJ will come up.  If EINJ is
-> + * already initialized, @cb runs immediately.
-> + */
-> +void einj_cxl_register_ready_cb(void (*cb)(void))
-> +{
-> +	if (cb && einj_cxl_is_initialized()) {
-> +		cb();
-> +		return;
-> +	}
-> +
-> +	einj_cxl_ready_cb = cb;
-> +}
-> +EXPORT_SYMBOL_NS_GPL(einj_cxl_register_ready_cb, "CXL");
-> +
-> +void einj_cxl_notify_ready(void)
-> +{
-> +	void (*cb)(void) = einj_cxl_ready_cb;
-> +
-> +	einj_cxl_ready_cb = NULL;
-> +	if (cb)
-> +		cb();
-> +}
-> diff --git a/drivers/cxl/core/port.c b/drivers/cxl/core/port.c
-> index 625e4aa427db..4f6137651ca4 100644
-> --- a/drivers/cxl/core/port.c
-> +++ b/drivers/cxl/core/port.c
-> @@ -802,6 +802,8 @@ static int cxl_dport_setup_regs(struct device *host, struct cxl_dport *dport,
->  
->  DEFINE_SHOW_ATTRIBUTE(einj_cxl_available_error_type);
->  
-> +static struct dentry *cxl_debugfs;
-> +
->  static int cxl_einj_inject(void *data, u64 type)
->  {
->  	struct cxl_dport *dport = data;
-> @@ -822,6 +824,17 @@ static void cxl_debugfs_create_dport_dir(struct cxl_dport *dport)
->  	if (!einj_cxl_is_initialized())
->  		return;
->  
-> +	/*
-> +	 * Skip dports that already got a directory when they came up.  The
-> +	 * lookup returns an ERR_PTR when CONFIG_DEBUG_FS is off, so it must
-> +	 * not be handed to dput() unchecked.
-> +	 */
-> +	dir = debugfs_lookup(dev_name(dport->dport_dev), cxl_debugfs);
-> +	if (!IS_ERR_OR_NULL(dir)) {
-> +		dput(dir);
-> +		return;
-> +	}
-> +
->  	/*
->  	 * Protocol error injection is only available for CXL 2.0+ root ports
->  	 * and CXL 1.1 downstream ports
-> @@ -836,6 +849,54 @@ static void cxl_debugfs_create_dport_dir(struct cxl_dport *dport)
->  			    &cxl_einj_inject_fops);
->  }
->  
-> +static struct dentry *einj_types_dentry;
-> +
+> diff --git a/drivers/acpi/riscv/init.h b/drivers/acpi/riscv/init.h
+> index 1680aa2aaf23..176459e356b7 100644
+> --- a/drivers/acpi/riscv/init.h
+> +++ b/drivers/acpi/riscv/init.h
+> @@ -3,3 +3,4 @@
+>
+>  void __init riscv_acpi_init_gsi_mapping(void);
+>  void __init riscv_acpi_rimt_init(void);
+> +void __init riscv_acpi_rqsc_init(void);
+> diff --git a/drivers/acpi/riscv/rqsc.c b/drivers/acpi/riscv/rqsc.c
+> new file mode 100644
+> index 000000000000..262fd5755d29
+> --- /dev/null
+> +++ b/drivers/acpi/riscv/rqsc.c
+> @@ -0,0 +1,210 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
 > +/*
-> + * einj_types cannot be created from cxl_core_init(): EINJ is not up yet at
-> + * that point, so create it once EINJ reports it is initialized.
+> + * Create a platform device for each CBQRI controller described by the A=
+CPI
+> + * RISC-V Quality of Service Controllers (RQSC) table.
 > + */
-> +static void cxl_einj_debugfs_add_types(void)
+> +
+> +#define pr_fmt(fmt) "ACPI: RQSC: " fmt
+> +
+> +#include <linux/acpi.h>
+> +#include <linux/bug.h>
+> +#include <linux/cleanup.h>
+> +#include <linux/err.h>
+> +#include <linux/ioport.h>
+> +#include <linux/mm.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/property.h>
+> +#include <linux/wordpart.h>
+> +
+> +#include "init.h"
+> +#include "rqsc.h"
+> +
+> +static struct platform_device * __init
+> +rqsc_add_device(unsigned int idx, const struct acpi_rqsc_controller *ctr=
+l,
+> +               const struct acpi_rqsc_resource *res)
 > +{
-> +	if (einj_types_dentry)
-> +		return;
+> +       bool is_cc =3D ctrl->type =3D=3D ACPI_RQSC_CONTROLLER_TYPE_CAPACI=
+TY;
+> +       struct platform_device *pdev __free(platform_device_put) =3D
+> +               platform_device_alloc(is_cc ? "cbqri-capacity" : "cbqri-b=
+andwidth",
+> +                                     idx);
+> +       phys_addr_t addr =3D ctrl->address.address;
+> +       /* The GAS carries no length, so claim up to the end of the page.=
+ */
+> +       struct resource mem =3D DEFINE_RES_MEM(addr, PAGE_SIZE - offset_i=
+n_page(addr));
+
+In the QEMU test shown in the cover letter, the controller base
+addresses are page-aligned and lie in separate pages, so the resources
+do not overlap. However, if two non-overlapping 48-byte register blocks
+are located at 0x4820000 and 0x4820040, their resources would both extend
+to 0x4820fff, causing one controller's probe to fail with -EBUSY when
+requesting the MMIO region.
+
+Since RQSC provides the base address but does not define the MMIO size,
+could we first request and map the fixed 8-byte cc_capabilities register
+to read NCBLKS, then release the temporary mapping and reservation,
+update the platform resource, and request/map the calculated register
+span?
+
+For a capacity controller, cc_block_mask starts at offset 0x20 and its
+size is roundup(NCBLKS, 64) / 8 bytes. With cc_cunits following it, the
+span can be calculated as:
+
+span =3D 0x20 + roundup(NCBLKS, 64) / 8 + 8;
+
+This would make the MMIO resource follow the CBQRI register layout
+without depending on the kernel page boundary.
+
+Thanks,
+Yunhui
+
+> +       /* rcid, mcid, cache id and a sentinel */
+> +       struct property_entry props[4] =3D {};
+> +       unsigned int n =3D 0;
+> +       int ret;
 > +
-> +	if (!einj_cxl_is_initialized())
-> +		return;
+> +       if (!pdev)
+> +               return ERR_PTR(-ENOMEM);
 > +
-> +	einj_types_dentry = debugfs_create_file("einj_types", 0400, cxl_debugfs,
-> +						NULL,
-> +						&einj_cxl_available_error_type_fops);
-> +}
+> +       ret =3D platform_device_add_resources(pdev, &mem, 1);
+> +       if (ret)
+> +               return ERR_PTR(ret);
 > +
-> +static int cxl_einj_debugfs_create_dport_dirs(struct device *dev, void *data)
-> +{
-> +	struct cxl_dport *dport;
-> +	struct cxl_port *port;
-> +	unsigned long index;
+> +       props[n++] =3D PROPERTY_ENTRY_U32("riscv,cbqri-rcid", ctrl->rcid_=
+count);
+> +       props[n++] =3D PROPERTY_ENTRY_U32("riscv,cbqri-mcid", ctrl->mcid_=
+count);
+> +       if (is_cc)
+> +               props[n++] =3D PROPERTY_ENTRY_U32("riscv,cbqri-cache-id",
+> +                                               lower_32_bits(res->id1));
+> +       else
+> +               set_dev_node(&pdev->dev, pxm_to_node(lower_32_bits(res->i=
+d1)));
 > +
-> +	if (!is_cxl_port(dev))
-> +		return 0;
+> +       ret =3D device_create_managed_software_node(&pdev->dev, props, NU=
+LL);
+> +       if (ret)
+> +               return ERR_PTR(ret);
 > +
-> +	port = to_cxl_port(dev);
+> +       ret =3D platform_device_add(pdev);
+> +       if (ret)
+> +               return ERR_PTR(ret);
 > +
-> +	guard(device)(dev);
-> +	xa_for_each(&port->dports, index, dport)
-> +		cxl_debugfs_create_dport_dir(dport);
-> +
-> +	return 0;
+> +       return_ptr(pdev);
 > +}
 > +
 > +/*
-> + * Called from einj_cxl_notify_ready(), or directly from
-> + * einj_cxl_register_ready_cb() when EINJ is already up.
+> + * Check the one resource the controller is described with. A capacity
+> + * controller names a processor cache by PPTT Cache ID, a bandwidth
+> + * controller a memory range by SRAT proximity domain. Both IDs are
+> + * the low 32 bits of Resource ID 1, the upper half is reserved.
 > + */
-> +static void cxl_einj_debugfs_setup(void)
+> +static bool __init rqsc_resource_ok(const struct acpi_rqsc_controller *c=
+trl,
+> +                                   const struct acpi_rqsc_resource *res,
+> +                                   phys_addr_t addr)
 > +{
-> +	cxl_einj_debugfs_add_types();
-> +	bus_for_each_dev(&cxl_bus_type, NULL, NULL,
-> +			 cxl_einj_debugfs_create_dport_dirs);
+> +       u8 want_type, want_id_type;
+> +
+> +       if (ctrl->type =3D=3D ACPI_RQSC_CONTROLLER_TYPE_CAPACITY) {
+> +               want_type =3D ACPI_RQSC_RESOURCE_TYPE_CACHE;
+> +               want_id_type =3D ACPI_RQSC_RESOURCE_ID_TYPE_PROCESSOR_CAC=
+HE;
+> +       } else {
+> +               want_type =3D ACPI_RQSC_RESOURCE_TYPE_MEMORY;
+> +               want_id_type =3D ACPI_RQSC_RESOURCE_ID_TYPE_MEMORY_RANGE;
+> +       }
+> +
+> +       if (res->type !=3D want_type || res->id_type !=3D want_id_type) {
+> +               pr_warn("controller at %pa: resource type %u id type %u d=
+oes not match controller type %u, skipping\n",
+> +                       &addr, res->type, res->id_type, ctrl->type);
+> +               return false;
+> +       }
+> +
+> +       return true;
 > +}
 > +
->  static int cxl_port_add(struct cxl_port *port,
->  			resource_size_t component_reg_phys,
->  			struct cxl_dport *parent_dport)
-> @@ -2501,8 +2562,6 @@ const struct bus_type cxl_bus_type = {
->  };
->  EXPORT_SYMBOL_NS_GPL(cxl_bus_type, "CXL");
->  
-> -static struct dentry *cxl_debugfs;
-> -
->  struct dentry *cxl_debugfs_create_dir(const char *dir)
->  {
->  	return debugfs_create_dir(dir, cxl_debugfs);
-> @@ -2515,10 +2574,6 @@ static __init int cxl_core_init(void)
->  
->  	cxl_debugfs = debugfs_create_dir("cxl", NULL);
->  
-> -	if (einj_cxl_is_initialized())
-> -		debugfs_create_file("einj_types", 0400, cxl_debugfs, NULL,
-> -				    &einj_cxl_available_error_type_fops);
-> -
->  	cxl_mbox_init();
->  
->  	rc = cxl_memdev_init();
-> @@ -2541,6 +2596,8 @@ static __init int cxl_core_init(void)
->  
->  	cxl_ras_init();
->  
-> +	einj_cxl_register_ready_cb(cxl_einj_debugfs_setup);
+> +static void __init rqsc_parse(const struct acpi_table_rqsc *rqsc)
+> +{
+> +       const void *end =3D (const void *)rqsc + rqsc->header.length;
+> +       const struct acpi_rqsc_controller *ctrl =3D (const void *)(rqsc +=
+ 1);
+> +       unsigned int idx =3D 0, added =3D 0;
 > +
->  	return 0;
->  
->  err_region:
-> @@ -2554,6 +2611,7 @@ static __init int cxl_core_init(void)
->  
->  static void cxl_core_exit(void)
->  {
-> +	einj_cxl_register_ready_cb(NULL);
->  	cxl_ras_exit();
->  	cxl_region_exit();
->  	bus_unregister(&cxl_bus_type);
-> diff --git a/include/cxl/einj.h b/include/cxl/einj.h
-> index 624ff6ff41f9..af2af62c8eaa 100644
-> --- a/include/cxl/einj.h
-> +++ b/include/cxl/einj.h
-> @@ -21,6 +21,7 @@ int einj_cxl_available_error_type_show(struct seq_file *m, void *v);
->  int einj_cxl_inject_error(struct pci_dev *dport_dev, u64 type);
->  int einj_cxl_inject_rch_error(u64 rcrb, u64 type);
->  bool einj_cxl_is_initialized(void);
-> +void einj_cxl_register_ready_cb(void (*cb)(void));
->  #else /* !IS_ENABLED(CONFIG_ACPI_APEI_EINJ_CXL) */
->  static inline int einj_cxl_available_error_type_show(struct seq_file *m,
->  						     void *v)
-> @@ -39,6 +40,8 @@ static inline int einj_cxl_inject_rch_error(u64 rcrb, u64 type)
->  }
->  
->  static inline bool einj_cxl_is_initialized(void) { return false; }
+> +       while ((const void *)ctrl < end) {
+> +               const struct acpi_rqsc_resource *res =3D (const void *)(c=
+trl + 1);
+> +               struct platform_device *pdev;
+> +               phys_addr_t addr;
 > +
-> +static inline void einj_cxl_register_ready_cb(void (*cb)(void)) { }
->  #endif /* CONFIG_ACPI_APEI_EINJ_CXL */
->  
->  #endif /* EINJ_CXL_H */
-> 
-> base-commit: bc35965f6940a9bf834d54187b6088b8eb09206d
-> -- 
-> 2.25.1
-> 
-> 
-> 
+> +               /*
+> +                * The controller structure must fit and stay inside the
+> +                * table. Anything else is corruption and the remaining
+> +                * entries cannot be trusted.
+> +                */
+> +               if ((const void *)ctrl + sizeof(*ctrl) > end ||
+> +                   ctrl->length < sizeof(*ctrl) ||
+> +                   (const void *)ctrl + ctrl->length > end) {
+> +                       pr_err("entry %u is malformed, stopping\n", idx);
+> +                       break;
+> +               }
+> +
+> +               addr =3D ctrl->address.address;
+> +
+> +               if (ctrl->type !=3D ACPI_RQSC_CONTROLLER_TYPE_CAPACITY &&
+> +                   ctrl->type !=3D ACPI_RQSC_CONTROLLER_TYPE_BANDWIDTH) =
+{
+> +                       pr_warn("controller at %pa: unknown type %u, skip=
+ping\n",
+> +                               &addr, ctrl->type);
+> +                       goto next;
+> +               }
+> +
+> +               if (ctrl->address.space_id !=3D ACPI_ADR_SPACE_SYSTEM_MEM=
+ORY || !addr) {
+> +                       pr_warn("entry %u: no usable register interface a=
+ddress, skipping\n",
+> +                               idx);
+> +                       goto next;
+> +               }
+> +
+> +               if (!ctrl->rcid_count && !ctrl->mcid_count) {
+> +                       pr_warn("controller at %pa: no RCIDs and no MCIDs=
+, skipping\n",
+> +                               &addr);
+> +                       goto next;
+> +               }
+> +
+> +               if (!ctrl->num_resources ||
+> +                   ctrl->length < sizeof(*ctrl) + sizeof(*res) ||
+> +                   res->length < sizeof(*res)) {
+> +                       pr_warn("controller at %pa: no usable resource, s=
+kipping\n",
+> +                               &addr);
+> +                       goto next;
+> +               }
+> +
+> +               if (ctrl->num_resources > 1)
+> +                       pr_warn("controller at %pa: %u resources, using t=
+he first\n",
+> +                               &addr, ctrl->num_resources);
+> +
+> +               if (!rqsc_resource_ok(ctrl, res, addr))
+> +                       goto next;
+> +
+> +               pdev =3D rqsc_add_device(idx, ctrl, res);
+> +               if (IS_ERR(pdev)) {
+> +                       pr_warn("controller at %pa: failed to add device:=
+ %pe\n",
+> +                               &addr, pdev);
+> +                       goto next;
+> +               }
+> +
+> +               added++;
+> +next:
+> +               ctrl =3D (const void *)ctrl + ctrl->length;
+> +               idx++;
+> +       }
+> +
+> +       if (idx !=3D rqsc->num_controllers)
+> +               pr_warn("table announces %u controllers, found %u\n",
+> +                       rqsc->num_controllers, idx);
+> +
+> +       if (added)
+> +               pr_info("%u CBQRI controllers\n", added);
+> +       else
+> +               pr_warn("no usable CBQRI controller\n");
+> +}
+> +
+> +void __init riscv_acpi_rqsc_init(void)
+> +{
+> +       struct acpi_table_header *table __free(acpi_put_table) =3D NULL;
+> +       acpi_status status;
+> +
+> +       BUILD_BUG_ON(sizeof(struct acpi_rqsc_resource) !=3D 20);
+> +       BUILD_BUG_ON(sizeof(struct acpi_rqsc_controller) !=3D 24);
+> +       BUILD_BUG_ON(sizeof(struct acpi_table_rqsc) !=3D 40);
+> +
+> +       status =3D acpi_get_table(ACPI_SIG_RQSC, 0, &table);
+> +       if (status =3D=3D AE_NOT_FOUND)
+> +               return;
+> +
+> +       if (ACPI_FAILURE(status)) {
+> +               pr_err("failed to get table: %s\n",
+> +                      acpi_format_exception(status));
+> +               return;
+> +       }
+> +
+> +       /*
+> +        * A later revision could extend the fixed header, which would
+> +        * shift the first controller structure. Stop rather than guess.
+> +        */
+> +       if (table->revision !=3D ACPI_RQSC_REVISION) {
+> +               pr_err("table revision %u, expected %u\n",
+> +                      table->revision, ACPI_RQSC_REVISION);
+> +               return;
+> +       }
+> +
+> +       if (table->length < sizeof(struct acpi_table_rqsc)) {
+> +               pr_err("table truncated: length %u\n", table->length);
+> +               return;
+> +       }
+> +
+> +       rqsc_parse((const struct acpi_table_rqsc *)table);
+> +}
+>
+> --
+> 2.43.0
+>
