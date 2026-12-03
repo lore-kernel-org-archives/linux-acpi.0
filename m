@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305250;
-	b=Ud80CqG/8qqvbiPIBG0V+H0c9wjYuxbD68feG5nCpnSxD8PkXJe7n0H+y0vFxyKUgpkW
-	 QTvEFoAfRjQVO2MDHkTL0Iak14PK9Qx5dGbtgEq/KkoSI4jD0jj87lqwktuTxbyFe3+Wk
-	 hBszAbrXIaPEsfksAEDuHRJKlwJJD+c4eCyZeZQc4kUj9eb2hLfdyv85fKUhGR2Lme5SU
-	 2aNDJwGbD2JCLP8LE3DcZ8dYKeQ+pg95BRotmoBffIDAHnwrr29h7Kj2oXqH7Zhx/qjnf
-	 w2yFnAO3VSmk1LVcHhK53UjIXLhi5MHVvYmHRK1JTjUl8jsl288yva/fa4/NcQtgZKg==
+	t=1796305264;
+	b=O+rdHz2X7ZzF/REoEVSKQJ6Ucm47PowZItsFYCMc22ep96E24IawxV+Uj7Ay4Kdl6uX5
+	 vwCHWuh0/4Zq7hqlht5q+7jFtLlRAodrMzh0mfzGXHnL6Olk/twWKBg154w7+gbOPUVqu
+	 89VCKk9uOkdd00uPp5a7lKmazewF0Wd4gUpLtcIGfP/DnmSYp3YVBsyd2Z0sBHXPRIP+p
+	 mRyDauEpG+kZ26m//P/wKeGOcWPH9gomtz4KK+uFv5A4RAIPcP8FEg9VDkDb+GPQ2puzK
+	 VZV92bEkoclckCXw52h7Vm8MS2MOa7ZUAoJjwuJOagRrUAEAzXSd/inzTZRDdPnBvQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305250;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305264;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=X9jY83cxhGluqNphhQrvGUVEUcbv5JHTCRCvtxwAvMk=;
-	b=F0EtfKmKsncANKcF7h6C85aCQmGzxPDmQBep0DJ6/hXIbAQ5V6wik3+VxvqBlWsvlgJo
-	 Ukn2BJtjnqRcXkckZyvTGEiQhn8uGLU2U+UZ7d7cRQgzJ33StW8EonsqfchWZflYAkJXu
-	 uBcns4HMslbSnO/6BNX4hYJqogYGDt0sKitTuH8I8lnoAEQfsXv1DSUTBeOXu6gMERUSH
-	 oZK5V6EgwKbwxiKt5waomlpbTsG478cCoyPSOsNYRyaKXZbKSk2TFwQ3xBldeclT2AXaq
-	 f0nPNx24BBV2fA3L/Sw0RPMyAMcacacpdHRX2zxZcq6u5vKff0I0EJ6hpRMZv9j4SBg==
+	bh=G4FEpsNPWS7mZbaOtiKfvuRKPgEc4+HI0hCoN4Booow=;
+	b=LKrV/6ZBQlRUiUAtLDukpnvlipSJoFlqjZ7swOGFS6hbU3HScQcB+l4bB/6BFJy8XzzW
+	 uGdiQIUMkKGhgfgthk0hvqkMOaqyXo/az5SHc6GXtkuh3yHCK5izyzmgNepU0NX3rkWJp
+	 R/LfVSt2OsgUF4qKjo+gX3+6jac3cDLgu157ImbHl3B3w2+x+YSO0fVlX3QP9Km3hahGH
+	 fNmBSVaAIrdv3yTTH3lBbTKAAV+o2pLjenf44zOVnlERyIGu7cJFo0bM0IFkfrNl96QjB
+	 b5IiK0HMFrUInVGMOsNc2UaihCjywVr6s9GYxH4unB90EmSVsPHj3Po4q+IhEukKFAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hrd5hCHk;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ZiAVjMdC;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B5B74606A32F;
-	Thu,  3 Dec 2026 13:40:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5B74606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98472606A33A;
+	Thu,  3 Dec 2026 13:41:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98472606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hrd5hCHk
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ZiAVjMdC
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5071D176A;
-	Thu,  3 Dec 2026 05:40:46 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 5478B497;
+	Thu,  3 Dec 2026 05:41:00 -0800 (PST)
 Received: from e134710.arm.com (e134710.arm.com [10.33.10.82])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 70DBB3F7D8;
-	Thu,  3 Dec 2026 05:40:42 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8F12C3F7D8;
+	Thu,  3 Dec 2026 05:40:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796305249; bh=UQc/HhMyQtWLnxTT3uvk+Cr8pS5z2Iu26GfmDg28U0Y=;
+	t=1796305263; bh=Lg/30SnTtQGmsJYxan+Tga+NIGxaiiwkI667Gtjqu1M=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=hrd5hCHknhoEMysgtR7QANkXKlaHp5CoKFoSZFGF3kbpya3GRFrL/rhysO/oifOgX
-	 AIaU+dvP9WnBSRnytSzFErZDMkDll19gdqnW4fcxM8unQqnSQu2QmeUiPfceZElCBS
-	 dGnfO/S/EHaE7AVSS4W+qoAsBcSMZHCrgM3Pychk=
+	b=ZiAVjMdCHMNw5PDsXDEhUWeA/fq7yr4Wumpvj+xwf6rHiAvHscOtJqWR9Qvt+UhFj
+	 IN7DhyC23DL0wDtwbMGlYajPTEAicyhWKBbsb55SOK1AFkxlOs4a71vj36O+s/1cJx
+	 5Qe4XU6kNDdytr1WMyow82Iy8Y3QJsZYrI8U8I9s=
 From: Ahmed Tiba <ahmed.tiba@arm.com>
-Date: Thu, 03 Dec 2026 13:40:09 +0000
-Subject: [PATCH v8 04/22] ACPI: APEI: GHES: drain deferred work before
- freeing a source
+Date: Thu, 03 Dec 2026 13:40:11 +0000
+Subject: [PATCH v8 06/22] ACPI: APEI: GHES: revalidate the error status
+ length after copying
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -58,7 +58,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-4-157aac88560b@arm.com>
+Message-Id: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-6-157aac88560b@arm.com>
 References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
@@ -87,41 +87,56 @@ Cc: linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org,
  maciej.wieczor-retman@intel.com, sourabhjain@linux.ibm.com, 
  sashiko-bot@kernel.org
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=990;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796305213; l=1691;
  i=ahmed.tiba@arm.com; s=20260219; h=from:subject:message-id;
- bh=UQc/HhMyQtWLnxTT3uvk+Cr8pS5z2Iu26GfmDg28U0Y=;
- b=V6+9RBoIeDqef6moxTzul/WiUJBfuyvPhsp/CWUocbw6ZPmInJoweHx6hbWqdKYcfBoWGwtQb
- 3BxvvHUuy/UAQAEQGO+8V9oqYOC5v6qMlPC0qdJvr9x6gzvZJTn0oMy
+ bh=Lg/30SnTtQGmsJYxan+Tga+NIGxaiiwkI667Gtjqu1M=;
+ b=8f/0F36FJLTpMfFG5npTLk2UEAbzcIgZV4HO12E/SSMUJWp2T95ArETF0La8lluOfmABwX6Bs
+ zbFyeXK6rjVDjw8DIuk+Bg+MQiOUi2M2WrEbeKtIu6CQFWXNo3lsqpr
 X-Developer-Key: i=ahmed.tiba@arm.com; a=ed25519;
  pk=xVOtd+Qklh/4tuM3tB+BEZD4jj5a6W59C3KCNX6v7OE=
 
-Queued error status nodes retain a pointer to their struct ghes so that
-ghes_proc_in_irq() can process the record later. Device removal stops new
-notifications, but it can free that source while previously queued IRQ
-work still holds the pointer.
+GHES first reads an error status header to validate its length and size the
+destination buffer, then copies the complete status block. Firmware can
+change the header between those operations. If the second header reports a
+larger length, cper_estatus_check() can walk beyond the copied buffer.
 
-Drain the global IRQ work after unregistering the notification source and
-before releasing the GHES resources.
+Recalculate the length after the full copy and reject records that are
+shorter than the status header or larger than the supplied buffer.
 
+Fixes: e00a6e3392cb ("ACPI / APEI: Split ghes_read_estatus() to allow a peek at the CPER length")
 Reported-by: sashiko-bot@kernel.org
-Link: https://sashiko.dev/#/message/20260617140908.9FEA81F000E9%40smtp.kernel.org
+Link: https://sashiko.dev/#/message/20260617141511.F13231F000E9%40smtp.kernel.org
 Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
 ---
- drivers/acpi/apei/ghes.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/acpi/apei/ghes.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-index 03eee0b2500e..dd3a698990e2 100644
+index 6344bfc15a50..d4ddf3c79216 100644
 --- a/drivers/acpi/apei/ghes.c
 +++ b/drivers/acpi/apei/ghes.c
-@@ -1926,6 +1926,7 @@ static void ghes_remove(struct platform_device *ghes_dev)
- 		break;
- 	}
- 
-+	irq_work_sync(&ghes_proc_irq_work);
- 	ghes_fini(ghes);
- 
- 	mutex_lock(&ghes_devs_mutex);
+@@ -421,7 +421,21 @@ static int __ghes_read_estatus(struct acpi_hest_generic_status *estatus,
+ 			       u64 buf_paddr, enum fixed_addresses fixmap_idx,
+ 			       size_t buf_len)
+ {
++	u32 len;
++
+ 	ghes_copy_tofrom_phys(estatus, buf_paddr, buf_len, 1, fixmap_idx);
++
++	len = cper_estatus_len(estatus);
++	if (len < sizeof(*estatus)) {
++		pr_warn_ratelimited(FW_WARN GHES_PFX "Truncated error status block!\n");
++		return -EIO;
++	}
++
++	if (len > buf_len) {
++		pr_warn_ratelimited(FW_WARN GHES_PFX "Invalid error status block length!\n");
++		return -EIO;
++	}
++
+ 	if (cper_estatus_check(estatus)) {
+ 		pr_warn_ratelimited(FW_WARN GHES_PFX
+ 				    "Failed to read error status block!\n");
 
 -- 
 2.43.0
