@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.192
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409269;
-	b=zk1tgoKvFXskD3n0g/6K39Ut59TSmYnxo6CmsDcE3NU7f6ZeergMMls3TWMaFG3Ypd0R
-	 +4Y0OZUL9P8NeC05MWWvNn+R5jnAiLuZepkA0z6rTNhCebWm8l9eYFSKHWUh247OpE70h
-	 JkiXOyVAUrSYKGbvSu600G1O+tM7cUVdV9yAYpgqRLDqyYxGFFfJeQBB96+a9lrNSpaOb
-	 1+oasNe2hb8Q39YP0hHaTamc6+5q6oIVW0mfA+PNu9aDR2tntXoMLTz8pMp9+OvqYWt9A
-	 c+T0EKuuIcog+KsYnxK9oYsM9Y1M52T1g00YjMk5GCpG7T6K+iNYHex/KHZ6GMvjxCA==
+	t=1796409281;
+	b=CzVLPOZCeM34FPCSEL5Y2O1JYSZ/S4HjXHUgstfQXA73276k64MgBOKOVhm1yGTDOI9p
+	 TH7Ii3Lw2ZSTfjIHHjfX3ro3GwTg+/+kZyzi8a+dShH4IpryHdg/JepB2n9zx8CiInJqW
+	 C44KzOdfolMVV0dM8w+E81meUYZd6JmKx+GpjTiOgMdURxHl30RBTEkYNE0c1f2i3y5qF
+	 /e0iLm5TRRse1J3FxbHULnClwobcPVZr/Kaws1EvHwIVtjnnwcVryeYeqkTL/OZXoD1cH
+	 ddZBWOW8EfAkt8kN3icPOxLgwTsmbKL1LXfJLIl8usPh8ZYn0SRLWuF/2LNsxQ3fsyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409269;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=cI/2g8el5wsMsIz+UXmmMEKOCmN2n5UOCaQmFMmkdDA=;
-	b=Q0rrqi9QihDdvkO2INQL3/hiJEeZ3ou6alvwMNIjM0i7exUI9MBr5QV9d+tvrkLtns6N
-	 2dkrLTPbsjFVf0uSs6qexrd1wLNg8MQJikk+FmPOhsF3OJ3/0gd67kmm5TkOD1SDLuZlW
-	 Z5JH7yJHRIVykzhtjGdutVaHCzQ91X9idh0RO4gdRg8N81LyeIR7h3o3IskHTnZqaY0Od
-	 GgLfaziutCTXKQngxJjbxwMc6wk1g6UcRlVe10N5BPvMpxHhLp8gKs2aalazhe7foiYfl
-	 sXojeSNWQEObQQ0eMzuDX4hU5ChfmJIrIBQUg2tMkbhE8gbqAYeG3GmR473vkSbfS3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796409281;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=8rN4rAUEEKLgDSAA6FtwOV2rqGMESQNw7UbQbDn/Sp8=;
+	b=5owLscTyjRkubOy5FQU5F7lubo9/34XAKx7y5AYV97Yh0wgUG4AqpKUljvxS03e5QX4t
+	 xcU9XV+z6ZKyicIePbnnVvmRjeMThprEdDyqO58PiFdXVZQFziAb3tqYkdnPQPFIKMaNI
+	 sLf5b66iqWUiHkWihVqR9rr2PNWZD9Vi9AJNkG7p34jXIBlw9XikVuru8ZHcpMyIHsXAd
+	 dRok4jgfLgpgxaCxR4Z/CVoEMvwu7zJ5epxTpEDoHr7V+oRxJnw7825xm8uzr3khF7dXj
+	 0yw+80fMUashQp626iU49KzIpP4x692Z2jFhXbSRSXgmvJ66QP6hD8k/dTHY2Q4GK8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=T77sTwHo;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2DAA4606A322;
-	Fri,  4 Dec 2026 18:34:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DAA4606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pPfTF2GQ;
+	arc=none smtp.remote-ip=91.218.175.192
+Received: from mta0.migadu.com (out-192.mta0.migadu.com [91.218.175.192])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8172606A32F
+	for <linux-acpi@vger.kernel.org>; Fri,  4 Dec 2026 18:34:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8172606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=T77sTwHo
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9A89D14BF;
-	Fri,  4 Dec 2026 10:34:25 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D29A63F7D8;
-	Fri,  4 Dec 2026 10:34:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796409268; bh=gplxaa2oId2hev+04uI40XwqDm2RvWlczNBTRViitHw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=T77sTwHozY3CAbki60e9PRp7n9Hw23hcz70EYjzbf6iW6eDFVcatWf4S9yHWkIKYY
-	 NrL4yDD7ku2emzs99WvaFrfJzdE5zYnq+k4t+qFf9huONtygvIQMze3B4eZmSh4A8a
-	 DqDLarGGImmZtu/nqYb8bkrRopFSSGKjjDxuK7iE=
-Message-ID: <2fcf9fe6-a42e-4c26-a501-9a63bd745f6d@arm.com>
-Date: Fri, 4 Dec 2026 18:34:23 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=pPfTF2GQ
+X-Envelope-To: linux-acpi@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=4SQijGedIXf/YGtPDDt3LIp+2SVTaMUCm8YCAD4SMV4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796409279; v=1; x=1797014079;
+ b=pPfTF2GQMZe4Iz2BW+xoCK8k9XFYSUkryT7llbOXjcqk5nXytF15kqs1k9jW2JuYZBK/j5WM
+ qaLPQH5A9nwTvheOY81QfCJNCZiIbHPD5JMSS3u7meiwGpZRdW9bC8JNRJzEEghC6fgrALngXn+
+ /dyF6F1OpHZvx0imJRSgla6Q=
+X-Envelope-To: linux-acpi@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c73395f64fd49c80;
+	Fri, 04 Dec 2026 18:34:38 +0000
+X-Mizu-Trace-ID: c73395f64fd49c80
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9e0ef9cd-b180-44b2-b80c-045a028e0a8a@linux.dev>
+Date: Sat, 5 Dec 2026 00:04:21 +0530
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -54,58 +59,94 @@ List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC v2 7/9] iommu/arm-smmu: Add arm-smmu IRQ mapping
- -EPROBE_DEFER handling
-To: Lorenzo Pieralisi <lpieralisi@kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Mark Rutland
- <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
- <tglx@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Danilo Krummrich <dakr@kernel.org>, Hanjun Guo <guohanjun@huawei.com>,
- Sudeep Holla <sudeep.holla@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Leo Yan <leo.yan@arm.com>
-Cc: linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev
-References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
- <20261130-acpi-static-table-irq-probe-defer-v2-7-7e854fe7aecd@kernel.org>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261130-acpi-static-table-irq-probe-defer-v2-7-7e854fe7aecd@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+ Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
+ Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org,
+ Linus Torvalds <torvalds@linux-foundation.org>
+References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+ <20261204131619.5059-3-atharvatiwarilinuxdev@gmail.com>
+ <axLL5X8wA-DULZgY@ashevche-desk.local>
+ <70a1e05f-af45-46d0-ad03-8592e0ca0342@linux.dev>
+ <axL3E7vRIqERv4J6@ashevche-desk.local>
+Content-Language: en-US
+From: Aditya Garg <aditya.garg@linux.dev>
+In-Reply-To: <axL3E7vRIqERv4J6@ashevche-desk.local>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 30/11/2026 8:54 am, Lorenzo Pieralisi wrote:
-> With the advent of GICv5, IRQs mapping can fail if the interrupt
-> controller the wired SMMU interrupts are routed to has not probed
-> yet when the SMMU driver probes.
-> 
-> Handle -EPROBE_DEFER gracefully for IRQ mappings failures.
 
-Reviewed-by: Robin Murphy <robin.murphy@arm.com>
 
-> Signed-off-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
-> ---
-> Cc: Will Deacon <will@kernel.org>
-> Cc: Robin Murphy <robin.murphy@arm.com>
-> ---
->   drivers/iommu/arm/arm-smmu/arm-smmu.c | 2 ++
->   1 file changed, 2 insertions(+)
+On 04-Dec-26 10:53 PM, Andy Shevchenko wrote:
+> On Fri, Dec 04, 2026 at 08:22:52PM +0530, Aditya Garg wrote:
+>> On 04-Dec-26 07:49 PM, Andy Shevchenko wrote:
+>>> On Fri, Dec 04, 2026 at 08:12:42AM -0500, Atharva Tiwari wrote:
 > 
-> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.c b/drivers/iommu/arm/arm-smmu/arm-smmu.c
-> index 889a0966d36c..fe85c3e17eeb 100644
-> --- a/drivers/iommu/arm/arm-smmu/arm-smmu.c
-> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu.c
-> @@ -2154,6 +2154,8 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
->   		return PTR_ERR(smmu);
->   
->   	num_irqs = platform_irq_count(pdev);
-> +	if (num_irqs < 0)
-> +		return dev_err_probe(dev, num_irqs, "IRQ count failed\n");
->   
->   	smmu->num_context_irqs = num_irqs - global_irqs - pmu_irqs;
->   	if (smmu->num_context_irqs <= 0)
+> ...
 > 
+>>>> +static const struct acpi_device_id apple_smc_acpi_ids[] = {
+>>>> +	{"APP0001", 0},
+>>>> +	{}
+>>>> +};
+>>>
+>>> Where have you been last half a year?
+>>
+>> He is a new kernel dev. Not your fault for assuming he is a seasoned one.
+> 
+> Oh, sorry for that. Do you have any internal mailing list to discuss patches
+> before sending, or is it just this mailing list for the fully open discussion?
 
+There has been an internal discussion. Infact an RFC was also sent for this series.
+> 
+>> Can the maintainers be friendly and point out code errors rather than the
+>> RTFM thing for LKML as well? Or atleast point out some examples rather than
+>> just ranting.
+> 
+> Sure. The C99 initialisers is a requirement nowadays for the ID tables.
+> As well as common style. I highly recommend to check with Git history
+> for each of the subsystem and check the last contributions. AI actually
+> may be helpful with collecting and summarising such an info.
+> 
+> The above should be
+> 
+> static const struct acpi_device_id apple_smc_acpi_ids[] = {
+> 	{ .id = "APP0001" },
+> 	{ }
+> };
+
+Thank you very much for this. I appreciate it.
+> 
+> P.S. Sorry for my tone, I'm so grumpy on the later AI slop here and there,
+> especially when people do not read anything.
+
+I understand your feeling here. I myself am frustrated because of a pile load of slop PRs on my projects xD.
