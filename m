@@ -1,66 +1,141 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387355;
-	b=WVOeOT7tTfr3vpHWx109GW8Ps25cUsHyMu+mh5OKMdauxePYx75EnvdRJr3IupveRaQl
-	 JbX6jccWMECt3ZM08cErswGvuDoJj6U8DEBBMhpX48n/0ZW1kEtZZm4KWiBMMXw8wI0gW
-	 feb2/FefN5MZE/ay5fOv9KFJHcL16J+DD9L9pB5SbHbcacPruQ4cnKm4i4e4/n1pHk3Vf
-	 TxOBGF4B0X7cpRBjOmuol0Z3EcBK/E6scaRajtbBSGPJ30AgcYpGbvzI3kW0Kp+jeCmhK
-	 uvTf5016nul0Tb5lEed5v2IZ8uCCShZAi/YN0y0noFEiNELNJhy/CfDWNmg2Uiwtlpw==
+	t=1796390307;
+	b=4telBpA67IeE9CXuovb/Zs8dqdcjUpEDOx92/WzHxjfvwIjwpC06gBf7zgwGJqKkXu1/
+	 bs1R5TFrAtMqsWIvUy1Hd1Grlw53YKkGD8z0FUtIDbckru96sT0NJ3z03DgN+VyQOI8b1
+	 gHfnX/QQk4kAEj1MtgF7N/+MPtM0whX/BMFOZB9+I14bzVe5EERfeGGtzdXIHOCuDH3To
+	 LwzMm/8bfpntFtHLRmeZw3I4yD9X3+t4UnK0ws8YLHGTK3VOf98zMjSwMwFsiBAOaAPYE
+	 BWPlASuuGvQ86lv1r4+NTnPZStn2E9jr1Wb4OakkH0+FqtDEA1AOHvAhvc7EWTCOn0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387355;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=H4qz7o8SZzaR1t8TVl+EmJodiiZIRlmhMZn31zJY50M=;
-	b=0OwVW+yiBWINNqkGlKa1TUnXWhs+IrBjyreEW3idSQ73OdobLAw2CT/QHT4cwAWzikbD
-	 wjPlLxIH/1bxFizPDlCLCTw4t2kEQYS6bDVLfHGRVKTqX5dhds6tOU8isxcplGXX6Z8Ya
-	 w6PKsIjaG8DCbNyHOeemSDwXLgcTN9ZhUs78mqihQIGjG8foTnhG/EToACt7cGeLKSdBX
-	 rtaLqXk8zXfYLRWumq+K/NcYw49a6UPOU5iZyEpjGNBDGkaPytpQ9PjkG9idJRjLr4Ies
-	 /36kDMFowstCDr1a5wXntxpMoYXt3RYMZieavjKQzAPnKFNZKBiN15BesSvA0nUElUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390307;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+	b=hIvShCdOpaEmi6uscgtVGSVUUHEtCOk76sEDovB8guQInEjINKRAnl1E8e9FP9vBqdng
+	 4geFDoAlCQz0p0p4RFXwBdr3xBEA9qgLlr8Hk2DEOv3G7ZCyFf2nyxq+jrV/kbYaX2aOo
+	 R3Eq2Q+ih+d5gXp1JX2dqCfqJi9f4iz0OmnojmU1n30obfuIc4TJG6kje+RPDZlA+OfW8
+	 3zSdwQSlzdYO0tnDx/cTQmSvaD5mAen3acJP0kj1uUeviqdvQG8Xa0Ts/KzYTN8wYancF
+	 jMhDVLZ7hTtjNLbOpbecFDHdJxEOdgrFQGHkumpRZZlu69qGS4UfDgN503SQ4NyE/wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ndau03EL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="H8cyA/oT";
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D45606A322;
-	Fri,  4 Dec 2026 12:29:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D80F606A33C
+	for <linux-acpi@vger.kernel.org>; Fri,  4 Dec 2026 13:18:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D80F606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ndau03EL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01DDD1F00897;
-	Fri,  4 Dec 2026 12:29:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796387355;
-	bh=H4qz7o8SZzaR1t8TVl+EmJodiiZIRlmhMZn31zJY50M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ndau03EL/BaXLo6IXtLjOEVknx+Gyn9QtfM0TQOQTEPg85BG/UkoYMw/wFerMtTB8
-	 flNm62dnnRNQvSLkCkmoZ8PgGiBalFGGCnMsAvOH9mlN+rbx4grHRDMASCZLsV75K6
-	 dDy1pydTmz3pVgBMR3DWOkJvyv9I+Dsa/qkBlaZaaMKEK06HzB20uyE+l9KhyNGjnj
-	 KhLSwoddx7puprDOpPxVdJbpC5cOrKT8Pv36xPSmpmt6eAa4Ppu3UFgOsTftcbr6B6
-	 SPLMI9Gpdgzk/x5ddqeE0GN2fez+gZTTWUeKhIW+SF7iiuxjlfici1Aedc8n9YvPh/
-	 LMOl7pylXgEsQ==
-Date: Fri, 4 Dec 2026 13:29:07 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Kees Cook <kees@kernel.org>
-Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
-	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Andreas Schwab <schwab@linux-m68k.org>, Andy Shevchenko <andy@kernel.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Daniel Scally <djrscally@gmail.com>, 
-	Danilo Krummrich <dakr@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Hans Verkuil <hverkuil-cisco@xs4all.nl>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, driver-core@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <axKxwhUiNoSqZ4kt@devuan>
-References: <cover.1793876837.git.alx@kernel.org>
- <cover.1795695151.git.alx@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=H8cyA/oT
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3866a784546so1314180eec.0
+        for <linux-acpi@vger.kernel.org>; Fri, 04 Dec 2026 05:18:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796390305; x=1796995105; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+        b=H8cyA/oTRvWnA5Dvvo3slNbHvdHCkxUS4u/bvMoQNw9GDJHAi9HcTLh3fn+v27OuC4
+         W/+HAY2qCbkmG0nMAI7gpdewOcdElLzg6fW1beyUOpxurADSP9Vz4IPvC5+1/MfJcJrS
+         bLQTdpun2FwTcO0FzAsg3Z4xQL7ikFAaDazvRAnD8BDtAwFVB7F+5/G0CfFXDLIsNqn7
+         ocSA2VYetB0c2FX/i3K6vpZC4hyLpIBbupdmCQ8zdFwp4IcaBUN5BMMcJmqjU3RjMT54
+         V8wnkiX1EB93qdjQiStihO8Ul2csIKixtNWQAFqTHQ/+599ky4250g0AJ6RTN1hPLciz
+         sxng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796390305; x=1796995105;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5ly0vxZ25mfyGW1/QUSSUTt6ff3qnx/1D7kV7aH05xg=;
+        b=jtUx/bL5yE/WI32ldndGEU8tyyALpueJeONmTfqn53sO1axxKTi5VMHZc98L68mw4g
+         K9qi7b93Kx5Ud2IYJ6tvfFeyor8pWXJMFHYfmp8wQDI+M8o5PvVMdysl59aNXQ40LcNM
+         6q+zxVU134Mc6iSvMDfoxhPRZti+ZJgYBoBbhZyTNW8CGjy7G4asjpaSzNMCDUItDhId
+         ip5IXknEvvJqvDxuuuz3b/SxPWNH6MkyaTTvnhNil4ERwSommeJCsJXj4XK/zv9irNFg
+         wWjASFFNUNGEpgTrbSk7olnE5gVWqzwpWFkaZoPEQT93bqEg1fVICdCReKO2fR/8vm56
+         pSng==
+X-Forwarded-Encrypted: i=1; AL+hErFV+cgFajAHS1FtCFrG8UJydcpmV/VEp/xNEox0wXaOjyhITdSiJbsyCkorPKS/SqMlWz0ekbfAuqRi@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDtJ01qxwkHTXrt6hXUuX7Vw7C1BAoIvuYICmwDoWsc/eQWzzm
+	BWZE6UGCPqJl3tSI5NdlJwxxUhEv/Zv6rRrcJGry2IxgovKNvG4NejY=
+X-Gm-Gg: AZFdTZfk6lJRsR0INFzXQW2JHcDGwxEEgJHnOANwSZqKfP9ylxVXWDiv2lzQ3VZn848
+	OTDtQQf4/miUI5lvsFxeFsWmE9xPH9V7au/f8lJpRUalASgqJNldeFX5kUyBVadurFdLD2EDBnn
+	/gJ+XbwljgbTg2bqaK8p8+ADH7gwF3oPQLLOPmMtzwxROlsyY0fe5jg0yUqLevJZHsK28Vq03Xb
+	dkBOtOfd4FZOqguhLNPJTI60sC9U2kIJCshAkLj18JjrefAYZQn6cyk7cTbl9meQqKS8t5kvgKl
+	2L48zd2svjWsrMK+GZk6cJIRGkClUGv4HzWwAoZuQPy8tE372dZNdMyG2wJfdS/B0eRR1w9WUk3
+	ziQ9lFsBwwYGZ2OzwWxlnfW2pOJcdme3+ziGsenb2LWMaPoKMSF5YZeprtbKKDMsJiGYHCa5VBU
+	OB3p+y3O1mKN1k7eyeIrTO4Z9/QutsFS5i0ddUNfdTFNcGsgZSODAGUAuVT+yCY/R8WeO07/iBw
+	9UvznsRD/Y7Isvxy0p5/kEoroz7v+yCps6rXu8z0TPdllQGo5YITiy8XR/rTk5zjq7xEojA6G2V
+	hHxGo4DoSZ2wRYifTUk1DAj6081vWq74OUIkac+E+lxJvIN32/RiVQdzVv/dFA==
+X-Received: by 2002:a05:7301:d819:b0:36a:31b2:8643 with SMTP id 5a478bee46e88-38752173510mr2046130eec.38.1796390305127;
+        Fri, 04 Dec 2026 05:18:25 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.18.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 05:18:24 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: 
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Sven Peter <sven@kernel.org>,
+	Janne Grunau <j@jannau.net>,
+	Neal Gompa <neal@gompa.dev>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Sebastian Reichel <sre@kernel.org>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	Paul Moore <paul@paul-moore.com>,
+	James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	linux-kernel@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	asahi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	mfd@lists.linux.dev,
+	platform-driver-x86@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	keyrings@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH 00/14] Add macsmc support for Intel Macs, replacing applesmc
+Date: Fri,  4 Dec 2026 08:12:40 -0500
+Message-ID: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -70,229 +145,117 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="rix3gpwvwznkhjfj"
-Content-Disposition: inline
-In-Reply-To: <cover.1795695151.git.alx@kernel.org>
+Content-Transfer-Encoding: 8bit
+
+applesmc is very old, and all of its code is lumped into one
+driver. Fan control, sensors, the light sensor, the motion
+sensor and the keyboard backlight in a single file
+with its own way of talking to the SMC. It is hard to extend
+and to support new machines.
+
+This series adds Intel Mac support to the macsmc drivers that
+were written for Apple Silicon (the Asahi implementation).
+The SMC works the same way on both platforms, so we share a
+lot of code with Asahi. Only the way of talking to the SMC
+differs.
+
+To make that work, patch 1 splits the macsmc driver into a
+common core and a backend. The existing RTKit code moves into
+its own backend. Patch 2 adds an ACPI backend for Intel Macs
+with I/O port, MMIO and interrupt support. After that, each
+function gets its own small driver using the standard kernel
+interfaces (hwmon, IIO, LEDs, power supply, RTC, watchdog),
+instead of one large driver doing everything.
+
+On Intel Macs these drivers replace applesmc (hwmon, light
+sensor, motion sensor and keyboard backlight) and acpi-sbs
+(battery and adapter). They are mutually exclusive with the
+drivers they replace, so only one is used at a time.
+
+The series is organised as follows:
+
+  1      Split macsmc into a core and backends
+  2      ACPI backend for Intel Macs
+  3-6    New drivers: watchdog, IIO light and accelerometer,
+         keyboard backlight LED
+  7-9    RTC support for T2 Macs, a T2 detection flag, and
+         disabling the broken ACPI RTCs
+  10-11  Power supply support, replacing acpi-sbs
+  12-13  hwmon support for Intel Macs
+  14     ioctl for userspace access to SMC keys
 
 
---rix3gpwvwznkhjfj
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Kees Cook <kees@kernel.org>
-Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
-	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Andreas Schwab <schwab@linux-m68k.org>, Andy Shevchenko <andy@kernel.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Daniel Scally <djrscally@gmail.com>, 
-	Danilo Krummrich <dakr@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Hans Verkuil <hverkuil-cisco@xs4all.nl>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, driver-core@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <axKxwhUiNoSqZ4kt@devuan>
-References: <cover.1793876837.git.alx@kernel.org>
- <cover.1795695151.git.alx@kernel.org>
-MIME-Version: 1.0
-In-Reply-To: <cover.1795695151.git.alx@kernel.org>
+Tested-on: MacBookPro16,1 , iMac20,1 , MacBookAir4,2 , MacBookPro12,1 ,
+MacBookPro15,1, MacBookPro9,2, MacBookAir5,2.
 
-Hi,
+Atharva Tiwari (14):
+  treewide: Add backend for macsmc
+  platform/x86: add backend for macsmc in intel macs
+  watchdog: add driver for apple smc
+  iio/light: add new driver for macsmc
+  iio/accel: add driver for apple SMS
+  leds: add support for macsmc kbl
+  rtc: add support for x86 macs in macsmc-rtc
+  treewide: Add a flag to detect the Apple T2 chip
+  treewide: disable other rtc's in t2 macs
+  power/supply: add support for x86 macs in macsmc-power
+  acpi: disable battery and adapter for x86 apple machines
+  hwmon/macsmc: add more types
+  hwmon: add support for x86 macs in macsmc-hwmon
+  mfd/macsmc: add ioctl to access smc keys
 
-Here's a gentle ping on this patch set.
+ MAINTAINERS                                   |    2 +-
+ arch/x86/kernel/quirks.c                      |   37 +
+ arch/x86/kernel/rtc.c                         |    5 +
+ drivers/acpi/acpi_tad.c                       |    5 +
+ drivers/acpi/sbs.c                            |    5 +-
+ drivers/acpi/x86/utils.c                      |    5 +
+ drivers/gpio/Kconfig                          |    2 +-
+ drivers/gpio/gpio-macsmc.c                    |   13 +-
+ drivers/hwmon/Kconfig                         |    7 +-
+ drivers/hwmon/macsmc-hwmon.c                  | 1152 ++++++++++++++++-
+ drivers/iio/accel/Kconfig                     |   10 +
+ drivers/iio/accel/Makefile                    |    1 +
+ drivers/iio/accel/macsmc-accel.c              |  260 ++++
+ drivers/iio/light/Kconfig                     |   11 +
+ drivers/iio/light/Makefile                    |    1 +
+ drivers/iio/light/macsmc-light.c              |  209 +++
+ drivers/leds/Kconfig                          |   11 +
+ drivers/leds/Makefile                         |    1 +
+ drivers/leds/leds-macsmc.c                    |   91 ++
+ drivers/mfd/Kconfig                           |   15 +-
+ drivers/mfd/Makefile                          |    2 +-
+ drivers/mfd/macsmc-core.c                     |  347 +++++
+ drivers/platform/x86/Kconfig                  |   10 +
+ drivers/platform/x86/Makefile                 |    1 +
+ drivers/platform/x86/macsmc-acpi.c            |  695 ++++++++++
+ drivers/power/reset/Kconfig                   |    2 +-
+ drivers/power/supply/Kconfig                  |    2 +-
+ drivers/power/supply/macsmc-power.c           |  803 +++++++++---
+ drivers/rtc/Kconfig                           |    2 +-
+ drivers/rtc/rtc-cmos.c                        |    5 +
+ drivers/rtc/rtc-macsmc.c                      |  132 +-
+ drivers/soc/apple/Kconfig                     |   14 +
+ drivers/soc/apple/Makefile                    |    2 +
+ .../macsmc.c => soc/apple/macsmc-rtkit.c}     |  185 ++-
+ drivers/watchdog/Kconfig                      |   11 +
+ drivers/watchdog/Makefile                     |    1 +
+ drivers/watchdog/macsmc_wdt.c                 |  158 +++
+ include/linux/mfd/macsmc.h                    |  153 +--
+ include/linux/platform_data/x86/apple.h       |    5 +
+ include/uapi/linux/macsmc.h                   |  119 ++
+ .../platform_certs/keyring_handler.h          |    8 -
+ security/integrity/platform_certs/load_uefi.c |   38 +-
+ 42 files changed, 4090 insertions(+), 448 deletions(-)
+ create mode 100644 drivers/iio/accel/macsmc-accel.c
+ create mode 100644 drivers/iio/light/macsmc-light.c
+ create mode 100644 drivers/leds/leds-macsmc.c
+ create mode 100644 drivers/mfd/macsmc-core.c
+ create mode 100644 drivers/platform/x86/macsmc-acpi.c
+ rename drivers/{mfd/macsmc.c => soc/apple/macsmc-rtkit.c} (70%)
+ create mode 100644 drivers/watchdog/macsmc_wdt.c
+ create mode 100644 include/uapi/linux/macsmc.h
 
+-- 
+2.55.0
 
-Have a lovely day!
-Alex
-
-> Date: 2026-11-26 13:17:12+0100
-> From: Alejandro Colomar <alx@kernel.org>
->
-> Hi!
->=20
-> str_has_prefix() is based on sizes and lengths, which means it must
-> overload the valid length 0 to mean not found.  This is a typical
-> consequence of choosing to design an API around sizes and lengths, and
-> vanishes when moving to pointer-based similar APIs.
->=20
-> According to its author (Steven R.), str_has_prefix() was never meant to
-> accept an empty prefix, but that's not documented, and there's no
-> obvious reason why that would be acceptable for a generic string
-> function (as opposed to a function very specific to its original use).
-> Anyway, as suggested by Steven, I've added a WARN_ON_ONCE() to catch
-> such uses, and also added documentation stating this limitation.
->=20
-> If the function had been named something like strprefix_len(), that
-> design would have made sense, but being called str_has_prefix(), the
-> obvious way to call it will result in bugs, because the name contradicts
-> its intended use.
->=20
-> Users of strings need a function whose behavior extends naturally to the
-> empty string, and we can do better, by returning a pointer.  And indeed,
-> users have ended up using str_has_prefix() with empty prefix, expecting
-> it to work (as is natural of a generic string API with that name).
->=20
-> This patch set adds strprefix(), and uses strprefix() in one place to
-> fix a bug reported by Bartosz.
->=20
-> It also adds streq(3), just because it simplifies the tests, and is also
-> a nice interface.
->=20
-> This patch set doesn't include the sibling strsuffix(), and also doesn't
-> replace any other cases which would benefit from strprefix(), to allow
-> merging it quickly.  I'll work on a follow-up patch, including the
-> patches from v6 that have been dropped in this v7, after this has been
-> applied.
->=20
->=20
-> Have a lovely day!
-> Alex
->=20
->=20
-> Changes in v8
-> ~~~~~~~~~~~~~
->=20
-> -  [*/4]
->    -  Add Tested-by and Reviewed-by tags.
-> -  [4/4]
->    -  Remove Message-ID tags.  [Andy, Geert, Bartosz]
->=20
-> See the range-diff and interdiff below.
->=20
-> v1: <https://lore.kernel.org/linux-hardening/cover.1793876837.git.alx@ker=
-nel.org/>
-> v2: <https://lore.kernel.org/linux-hardening/cover.1793882260.git.alx@ker=
-nel.org/>
-> v3: <https://lore.kernel.org/linux-hardening/cover.1794323750.git.alx@ker=
-nel.org/>
-> v4: <https://lore.kernel.org/linux-hardening/cover.1794425425.git.alx@ker=
-nel.org/>
-> v5: <https://lore.kernel.org/linux-hardening/cover.1794574496.git.alx@ker=
-nel.org/>
-> v6: <https://lore.kernel.org/linux-hardening/cover.1794667407.git.alx@ker=
-nel.org/>
-> v7: <https://lore.kernel.org/linux-hardening/cover.1795639368.git.alx@ker=
-nel.org/>
->=20
-> Testing
-> ~~~~~~~
->=20
-> Since there are no code changes since v7, I haven't tested again.
-> See the link for v7 above to see the testing of v7.  Bartosz also
-> tested v7.
->=20
->=20
-> Alejandro Colomar (4):
->   string: Add streq()
->   string: Add strprefix()
->   string: Document corner-case misbehavior in str_has_prefix() for empty
->     prefix
->   device property: Fix fwnode_name_eq() for empty node names
->=20
->  drivers/base/property.c            |  5 +---
->  drivers/clk/socfpga/clk-gate-a10.c |  2 --
->  drivers/clk/socfpga/clk.h          |  1 -
->  include/linux/string.h             | 42 +++++++++++++++++++++++++++---
->  lib/tests/string_kunit.c           | 22 ++++++++++++++++
->  5 files changed, 61 insertions(+), 11 deletions(-)
->=20
-> Interdiff against v7:
-> Range-diff against v7:
-> 1:  ad8500a6eb0a ! 1:  8f3840fa232e string: Add streq()
->     @@ Commit message
->     =20
->          This removes some driver-specific definitions of streq(3).
->     =20
->     +    Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
-=2Ecom>
->     +    Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->          Signed-off-by: Alejandro Colomar <alx@kernel.org>
->     =20
->       ## drivers/clk/socfpga/clk-gate-a10.c ##
-> 2:  b32d70163fb4 ! 2:  a688f0a1c20a string: Add strprefix()
->     @@ Commit message
->     =20
->          Closes: https://lore.kernel.org/linux-hardening/20261104-fwnode-=
-for-each-prop-v1-1-6e28fe1c72c4@oss.qualcomm.com/
->          Reported-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->     +    Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
-=2Ecom>
->     +    Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->          Signed-off-by: Alejandro Colomar <alx@kernel.org>
->     =20
->       ## include/linux/string.h ##
-> 3:  c4131a109098 ! 3:  fb24c7a543f8 string: Document corner-case misbehav=
-ior in str_has_prefix() for empty prefix
->     @@ Commit message
->     =20
->          Closes: https://lore.kernel.org/linux-hardening/20261104-fwnode-=
-for-each-prop-v1-1-6e28fe1c72c4@oss.qualcomm.com/
->          Reported-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->     +    Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
-=2Ecom>
->     +    Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->          Signed-off-by: Alejandro Colomar <alx@kernel.org>
->     =20
->       ## include/linux/string.h ##
-> 4:  396395e1d02c ! 4:  5c23d229235a device property: Fix fwnode_name_eq()=
- for empty node names
->     @@ Commit message
->          Closes: https://lore.kernel.org/linux-hardening/20261104-fwnode-=
-for-each-prop-v1-1-6e28fe1c72c4@oss.qualcomm.com/
->          Reported-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->          Reviewed-by: Sakari Ailus <sakari.ailus@linux.intel.com>
->     -    Message-ID: <avrSUUM3HMgxTNpl@kekkonen.localdomain>
->          Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->     -    Message-ID: <nat4ilqmzzpuyrjbuahl367ip22tfnmjorydlppuwqiscxaujo@=
-kf63j4lb3flk>
->          Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
-=2Ecom>
->     -    Message-ID: <nat4ilqmzzpuyrjbuahl367ip22tfnmjorydlppuwqiscxaujo@=
-kf63j4lb3flk>
->          Signed-off-by: Alejandro Colomar <alx@kernel.org>
->     =20
->       ## drivers/base/property.c ##
-> --=20
-> 2.55.0
->=20
-
-
-
---=20
-<https://www.alejandro-colomar.es>
-
---rix3gpwvwznkhjfj
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsSshIACgkQ64mZXMKQ
-wql5GA/9Hsw90/6ZXHUiJgh15ujBXY6Cwrg3FYvuafTrJQWUDzSn2QFajAnEp2bs
-x3zt6GthmXnVOfjMSc7ughVyKoKTg/RGoJF861I++FtLnZ5Y6lZLZJ5UV80dRs/t
-tQpBRUuKrkH3rnasWcfkmBvz2gJFMWu/e4ugk8KOXirnYPEhAQWzgFJUUkNBkMrG
-G3VWCN6qmUG1suR0EABFBzHPk89jiZ+2UhbjMSAOndqR345A40H9xX65X3kgSCix
-V/olDL1p0J24ydsHvtIh7b/azpT9MumDwswXd9XcKNZDtwAmMor/+zJmAX+KdG1I
-g+l19syGqkUhbVrH5w87I01klHtQa1punSOfwz8qs1VLDvqJzraG28uhnTxM5hVH
-shE9NxMXBYsXZP8U/IXEVoBYS0y6KvkQ8gAof1AHaTvPw/jqFHGvloEOjtIBM79R
-eUf0l6ZQ7VKcmENv+g+2pYHQb/mxOsT1OCM2OhslnNdao5xwd95L0LhsulUu6xfn
-zZxPs1mJuehaI425Y5Qom5Mmxfxia3PCDNlDIJstDqsW9McwnuNXPDAjwmggCM5H
-aZozkVjkfjAoDAmQrb7t6Yion6VlreFKeXZ7yHS30mqIuAsq3LY/A1nTWQZWtIh/
-UsaZKPsKwNx2Js7KL2Uvtg8+bJ6qFfsfI32KggyjFyRkIVpC6oI=
-=flwD
------END PGP SIGNATURE-----
-
---rix3gpwvwznkhjfj--
