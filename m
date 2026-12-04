@@ -1,55 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796410292;
-	b=XbkEVjvKoJcGeVCdyBC9JKTrhuIZxYK9G6UfLzSt4qkyAXvlo4VdVzCZgm1lEuPHVcGs
-	 Z5J9FENzYtkc6Mrj8ew/iQ/cuVRbeSpTdxwomrf0oupWgxctMVPFQKy5QyGND0zxu8zxm
-	 ZgwNhKlJcCCe2hS0c5yWDEyx13paSMpks3wVarWOoBIkq1jQy7L6ya6M2tBnAKWq/39pQ
-	 jRPmqaATbTka7f37TzSS6sa7kk9r8J7xbfSR2VqBlsdHfGydvpzKkv3IseYTA0fTSASR7
-	 Q/vXLM7BSAxOxtVkVkUlXRN3NfhnYRJyxlx8wZm0It9ndXvrQBKEH5P4E2f7CgLASew==
+	t=1796410766;
+	b=GEjfHz/Bza18FG77dO8Z4KP+NMv9+MykPJEabwkFJ4Res710ctfcDORLI1azpVPqrnWN
+	 AxNub3PcNwqy7ysNfwrozvF/2LQrssryN8b0cqLxmsAeNUznLZoQpIASyRU/iKTp7+0Km
+	 9zDWHak/H1lg4Sgpr2rCmh7v7avAfe0z3qM1iW5F9Khhy7yKeIgTAIO2wov6eGpMneBu7
+	 4oelSoUbJfD6gsFxNKxBC+EpLfQQiSGb3038M7dKtqg1tJeTvEo/h+UWfrulMzI7cSE/Y
+	 +qfZwP5m6mF/V7elcopz3EXavHj/H0hoKjhvbjAUXa2C0vEDCESEhW2Vwvj8okM2UFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796410292;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Content-Transfer-Encoding:
-	 From:Mime-Version:Subject:Date:Message-Id:References:Cc:In-Reply-To:
-	 To:X-Mailer;
-	bh=+sdtuj2H5fEM/tU1uJhBHWtACZg9Ssk1WQ41y2/SPxk=;
-	b=36AyV4jaCcSR7GlpoAy4pkGLpLFbA+7A58oq+/1/f2FUXb11JahorJ0GuEAhsKh32kLb
-	 sY0Pf8a2C6OobgDk/48ZXR9mQJYQR1XEdB/uINzrLaF0QtEOSKMzbcs5kHqG2svMkdgCm
-	 /3rB7XAAkrr1D8ANSJbz7WZg4OqPGdvOjpsLOWNIhUJnpw6CpymR8pDYEyYtFUw4JLzEJ
-	 +L9mVNy2g5rAuGN2OAu7/Hjr4tDvLmloy/QbfC2PqMktoOYzOWJLtSudY4TU9buEDhl/4
-	 G2Jqdm8iaUQTwTvmRStJYUHmPeSrbK62Bp5IJSzLV5a/HkkDXx1IZNtIPkg2zqSa3Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410766;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=t2iqR6Ey6a+r8PN7YM+w9RXLDOloF0estjIDEjwntFk=;
+	b=VpSw/nJ237+nEBL2xfuBgYuxeIYLRJXVVZUsqTqKjaSdm1h3q4A3w0SskllfgZj9r9XS
+	 1Z6srawL8h6bIYMHC/4xuRxT0ahE+RwmrzOttIUBIYZuYMH7LWEGUkBi8GhQ+25rErHZW
+	 4T9zu+325rfY5WN0TxFDafS2oAjcfl1nvqwbXqaeUGLneK/v0azS4fZpqLBeaq3S7gTCK
+	 srpt+E0XQkQxXorwU4RROSGBcjSK9nAwieMGNypHF6mpzdP6Ij3xOiQlVOImWL9g3eMa/
+	 IWXVoAWeq6gT0J/pA1idluJrmuEwe+OtrEMpkqelxU66UFEww6WWfxbMzpw6yydHyYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M;
-	arc=none smtp.remote-ip=95.215.58.64
-Received: from mta1.migadu.com (out-64.mta1.migadu.com [95.215.58.64])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E82A606A33A
-	for <linux-acpi@vger.kernel.org>; Fri,  4 Dec 2026 18:51:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E82A606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=thLjX3Lx;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D1EE4606A684;
+	Fri,  4 Dec 2026 18:59:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1EE4606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M
-X-Envelope-To: linux-acpi@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=PJNEmn32tA59nRqLOEdvZZrPudSNoM7wQov/sGO9vfc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796410289; v=1; x=1797015089;
- b=hxOa0J0MZdfVOrycJx0ejo7FK65c2WpCNsMdFG24lBzY6nUbzB2BLOH6lsSVvqxrBbJOazJn
- UgwjJxVkncqKmnbXeTtiyCaXSlAjzW3iZEbEbPC4dnahPNUOwt0BSzuHH2+6/GQtPkhop2Q9mdu
- X0GpXbdvcIcFKafxoleX2IjE=
-X-Envelope-To: linux-acpi@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id c914a38758e8f9c5;
-	Fri, 04 Dec 2026 18:51:28 +0000
-X-Mizu-Trace-ID: c914a38758e8f9c5
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Aditya Garg <aditya.garg@linux.dev>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=thLjX3Lx
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 1AD9A14BF;
+	Fri,  4 Dec 2026 10:59:20 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A15A33F7D8;
+	Fri,  4 Dec 2026 10:59:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796410762; bh=iGSM77hJYiDa3OvM5bZndkjGTKDQg3C0r5UQwMBME84=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=thLjX3LxYNbl5twBkDSJiwDUUUitjn+E9F2k76dIKiNItnu539x2D5ZPwFuXrEWL1
+	 p0IVe1ing1oaVHwtF4yZ7SFkbdHvSYecfZGwnQjRDhatL9RjSEpznNRkZNdatTjLnv
+	 srvY5djI0Sa3aFMps+rF9Q/EEMCaFLABfFOxJfC0=
+Message-ID: <77b863a4-0809-4e67-832c-d8aca811c3cd@arm.com>
+Date: Fri, 4 Dec 2026 18:59:18 +0000
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -58,85 +52,127 @@ List-Subscribe: <mailto:linux-acpi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple machines
-Date: Sat, 5 Dec 2026 00:21:14 +0530
-Message-Id: <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
-References: <axL1C-mnA4gNJNi6@ashevche-desk.local>
-Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
- Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
- Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
- Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>,
- =?utf-8?Q?Nuno_S=EF=BF=BD?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
- Hans de Goede <hansg@kernel.org>,
- =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Sebastian Reichel <sre@kernel.org>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>,
- Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
- Roberto Sassu <roberto.sassu@huawei.com>,
- Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
- Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
- James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
- linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
- linux-leds@vger.kernel.org, mfd@lists.linux.dev,
- platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
- linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
- linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
- linux-security-module@vger.kernel.org
-In-Reply-To: <axL1C-mnA4gNJNi6@ashevche-desk.local>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-X-Mailer: iPad Mail (24B156)
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v2 8/9] iommu/arm-smmu-v3: Add IRQ mapping
+ -EPROBE_DEFER handling
+To: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Mark Rutland
+ <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
+ <tglx@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Danilo Krummrich <dakr@kernel.org>, Hanjun Guo <guohanjun@huawei.com>,
+ Sudeep Holla <sudeep.holla@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Leo Yan <leo.yan@arm.com>
+Cc: linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev
+References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
+ <20261130-acpi-static-table-irq-probe-defer-v2-8-7e854fe7aecd@kernel.org>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261130-acpi-static-table-irq-probe-defer-v2-8-7e854fe7aecd@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+On 30/11/2026 8:54 am, Lorenzo Pieralisi wrote:
+> With the advent of GICv5, IRQs mapping can fail if the interrupt
+> controller the wired SMMU interrupts are routed to has not probed
+> yet when the SMMU driver probes.
+> 
+> Handle -EPROBE_DEFER gracefully for IRQ mappings failures.
+> 
+> Signed-off-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
+> ---
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Robin Murphy <robin.murphy@arm.com>
+> ---
+>   drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c | 43 +++++++++++++++++++----------
+>   1 file changed, 28 insertions(+), 15 deletions(-)
+> 
+> diff --git a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+> index 6d4520c47308..602a31ea3bd1 100644
+> --- a/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+> +++ b/drivers/iommu/arm/arm-smmu-v3/arm-smmu-v3.c
+> @@ -5779,13 +5779,26 @@ static struct arm_smmu_device *arm_smmu_impl_probe(struct arm_smmu_device *smmu)
+>   	return ERR_PTR(ret);
+>   }
+>   
+> +static int arm_smmu_get_irq(struct platform_device *pdev, const char *name,
+> +			    int *irq_out)
+> +{
+> +	int irq = platform_get_irq_byname_optional(pdev, name);
+> +
+> +	if (irq == -EPROBE_DEFER)
+> +		return dev_err_probe(&pdev->dev, irq, "failed to get %s IRQ\n", name);
+> +	if (irq > 0)
+> +		*irq_out = irq;
+> +
+> +	return 0;
 
+Might it be simpler to just return max(irq,0) by value here? Such that:
 
-> On 4 Dec 2026, at 10:45=E2=80=AFPM, Andy Shevchenko <andriy.shevchenko@int=
-el.com> wrote:
->=20
-> =EF=BB=BFOn Fri, Dec 04, 2026 at 08:26:48PM +0530, Aditya Garg wrote:
->>> On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
->>> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
->=20
-> ...
->=20
->>>> +    if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
->>>> +            IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
->>>> +        return -ENODEV;
->>>=20
->>> This is a hack. And it's even indented wrongly.
->>=20
->> Do you have a better idea to avoid using duplicate devices?
->=20
-> The commit message is poorly written to advice anything.
-> It's unclear why we have duplicate drivers for the same ACPI HID to begin w=
-ith.
-> Can MAC case be enumerated differently? When the SMS driver is not compile=
-d
-> this one is still in use, why is it not a problem? So, there are many unas=
-wered
-> questions...
+	smmu->irq = arm_smmu_get_irq(dev, name);
+	if (smmu->irq < 0) // can only be -EPROBE_DEFER
+		return smmu->irq;
 
-On Macs you can get battery and adapter stats using both ACPI and SMC. The S=
-MC reported values are more reliable so we developed a driver for that. But i=
-f we use that driver, Linux thinks there are 2 batteries, one from ACPI and o=
-ther from SMC. So we need to disable it from ACPI.
+Or perhaps it's just me and the fact that I'm never particularly fond of 
+output arguments...
 
-One way is to simply check is the device is a Mac and disable ACPI permanent=
-ly. Other way is check if SMC is compiled or not. If not, fall back to ACPI s=
-o that we don't loose battery.
+Cheers,
+Robin.
 
-I understand the issue with commit messages. The author's native language is=
-n't English so he is unable to communicate properly and thus is using AI to w=
-rite the messages. I'll try and help him here.=
+> +}
+> +
+>   static int arm_smmu_device_probe(struct platform_device *pdev)
+>   {
+> -	int irq, ret;
+>   	struct resource *res;
+>   	resource_size_t ioaddr;
+>   	struct arm_smmu_device *smmu;
+>   	struct device *dev = &pdev->dev;
+> +	int ret;
+>   
+>   	smmu = devm_kzalloc(dev, sizeof(*smmu), GFP_KERNEL);
+>   	if (!smmu)
+> @@ -5833,22 +5846,22 @@ static int arm_smmu_device_probe(struct platform_device *pdev)
+>   
+>   	/* Interrupt lines */
+>   
+> -	irq = platform_get_irq_byname_optional(pdev, "combined");
+> -	if (irq > 0)
+> -		smmu->combined_irq = irq;
+> -	else {
+> -		irq = platform_get_irq_byname_optional(pdev, "eventq");
+> -		if (irq > 0)
+> -			smmu->evtq.q.irq = irq;
+> +	ret = arm_smmu_get_irq(pdev, "combined", &smmu->combined_irq);
+> +	if (ret)
+> +		return ret;
+>   
+> -		irq = platform_get_irq_byname_optional(pdev, "priq");
+> -		if (irq > 0)
+> -			smmu->priq.q.irq = irq;
+> -
+> -		irq = platform_get_irq_byname_optional(pdev, "gerror");
+> -		if (irq > 0)
+> -			smmu->gerr_irq = irq;
+> +	if (!smmu->combined_irq) {
+> +		ret = arm_smmu_get_irq(pdev, "eventq", &smmu->evtq.q.irq);
+> +		if (ret)
+> +			return ret;
+> +		ret = arm_smmu_get_irq(pdev, "priq", &smmu->priq.q.irq);
+> +		if (ret)
+> +			return ret;
+> +		ret = arm_smmu_get_irq(pdev, "gerror", &smmu->gerr_irq);
+> +		if (ret)
+> +			return ret;
+>   	}
+> +
+>   	/* Probe the h/w */
+>   	ret = arm_smmu_device_hw_probe(smmu);
+>   	if (ret)
+> 
+
