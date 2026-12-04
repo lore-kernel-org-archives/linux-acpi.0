@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390478;
-	b=OMlG6ITjgcVU2lZrXlkKk2ssB1zVEvnJ5zkX26TglRdb3maLe5nifMmG+Ucn/5kArL5T
-	 pCoafhnscKsEeVR8vnOpCfcr8vC3zEqbxfzpoWXXQX+AzYIprCabZ6J+09tovHD0dVhew
-	 38hse5NRTClIEotIti4Xt3QyPDjO/5AI/Ans6LhOtx0YydWRT2i5uFxUKQd0X5e2PFCLm
-	 9l3/+m21vXM2pimrTGaBQ/O3F58SX3hfhAXHh24aDbUc6xXRzNyWIgZpOBfAAHIuDUibx
-	 ytbLudIlTAU5h/oNHruCzSxvvVZ+G/PCfTvuaa3J0Lcis8dYAf8KCv6fo1ETLLP2utg==
+	t=1796390506;
+	b=Ux635F/G/dGyM6dqUYnnsj1lb/n1p4dL4QtbsnfX/1ngrC1YqVZNy162tcQG4wlSK0WS
+	 XOI6mBMUsLjEBx9QWVjiNtUcXS6mHhPUoia35CN62Mgg8JDoSp7sdeQ41j0Rfm6fLrsfM
+	 Jf3XwNVG1WtMnGZ0aY5LW11lhwW6gmFnqRptyeQdT9/EOpUVCzH3oeN48W+aLbLVA1gEM
+	 UiB37tQBbyNelSAPMcHOPeWZJpoG8Ajwp0q+WsaOREMwcgvGtb51rSzbwZwffYbDFHoER
+	 q/ocGDG2yFxezAxfkEviw6RyEo3Gpbm+ieVGOpE5Q/RT3h3YqJ5CTVU4vEjUE6jHe9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390478;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796390506;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=NxWvK4XoWbZWlXWs22CEO6Q1z+hsLh6EL9T8ozniqfE=;
-	b=mXClz8mejUuZixtelp+ZMtaTAepwuum6A5hI5nUlbfcV4rmnQ9jvW2i0oskeiQVFkti4
-	 uur4uIoAUcuGwXfedvmtIs7yFyvMaXb9SdleWwULcpmbHS0dkLyRGDYD01nuR6m+iXfyR
-	 gLtK0+oV16VJwKuW2FpQF1ueEcDMxF9wGBisFPE42aAbf4tXgRNUbRX3oRLp6A+r/gXND
-	 e7XQfb/CklkIJQJaWYtS5OEUzPMxnQCQmnlB71huAlkGaxsjfV695pVgmCfj9T3sZFfYM
-	 X2DMQx2AyQcbn3tJdFrNQNmAPeeMZW/wAbTuMMuX+7uMpwJb08UzmRiDnLPD8rJpBFg==
+	bh=G3cpqWZBTQkVWJ+fJR6W5AupbiDI8+QP4sAHxP+MAHI=;
+	b=GEpvOsIe5cD2cTXwO9T7TROKQuAVxX2R3e59BL3AE8F8UVnsDWO5HJ/KMjdT9LdclvzY
+	 0GTF44SueAh6pd1QdDKFKSUrAZg2KS1h3WKEPbOb1TBrwJAxjrKKAxxoS3YnLuFdv1Fnl
+	 xC+q+5F3UQkGp6vjfA8F6dsUqlyE38Ed+40xW+t1V0fAuvLXZrj1tWSPK1OAW1nFJGuQI
+	 FRZMfxTZex+7PekKNVhzPxwXvcqlgN+iF4kFG4WA4xHsb9pUIcb7jCcmEp+DiKvvYni4B
+	 9zOJ7GZx0FtJC5JogOM7jeyrFu8KxB5+U1OZUjLI2PwbNCcIkJLtzuzWptm/tll8pJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZqjWrZof;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VLJ5hLk9;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B897606A680
-	for <linux-acpi@vger.kernel.org>; Fri,  4 Dec 2026 13:21:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B897606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B944F606A32D
+	for <linux-acpi@vger.kernel.org>; Fri,  4 Dec 2026 13:21:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B944F606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZqjWrZof
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-3874cf36e63so1221000eec.0
-        for <linux-acpi@vger.kernel.org>; Fri, 04 Dec 2026 05:21:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VLJ5hLk9
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-387486ad5abso1281917eec.0
+        for <linux-acpi@vger.kernel.org>; Fri, 04 Dec 2026 05:21:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796390477; x=1796995277; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796390505; x=1796995305; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NxWvK4XoWbZWlXWs22CEO6Q1z+hsLh6EL9T8ozniqfE=;
-        b=ZqjWrZof/yv2PpNZLVOW11wgKTSVta+PraUf0OKlVxSrKsy1iwBwBkly+djr1qYcuf
-         d/JrYgKHbrX+JimEHXRKl/5rGUvK81e9RL88pwQyT1xxFHbJf3QCQ/5xujnDo0VbqDms
-         p0+H/e2UNGv9WbLYYtvEgzQa9WJlQ3jkNwzPeCuLizTD3yXiTHxOT38LbPVTlZITN1/o
-         x9hacn5QhN+nSVlvj1Olfp0YvxOhP2TQaDT9gUSwwqxC7Grk7BxrO25n5r63m/UkTdYS
-         5CX09/zWghVKCKo0ZXTpQHIA/gJ3NEIib9VhRmT5blU8EfrkUOasO4Avs2XGPWX776BD
-         v29A==
+        bh=G3cpqWZBTQkVWJ+fJR6W5AupbiDI8+QP4sAHxP+MAHI=;
+        b=VLJ5hLk9dBke1FyEKQ29hl8VysB7nfwqC7tYJ/kUSATSqFHIipJjBijheGMpHQhkWl
+         IMCIQdOzIYhKrrud9JoCqTPQW5JCbeNuT13fTg9QGHautugE3X7IWW5936484kvV+hob
+         KwtqQkqaop6W2zsHzUy26n8BY9xeRqpIdTX3+8xK1QctDIvAa6cMg7mCswMcYYzurppA
+         uB7CNmDzHjPrszsZHS/eUHE2CM4oeBDOpCe7GK/kMOVwcOLjQQS3Pfc9HanXyR+A7GrG
+         rJJvkzGbh/gJvA2t1GFxySAd4LUL8Xkmnlh/NeaJTeKvHR5fO7FiU1xEaq7QyUEllDUV
+         0FRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796390477; x=1796995277;
+        d=1e100.net; s=20260707; t=1796390505; x=1796995305;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NxWvK4XoWbZWlXWs22CEO6Q1z+hsLh6EL9T8ozniqfE=;
-        b=HirSnfveYHr4PiNKW+pRIJ3booxjR04+j9KFb62QKZ2AwRwLAYABJwQ2b+DeW/UOSE
-         tFVU8GndsxgwjB6LhG9g0AvX7ottMdlFadK9wtCZEjMzDMG1sXJSa71uW+t/z/qNBv6V
-         qg5GKhFNJYnb5wevzWjoHU87+n98n1RTYeEEwgYg+MBzZ1E8KK0kEYvSG0wV8biaFVFc
-         hAajYW6nTk6L3FCGs864smGgTmJbdMVlcmohZovGxVZlg3LCdE7/npVXcDhe3cQ1qLoI
-         lhQHlBMgkDinzbqpqHRtYxqVVbvKOeyFEVhYorrFBbCEouCpdUcRjZGNax9l9xTAZ3KO
-         rzSA==
-X-Forwarded-Encrypted: i=1; AL+hErGlz1b8l0Vu/I8zvYvwxTKcOpI4cpttGLqD8KJ4p28Y5s1O4CTnIEwWyTAH+1R9cXZzR2BHGAo8K9Hn@vger.kernel.org
-X-Gm-Message-State: APuU4Z8cxfbIUbJiK3kiHvnYoNQOALXZKxaoB3LjEjiNIcq9k7tNLu6E
-	dRjWfb/+726XRel0FYzbOjhdV9Y24sKJXFrWoqlS+8uA/FToVza0VEk=
-X-Gm-Gg: AZFdTZe3JX/UgtGYsSZfUdqcGoclB62bcbzHcEFjMA5Kp+eGSxx/Ku9Ohkle93XP0Or
-	SyWqLCYbamDSXacESu7h8W2wWL1sUs3Pvou0zVZwPDHh4SSLJ1AIye8iPZAZ9NncIaohYy2bcDf
-	q6jt68GGkV88WW/+85jlbqvLFNM0Ik0GzUAMuErYFS0W/v3b7OWWVHeUPnEmyuebykjE2w47SS0
-	5QSw7KyM18HfrYftD4vPaLG9pP22/rUOBwJIcBUQnRRtGsBA4lYMxRb6o0pdgLzjvTy8HzDYIFq
-	tWqECuk8qaLPIbZOlvI/97U/G83RKOLyPwxdzbGGx/u3iNkQiMS59oEmlOHCnVce1pnE6Y7fkZc
-	W0bzqElUY+oKSa71yXPNW9C81R+r4H7TDnPOiuDh7GTTi2RSmF2AXDZfnLNmAA58YZb2ucI6YcB
-	mKqZChh7EsayVPTWi3Pc8YOPNThRmMIkkjdwOO0InM9PQ1ASIVyF7+uqphQYaXKOfsUBU2jZWm3
-	eMejKZSqtp5nFvtvs8V/FhgpR+JfzA89o0vYZ1I9IlDoyqOeSmNULKMQQYQ1gbd1qsmW23EGsOO
-	th86KkhLdT+8Ij05zNrVVjq7HNEPUZxoeizKOAXl6wcPLgugvebMVD5WxMgSbuU=
-X-Received: by 2002:a05:7300:3aa5:b0:386:a728:6c11 with SMTP id 5a478bee46e88-3875211c357mr2104898eec.17.1796390477298;
-        Fri, 04 Dec 2026 05:21:17 -0800 (PST)
+        bh=G3cpqWZBTQkVWJ+fJR6W5AupbiDI8+QP4sAHxP+MAHI=;
+        b=MmtfSwyj35wLjTGCPdWLMGtKxEoh3mY03V9rKhlqLy1xSiqQJ9M24HnU7ZScdTOop0
+         mFlnKaBoecBofj9xR3lrfGLVqOKLuRAvht9WSxOJB964/opYFqhMZ/lGfP1Nx8Gm6xhe
+         Wxkh5R2o+ItVqI6nqgA0hQtE2t8J9VPCR+dvdAub96zbLmqLYN/EQBGsQJJNNuMQucOF
+         jSY9BxZOzO5mlbiiAGuXIzSi4Wp1v31bpGRAVmY36Bky8CP4+3l3DbC8N0SPrvdCj1fc
+         x9Dehq3GG4meCOIXom9sL5mHmZbpb63ot0f9WUHxzTKUZfJPSehXhhTOPa/eQjxAxi+z
+         GpHQ==
+X-Forwarded-Encrypted: i=1; AL+hErGTIo5mneI13niHkkVyD1DI0kLZB4Mx/LItpIEwFX/VAqWpMQCRPRxTWBUZnQXlVdSbnPwp7OphMnk/@vger.kernel.org
+X-Gm-Message-State: AB4q+uHp9v3JeXbd9OjGRoZz5niD9WVsWwN33wgVzHhQqaUoG9Yht7XZ
+	f+29EqqFF9vUh8TXFefS5LfLXEQ73By4ehmU79suUrtfElOtaTnM3+0=
+X-Gm-Gg: AZFdTZd5gx5EP1Zt6Dwo0wO1lfRxtw6px1uh81TtRXfs9K3boKGuN+RpYsz7GjqU+/g
+	kDbcttJjikzefqYqiZ1nEPEUCrvxOOxBiLH5vd4SMM4VB33M1ahC7WmBH1D6Ja7+wlOF5JjzMC4
+	jvWJAIb0r7RDOZ25eT0Aul97Xgl1IaOIOMDomzTlOXe0a8iGeAZgnOpglY/gaP/DotYmh2etQ2x
+	8qN6Rn87O12aL6QgXwUEwiRV9G03PDRdDsDhb8n59MXxGQMyeI6Kuj/wbKdoKPtX819Bo6DXXGH
+	SMEyPLyT9xT4wmqwiFH7jx3dlbKo0VZCCmgvLqzris0lWKPf8gtW4FIx4PIau1s2BGmddOrzyNY
+	9TO9t9CQWBzPgLY5lof5K6NN2L1q+EjvOlucVt2z+7FTGGzpF1SOyP2DJwCCjonb2qc+ypO/fkI
+	zsFGrnFDX7dUdR2Abz2ENisAveZK1hkGQzsMmAM3nQoYtia4mAknjw6OoeLrU9IBoJj2KfUUNaD
+	z9sDopnFQmnv5JlYH5hXWaE9Nwd1Ed83/0usVSVDgxUpxAo9HqcmB4mkH2JOq0kpMG/5m/EFejm
+	hreBAkE2BBWiNWCmj+QypRoTXl+ObVV87PclMhAtV8unjU5ScBW2DapjqyyDTw==
+X-Received: by 2002:a05:693c:61cb:b0:387:4726:abb3 with SMTP id 5a478bee46e88-387521ceceamr2398906eec.29.1796390504789;
+        Fri, 04 Dec 2026 05:21:44 -0800 (PST)
 Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.21.02
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e1c55sm7152700eec.16.2026.12.04.05.21.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 05:21:16 -0800 (PST)
+        Fri, 04 Dec 2026 05:21:44 -0800 (PST)
 From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 To: 
 Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
-	Ihor Odainyi <pv4k@odayny.com>,
-	Antoine Sidem <sidemantoine@gmail.com>,
+	Aditya Garg <aditya.garg@linux.dev>,
 	Bjorn Helgaas <bhelgaas@google.com>,
 	Thomas Gleixner <tglx@kernel.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -135,9 +134,9 @@ Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
 	linux-integrity@vger.kernel.org,
 	keyrings@vger.kernel.org,
 	linux-security-module@vger.kernel.org
-Subject: [PATCH 06/14] leds: add support for macsmc kbl
-Date: Fri,  4 Dec 2026 08:12:46 -0500
-Message-ID: <20261204131619.5059-7-atharvatiwarilinuxdev@gmail.com>
+Subject: [PATCH 07/14] rtc: add support for x86 macs in macsmc-rtc
+Date: Fri,  4 Dec 2026 08:12:47 -0500
+Message-ID: <20261204131619.5059-8-atharvatiwarilinuxdev@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
 References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
@@ -152,181 +151,237 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a LED class driver to control the keyboard backlight.
+Make macsmc-rtc work on Intel Macs. The ACPI RTC doesn't
+work correctly on T2 Macs, so the clock from the SMC is
+used instead.
 
-This replaces the keyboard backlight support in applesmc.
+On these machines the time offset is kept in the SMC instead
+of NVMEM, and the clock rate is read from the SMC too.
 
-Tested-by: Ihor Odainyi <pv4k@odayny.com>
-Tested-by: Antoine Sidem <sidemantoine@gmail.com>
+Tested-by: Aditya Garg <aditya.garg@linux.dev>
 Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
 ---
- drivers/leds/Kconfig       | 11 +++++
- drivers/leds/Makefile      |  1 +
- drivers/leds/leds-macsmc.c | 91 ++++++++++++++++++++++++++++++++++++++
- drivers/mfd/macsmc-core.c  | 11 +++++
- 4 files changed, 114 insertions(+)
- create mode 100644 drivers/leds/leds-macsmc.c
+ drivers/rtc/rtc-macsmc.c | 132 +++++++++++++++++++++++++++++++++------
+ 1 file changed, 112 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
-index 7ec2c8d78..30cd64d41 100644
---- a/drivers/leds/Kconfig
-+++ b/drivers/leds/Kconfig
-@@ -729,6 +729,17 @@ config LEDS_ADP5520
- 	  To compile this driver as a module, choose M here: the module will
- 	  be called leds-adp5520.
- 
-+config LEDS_MACSMC
-+	tristate "Keyboard Backlight support for Intel-Macs"
-+	depends on LEDS_CLASS
-+	depends on MACSMC_ACPI
-+	help
-+	  This option enables support for the Keyboard backlight in
-+	  Intel-Macs using macsmc.
-+
-+	  To compile this driver as a module, choose M here: the module will
-+	  be called leds-macsmc.
-+
- config LEDS_MAX5970
- 	tristate "LED Support for Maxim 5970"
- 	depends on LEDS_CLASS
-diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
-index 4d4b08915..1ef8b970d 100644
---- a/drivers/leds/Makefile
-+++ b/drivers/leds/Makefile
-@@ -63,6 +63,7 @@ obj-$(CONFIG_LEDS_LP8864)		+= leds-lp8864.o
- obj-$(CONFIG_LEDS_LT3593)		+= leds-lt3593.o
- obj-$(CONFIG_LEDS_LTC3208)		+= leds-ltc3208.o
- obj-$(CONFIG_LEDS_LTC3220)		+= leds-ltc3220.o
-+obj-$(CONFIG_LEDS_MACSMC)		+= leds-macsmc.o
- obj-$(CONFIG_LEDS_MAX5970)		+= leds-max5970.o
- obj-$(CONFIG_LEDS_MAX77650)		+= leds-max77650.o
- obj-$(CONFIG_LEDS_MAX77705)		+= leds-max77705.o
-diff --git a/drivers/leds/leds-macsmc.c b/drivers/leds/leds-macsmc.c
-new file mode 100644
-index 000000000..095653765
---- /dev/null
-+++ b/drivers/leds/leds-macsmc.c
-@@ -0,0 +1,91 @@
-+// SPDX-License-Identifier: GPL-2.0 OR MIT
-+/*
-+ * Apple SMC Keyboard backlight driver
+diff --git a/drivers/rtc/rtc-macsmc.c b/drivers/rtc/rtc-macsmc.c
+index 8fe883066..900a46339 100644
+--- a/drivers/rtc/rtc-macsmc.c
++++ b/drivers/rtc/rtc-macsmc.c
+@@ -2,9 +2,12 @@
+ /*
+  * Apple SMC RTC driver
+  * Copyright The Asahi Linux Contributors
 + *
 + * Copyright (C) 2026 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-+ *
-+ * Based on drivers/hwmon/applesmc.c
-+ * Copyright (C) 2007 Nicolas Boichat <nicolas@boichat.ch>
-+ * Copyright (C) 2010 Henrik Rydberg <rydberg@euromail.se>
-+ *
-+ */
+  */
+ 
+ #include <linux/bitops.h>
++#include <linux/delay.h>
+ #include <linux/mfd/macsmc.h>
+ #include <linux/module.h>
+ #include <linux/nvmem-consumer.h>
+@@ -20,13 +23,54 @@
+ /* 32768 Hz clock */
+ #define RTC_SEC_SHIFT 15
+ 
++static bool force_clkm;
++module_param(force_clkm, bool, 0644);
++MODULE_PARM_DESC(force_clkm, "Force CLKM Key, instead of trying to use CLKL");
 +
-+#include <linux/leds.h>
-+#include <linux/mfd/macsmc.h>
-+#include <linux/platform_device.h>
-+
-+struct macsmc_led {
-+	struct led_classdev cdev;
-+	struct apple_smc *smc;
-+	u8 brightness;
-+};
-+
-+static enum led_brightness macsmc_led_get_brightness(struct led_classdev *cdev)
-+{
-+	struct macsmc_led *drv = container_of(cdev, struct macsmc_led, cdev);
-+
-+	return drv->brightness;
-+}
-+
-+static int macsmc_led_set_brightness(struct led_classdev *cdev, enum led_brightness value)
-+{
-+	struct macsmc_led *drv = container_of(cdev, struct macsmc_led, cdev);
-+	int ret;
-+
-+	ret = apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), (u16) (value & 0xFF));
-+	if (ret < 0)
-+		return ret;
-+
-+	drv->brightness = value & 0xFF;
-+
-+	return 0;
-+}
-+
-+static int macsmc_led_probe(struct platform_device *pdev)
-+{
-+	struct macsmc_led *drv;
-+
-+	drv = devm_kzalloc(&pdev->dev, sizeof(*drv), GFP_KERNEL);
-+	if (!drv)
-+		return -ENOMEM;
-+
-+	drv->smc = dev_get_drvdata(pdev->dev.parent);
-+
-+	drv->cdev.name = "smc::kbd_backlight";
-+	drv->cdev.max_brightness = 255;
-+	drv->cdev.brightness_get = macsmc_led_get_brightness;
-+	drv->cdev.brightness_set_blocking = macsmc_led_set_brightness;
-+	drv->cdev.dev = &pdev->dev;
-+
-+	platform_set_drvdata(pdev, drv);
-+
-+	return devm_led_classdev_register(&pdev->dev, &drv->cdev);
-+}
-+
-+static int macsmc_led_resume(struct device *dev)
-+{
-+	struct macsmc_led *drv = dev_get_drvdata(dev);
-+	int ret;
-+
-+	ret = apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), (u16) (drv->brightness));
-+	if (ret < 0)
-+		return ret;
-+
-+	return 0;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(macsmc_led_pm, NULL, macsmc_led_resume);
-+
-+static struct platform_driver macsmc_led_driver = {
-+	.probe = macsmc_led_probe,
-+	.driver = {
-+		.name = "macsmc-led",
-+		.pm = pm_sleep_ptr(&macsmc_led_pm),
-+	},
-+};
-+module_platform_driver(macsmc_led_driver);
-+
-+MODULE_AUTHOR("Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>");
-+MODULE_DESCRIPTION("LED keyboard backlight driver for Intel-macs using macsmc");
-+MODULE_LICENSE("Dual MIT/GPL");
-+MODULE_ALIAS("platform:macsmc-led");
-diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
-index 6567d2f1f..bc4200f57 100644
---- a/drivers/mfd/macsmc-core.c
-+++ b/drivers/mfd/macsmc-core.c
-@@ -33,6 +33,10 @@ static const struct mfd_cell apple_smc_acpi_common[] = {
- 	MFD_CELL_NAME("macsmc-power"),
+ struct macsmc_rtc {
+ 	struct device *dev;
+ 	struct apple_smc *smc;
+ 	struct rtc_device *rtc_dev;
+ 	struct nvmem_cell *rtc_offset;
++	uint8_t shift;
++	bool async_rtc;
  };
  
-+static const struct mfd_cell apple_smc_acpi_led[] = {
-+	MFD_CELL_NAME("macsmc-led"),
-+};
++static int macsmc_rtc_read_clkl(struct macsmc_rtc *rtc, u64 *ctr)
++{
++	u64 request = 0xffffffffffffULL;
++	u64 response = 0;
++	int i, j, ret;
 +
- static const struct mfd_cell apple_smc_acpi_light[] = {
- 	MFD_CELL_NAME("macsmc-light"),
- };
-@@ -179,6 +183,13 @@ int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
- 			if (ret < 0)
- 				return ret;
- 		}
-+
-+		if (apple_smc_key_exists(smc, SMC_KEY(LKSB))) {
-+			ret = devm_mfd_add_devices(dev, -1, apple_smc_acpi_led,
-+				ARRAY_SIZE(apple_smc_acpi_led), NULL, 0, NULL);
-+			if (ret < 0)
-+				return ret;
++	for (i = 0; i < 4; i++) {
++		for (j = 0; j < 40; j++) {
++			ret = apple_smc_write(rtc->smc, SMC_KEY(CLKL), &request, RTC_BYTES);
++			if (ret == RTC_BYTES)
++				break;
 +		}
- 	} else
- 		ret = devm_mfd_add_devices(dev, -1, apple_smc_rtkit_devs,
- 			ARRAY_SIZE(apple_smc_rtkit_devs), NULL, 0, NULL);
++		if (ret != RTC_BYTES)
++			continue;
++
++		msleep(20);
++
++		for (j = 0; j < 20; j++) {
++			ret = apple_smc_read(rtc->smc, SMC_KEY(CLKL), &response, RTC_BYTES);
++			if (ret == RTC_BYTES) {
++				if ((response & 0x7fff) == 5 || (response & 0x7fff) == 6)
++					return -EAGAIN;
++
++				if (response != 0xffffffffffffULL) {
++					*ctr = response;
++					return RTC_BYTES;
++				}
++			}
++			fsleep(1000);
++		}
++	}
++
++	return -EIO;
++}
++
+ static int macsmc_rtc_get_time(struct device *dev, struct rtc_time *tm)
+ {
+ 	struct macsmc_rtc *rtc = dev_get_drvdata(dev);
+@@ -36,25 +80,36 @@ static int macsmc_rtc_get_time(struct device *dev, struct rtc_time *tm)
+ 	size_t len;
+ 	int ret;
+ 
+-	ret = apple_smc_read(rtc->smc, SMC_KEY(CLKM), &ctr, RTC_BYTES);
++	if (rtc->async_rtc && !force_clkm)
++		ret = macsmc_rtc_read_clkl(rtc, &ctr);
++	else
++		ret = apple_smc_read(rtc->smc, SMC_KEY(CLKM), &ctr, RTC_BYTES);
++
+ 	if (ret < 0)
+ 		return ret;
+ 	if (ret != RTC_BYTES)
+ 		return -EIO;
+ 
+-	p_off = nvmem_cell_read(rtc->rtc_offset, &len);
+-	if (IS_ERR(p_off))
+-		return PTR_ERR(p_off);
+-	if (len < RTC_BYTES) {
++	if (rtc->smc->is_acpi) {
++		ret = apple_smc_read(rtc->smc, SMC_KEY(CLKO), &off, RTC_BYTES);
++		if (ret < 0)
++			return ret;
++		if (ret != RTC_BYTES)
++			return -EIO;
++	} else {
++		p_off = nvmem_cell_read(rtc->rtc_offset, &len);
++		if (IS_ERR(p_off))
++			return PTR_ERR(p_off);
++		if (len < RTC_BYTES) {
++			kfree(p_off);
++			return -EIO;
++		}
++
++		memcpy(&off, p_off, RTC_BYTES);
+ 		kfree(p_off);
+-		return -EIO;
+ 	}
+-
+-	memcpy(&off, p_off, RTC_BYTES);
+-	kfree(p_off);
+-
+ 	/* Sign extend from 48 to 64 bits, then arithmetic shift right 15 bits to get seconds */
+-	now = sign_extend64(ctr + off, RTC_BITS - 1) >> RTC_SEC_SHIFT;
++	now = sign_extend64(ctr + off, RTC_BITS - 1) >> rtc->shift;
+ 	rtc_time64_to_tm(now, tm);
+ 
+ 	return ret;
+@@ -66,14 +121,26 @@ static int macsmc_rtc_set_time(struct device *dev, struct rtc_time *tm)
+ 	u64 ctr = 0, off = 0;
+ 	int ret;
+ 
+-	ret = apple_smc_read(rtc->smc, SMC_KEY(CLKM), &ctr, RTC_BYTES);
++	if (rtc->async_rtc && !force_clkm)
++		ret = macsmc_rtc_read_clkl(rtc, &ctr);
++	else
++		ret = apple_smc_read(rtc->smc, SMC_KEY(CLKM), &ctr, RTC_BYTES);
+ 	if (ret < 0)
+ 		return ret;
+ 	if (ret != RTC_BYTES)
+ 		return -EIO;
+ 
+ 	/* This sets the offset such that the set second begins now */
+-	off = (rtc_tm_to_time64(tm) << RTC_SEC_SHIFT) - ctr;
++	off = (rtc_tm_to_time64(tm) << rtc->shift) - ctr;
++	if (rtc->smc->is_acpi) {
++		ret = apple_smc_write(rtc->smc, SMC_KEY(CLKO), &off, RTC_BYTES);
++		if (ret < 0)
++			return ret;
++		if (ret != RTC_BYTES)
++			return -EIO;
++
++		return 0;
++	}
+ 	return nvmem_cell_write(rtc->rtc_offset, &off, RTC_BYTES);
+ }
+ 
+@@ -86,13 +153,15 @@ static int macsmc_rtc_probe(struct platform_device *pdev)
+ {
+ 	struct apple_smc *smc = dev_get_drvdata(pdev->dev.parent);
+ 	struct macsmc_rtc *rtc;
++	int ret;
++	u32 clkr = 0xFFFFFFFF;
+ 
+ 	/*
+ 	 * MFD will probe this device even without a node in the device tree,
+ 	 * thus bail out early if the SMC on the current machines does not
+ 	 * support RTC and has no node in the device tree.
+ 	 */
+-	if (!pdev->dev.of_node)
++	if (!pdev->dev.of_node && !smc->is_acpi)
+ 		return -ENODEV;
+ 
+ 	rtc = devm_kzalloc(&pdev->dev, sizeof(*rtc), GFP_KERNEL);
+@@ -102,18 +171,40 @@ static int macsmc_rtc_probe(struct platform_device *pdev)
+ 	rtc->dev = &pdev->dev;
+ 	rtc->smc = smc;
+ 
+-	rtc->rtc_offset = devm_nvmem_cell_get(&pdev->dev, "rtc_offset");
+-	if (IS_ERR(rtc->rtc_offset))
+-		return dev_err_probe(&pdev->dev, PTR_ERR(rtc->rtc_offset),
+-				     "Failed to get rtc_offset NVMEM cell\n");
++	if (!rtc->smc->is_acpi) {
++		rtc->rtc_offset = devm_nvmem_cell_get(&pdev->dev, "rtc_offset");
++		if (IS_ERR(rtc->rtc_offset))
++			return dev_err_probe(&pdev->dev, PTR_ERR(rtc->rtc_offset),
++					     "Failed to get rtc_offset NVMEM cell\n");
++	}
++
++	if (rtc->smc->is_acpi) {
++		ret = apple_smc_read_u32(rtc->smc, SMC_KEY(CLKR), &clkr);
++		if (ret < 0 || clkr == 0xFFFFFFFF)
++			rtc->shift = RTC_SEC_SHIFT;
++		else
++			rtc->shift = ffs(clkr) - 1;
++
++		if (apple_smc_key_exists(rtc->smc, SMC_KEY(CLKL))) {
++			u64 clkl = 0xffffffffffffULL;
++
++			ret = apple_smc_read(rtc->smc, SMC_KEY(CLKL), &clkl, RTC_BYTES);
++			if (ret == RTC_BYTES && clkl != 0xffffffffffffULL)
++				rtc->async_rtc = true;
++		}
++	} else
++		rtc->shift = RTC_SEC_SHIFT;
++
++	dev_info(&pdev->dev, "%u clock, using %s key\n", (clkr != 0xFFFFFFFF) ? clkr : 32768,
++				rtc->async_rtc ? "CLKL" : "CLKM");
+ 
+ 	rtc->rtc_dev = devm_rtc_allocate_device(&pdev->dev);
+ 	if (IS_ERR(rtc->rtc_dev))
+ 		return PTR_ERR(rtc->rtc_dev);
+ 
+ 	rtc->rtc_dev->ops = &macsmc_rtc_ops;
+-	rtc->rtc_dev->range_min = S64_MIN >> (RTC_SEC_SHIFT + (64 - RTC_BITS));
+-	rtc->rtc_dev->range_max = S64_MAX >> (RTC_SEC_SHIFT + (64 - RTC_BITS));
++	rtc->rtc_dev->range_min = S64_MIN >> (rtc->shift + (64 - RTC_BITS));
++	rtc->rtc_dev->range_max = S64_MAX >> (rtc->shift + (64 - RTC_BITS));
+ 
+ 	platform_set_drvdata(pdev, rtc);
+ 
+@@ -138,3 +229,4 @@ module_platform_driver(macsmc_rtc_driver);
+ MODULE_LICENSE("Dual MIT/GPL");
+ MODULE_DESCRIPTION("Apple SMC RTC driver");
+ MODULE_AUTHOR("Hector Martin <marcan@marcan.st>");
++MODULE_ALIAS("platform:macsmc-rtc");
 -- 
 2.55.0
 
