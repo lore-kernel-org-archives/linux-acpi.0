@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796409943;
-	b=IV7QP4z7TtwxQot/71CNhc2HUxmusU3Feddu8L0LAmy43yThRebAJca1vzR4dfmsf18s
-	 KDn8jUoWelSR6jMh9VCn/B/GRFqAiiK+uAtd2ezcLxVWY+PxBE2oDws6BiiJqkWk0CD+c
-	 l9DypRfnQzTFCj+jZ4ow1Q2IyAHZxyHM6jLEsYIVl+dU6oG4dprv8QFifoLVLs8fthWtH
-	 hvZvl5/oY3J5XP2r9QXgAif16nAwfpGF+9Z9bbE+IT1K9v+sN8F8AQznqbWPrKREvsFN6
-	 RNr0tPm99ryxyjEFQs/hokKkv4BonG0Aqq/tQb5OtzS/wY70KBRf8v3Cf639jVN470A==
+	t=1796410292;
+	b=XbkEVjvKoJcGeVCdyBC9JKTrhuIZxYK9G6UfLzSt4qkyAXvlo4VdVzCZgm1lEuPHVcGs
+	 Z5J9FENzYtkc6Mrj8ew/iQ/cuVRbeSpTdxwomrf0oupWgxctMVPFQKy5QyGND0zxu8zxm
+	 ZgwNhKlJcCCe2hS0c5yWDEyx13paSMpks3wVarWOoBIkq1jQy7L6ya6M2tBnAKWq/39pQ
+	 jRPmqaATbTka7f37TzSS6sa7kk9r8J7xbfSR2VqBlsdHfGydvpzKkv3IseYTA0fTSASR7
+	 Q/vXLM7BSAxOxtVkVkUlXRN3NfhnYRJyxlx8wZm0It9ndXvrQBKEH5P4E2f7CgLASew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796409943;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Y44qtcx9/dQXWtaLoflmcEOHmWM84iuW3J5w4qCE/aM=;
-	b=bm1UaGAupsflGkXsBWCKApR/MsiV+UxnljAukQ7ZJbIPRVn9BhuqLbOPn4YyGMzSBdvO
-	 6wiK7qu2uEFAZOv+7JejVS3hjN9UIEMdR/oCJtmkTa2lXaqJHTrq3nBiYbIJX9UsIefW4
-	 ZmwJsiHWvJdc4SSXyrNaQg3FxXXAqmetdVuQ+l0m+1WZvXwI5afYhYe1piP7G/nx3nvwU
-	 pPeHQusnIvaNGq3rfSS1/4SVUpb/9mxtccA91PoYNm5qmgGE2XKiCGer6MisXNrIO3zeH
-	 XszH8f8dFE1sZzIXR1UxWVGVg71J0HrGxaQf88o8dK0btTMoiKZzZFS/g4VG50w0Kew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796410292;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Content-Transfer-Encoding:
+	 From:Mime-Version:Subject:Date:Message-Id:References:Cc:In-Reply-To:
+	 To:X-Mailer;
+	bh=+sdtuj2H5fEM/tU1uJhBHWtACZg9Ssk1WQ41y2/SPxk=;
+	b=36AyV4jaCcSR7GlpoAy4pkGLpLFbA+7A58oq+/1/f2FUXb11JahorJ0GuEAhsKh32kLb
+	 sY0Pf8a2C6OobgDk/48ZXR9mQJYQR1XEdB/uINzrLaF0QtEOSKMzbcs5kHqG2svMkdgCm
+	 /3rB7XAAkrr1D8ANSJbz7WZg4OqPGdvOjpsLOWNIhUJnpw6CpymR8pDYEyYtFUw4JLzEJ
+	 +L9mVNy2g5rAuGN2OAu7/Hjr4tDvLmloy/QbfC2PqMktoOYzOWJLtSudY4TU9buEDhl/4
+	 G2Jqdm8iaUQTwTvmRStJYUHmPeSrbK62Bp5IJSzLV5a/HkkDXx1IZNtIPkg2zqSa3Vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaHaZ2LI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M;
+	arc=none smtp.remote-ip=95.215.58.64
+Received: from mta1.migadu.com (out-64.mta1.migadu.com [95.215.58.64])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 128E8606A330
-	for <linux-acpi@vger.kernel.org>; Fri,  4 Dec 2026 18:45:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E82A606A33A
+	for <linux-acpi@vger.kernel.org>; Fri,  4 Dec 2026 18:51:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E82A606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaHaZ2LI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A63551F00936
-	for <linux-acpi@vger.kernel.org>; Fri,  4 Dec 2026 18:45:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796409942;
-	bh=Y44qtcx9/dQXWtaLoflmcEOHmWM84iuW3J5w4qCE/aM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=IaHaZ2LI427ykXJnFLF83PBRxONckrSs28+zLShzMjY03Vc9dHukiSYVvYeE72j12
-	 BXjmR4dw902xbagPSLRTvdzAiJug0jxE0QQgfeBjaqm5bufZijiIgwpQQy3d7mV3xN
-	 VKFRfIQzjwC2SFHdElRuzXy1YoC/FfeulyxEvy6Orevlrqqlal1IFeH7qncpKh5Er4
-	 BrTHsBov1TU1qNxoKnoRnK01bJn4MPCGAamdmnsp9kWqYQo5bEPaLfs8bRCpPgc9r/
-	 pY9OdNKlp6fn1uwig5NXxUDRCI0QQoyC+uJebb0sn/D7YEVUb3IiitPwBW/DvhD+TK
-	 DgRPwNRVdwF0w==
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c37d986d43so805040e87.0
-        for <linux-acpi@vger.kernel.org>; Fri, 04 Dec 2026 10:45:42 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHUwD+C0Nh4ZNjckXBVnAucoh/AevyyQvpDtkb8em4POoFUbbRt2rANdlQ/QdyvqEz8jG9Fxfw9Qek9@vger.kernel.org
-X-Gm-Message-State: APuU4Z/J9TdhT8e7AkgKBXcfbR+2YA1iMU8NumXVe6TUTT3tXTtIC03e
-	tC85Zk1Mu/nOL8/ya3zltR5TikS+Wp3AGc7SQq6yiEog4RcgkNkb0QLuGWURmN96c9Fyd7WzzGu
-	lOWzu1vvgaceLx3rdiArFwX+UeNkPPxY=
-X-Received: by 2002:a05:6512:b0b:b0:5c0:d7c:7a1 with SMTP id
- 2adb3069b0e04-5c386168e53mr847510e87.25.1796409941132; Fri, 04 Dec 2026
- 10:45:41 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hxOa0J0M
+X-Envelope-To: linux-acpi@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=PJNEmn32tA59nRqLOEdvZZrPudSNoM7wQov/sGO9vfc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796410289; v=1; x=1797015089;
+ b=hxOa0J0MZdfVOrycJx0ejo7FK65c2WpCNsMdFG24lBzY6nUbzB2BLOH6lsSVvqxrBbJOazJn
+ UgwjJxVkncqKmnbXeTtiyCaXSlAjzW3iZEbEbPC4dnahPNUOwt0BSzuHH2+6/GQtPkhop2Q9mdu
+ X0GpXbdvcIcFKafxoleX2IjE=
+X-Envelope-To: linux-acpi@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id c914a38758e8f9c5;
+	Fri, 04 Dec 2026 18:51:28 +0000
+X-Mizu-Trace-ID: c914a38758e8f9c5
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Aditya Garg <aditya.garg@linux.dev>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -58,82 +58,85 @@ List-Subscribe: <mailto:linux-acpi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261203122817.2151291-1-guanghuifeng@linux.alibaba.com>
-In-Reply-To: <20261203122817.2151291-1-guanghuifeng@linux.alibaba.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 19:45:28 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hUVxfNP1-VP04PhyGc30sG_pJXsbrQgitpFN0w4Cw6pw@mail.gmail.com>
-X-Gm-Features: Aa3M54rR6kkbFPeVe1YK3WMQfAkJ0WhYio7NlrPV82uAniFGZZVvtzrOtlVbcp8
-Message-ID: <CAJZ5v0hUVxfNP1-VP04PhyGc30sG_pJXsbrQgitpFN0w4Cw6pw@mail.gmail.com>
-Subject: Re: [PATCH] ACPI: FPDT: Fix ioremap leak in fpdt_process_subtable()
- error path
-To: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-Cc: rafael@kernel.org, lenb@kernel.org, linux-acpi@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0 (1.0)
+Subject: Re: [PATCH 11/14] acpi: disable battery and adapter for x86 apple machines
+Date: Sat, 5 Dec 2026 00:21:14 +0530
+Message-Id: <B6359248-87E3-41D7-81B0-668D3A7E859E@linux.dev>
+References: <axL1C-mnA4gNJNi6@ashevche-desk.local>
+Cc: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>,
+ Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
+ Guenter Roeck <linux@roeck-us.net>, Jonathan Cameron <jic23@kernel.org>,
+ David Lechner <dlechner@baylibre.com>,
+ =?utf-8?Q?Nuno_S=EF=BF=BD?= <nuno.sa@analog.com>,
+ Andy Shevchenko <andy@kernel.org>, Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
+ Hans de Goede <hansg@kernel.org>,
+ =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Sebastian Reichel <sre@kernel.org>,
+ Alexandre Belloni <alexandre.belloni@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Jarkko Sakkinen <jarkko@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+ Roberto Sassu <roberto.sassu@huawei.com>,
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+ Eric Snowberg <eric.snowberg@oracle.com>, Paul Moore <paul@paul-moore.com>,
+ James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+ linux-acpi@vger.kernel.org, linux-gpio@vger.kernel.org,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-hwmon@vger.kernel.org, linux-iio@vger.kernel.org,
+ linux-leds@vger.kernel.org, mfd@lists.linux.dev,
+ platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-rtc@vger.kernel.org, linux-watchdog@vger.kernel.org,
+ linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+ linux-security-module@vger.kernel.org
+In-Reply-To: <axL1C-mnA4gNJNi6@ashevche-desk.local>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+X-Mailer: iPad Mail (24B156)
 
-On Thu, Dec 3, 2026 at 1:28=E2=80=AFPM Guanghui Feng
-<guanghuifeng@linux.alibaba.com> wrote:
->
-> fpdt_process_subtable() maps the entire FPDT subtable with
-> acpi_os_map_memory() in order to walk the records it contains and to
-> hand the mapping over to the FBPT/S3PT sysfs binary attributes
-> afterwards.
->
-> Every error exit from the record walking loop jumps to the err label,
-> which only removes the sysfs attributes and groups created so far and
-> never drops that mapping.  All of the error paths are taken before the
-> mapping is stored in bin_attr_*.private, so it is still owned by
-> fpdt_process_subtable() alone at that point and leaks, wasting kernel
-> address space on every boot of a system with a malformed FPDT.
->
-> Fix this by releasing the mapping in the error path, after the sysfs
-> attributes and groups that may point into it have been removed.  The
-> mapping is published in bin_attr_*.private only once the whole record
-> list has been walked successfully, so it can never be equal to a
-> pointer stored there when the error path is reached and no double
-> unmap is possible.
->
-> The success path is intentionally left untouched: it keeps the mapping
-> alive for the sysfs binary attributes by design.
->
-> Fixes: a83c68a3bf7c ("ACPI: FPDT: properly handle invalid FPDT subtables"=
-)
-> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-> ---
->  drivers/acpi/acpi_fpdt.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
->
-> diff --git a/drivers/acpi/acpi_fpdt.c b/drivers/acpi/acpi_fpdt.c
-> index 79191ed20f76..f7d3e42f33a4 100644
-> --- a/drivers/acpi/acpi_fpdt.c
-> +++ b/drivers/acpi/acpi_fpdt.c
-> @@ -321,6 +321,14 @@ static int fpdt_process_subtable(u64 address, u32 su=
-btable_type)
->         if (record_resume)
->                 sysfs_remove_group(fpdt_kobj, &resume_attr_group);
->
-> +       /*
-> +        * The subtable mapping is handed over to the sysfs binary attrib=
-utes
-> +        * only after all the records have been walked successfully, so i=
-t is
-> +        * still owned by this function here.  Drop it once the attribute=
-s
-> +        * that may point into it are gone.
-> +        */
-> +       acpi_os_unmap_memory(subtable_header, length);
-> +
->         return result;
->  }
->
-> --
 
-Applied as 7.5 material with the Fixes: tag corrected as per Sashiko's
-suggestion:
 
-https://sashiko.dev/#/patchset/20261203122817.2151291-1-guanghuifeng%40linu=
-x.alibaba.com
+> On 4 Dec 2026, at 10:45=E2=80=AFPM, Andy Shevchenko <andriy.shevchenko@int=
+el.com> wrote:
+>=20
+> =EF=BB=BFOn Fri, Dec 04, 2026 at 08:26:48PM +0530, Aditya Garg wrote:
+>>> On 04-Dec-26 07:38 PM, Andy Shevchenko wrote:
+>>> On Fri, Dec 04, 2026 at 08:12:51AM -0500, Atharva Tiwari wrote:
+>=20
+> ...
+>=20
+>>>> +    if (IS_ENABLED(CONFIG_MACSMC_ACPI) &&
+>>>> +            IS_ENABLED(CONFIG_MACSMC_POWER) && x86_apple_machine)
+>>>> +        return -ENODEV;
+>>>=20
+>>> This is a hack. And it's even indented wrongly.
+>>=20
+>> Do you have a better idea to avoid using duplicate devices?
+>=20
+> The commit message is poorly written to advice anything.
+> It's unclear why we have duplicate drivers for the same ACPI HID to begin w=
+ith.
+> Can MAC case be enumerated differently? When the SMS driver is not compile=
+d
+> this one is still in use, why is it not a problem? So, there are many unas=
+wered
+> questions...
 
-Thanks!
+On Macs you can get battery and adapter stats using both ACPI and SMC. The S=
+MC reported values are more reliable so we developed a driver for that. But i=
+f we use that driver, Linux thinks there are 2 batteries, one from ACPI and o=
+ther from SMC. So we need to disable it from ACPI.
+
+One way is to simply check is the device is a Mac and disable ACPI permanent=
+ly. Other way is check if SMC is compiled or not. If not, fall back to ACPI s=
+o that we don't loose battery.
+
+I understand the issue with commit messages. The author's native language is=
+n't English so he is unable to communicate properly and thus is using AI to w=
+rite the messages. I'll try and help him here.=
