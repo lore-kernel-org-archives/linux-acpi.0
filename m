@@ -1,80 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413648;
-	b=PpUkEMNWHB0rS9Sby83SK8CeSddGiCtW3ADfd2+ykgUXEAFJ/yqPniHaLFpb8+oFhU/x
-	 WZ+ZlxOUhpA+GMrF7Ju5Hf59bc/QE0csjGXGaaX5AWtJkMx3J8J2+MOkE02v7qeHU4jEf
-	 /t298Wh/3gYodXgdUrsD7WbRHEPgGUYfonO8Q2nhsCDWl4Tn9EsmqZ07uLQIhYkq3sQMM
-	 87uZEbxRCZfOUepv05JMt+QtskaN3IVDDs4d1IjOLUJnNIH22PEkDh/i01rQmQir9obPU
-	 uRM8UkZGzhEIqGT5qUYU7meqfi2AVUQ6Rx7kpzedwJIdqKQykZ+4NNImSkfBAibSfgA==
+	t=1796414283;
+	b=GsCKMJEZqGUL638kv+yx2YZ42TZq/0IIWEnDGtNu2BTZWraYlDZCJ5M+JJLflYRGMsDX
+	 eC97KglWWvleEGSIxUA/mxN296CTG1TLJHZADPMGAgb7MNgICUYsfA3XQZzmwKBvajEYw
+	 9J7dfHCwF6fI7ksoA7A631niFHtwcMn26Vfa9AYbnwej/UcnwPNxkxZzPVP5dVCS9LPpr
+	 uzKrQyqH0DAHIy+nq7M78wyGPKbed99+VRjX5eFA9v4nh7czXCFDo0KegFvCWbg+0sfOK
+	 LNox3eTX6mouelJX2Wu+wvmd7I3T9U8RCVMGUOGpFUuHlYa1ZPWTn292bXcaV5qB0Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413648;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=6Fj/bZHJZZUYmbDfP0vxiwzPLbI9U6bni7hHmJSXAas=;
-	b=mjGnoqBlZzB/0z3PAr6U7263QV+sZ1Qi8bf3pi4T1lXhOzuIFnOf1/BXNNdVgkoiqb9m
-	 BDOVp8NHEu95elDmCLluFjXs6JrpvtmvLSM/NMuC85OHAcM8ITpLkVABTXAK1fO+HhTwb
-	 FrMYl7XFdqsO6xCCnxwrYIWw/VIersi1w4sds0X4DzrlJKCWF2AjvAuTQvEMa+9XOLA3i
-	 FoSAKJNOKMshNWu/A6Or5Z/rwb5xxS+CYKuVTTZPd+hgX+O1if4Co5+RRozKdXzitDYtn
-	 WL0M5koP2tlwa2fvwxcRf7sSrrmyjkAAAdJEJv7emB3hEI61WMSevrQbIHouZ+KHc4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796414283;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=blSdwKnzps9maQ48U4xHqRZ9IM1wCEWrJFgjRcVBMqc=;
+	b=pQ+vvTp6SychzGcraDrm0mcZC9eQluyJ7mrZa/IVhMryn3vzWNw4ZNFzcI5V2Z6/NZv0
+	 Xk49PW9rGqwdxRMf9jYr1Bw9Y4+oMOd98e8JBTdx21zK52O+863Uu/6JDvCR0Xf3elFnC
+	 gfYD7eQCwQBP5TkpFbk5QvvO4skHsxzfTEf5Xd4ZiYnoS5x3au9kCcuhbSSnZ2vVe+jxJ
+	 87nkcITYeqxahc2sapY1wbPrx3cwELNiKtUbX8UjBCBfda+4fxEBs36K2lq6G1NYh1/zM
+	 s93fiJZ+Mu431AR1YD+zW1h+/cdzBEt8jqLBScSVsNgFm6QIkAnVyyG2WIi2tfKrylg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nxvc7uKG;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=li5XPisH;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC23606A336;
-	Fri,  4 Dec 2026 19:47:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FC23606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B338D606A339
+	for <linux-acpi@vger.kernel.org>; Fri,  4 Dec 2026 19:58:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B338D606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nxvc7uKG
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=li5XPisH
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-38431138772so1927581eec.1
+        for <linux-acpi@vger.kernel.org>; Fri, 04 Dec 2026 11:58:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796413648; x=1827949648;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=6Fj/bZHJZZUYmbDfP0vxiwzPLbI9U6bni7hHmJSXAas=;
-  b=nxvc7uKGGjDTe5FNsj0ZNVnb+g0aQFOidy7JLwlELK2QFMp+bqfbagzm
-   XsG/a3bOdVXd7Y1tXBFaYigt/a1wL+AgahFUdY7VMU2yZirkTUn3STiAi
-   KOY7ZhE4zsSgsw4tr1xJsz+oUjy4bFBUTu7N9qoG1nbWp19+pypfSOp65
-   7QB25XDUuOxX8CN3w8S0TW0w7HDozi1grt/+hUXLcdRR40gzDcngSJT/6
-   yAQTKk/jQozTzR5Zuw5yF1wP8s1KG4KRbIqEve1A6LbItylclRcJfFbUW
-   HImRj3fx0FJO3S4NbQQ8nj1410sM6lVFD1VW2x1TXP3K3lnlzfHQPIDOk
-   g==;
-X-CSE-ConnectionGUID: ZnPIqfeURriDWNMDOHpS9w==
-X-CSE-MsgGUID: 9gEjTlKtRYi+pNRSIXmp0w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5411996"
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="5411996"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:47:21 -0800
-X-CSE-ConnectionGUID: QYswNzctQougC5NKled7Iw==
-X-CSE-MsgGUID: oKW2u2rKQvyHswl9qTW3xw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
-   d="scan'208";a="14722378"
-Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 11:47:17 -0800
-Date: Fri, 4 Dec 2026 21:47:14 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Cesar Cibrian <cesarcibrian.ai@gmail.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, mfd@lists.linux.dev,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Johan Hovold <johan@kernel.org>
-Subject: Re: [PATCH] mfd: core: Remove software node after unregistering
- platform device
-Message-ID: <axMYwoqm-MtmhL6_@ashevche-desk.local>
-References: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
+        d=gmail.com; s=20260707; t=1796414282; x=1797019082; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=blSdwKnzps9maQ48U4xHqRZ9IM1wCEWrJFgjRcVBMqc=;
+        b=li5XPisHZojKZ3n1NL+I3d3DnIcxNcnl4VkUm6ZZ2d14LAgLpbo4/pyIFh1zy1e68B
+         Pbvs7V7be+bHr1JXfvsnsgc3e441gS0zOIfGDcsevoyn98VyYJ2woNw81fWSUwM8vtRC
+         rHjg1a57T9bwaOM4GH1lV9Dt+NXMoIbPb4MD2zhUBbd7z24MLON7di8ruPMKpX/j4nMj
+         NfNfoDx7BZdviMQSFWNbb6kjD0NCHpKigPDQvKXfO/GUi1aizJGDLVwmMkvQtOatyk+J
+         OARnTTTpKWnjiCpvUA4YAbKUeBV2caXA81XV8zNJqzwA3bJRFcBxmVfoKybDq5l77MpO
+         +R9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796414282; x=1797019082;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=blSdwKnzps9maQ48U4xHqRZ9IM1wCEWrJFgjRcVBMqc=;
+        b=GLetIkrZJ5ZeAptnNjlUP6pDkDT8vgcEb/WCuSl1rlR98DRINWv7GfG9VyBSJKjax4
+         rqyJJMQvhif4xbHxV9RVocpUANIA6iRZwLWWPXklVAmLhwALGRNnrtH9WH2tRJb+cWEP
+         TR/cu82p0htUpOZCgomnNfqmFNBT0B+jthnEHLGMVsQOavtht2elG1yCcsDtKBB7yzeA
+         x+N9waq39FL90Yy/mrMAttjMFmQS41wNHOzWWBeisw6lLOTrDfljXYoJ/oFfkdeLNak8
+         t1GYpfCjj6W8PahzIMz5qOZ7SfwbCl7kTh4UzlM9IjZnRy+waWK0fUUFDYRGbE/EVToZ
+         5yjg==
+X-Forwarded-Encrypted: i=1; AL+hErGTwcGURG177/cklB1dro0KuN5bWfgpCCQyILmXH3AxCV9D6t3QKqjPOtZtLcX4BIre5vrLgabEVbO1@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfndQVLcqUJ7rXu/d1SY1eIbLMw3tqpbOCD1Yb+eOFF6IUqU6p
+	endudjHvCsShZE9j/cJ32Po1EXn5tsy4Dod3Um8c0BVpVwmK3+PICBE=
+X-Gm-Gg: AZFdTZfFRsigkbGiCcoxHQ8n0E5I7p8m0d5/gTx0ZXKnz2Ep0TUjsJxei8l/BN3HowZ
+	A+IKtOqOQZXl5Pvwh3HYEKx+MPcyoQUBECSSvQ3P7Gmqxp9HsKt+txxXmuMsJwKqKS2D+stbkIu
+	cHgig7+R4b8RUl7rHS2+hSCb2qg/qCxG+C5tcHh0NK6iQ1Q65TL0SakkgaIRj/GIC8st2DW1lCd
+	9BQyT/aig3xg4kiXJx4cPccPUpcYJWs9odtW12/xHtK4TaS3eeLmag77la5YKbHOpE++gt4g4zd
+	0lE3bZz7vAhrWowSJZEFmIRceXjQCKkpfWfbUVwEIOX7jJUx9H+P3ebP2FKEoT8gIcwHFzC2Xu4
+	tyzVWiCr5Md8Ef4Y8uxL3Ls3jsu5HwV7fZJTslbyJGuO/L67bdX7KNhadQG8iKF8jkgr2gHuPFI
+	iq9L1tM1fO4rxSq34mWM4OFD5h6tCsbElZJ7bu6viadD+cJtxR6JGtF/Xg/MsIWxv5A3MDQ1Ds7
+	qpj4KEPdr5W6Ht2ubFXuDnFHhjYgAjsGNlr+9p2DBMoSJC+DHqIwg8VWUatex1iIMCHE9H/fJRd
+	QfHb5WNk/x83AgQ6w4qwnQ4OchUKKT0E4593h8myTOP1dfbFnA111wUs9H+Hlw==
+X-Received: by 2002:a05:7301:42a:b0:387:3203:ace4 with SMTP id 5a478bee46e88-3875218b801mr2915977eec.18.1796414281730;
+        Fri, 04 Dec 2026 11:58:01 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([27.60.19.167])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875207ac8csm11690207eec.2.2026.12.04.11.57.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 11:58:01 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: andriy.shevchenko@intel.com
+Cc: aditya.garg@linux.dev,
+	alexandre.belloni@bootlin.com,
+	andy@kernel.org,
+	asahi@lists.linux.dev,
+	atharvatiwarilinuxdev@gmail.com,
+	bhelgaas@google.com,
+	bp@alien8.de,
+	brgl@kernel.org,
+	dave.hansen@linux.intel.com,
+	dlechner@baylibre.com,
+	dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com,
+	griffin@kroah.com,
+	hansg@kernel.org,
+	hpa@zytor.com,
+	ilpo.jarvinen@linux.intel.com,
+	j@jannau.net,
+	jarkko@kernel.org,
+	jic23@kernel.org,
+	jmorris@namei.org,
+	keyrings@vger.kernel.org,
+	lee@kernel.org,
+	lenb@kernel.org,
+	linusw@kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux@roeck-us.net,
+	mfd@lists.linux.dev,
+	mingo@redhat.com,
+	neal@gompa.dev,
+	nuno.sa@analog.com,
+	paul@paul-moore.com,
+	pavel@kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	pv4k@odayny.com,
+	rafael@kernel.org,
+	roberto.sassu@huawei.com,
+	serge@hallyn.com,
+	sidemantoine@gmail.com,
+	sre@kernel.org,
+	sven@kernel.org,
+	tglx@kernel.org,
+	wim@linux-watchdog.org,
+	x86@kernel.org,
+	zohar@linux.ibm.com
+Subject: Re: [PATCH 02/14] platform/x86: add backend for macsmc in intel macs
+Date: Fri,  4 Dec 2026 14:57:44 -0500
+Message-ID: <20261204195744.2906-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <axLL5X8wA-DULZgY@ashevche-desk.local>
+References: <axLL5X8wA-DULZgY@ashevche-desk.local>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -84,44 +151,34 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 10:16:05AM -0800, Cesar Cibrian wrote:
-> mfd_add_device() attaches cell->swnode before calling
-> platform_device_add(), but mfd_remove_devices_fn() calls
-> device_remove_software_node() before platform_device_unregister().
+> > +	bool has_interrupt;
 > 
-> If the child driver propagates dev_fwnode() to a sub-device (for
-> example, i2c-designware sharing its fwnode with the i2c_adapter
-> device on Intel LPSS), removing the software node first clears
-> fwnode->secondary while the sub-device is still registered. When
-> platform_device_unregister() subsequently tears down the child,
-> software_node_notify_remove() sees dev_to_swnode() == NULL on the
-> sub-device and skips cleanup, leaking a swnode reference and
-> leaving a stale sysfs symlink that triggers a warning on rebind:
+> Why? Isn't non-positive value means no interrupt?
 > 
-> sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
+> > +	bool interrupt_enabled;
 > 
-> Move device_remove_software_node() after platform_device_unregister()
-> (device_for_each_child_reverse() holds a reference on dev throughout
-> mfd_remove_devices_fn()). Because acpi_unbind_one() calls
-> set_primary_fwnode(dev, NULL), which skips clearing fn->secondary
-> when fn == dev->parent->fwnode, also clear the parent's secondary
-> fwnode when the child shared its parent's fwnode so rebinding does
-> not fail with -EBUSY.
+> Why? Isn't IRQ core provides something for this?
 
-I believe it's a local hack against bigger issue which is discussed here
-https://lore.kernel.org/lkml/20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com/
+Sorry if i was not clear, but basically
 
-I Cc'ed people from that thread. Meanwhile, can you test the proposed series
-and confirm if it fixes your issue or not?
+has_interrupt means that there is a interrupt line present in ACPI and
+the driver should write to NTOK key.
 
--- 
-With Best Regards,
-Andy Shevchenko
+interrupt_enabled means that interrupts are enabled (NTOK written successfully)
+and interrupts can be used for reading and writing, thats why when a interrupt
+is missed, the driver sets interrupt_enabled to 0:
 
++	if (smc->interrupt_enabled) {
++		if (wait_for_completion_timeout(&smc->cmd_done,
++					msecs_to_jiffies(SMC_TIMEOUT_MS)) > 0)
++			return 0;
++
++		smc->interrupt_enabled = 0;
++		dev_dbg(smc->dev, "mmio/wait: interrupt missed, reverting to polling\n");
++	}
 
+interrupt_enabled is not used anywhere else except in the resume code.
+
+I will remove the has_interrupt variable, because you said non-positive irq means no interrupt.
