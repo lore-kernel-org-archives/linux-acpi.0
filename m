@@ -1,91 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796421940;
-	b=XGhP8dj85l+uTKBazEblZqonGvjmKw6rEh9hCq2k9zRk/93oI9IuXkeibopj3VM8ql38
-	 zfHYSeajIMm/p3cBFXBfgugRgS8bw+TNjc9XEgy5i+tdoc68ILlGL4Fqpha1cXgpqfq+O
-	 GlrJx/d3bogoj55jQBvEpA0afPu3bSmuuQj/uAMZBGMLeNTsFAdnarHvPcKNvGqc0aD8i
-	 ly5ryRazCJfZZxoWf4VBoujFR7Uevw7eirnhJUpOMxDjPOgqcPTFN3SoXZv8xUc1JXx6G
-	 rhvFq+YSkoGaoTY72d6S/YuEQyQMn4MZ7/BPX0H06MMK1pXEcylLcOvAlQ3G46WhE1A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796421940;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=iRopk0C9lZaFzdYDQJSfJD6Pm0sDOcbKGs3fqRRrxak=;
-	b=1KFWSP+A3jYxbY9pFzEIBW0pA8GWNEKVfqnXFXlxA1FbRVEBdjmTqVCLYfL7tEaNm5xv
-	 v8WjB0XyyLQHr6ebWhcvB3LTrX3AbUYDH2G8gdP2HfnUMZ4xXxuLjuC+ekDFvShgpFGPc
-	 zzxf3pDtNBFGg0oX/6mMrjcG/raVhchCCCIipnsjX///49R3LzfIBXAv7jPT7B8irYEFw
-	 cWEsKQGI5tYfjrA+asUh/6VFpq6ZDG2bqFObcZ4tqlnGhnFUAsJCUZ8ffaEGjCHNqE5zC
-	 VrI6KISFcZO5ALsuhFdYVV6jZHJRfYPXLNTe6YXzyzC/JCr9lLfPw8/czLve6DC9n/w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=D0OLLXSb;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796423369;
+	b=HAuQKRgWfCEhXPIK1goQyyJzSvsxg7n8mU+3NnKOHryKK5kkxsbdlfF5UpMpMeVCK3PT
+	 216Y0dPHJKen5KYbGltpDD58sa59g+I1J8SAJkY+/45YK5vYJbyvzzQ4nzBLL3Hpy5sY8
+	 mWAfdDCwrc72YFRuypjVcVRZ0DoHAsKZDIpo61KQKg+lRHsuTykKSwfKJfUNKwLjjBY2z
+	 Oqq2pNcq0u1+4TLWTvjG07d+r0mYr2exhKaoux2JSLilkLjptjslOso97ihc4YXVm7jc4
+	 1PP9O3Hq6ELf9mQA7VzXhxXk/5WfqBCitVNvc6h0sCuVfX0W7r6eDK7EsT+bkKj2fHg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423369;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=ttOWhxL22hVP5eRNljPmuvp4Ru+aFlhUAdStXyJ//i0=;
+	b=41uIJ6peu6/59tyqtdUHVFeJZzZ2tHQJLMUc8/9cghXbJRTgFG2moCPkiPJpSSQY942w
+	 U9Tz0TyCuUGZJymGHoQKDSDvBeFPrvn0FMkxMDLy52qI1oChbnRgl5g0O6Nf1eN/xevp3
+	 AYesrv6jZ6NyF/wc74H/7+TBuAWvbcATp2OPdd+ri/t2Mwp5TlbDjwnJ1dJ0uoHktQxb7
+	 KaR2tHBixdA9wybCIAnqNQH8obX7s6p4VQDI2+XVQNe3aVPfEhmBtl1tF1RUIYU4nqVFH
+	 KfeyYpLyUd+oBw0PoUAL8c/oLEdscyaT6okkjpRKRR4weeSRPlWJxWHLBTBY/0c53XA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gki2kuC1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA03A606A322;
-	Fri,  4 Dec 2026 22:05:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA03A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47266606A32F
+	for <linux-acpi@vger.kernel.org>; Fri,  4 Dec 2026 22:29:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47266606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=D0OLLXSb
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 7A00A40E024D;
-	Fri,  4 Dec 2026 22:05:30 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id TWfULsHggEAd; Fri,  4 Dec 2026 22:05:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796421927; bh=iRopk0C9lZaFzdYDQJSfJD6Pm0sDOcbKGs3fqRRrxak=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=D0OLLXSb54K62f5uc1MW/O1vr5itsCPOnVDgXVkMhZfVZLz+i0NqEEGnPX5m/GU/0
-	 OYeQI9oYU+9KzA+f1qJyxcMGcGX+HtxlAG3U5GEa7qDAJA4F8XxmhSd0VAhESFQDYi
-	 LY60p2sKrAKubg+YggHVuM+55bJJwyDQCVy9xPnB2zGEJQQxzbzfcVwnr/0EEby+g3
-	 dZHzXwDriW5hWSd4CSA+PdQbf/AXGWiyQTfh0QUBhYhbRQuAqIBeHQTGJWnbEsLKUn
-	 DQPVpYF9/tm1iebWOf34RkM05zhqF+VZf4fIqpqlendCFdvZcbc02hRIKLXFDBe2qK
-	 5JAylQY0i+/09Dnt4ikV/kstaevcni5/s5jP1YVLloQA2Zo7YsELJxu0Xnw2CLv637
-	 wwksxvT8b8WwJsXuMTqpbCYj93ao/zsH2kpQSHcFIy10UJa+QJwC3hA2UzBJNa0iO0
-	 hr0CGiS2iAMMSU3zhRUPuoMGLzyILUO5M9Al6jT2x/7OXAhveNwdQglRgGeoVjmm3a
-	 OI694A28IPgAurLRVp9FeT2VK7lO7MEmO9PUHV+PVu+3YpvyQ9I1tYheOpyqflZh9O
-	 h9Ig5wCfF82IOwoL/I6dmjjjg9NQRt7dg7z54Ge2FNW06pGeWmAuMd5GeQNUJj6/Vo
-	 OmVHdmenrogL5zuVpthTA83Q=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 4C4BD40E0219;
-	Fri,  4 Dec 2026 22:04:50 +0000 (UTC)
-Date: Fri, 4 Dec 2026 14:04:46 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Shiju Jose <shijujose2008@gmail.com>
-Cc: rafael@kernel.org, akpm@linux-foundation.org, rppt@kernel.org,
-	dferguson@amperecomputing.com, linux-edac@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-mm@kvack.org,
-	linux-doc@vger.kernel.org, tony.luck@intel.com, lenb@kernel.org,
-	Yazen.Ghannam@amd.com, mchehab@kernel.org,
-	ashok.raj@oss.qualcomm.com, jic23@kernel.org, linuxarm@huawei.com,
-	rientjes@google.com, jiaqiyan@google.com, Jon.Grimm@amd.com,
-	dave.hansen@linux.intel.com, naoya.horiguchi@nec.com,
-	james.morse@arm.com, jthoughton@google.com, somasundaram.a@hpe.com,
-	erdemaktas@google.com, pgonda@google.com, duenwen@google.com,
-	gthelen@google.com, wschwartz@amperecomputing.com,
-	wbs@os.amperecomputing.com, nifan.cxl@gmail.com,
-	tanxiaofei@huawei.com, prime.zeng@hisilicon.com,
-	roberto.sassu@huawei.com, kangkang.shen@futurewei.com,
-	wanghuiqiang@huawei.com
-Subject: Re: [PATCH v23 2/2] ras: mem: Add ACPI RAS2 memory driver
-Message-ID: <20261204220446.GBaxM4_pbBnrQGJM5N@fat_crate.local>
-References: <20260726212812.89266-1-shijujose2008@gmail.com>
- <20260726212812.89266-3-shijujose2008@gmail.com>
- <20261203063345.GBaxENSUIBMDf1JfvL@fat_crate.local>
- <CAG4KcRLnr1ULtpoP+1SiEBZYfj71aMxjbGdM9+24f3ZNtufPjg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gki2kuC1
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5273da69b9so111558466b.0
+        for <linux-acpi@vger.kernel.org>; Fri, 04 Dec 2026 14:29:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796423368; cv=none;
+        d=google.com; s=arc-20260327;
+        b=orJ74QLX9cJyWoSLuaZVzym7BsrNMjUgxyBkoNy3r/5omlBlHDtM1nZemsU/C/0rfU
+         KOAYJE3bsdaEPyF2rhz0bxZJ603q2YaiAdvtPBVfHCZpTS21MdhaG1U/WgEbefDpxKgc
+         r61DsJ1RmOUVJ0HYWVFyFf6oBJW6UaXIVRrjyLnZdq8neQnhadmyXTwByEIlcIMaf4bz
+         WM1AuJo6s0zHaJxYrXkEgiQ5s7wGqP9IF3Ad+sI+vMm5evMPI3E5X2jTxc+LqJnq7sys
+         EUp/AtqvS1nDv+KXskRsLZIYxDicL1lgIWqHeVjLsNpwv8e7UUbANz0m8l82Ce1UrQ4j
+         PbuA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=ttOWhxL22hVP5eRNljPmuvp4Ru+aFlhUAdStXyJ//i0=;
+        fh=E0D2ttwsYr6pNiWiJKKwRv1WWx4zeXe3y5IZqMugMKg=;
+        b=oI7ktQnLIxh4WdRwYvbSsDP0QFU79mpOTN4Thq9pfLnKCCjY+unhBJJIjNZzaBhlrC
+         pjxPMBKS/0dGj04ioiFONXNbPL3uPSzAA2/9gyozcYFNGDgLZ42693qt4L2BPDMYldbj
+         BMKIR2jLZFb/LcOgSSxVSAnboZpNtmLKV1dh6wEPKNhHypzZTpWhpti0tKhGQJnQlwtb
+         9PjsSaJ7zIR3ZGY3uUfPKxgYuiQ2fES04aq2dt+dwHiUMuYXZUCyVFRhiwR814jmDp1E
+         KlOdoeYbQZCfwfcIXDlkWbIPTrPgjWWEAQO5bUBPbRQtcUQB04P9wd9xGwdUoV+d5E4p
+         e4+g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796423368; x=1797028168; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ttOWhxL22hVP5eRNljPmuvp4Ru+aFlhUAdStXyJ//i0=;
+        b=Gki2kuC1zBHvbYNO0fNT3rXMJU6C5FFRQE9rq4KxaXt78WVysvFmn1GXBm1GjoJP+w
+         DvS93iefCDewzffPZy8igkN8WUKf3/3qJ0GWEv9+wVbekVQaoUYLIeWd/UTdt2hTSIA7
+         hUaq8maR/NPduri9mw+dCsvPXzZSocGZxbdBmSONV8BqOLKnt27gupDT5cCzlfcs733F
+         abGwsxasOkKlRos6KOjHSIGy/RotZf9SIO4L0aBlEYE7/ngu+31/3JCYesE/qtvEB2aV
+         +uKfAC8piMa+9rtUJGf8zmlX1CCkgx5SA+kZkmVJCXbHZR5oTP6t1AAtGJ/Z5NmLjXU9
+         Rg2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796423368; x=1797028168;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ttOWhxL22hVP5eRNljPmuvp4Ru+aFlhUAdStXyJ//i0=;
+        b=ZefkFU6jaMV3uVlx/6UwXUXbHZZjkry26hUmcpPPSUHyVkZJZXti8opZ+kPSByflPE
+         GBu7awIpKroXq/Kx0d77uBvhc+poZtoOJvcOc4lKDFw75woBqpCCkn3TmpidrMl5hzZS
+         1iAhxpay8lOMDguo54KeQx7Ib9MAdqD4JfSjVzylBKSIoUyGXTKrQuRq2wpCkECPiMQ2
+         yfPn4X8vbwtQExlSserR/o3tCVuEVwDiOZYyV9bFxXj2DTfE+1Oh7Yc4M7A0E0Xov36T
+         i1l7OTY6g1yPIIlCLE3oA1Uf110iWfYCU0snu4UGw8XSuBsNp3CrL9umVy4Q8NNPwEzJ
+         bxTg==
+X-Forwarded-Encrypted: i=1; AL+hErFK7tfu5shSNKqdaWDOuFXycHxoiYRatU4IgdvYmP+ol0TDy2b0oSY4lONsGVCM79jbeboNg9L20FrR@vger.kernel.org
+X-Gm-Message-State: APuU4Z+dBDxxfTamD29/J2meTldALxIiuB4OXWNdSE0otLL+xQ8oQVon
+	F2PkWgEFAc/mDZYQrRjS3ciqBrxVso59sqzrDI3LjcCQUVtoCCR4+PRcdUHeqNYvYqx1Qe83XKM
+	2wLzBfYQgtu9SkTN06zkIOrINhfQVssk=
+X-Gm-Gg: AZFdTZfYFbQ01mZWEwHl48Wii1ddlFdvR9F+ohiKHbISogDJHvsjY9NZ+uDcHTF3n2l
+	2y4v6SbCG2FCJ4xOASPuHJFo/I3b9/p5ApclPx8mYuXMvp4lQEUHsSjdclkXUBb1Prb5CVdfS0Z
+	LonV6CFJWN3BZ1W+pMPZO37P1mwfcmBjM/ZM23j0cAyp1NE+TcqbvdcQBq/KDWGA6L1xbbZ3C20
+	lWH7A5y5KXmmv0NEho+3BOWGle0zbU5ImutNkSZHhM4sO4INA4V4LfJdtbMaLB1qWPoewwRRQw9
+	6TX/QKJt0Co57R/7kntmOtRx2aguKZwdHSnLDltHc/3QoDTIwH2MJAirWSZf3veVdT15C1EQwvr
+	R3Q1nBXK0vqlrJeqF3rrPCSlXgK+xApWtQH2Uhun2azCCRr5SXo0=
+X-Received: by 2002:a17:906:ba97:b0:c3f:98d4:dfe2 with SMTP id
+ a640c23a62f3a-c5262207725mr239937666b.18.1796423367575; Fri, 04 Dec 2026
+ 14:29:27 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -95,30 +103,47 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAG4KcRLnr1ULtpoP+1SiEBZYfj71aMxjbGdM9+24f3ZNtufPjg@mail.gmail.com>
+References: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
+ <axMYwoqm-MtmhL6_@ashevche-desk.local> <8d70cb6010e7451c7ddbbfc448abd424@gmail.com>
+ <axMgrE_z6sGNbMg2@ashevche-desk.local> <axMh5IiENa75aWem@google.com>
+In-Reply-To: <axMh5IiENa75aWem@google.com>
+From: Julio Cesar Martinez Cibrian <cesarcibrian.ai@gmail.com>
+Date: Fri, 4 Dec 2026 14:29:14 -0800
+X-Gm-Features: Aa3M54o-9BvIwezHjnz6ODQhH6x2OcEXf0RuhVsZth60K3j8EWtQz-MNQg0iW50
+Message-ID: <CABvj1E2Qu-LY+kFKtDa1+fE04xgQn1cPJqNpyiAeNPN5P6GQgw@mail.gmail.com>
+Subject: Re: [PATCH] mfd: core: Remove software node after unregistering
+ platform device
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Lee Jones <lee@kernel.org>, 
+	mfd@lists.linux.dev, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Johan Hovold <johan@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Dec 03, 2026 at 10:02:07AM +0000, Shiju Jose wrote:
-> > Why is it so important to restart background scrub when demand scrub is over?
-> The restart background scrub was added log time ago based on the
-> feedback/requirement from the
-> Jonathan/community.
+Hi Andy, Dmitry,
 
-That doesn't answer my question.
+Thanks for the guidance. I applied Dmitry's series and tested the
+plain removal reorder in mfd_remove_devices_fn() (without the v1
+shared_fwnode workaround) on top of it on my Intel LPSS /
+i2c-designware system: 10 intel-lpss + 3 i2c_designware unbind/bind
+cycles, plus the platform-device-swnode, property-entry and
+software-node-links KUnit tests. Everything passes cleanly, with no
+sysfs duplicate-filename warnings and no -EBUSY on rebind.
 
-> > What is that unnecessarily complicated synchronization even needed for here?
+Dmitry, feel free to add to your series:
 
-> These synchronizations were added in the kthread scrub monitor function to
-> fix the corner cases reported by the AI based code review in the previous
-> versions, especially during/after simultaneous cleanup in the
-> ras2_mem_drv_remove().
+Tested-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
 
-Sounds overengineered and not really necessary. Lemme take a stab at
-simplifying it.
+Moving device_remove_software_node() after platform_device_unregister()
+strictly depends on Dmitry's patch 1/3: without it, a shared ACPI
+primary node is left with a dangling fn->secondary, leading to a
+use-after-free on rebind. So the two must not be applied out of order.
 
--- 
-Regards/Gruss,
-    Boris.
+How would you prefer to handle it? Dmitry, would you like to carry it
+as 4/4 in your v2? Otherwise I can send it separately with the hard
+dependency stated in the commit message. Lee, do you have a preference
+from the MFD side?
 
-https://people.kernel.org/tglx/notes-about-netiquette
+Best regards,
+Cesar
