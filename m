@@ -1,99 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796423369;
-	b=HAuQKRgWfCEhXPIK1goQyyJzSvsxg7n8mU+3NnKOHryKK5kkxsbdlfF5UpMpMeVCK3PT
-	 216Y0dPHJKen5KYbGltpDD58sa59g+I1J8SAJkY+/45YK5vYJbyvzzQ4nzBLL3Hpy5sY8
-	 mWAfdDCwrc72YFRuypjVcVRZ0DoHAsKZDIpo61KQKg+lRHsuTykKSwfKJfUNKwLjjBY2z
-	 Oqq2pNcq0u1+4TLWTvjG07d+r0mYr2exhKaoux2JSLilkLjptjslOso97ihc4YXVm7jc4
-	 1PP9O3Hq6ELf9mQA7VzXhxXk/5WfqBCitVNvc6h0sCuVfX0W7r6eDK7EsT+bkKj2fHg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796423369;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796423657;
+	b=sNmYCckT/GOPoutPdbGFudnlh7bzUkWVBbsIOxmooDRT8nhzq4x1pGVQMKwhCl4G4JGh
+	 6JydQCDyJ7i2t1p3f0J1CDcq+xd0WnJn7KVu7jXGO+guCNkMT20PYHQUvG8B1Ov71+Bki
+	 FtTpbpAne0ewh4khbQuCXEadypMF800SlGfWBAHPCPwDTXFnLEFzak8nqglvg+IfilbyN
+	 TKAnns1i4ZOHdhW1SJXvuDLO+j1V6GcUfNc9Ff5whfiECc7UEU4U1kynntJY533/oLKqp
+	 sicdIBUOsXFhpNHMgozEFFFaqhzjuiSeV38roxtFzuy0AqRIrzuUXMlt1lGGP/YHa3A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796423657;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=ttOWhxL22hVP5eRNljPmuvp4Ru+aFlhUAdStXyJ//i0=;
-	b=41uIJ6peu6/59tyqtdUHVFeJZzZ2tHQJLMUc8/9cghXbJRTgFG2moCPkiPJpSSQY942w
-	 U9Tz0TyCuUGZJymGHoQKDSDvBeFPrvn0FMkxMDLy52qI1oChbnRgl5g0O6Nf1eN/xevp3
-	 AYesrv6jZ6NyF/wc74H/7+TBuAWvbcATp2OPdd+ri/t2Mwp5TlbDjwnJ1dJ0uoHktQxb7
-	 KaR2tHBixdA9wybCIAnqNQH8obX7s6p4VQDI2+XVQNe3aVPfEhmBtl1tF1RUIYU4nqVFH
-	 KfeyYpLyUd+oBw0PoUAL8c/oLEdscyaT6okkjpRKRR4weeSRPlWJxWHLBTBY/0c53XA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=6fdh9tbBAaOhFnGX8t+eLYuJ61+2kg8wmscRXUGtsP8=;
+	b=UzPn44HXjpxC6FUmj+jrWP3eLlTkue0f+M2Ums/A/KW+MnDgIb89mdjeXcr+7x4JxGu2
+	 f95BQ2/NqAoZqn+kGHuSkWZuYJpbieH3C+Aojcjp0C8WWGXXqzUv/X+qGKRWAlrx48TIu
+	 1ZkWQkGn1TZX5lE2Oy7oDDsc/WKeviFPX9odhmrkej9Xsyr8RgsHoMVyU9q3Gc3rIn70/
+	 cDTuQW7HefI/nnKgPsqogEtikmCYfB7z9Y/h57sDsjonlQ3TCi14uTFEe9pDydIMa/CBC
+	 K0w6ffLGStZQ86odgkM+2En3fwnFjCECw0VwrIVDx+dZkPkiLCcxMgpgf2Zyk0iuoxQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gki2kuC1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z0dOHzW1;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47266606A32F
-	for <linux-acpi@vger.kernel.org>; Fri,  4 Dec 2026 22:29:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47266606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F1A3606A32C
+	for <linux-acpi@vger.kernel.org>; Fri,  4 Dec 2026 22:34:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F1A3606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gki2kuC1
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5273da69b9so111558466b.0
-        for <linux-acpi@vger.kernel.org>; Fri, 04 Dec 2026 14:29:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796423368; cv=none;
-        d=google.com; s=arc-20260327;
-        b=orJ74QLX9cJyWoSLuaZVzym7BsrNMjUgxyBkoNy3r/5omlBlHDtM1nZemsU/C/0rfU
-         KOAYJE3bsdaEPyF2rhz0bxZJ603q2YaiAdvtPBVfHCZpTS21MdhaG1U/WgEbefDpxKgc
-         r61DsJ1RmOUVJ0HYWVFyFf6oBJW6UaXIVRrjyLnZdq8neQnhadmyXTwByEIlcIMaf4bz
-         WM1AuJo6s0zHaJxYrXkEgiQ5s7wGqP9IF3Ad+sI+vMm5evMPI3E5X2jTxc+LqJnq7sys
-         EUp/AtqvS1nDv+KXskRsLZIYxDicL1lgIWqHeVjLsNpwv8e7UUbANz0m8l82Ce1UrQ4j
-         PbuA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ttOWhxL22hVP5eRNljPmuvp4Ru+aFlhUAdStXyJ//i0=;
-        fh=E0D2ttwsYr6pNiWiJKKwRv1WWx4zeXe3y5IZqMugMKg=;
-        b=oI7ktQnLIxh4WdRwYvbSsDP0QFU79mpOTN4Thq9pfLnKCCjY+unhBJJIjNZzaBhlrC
-         pjxPMBKS/0dGj04ioiFONXNbPL3uPSzAA2/9gyozcYFNGDgLZ42693qt4L2BPDMYldbj
-         BMKIR2jLZFb/LcOgSSxVSAnboZpNtmLKV1dh6wEPKNhHypzZTpWhpti0tKhGQJnQlwtb
-         9PjsSaJ7zIR3ZGY3uUfPKxgYuiQ2fES04aq2dt+dwHiUMuYXZUCyVFRhiwR814jmDp1E
-         KlOdoeYbQZCfwfcIXDlkWbIPTrPgjWWEAQO5bUBPbRQtcUQB04P9wd9xGwdUoV+d5E4p
-         e4+g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z0dOHzW1
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b589050416so1801958c88.0
+        for <linux-acpi@vger.kernel.org>; Fri, 04 Dec 2026 14:34:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796423368; x=1797028168; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ttOWhxL22hVP5eRNljPmuvp4Ru+aFlhUAdStXyJ//i0=;
-        b=Gki2kuC1zBHvbYNO0fNT3rXMJU6C5FFRQE9rq4KxaXt78WVysvFmn1GXBm1GjoJP+w
-         DvS93iefCDewzffPZy8igkN8WUKf3/3qJ0GWEv9+wVbekVQaoUYLIeWd/UTdt2hTSIA7
-         hUaq8maR/NPduri9mw+dCsvPXzZSocGZxbdBmSONV8BqOLKnt27gupDT5cCzlfcs733F
-         abGwsxasOkKlRos6KOjHSIGy/RotZf9SIO4L0aBlEYE7/ngu+31/3JCYesE/qtvEB2aV
-         +uKfAC8piMa+9rtUJGf8zmlX1CCkgx5SA+kZkmVJCXbHZR5oTP6t1AAtGJ/Z5NmLjXU9
-         Rg2w==
+        d=gmail.com; s=20260707; t=1796423656; x=1797028456; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6fdh9tbBAaOhFnGX8t+eLYuJ61+2kg8wmscRXUGtsP8=;
+        b=z0dOHzW1O3tWTFdLTj28WYlocrZ9Nj0jMdGK9tIbcwsYoko4UlxXi5vKtYv021B+xk
+         n4TLbsTcxgWO1vx1aXTGpOmn2N/rk+ZVpb4ZnZ2YPC1/jijEmwid5mGThTZSeF6d9o+e
+         FO0TWb77jbJm/v4VkaB1ZYn03olErS/5CfUt7WkNlWrU2LZYQTVUP5GBPzHFKgmwiVwT
+         BYTtv2cP94U0EaKRLKLvS4+ZfEGf5KKHU0u5/WfUcGSjaxktHoVrSRzu9f2RNFZd4yRK
+         LWhyOunpLXqttayCvIqxhonakz6aqGKIUUjwQx4lGe5sOL3oSeEJNDiYrr16KcQbAFP5
+         3q3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796423368; x=1797028168;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ttOWhxL22hVP5eRNljPmuvp4Ru+aFlhUAdStXyJ//i0=;
-        b=ZefkFU6jaMV3uVlx/6UwXUXbHZZjkry26hUmcpPPSUHyVkZJZXti8opZ+kPSByflPE
-         GBu7awIpKroXq/Kx0d77uBvhc+poZtoOJvcOc4lKDFw75woBqpCCkn3TmpidrMl5hzZS
-         1iAhxpay8lOMDguo54KeQx7Ib9MAdqD4JfSjVzylBKSIoUyGXTKrQuRq2wpCkECPiMQ2
-         yfPn4X8vbwtQExlSserR/o3tCVuEVwDiOZYyV9bFxXj2DTfE+1Oh7Yc4M7A0E0Xov36T
-         i1l7OTY6g1yPIIlCLE3oA1Uf110iWfYCU0snu4UGw8XSuBsNp3CrL9umVy4Q8NNPwEzJ
-         bxTg==
-X-Forwarded-Encrypted: i=1; AL+hErFK7tfu5shSNKqdaWDOuFXycHxoiYRatU4IgdvYmP+ol0TDy2b0oSY4lONsGVCM79jbeboNg9L20FrR@vger.kernel.org
-X-Gm-Message-State: APuU4Z+dBDxxfTamD29/J2meTldALxIiuB4OXWNdSE0otLL+xQ8oQVon
-	F2PkWgEFAc/mDZYQrRjS3ciqBrxVso59sqzrDI3LjcCQUVtoCCR4+PRcdUHeqNYvYqx1Qe83XKM
-	2wLzBfYQgtu9SkTN06zkIOrINhfQVssk=
-X-Gm-Gg: AZFdTZfYFbQ01mZWEwHl48Wii1ddlFdvR9F+ohiKHbISogDJHvsjY9NZ+uDcHTF3n2l
-	2y4v6SbCG2FCJ4xOASPuHJFo/I3b9/p5ApclPx8mYuXMvp4lQEUHsSjdclkXUBb1Prb5CVdfS0Z
-	LonV6CFJWN3BZ1W+pMPZO37P1mwfcmBjM/ZM23j0cAyp1NE+TcqbvdcQBq/KDWGA6L1xbbZ3C20
-	lWH7A5y5KXmmv0NEho+3BOWGle0zbU5ImutNkSZHhM4sO4INA4V4LfJdtbMaLB1qWPoewwRRQw9
-	6TX/QKJt0Co57R/7kntmOtRx2aguKZwdHSnLDltHc/3QoDTIwH2MJAirWSZf3veVdT15C1EQwvr
-	R3Q1nBXK0vqlrJeqF3rrPCSlXgK+xApWtQH2Uhun2azCCRr5SXo0=
-X-Received: by 2002:a17:906:ba97:b0:c3f:98d4:dfe2 with SMTP id
- a640c23a62f3a-c5262207725mr239937666b.18.1796423367575; Fri, 04 Dec 2026
- 14:29:27 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796423656; x=1797028456;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6fdh9tbBAaOhFnGX8t+eLYuJ61+2kg8wmscRXUGtsP8=;
+        b=Kb7aYG/hFgyELFNHrKyFtM/nX27LdahDS6TlE5nhxwnIEwIhHJX+GN0E1CUx+6EW5f
+         XeRR/5C/Ys9JJV+3H1y8aAAeFa5IxGxQYcZBebhIVGqLPnVQUQzB0vtHVff+LAP+2loD
+         oVEC4wgze9N2vKSpt6ucnzKwjIhYxBJdrD43o3lYmMQ4NKGOBt+WDZXddFLnwbQtu7af
+         Bhkw191KXbXMoqOhHJJMRTKBu5EsqdGBVCbSggBH9kSJKjnI82irVd5KW7kSJjmCIORF
+         yLfhpj82e6n9Xjpy7gRyX5rln829MKP3QpjYQ4bj7vsy4bENR1yD9J9mvrui0pPusT7p
+         KJUg==
+X-Forwarded-Encrypted: i=1; AL+hErFtPCGQi6K3oZTv8sDq4kpErP0zct2TdJjc8fSZbTeDJ7LUtQogHkVbtNt317JaDGng0kPkebc5+LfS@vger.kernel.org
+X-Gm-Message-State: APuU4Z84kMzq7Yj1oSvBawsjC5Hqyr3oXc51R3HO1w46NWVshgTtTpCM
+	rWhmS3uYj/63xp2lLn557GHRBzd2oOoBEwdlVr2Rhr0EWqYHvfM2rH54
+X-Gm-Gg: AZFdTZffki2qcgAJIQIc6cd/TkJJAI8jZXtfKAqWyg+Wu/TS4xQwd5JKYkisaasCrpQ
+	+MpdwWvbtr4aAMb5cLTXAuZcFF9M43vb8ibRxQVl5XAmiUonxjYWJu5D+CgcprV2IJiL0X6k5bx
+	+O7DnjY16teEOzXDjSPDTQzA2h3TGTDAC8sYx6nbjKhb7MS/zk8CIHIiZb5wKN+mCeRnOArzTj8
+	u7JscP47aFQ1KNpSfXImDlBWx68BEH6jr+rRj2BN7xjUMaWDy8bAiTX0H65EU3tJ88BKrTrI9CJ
+	niKANeRc0krb2WXcvsHp4cnfTNdhBt80Qg6XOzrrCGQ96vtFHz9b6zmAJGU1K545uCM0gBhL2s3
+	vX6+euhcwBbeWcGMNeWQ83QfuvpFoyuQRlci0q0rFWsIkkL5Rg+0tDLLi9PXUtWcu64fvyyaum4
+	2Yg3x1W2d3RmCq+55+dnwCUDreXf1gFgaGfgfJ9B/AXfqKJCSpASnze+4DSvUF6ZlNOPGBFi87h
+	KyQ/OFICx6GHV8Qf7G0cms8WQrPtCW6cybsAbw+48rSLoF2CNWpXvqL0u4mqD0pcYH9ArwfWNRM
+	sfv7j9mrIiHtM09q8MULsoCxlB3J+t9nYnFv7enBddD1qq3xRHYlQivkSIaoP3PP+Bx4CA==
+X-Received: by 2002:a05:7023:e51:10b0:1b5:10cf:c402 with SMTP id a92af1059eb24-1b5d70cef24mr2797332c88.10.1796423656186;
+        Fri, 04 Dec 2026 14:34:16 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:17a1:4895:5021:5d36])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d644171bsm10154556c88.7.2026.12.04.14.34.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 14:34:15 -0800 (PST)
+Date: Fri, 4 Dec 2026 14:34:11 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Julio Cesar Martinez Cibrian <cesarcibrian.ai@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Lee Jones <lee@kernel.org>, mfd@lists.linux.dev, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Johan Hovold <johan@kernel.org>
+Subject: Re: [PATCH] mfd: core: Remove software node after unregistering
+ platform device
+Message-ID: <axM_hLzQYrKp9OtS@google.com>
+References: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
+ <axMYwoqm-MtmhL6_@ashevche-desk.local>
+ <8d70cb6010e7451c7ddbbfc448abd424@gmail.com>
+ <axMgrE_z6sGNbMg2@ashevche-desk.local>
+ <axMh5IiENa75aWem@google.com>
+ <CABvj1E2Qu-LY+kFKtDa1+fE04xgQn1cPJqNpyiAeNPN5P6GQgw@mail.gmail.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -103,47 +105,42 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
- <axMYwoqm-MtmhL6_@ashevche-desk.local> <8d70cb6010e7451c7ddbbfc448abd424@gmail.com>
- <axMgrE_z6sGNbMg2@ashevche-desk.local> <axMh5IiENa75aWem@google.com>
-In-Reply-To: <axMh5IiENa75aWem@google.com>
-From: Julio Cesar Martinez Cibrian <cesarcibrian.ai@gmail.com>
-Date: Fri, 4 Dec 2026 14:29:14 -0800
-X-Gm-Features: Aa3M54o-9BvIwezHjnz6ODQhH6x2OcEXf0RuhVsZth60K3j8EWtQz-MNQg0iW50
-Message-ID: <CABvj1E2Qu-LY+kFKtDa1+fE04xgQn1cPJqNpyiAeNPN5P6GQgw@mail.gmail.com>
-Subject: Re: [PATCH] mfd: core: Remove software node after unregistering
- platform device
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Lee Jones <lee@kernel.org>, 
-	mfd@lists.linux.dev, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Danilo Krummrich <dakr@kernel.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Johan Hovold <johan@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CABvj1E2Qu-LY+kFKtDa1+fE04xgQn1cPJqNpyiAeNPN5P6GQgw@mail.gmail.com>
 
-Hi Andy, Dmitry,
+Hi Cesar,
 
-Thanks for the guidance. I applied Dmitry's series and tested the
-plain removal reorder in mfd_remove_devices_fn() (without the v1
-shared_fwnode workaround) on top of it on my Intel LPSS /
-i2c-designware system: 10 intel-lpss + 3 i2c_designware unbind/bind
-cycles, plus the platform-device-swnode, property-entry and
-software-node-links KUnit tests. Everything passes cleanly, with no
-sysfs duplicate-filename warnings and no -EBUSY on rebind.
+On Fri, Dec 04, 2026 at 02:29:14PM -0800, Julio Cesar Martinez Cibrian wrote:
+> Hi Andy, Dmitry,
+> 
+> Thanks for the guidance. I applied Dmitry's series and tested the
+> plain removal reorder in mfd_remove_devices_fn() (without the v1
+> shared_fwnode workaround) on top of it on my Intel LPSS /
+> i2c-designware system: 10 intel-lpss + 3 i2c_designware unbind/bind
+> cycles, plus the platform-device-swnode, property-entry and
+> software-node-links KUnit tests. Everything passes cleanly, with no
+> sysfs duplicate-filename warnings and no -EBUSY on rebind.
+> 
+> Dmitry, feel free to add to your series:
+> 
+> Tested-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+> 
+> Moving device_remove_software_node() after platform_device_unregister()
+> strictly depends on Dmitry's patch 1/3: without it, a shared ACPI
+> primary node is left with a dangling fn->secondary, leading to a
+> use-after-free on rebind. So the two must not be applied out of order.
+> 
+> How would you prefer to handle it? Dmitry, would you like to carry it
+> as 4/4 in your v2? Otherwise I can send it separately with the hard
+> dependency stated in the commit message. Lee, do you have a preference
+> from the MFD side?
 
-Dmitry, feel free to add to your series:
+I think it really depends if driver core folks are OK with the series
+and how Lee wants to handle this as it would become a cross-subsystem
+series then.
 
-Tested-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+Thanks.
 
-Moving device_remove_software_node() after platform_device_unregister()
-strictly depends on Dmitry's patch 1/3: without it, a shared ACPI
-primary node is left with a dangling fn->secondary, leading to a
-use-after-free on rebind. So the two must not be applied out of order.
-
-How would you prefer to handle it? Dmitry, would you like to carry it
-as 4/4 in your v2? Otherwise I can send it separately with the hard
-dependency stated in the commit message. Lee, do you have a preference
-from the MFD side?
-
-Best regards,
-Cesar
+-- 
+Dmitry
