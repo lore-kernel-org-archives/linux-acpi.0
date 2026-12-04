@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796374958;
-	b=GejqMDzcgt3oaRQccsUr+nZtqmVuHH8xaUNXVS+Q0RbGzTWQqqAj7D3m5hPFuuW25+pc
-	 IwPjJtuDOtW6lc8yzh982YK1LGMRtfqa2kd/jXT6wUUS5nzhLSC+1LaXaO+JMejvPTXPz
-	 hwfP+eBoMA7NW1etU9z3Td0tf3WbspdHurbPZgkbcriV73QXmDUQHjx2pHJGi4vPYsHv9
-	 ZGc8xhLLXM444ntjYzg8NLrons2u8/DXgxD32RlZoXZ83eRNqIU8aUpRdPKABF2zyIVWJ
-	 D0Var6xY0OCM9WkH8iDop6Ud1KK8SDel4sEquLkFOlOBFWog2X6hfNqvYx0Zn9pM/iQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374958;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=LlQkuKKnnVBETduj0l5KlKXjKV9f7RdMedZipNK4CJM=;
-	b=fP5R8gxtAGO+kwyWnpvRVuyc3S/T+IMte9kGoOtuMlSbXzTMH6/wuix/JcSgkQWyRVXA
-	 Kx5ap06Y/cNiCZyA+IxDhkZ//LSIURmn3bkklzvfytF5QPiNw2+c95kqLYj5VVVgFpftv
-	 DO5bJ7ZNhTFB3kg2Ce25VhBaV1V1su+AFikBVUpbAbw6m7/h27yZP5qoA9BXDASwf9wQK
-	 hct3K45UH1V2RS9/SC0NyySFgAoezbRK+n+zveIHbrUxn5VK1+frx2ice9lsXibf2jOe2
-	 UdwrADhBu4SpLyokDTLiDFcZ9krR451S26+QSliLBWEF4aAGyobFQ4Yg6vl6OikMKfg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vnNdbfAL;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796380895;
+	b=LfjGJAl7G6C/BTFUXq4UqH6WgeF/V2wKy0yjIbph/0RbAsNKPoTJOsu59dmOv8Lx56/i
+	 7E0APkKqpAlUf4082NJV1+PniqzLM4Un0dYUR0lyqkhkV45j4tKi1BWp+npXhCq4nKGzN
+	 4UVpGQZQ6Hkdivc1yfGBs5Sg0ihQaeuGi2wcbKTWq3JDuRPbTBbb2DLTcOD4nFMIyRhAB
+	 yxWEoLySNsgdxDie4B3/p7Bn9BPoREaRVIfkuR3shC13PRUErXRSOuZPFalrxoFteGoDD
+	 64MnW/11lS5s+d3xKypTQn1QjnLz2pVwfGMw0aqrAWmyeob5Lwh3L94xu06bgk9R0+g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380895;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=+H1BYrCEDf3Ut0K7SiafJh5on6peKkMnGIlxiqw71UE=;
+	b=F3DHELJm1KBCvzHR9zFzxCnoC00gruteLELShsaYh3Gm5iLLgwRG7yOKikomNss+WLl9
+	 kByT4kH5lEddNLMYwubkdz+iQ2/JxYbxmdbt1W+Pt36bcdT9kfGGUS3Wrfyj8BJJSo8sg
+	 RYnLTD0yfiVSZLLo43vYw6+AtSpqgj+mpPx9Bei/+C8JcluI5fPlPW+htCQSbWiPCcVqC
+	 Oo4clPb5mqoZHce5q3yc+Uoy9gdtrd/Bnh+93QxptlVGsUhl7cwlHYCeo+F5yHQuil5eh
+	 UKXp7c9z7o8qy9rTOExMpnDmycbyCb5bXiNJm0/dEGTf8NviLeCLV9UfGzK7UKmYzqA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h4GcjjKb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.46
+Received: from mail-yx1-f46.google.com (mail-yx1-f46.google.com [74.125.224.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C9E606A322
-	for <linux-acpi@vger.kernel.org>; Fri,  4 Dec 2026 09:02:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63C9E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56973606A32C
+	for <linux-acpi@vger.kernel.org>; Fri,  4 Dec 2026 10:41:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56973606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=vnNdbfAL
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 854CA1A1948;
-	Fri,  4 Dec 2026 09:02:36 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 592CE603C4;
-	Fri,  4 Dec 2026 09:02:36 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 435F911EA187F;
-	Fri, 04 Dec 2026 10:02:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796374955; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=LlQkuKKnnVBETduj0l5KlKXjKV9f7RdMedZipNK4CJM=;
-	b=vnNdbfALGetLyKDB5IDknxa3TBA5pGVE/4lMpBCnsEgN4L/lYDExY07D2SSEUr8MtZ9vYg
-	496w9tU6QpXaPFITfN/WvGK/oHVRUfbegbxCCXU3cRmTSZc/F6sJe5JoyPiUvf2DQj4Ip6
-	7fKbkiwRNvKGcVT/xYNlTtQw04KMWsAE9MgodP54ge7b0R6UmfjeS8y0S7UDYh/IaOvoZG
-	nO5w7QuTDoWYnHIiqfTXsNNKMFNzhTufRd8VSEA2/kFYPR9e72lk5Oy42YlrPdsrpHjU96
-	dRosFR3kyErkYeBjEcXld1RbqVt1g7zhg0R01qGJI/EZBXb99pjHxQIklaz6Nw==
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
-	Pawel Chmielewski <pawel.chmielewski@intel.com>
-Cc: linux-acpi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	acpica-devel@lists.linux.dev,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	gregory.clement@bootlin.com,
-	maxime.chevallier@bootlin.com,
-	thomas.richard@bootlin.com,
-	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: [PATCH v9 2/2] clk: Search clocks of ACPI device with its companion device
-Date: Fri,  4 Dec 2026 10:02:10 +0100
-Message-ID: <20261204090210.8950-2-paul.cercueil@bootlin.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261204090210.8950-1-paul.cercueil@bootlin.com>
-References: <20261204090210.8950-1-paul.cercueil@bootlin.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h4GcjjKb
+Received: by mail-yx1-f46.google.com with SMTP id 956f58d0204a3-67c58f18765so498782d50.1
+        for <linux-acpi@vger.kernel.org>; Fri, 04 Dec 2026 02:41:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796380893; cv=none;
+        d=google.com; s=arc-20260327;
+        b=f8khxxoi954t7J2LpuTu3U7SUF0PlKAYvhh8CwYKxDNr7AnspwA2NsgVU320Gjzc2w
+         HOVqToDHdSSCxGTytQZNpbrHK2nHm6VzkzoCvCwmjZFm8XcefFCHNOJcWxKOMk6BHN57
+         jjO0vKsTAIovYCOhXNKGFhUA9x7l2Xtl3YBgEc1AAw24EqPb+jR0lUrGIfJE8dOkuc96
+         f1EsB2Qw8SB8/Tz5ohaKUq7fIpCxO4dbXeg5lVJywFumlQigoCM6KZaMMf4jh3PqdukO
+         EX8SPY4LzrtpSFm06mViMiqrPGEBQntOtB4Yy66qBftVp3Fwk+hPO3SIxDsHXDs+EMTl
+         ys4Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=+H1BYrCEDf3Ut0K7SiafJh5on6peKkMnGIlxiqw71UE=;
+        fh=ds3mgnPD//i8e3ILQeUnOSj2+maTWJUjEsntYrRmjU4=;
+        b=AwfN2/KtLEbLHpi727xWIJ7UzucluAKFpm272ToJ4nOdQTXXv+56uatM3i+RNDX/Zr
+         RgcGAnZd+t65cUEE5meZKeW7Ke6nHGAAlGJ6fNDGM3EKfQfIenkmOJ8fjiTuZ2UrcqEx
+         +apspXOXQSuV8hUyGjC1kphsvnAIgSs4WlHKfH3SD/SRCp1kx4OlrCF5ekDzHwCuTU6G
+         5Z3PcSft+OwuyrdNr3NFILVeoCd0t4zhrJJGeK6MrNXGct0cYDPKAlmjDIiKDqo1P9zy
+         +k+bLq6IUtD9/58i4KXc96lAtOAQeLvRweyOMg1QlLet0KBptHJx3/gf1duOhZr2KeGT
+         /q8Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796380893; x=1796985693; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+H1BYrCEDf3Ut0K7SiafJh5on6peKkMnGIlxiqw71UE=;
+        b=h4GcjjKbBkOwYu5BS/ym7L2yK2jVgHuMftL+6clQWBAcC83biXNe2PdwMHWiKbq4m2
+         xV0eZcFUlf0S18K+YGnRvCCcfcxS3oNj13Vira7CSudxf+AbF+w9Z3ZI4k7FitdU4kSf
+         MCmvzxPGh7TD1fcQ3STfQ55k+hLAPwPJn/cOwdznjKhI7chvGdl4VQBT/VSWbh6GBu0r
+         xJyze/vh13fz+z6PcLaTu21pxk5ytFEtcb/ULv4Bigtd0mLcgAP7i14MdefOdXsnQjpy
+         BRZ3XT10zp7siJZLp4NlyXdyJY7kBvvGOvWyrBcL2NojbMimjEqluaSJf8aWMIcgZRM7
+         lSzQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796380893; x=1796985693;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+H1BYrCEDf3Ut0K7SiafJh5on6peKkMnGIlxiqw71UE=;
+        b=0blj/cz4XQ7AJZ76mBk1zv6zLz3lUj2GV/2l07qgDm/jBFk2rN4NXTcQ6u3dgCfkHF
+         zTUphgNK4zfNXZiM0OjWseQ8THmEDGC5FzT5exVaTvfNcwWbWqxxUJ1d/UhLFX+2zQJS
+         3Nc1q1aCq5CuarYUDg0O6pi/eS7nXwEtg+5XuA3hR1liMAYpFflxOEuT5ZJhHqCUMaza
+         MBuGrJ1IwYLYREZ2UkaHZDShxYxQtiPbu8xJF57R6/BTGncuPK7TJqgHzfZkmlhRigsB
+         bz6QRasDLXFsAHvlvMRTqQ5ft93ERIoF8iUeNgcHOVXXzlG5aFz5sTQsyfEeGZaC8Abv
+         fFjg==
+X-Forwarded-Encrypted: i=1; AL+hErFPxoEmBdFzzNjgH13Z3a3GF9Nuzt8528BbJsesKScBWCS1/9zsr4yW4uRmmVfWZKTBZVt9nRx/tkjn@vger.kernel.org
+X-Gm-Message-State: AB4q+uExyOULtsQO/D+0BNvukt0NBDCwwGlVR9S84Y07W4kGMsQCTREL
+	2sp78y1e2JD9eRP5zaKFwBB902W+zNb3iXkBDRp/lOHKdaTZqKwK2jynFOx7NAiVNz2nz41ngqB
+	xGKMG305zCJHB39AEcn+wJyUqfBgd0FQ=
+X-Gm-Gg: AZFdTZfEr1ZjnP3n9qZG640ov9tCFuYQGVnNKOVoXeJ77jspXB3+DseiL1jJ/Snxdc8
+	QRnEsOR5Uu8NBhw+VREECN/dheKcKwnnOUYRnWLqLYyo5mQ68z7SJjBlF/7j+Kvs3SGm/4k1f8x
+	gBs0Y671/B9sWotd+wqn/H13kylmmz2kZ0HGwh6GGurfC1NuO//fru8h8BhYWJ4AomnUMLdOET7
+	qMtELASDattZnWESyJ37LqXjUDHqdp6QPCDz8jSUt5UdzEJ5eRamd90NQlk38ePScjPIVB60zK+
+	X+HmgXVlKGqMHQE5Rh8j2FzvfIEuiYF110F3ZQqLE0OH93IubjSn2fCkTJDSpsoqzi0cUpvy8RJ
+	wMo3wnAoWfg6lcfMW87EHcZ9/f5KygO/4ZCc=
+X-Received: by 2002:a05:690e:11cd:b0:67e:d925:f584 with SMTP id
+ 956f58d0204a3-67f7245e3bcmr612977d50.93.1796380893357; Fri, 04 Dec 2026
+ 02:41:33 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -79,86 +104,46 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+References: <CAMnz_-Dgg2eCgZxcCaGuKPV=3-kCfg7ajd9w=vs2fGL-Cb6hvw@mail.gmail.com>
+ <f1b7d729-771a-4fba-89c0-996a8a168126@linux.dev> <ce46d69f-2a3e-45fe-abe2-f643f683d09f@gmx.de>
+ <CAMnz_-Dztuj3CRsxcVnfe2=OCB3tTJzK6Lu7-AKfkbuqn5N-UQ@mail.gmail.com>
+ <DSVPR12MB66402023AE5250384B26515942BC432@DSVPR12MB664020.namprd12.prod.outlook.com>
+ <CAMnz_-C02J6CznPD68GgWCPCWEDSGsq6hoC+AJhsZjw39H+hhQ@mail.gmail.com>
+ <DSVPR12MB66402044074D6A8B1EDC584825BC432@DSVPR12MB664020.namprd12.prod.outlook.com>
+ <94785b4d-c807-4465-84a1-25ae317df4b8@linux.dev> <20A82893-B458-43A0-A3B9-0C090BAF7F00@nvidia.com>
+ <CAMnz_-Bah1bg9mR-t+oTnDVMXBwwm9n3GJ3cPB=q-X2y+_=YUQ@mail.gmail.com> <DSVPR12MB664020DD633E4E2333D22C35C5BC4A2@DSVPR12MB664020.namprd12.prod.outlook.com>
+In-Reply-To: <DSVPR12MB664020DD633E4E2333D22C35C5BC4A2@DSVPR12MB664020.namprd12.prod.outlook.com>
+From: =?UTF-8?Q?Riccardo_Zangh=C3=AD?= <riccardo.z.dev@gmail.com>
+Date: Fri, 4 Dec 2026 11:41:22 +0100
+X-Gm-Features: Aa3M54qygFbpxVTXIw2zVj0-DYXKdEOZYz_RaMqxY7toxrwXG7R6P3_eng-AJMg
+Message-ID: <CAMnz_-D1tuK1th52nOUDX0FCF6dpzuXAbaacmVAtviMf5-NhiA@mail.gmail.com>
+Subject: Re: [BUG] ASUS TUF Gaming A16 FA608UM: working backlight device
+ differs between MUX modes
+To: Daniel Dadap <ddadap@nvidia.com>
+Cc: Denis Benato <denis.benato@linux.dev>, Armin Wolf <W_Armin@gmx.de>, 
+	"platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>, "hansg@kernel.org" <hansg@kernel.org>, 
+	"ilpo.jarvinen@linux.intel.com" <ilpo.jarvinen@linux.intel.com>, "luke@ljones.dev" <luke@ljones.dev>, 
+	"linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-If the device passed as argument to clk_get() has a companion ACPI
-device, use it to search the clocks, if we can't find the clock using
-the regular path.
+On Fri, 4 Dec 2026 at 05:59, Daniel Dadap <ddadap@nvidia.com> wrote:
 
-The argument for this, is that ACPI clocks are registered to clkdev
-using the companion ACPI device's name, before the regular device object
-is created.
+> I've attached an updated version of the patch. I'll wait another couple o=
+f
+> days to see if the reporter on the launchpad bug has a chance to test on
+> FA608WI as well.
 
-Note that a wildcard clkdev entry with dev_id == NULL shadowing a clock
-registered for the ACPI companion device is not really a concern: those
-clocks are named "acpi-clkX" so if it happens it would be on purpose.
+Hi Daniel,
 
-Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
----
+I retested the updated patch on my FA608UM (7.3.7-2-cachyos-a16test3).
+Brightness control works in dGPU, Integrated and Hybrid modes with no
+acpi_backlight parameter.
 
-v9:
-- Search for the ACPI clock *before* the regular path. As we now search
-  the clock with the ACPI companion device only if its name differs, we
-  won't be shadowing an entry with the same con_id provided elsewhere.
-  This makes sure that we respect the precedence of an entry's dev_id
-  over con_id.
-- Only use the ACPI companion's name to find the hw_clk, then create
-  the clock using the regular device name.
+(It's "test3" because I accidentally built test2 without the patch,
+which I only noticed after compiling it.)
 
-v8: Reword commit message
+Tested-by: Riccardo Zangh=C3=AD <riccardo.z.dev@gmail.com>
 
-v7:
-- Search for the ACPI clock after the regular path.
-- Do not recurse with the ACPI device, as we want to create the clk with
-  the regular device and not the ACPI companion device.
-- Only search clocks with the ACPI companion device if its name differs
-  from the main device
-
-v6: New patch
----
- drivers/clk/clkdev.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/drivers/clk/clkdev.c b/drivers/clk/clkdev.c
-index 919fc680ae4d..23cf7396db72 100644
---- a/drivers/clk/clkdev.c
-+++ b/drivers/clk/clkdev.c
-@@ -6,6 +6,7 @@
-  *
-  * Helper for the clk API to assist looking up a struct clk.
-  */
-+#include <linux/acpi.h>
- #include <linux/module.h>
- #include <linux/kernel.h>
- #include <linux/device.h>
-@@ -100,6 +101,8 @@ EXPORT_SYMBOL(clk_get_sys);
- struct clk *clk_get(struct device *dev, const char *con_id)
- {
- 	const char *dev_id = dev ? dev_name(dev) : NULL;
-+	struct acpi_device *adev;
-+	const char *acpi_dev_id;
- 	struct clk_hw *hw;
- 
- 	if (dev && dev->of_node) {
-@@ -108,6 +111,17 @@ struct clk *clk_get(struct device *dev, const char *con_id)
- 			return clk_hw_create_clk(dev, hw, dev_id, con_id, NULL);
- 	}
- 
-+	if (dev && has_acpi_companion(dev)) {
-+		adev = ACPI_COMPANION(dev);
-+		acpi_dev_id = acpi_dev_name(adev);
-+
-+		if (strcmp(dev_id, acpi_dev_id)) {
-+			hw = clk_find_hw(acpi_dev_id, con_id);
-+			if (!IS_ERR(hw))
-+				return clk_hw_create_clk(dev, hw, dev_id, con_id, NULL);
-+		}
-+	}
-+
- 	return __clk_get_sys(dev, dev_id, con_id);
- }
- EXPORT_SYMBOL(clk_get);
--- 
-2.47.3
-
+Thanks,
+Riccardo
