@@ -1,55 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796408104;
-	b=C07b0Ibr2T/BGXCRQAYhcwF5Mb81pwzuIkYOsNP79X6VUheJndy/54NYW97eDQS7pSf5
-	 8QbMQlLriJcxSTPzhpQyErrLD3TpO8xqG26FE/uvrrLHaxh1PY3VQJhCr/O5mJW4v6+UV
-	 Z1e4F5fchp1c9ssoJa0qMqh27C1I5bBfSeQvA/KVWTmNZdQCoRMrE/nLnTQWVKSWq0wUh
-	 ViS2aifCKgh1rII6++T2rA2bO1U7Dt2zRPpWpRcLSDwUGPRvNWB8CQPE/qlTTiVU2ORom
-	 1pmsdOzqrinXYt1mDZqhL93ZbLWFsM5KHlvGuTYDB25bmVTCDCFt37MBsDZ/DvYYZww==
+	t=1796408183;
+	b=SgkwiwgCLVUtu6/I0v/i9RLzL+eYgSpey7mroDXxYPWl+rSF1/2dmkWiXJlLsP7n87HY
+	 br6n37YCSuTMN8n3TDo18fPETtBHX9AHm9E511upVKdBCKZhzrXa3Dwp06kxrsJZARsm5
+	 g+63CgwKaWHRtNoCILshE34sX+5ukEFXyCVmu6A3QP3Od1sA+xn49fsJMLV+B9oNsTdpW
+	 kjcddzW9C4Wj5RfZtfJOlR5EZcAqGGoTBSEZBrsYaBwvm99gr7UQ4t9mK0L3tXV2U92B7
+	 NYt077TVqjHPfriTbcOYSU0THN1tkTT77JiTnDPtcluA+zs4CRBSQdUsxB0n+bcIwBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796408104;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=lXaiSQhZs0mPuZ0f9tV0bpqRa/4+MzxoEnwv59nPvlE=;
-	b=cAU/OBdHkCmPMigjRBKDiEj9+QBlVLakzT5Bj7Yfm9YwloCI/6KFkWVwlApKtw72jzEi
-	 YljWJVjtqAo+eNyiPsKyauZzzfDwiqE8dD6XkI9Tz0aBGjqogIqXiVmAo8yASOoUfUPDB
-	 DGXtpwQtL0i8Yj4ROzln073cppPlHNx0z5g0562cwBQEPMp/b4TyuzrPLFHHsJwQC8KLO
-	 WYMR1S+aW2qJrOkYK48RjkgzHhRJV4+L3+8RCIX82KQ97GXgo7tzHHlvVdQkpKo3okl17
-	 /GOJypwihbZZX4+oVzeqEzgxOAqQJ8jM3sHRhHF46CLMNIxYGmdXjU8Zhf2A0V8+czw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796408183;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/tqXNfbS8+MXVLUjbif4CANmeQQWtq7A93+0nMdVJ4E=;
+	b=oMJYWODEs9s0OyU9kabLiE53irMoklE8dEcNTkJHHBe+/qBbZz1KXJgP6oFtsj+v+D3A
+	 vA36I51eBtFKnSSbYK0XrU1ChEuyOG1eIlkCG7Ooj8iOhUE8ozs6MndvOW+OkrGP4CLhC
+	 36VbOD6vveuh31B734wq5LpQflP3cZs4TdYjaoZMiGyemCRaS0HABf76WmFRtaaM0ca34
+	 YuCHiuP7MCwHW1iALbvXVWOxKROA02SoqqDLxNihtTlQ5kdhmtjncez2/wBN6mIoZvB7d
+	 ZtKmEfS7A94gY8rAyCN8+mQBqAeO0SkALoBYSNdjLroMSLXAStYBRLkN+cVi7Tb4eQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OznwYMiS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dDjgjexv;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2259606A32D
-	for <linux-acpi@vger.kernel.org>; Fri,  4 Dec 2026 18:15:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E17C8606A33E
+	for <linux-acpi@vger.kernel.org>; Fri,  4 Dec 2026 18:16:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E17C8606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OznwYMiS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76DB21F00A10
-	for <linux-acpi@vger.kernel.org>; Fri,  4 Dec 2026 18:15:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796408104;
-	bh=lXaiSQhZs0mPuZ0f9tV0bpqRa/4+MzxoEnwv59nPvlE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=OznwYMiSNpOLKN2VLWCwWrYOugJha3obsKMxtAYeSyiVB1ALT7C+2gEOq6g43TD6k
-	 RxMQvRNfypC6U1vtX+geFquXnS2aqedBV5nN1PcME5z8zBZGwjPWDbfQ0I+wZ/H+HR
-	 yw9LvfU1RpJ+BcFmvJrY1t7oJfMiCC0PIc8gBvwUisXSIFLwfkwTKFHoMOFlvg0Nf6
-	 Hl+jDW+8gbssXOIzfsLfil34D8VwnXeGzDbKjppsCW4HdKzW4bznhz/DRYmwmw5HpH
-	 eX4pY8XeHOXaZme5gOF0LvpymUnGCTyQPQk7tHL6M1I6Z3sXFdvYHMip+CaL08yr14
-	 F5Ya4kpLwHPYw==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c08539c827so1040721e87.2
-        for <linux-acpi@vger.kernel.org>; Fri, 04 Dec 2026 10:15:04 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErErBxNUOs4coMZrWrTCpJ5ehbRss+Z0QDMLMGpSERMtjvlyUXNCoJ0qkMN0flKhafL0AuLG8E9hUk7v@vger.kernel.org
-X-Gm-Message-State: APuU4Z+A28cYcfI/Y/LOSmJUWZF7680hpIt7kVCF6UsO5dVKMeh6M7iE
-	eACIqXBSg3jS6m6H1Ysdi5a2AJ67F1WM5ImqR3wY2P0H3syFtbNYZ8d/MbNB7/AtExLnUaCMRNS
-	ZIDGlHeuck98WHD4HzoJHj5i5YEBI+Bg=
-X-Received: by 2002:a05:6512:3b88:b0:5bf:b144:fcbd with SMTP id
- 2adb3069b0e04-5c38617aab3mr824398e87.42.1796408102966; Fri, 04 Dec 2026
- 10:15:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dDjgjexv
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso2825296eec.0
+        for <linux-acpi@vger.kernel.org>; Fri, 04 Dec 2026 10:16:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796408182; x=1797012982; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/tqXNfbS8+MXVLUjbif4CANmeQQWtq7A93+0nMdVJ4E=;
+        b=dDjgjexvMkI96nExmqgpfKCdNY+ciPr2Og7O1h7wbbuUH+jIrvR5t0ASM81Ni1NFoh
+         PHkrFKticP8DIy47hL/YoRv7NFIciZjxhD2qFxmmLWe73hU9O57oXnsYb3vynxZqfqIR
+         GVhhMT4aJJQ09OTLE9YHoM5Y04Ab156dWHlHTfMUpGiqbLMGCY+bqhdFSxLe8PPAkVXj
+         gVGodoY9i7QktImjhJJ7/zd/ucJBAuKx58Pj1RofH/H4dc2mHnwUj4q3NoUe4EUb+mTm
+         XPrxsxIXgOuH4m8QkMsE4SgbwupvRRfZ2st8WQynYrNQ8Wm1es2LrR3VULruKeeypYFn
+         5rmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796408182; x=1797012982;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/tqXNfbS8+MXVLUjbif4CANmeQQWtq7A93+0nMdVJ4E=;
+        b=NTJOWtr51WUstm/czLYYpOlc+EBntAhO7Vysw/XpbsPu78tL+kC7BFE739bz1nmIxc
+         dOFWt93FUL829D852wlNvU/3sYbkSZ3HHYz5DZzeaIvFr4tQjw7GGtBfX9iXMemsdTNa
+         k6AhGRsLhbszZlj/iVQdxMdJP3o3syyoI7V29VhGc+IHp2dujjO9AdP2CoRKGgvnvQiv
+         pDeJruEDtyHOtOGQcvaNKKEdG+1fJiD8hQtpKKsvtl9hzyMRSPQ8NYhPCiN/RF0I1tEo
+         KdlJ+F5NPA4ev/JQn+zzDQZ0Tn/FZUL3woReVQeW+sT6H/C4SImxV3qzte07vKKrC5xV
+         61oQ==
+X-Forwarded-Encrypted: i=1; AL+hErF9AMU1Fcj7FTaoGgYDUGUsOgm0qJjZiyYRE7SByUNAxQDgbyN8R/MZvD/h4P3sydhngb2A7MrwLnD1@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+ZI/cs6uNwEcpmExhQnQ7qLwFh37t8zP4M96aZ8mVOscGaQWK
+	TKrtoYWHJlUdJf8SEm9B1ztZtYzI81Mk11gRAzI5bJS05vRpIdolAsb8
+X-Gm-Gg: AZFdTZd1T23or96mXBzoR3fowtGyhH6Khtw8IcCbSRw+tDRQKsbyTvJ1XXrZF7T4aOp
+	iUYusoebVn77ER2GZa9fwYm4jqy9rVSqimYW+gNItCFqjKuEGPctU+xPUOod85fP529+SwEj1ot
+	0dEjUIUy8MNzsR2tmD7uqR+lyCEVp4ai/D0tzaJUBtBPG9N6noFBWVgJhVaLPCbw/2ds/HnHu1V
+	EXWbrc8Yq29V/KtwOM7ecSJIgYmiuIxUKTdF9edsftI7dfaMZEusmZc0ODvmWoLOoSgzv4KRRYr
+	zHxH0phMqicmd5pW73eUUurxhaHIGWwCkh0sesS55wuyH3/L96SfvrYk1X8twZqlD9XzUMWFDiQ
+	aU/ehCfNvVMOHgyOpUeY8+2Oc2NisKjwD4vdYis0TQFUYKee1EC/XiVplT+vV5kysodbZlOHf4y
+	LI0N/oQiMrrN9Y4lnEkkAeCSKtx5sB006yEMFjxG4s6/RlJm/5lmZdJwAMlNRWUx6MzbKwhxvFC
+	Og/BheDmMhDg9BrbwcFaTccsYajICwQ3XmVcOhR2BAOCtlRbt69zk+6SOdlNHXQvg4OsaE5Din+
+	TFXIN55CachJl6py9UtM
+X-Received: by 2002:a05:693c:65ca:b0:36c:b138:651e with SMTP id 5a478bee46e88-3875212d2a9mr2559864eec.22.1796408182021;
+        Fri, 04 Dec 2026 10:16:22 -0800 (PST)
+Received: from cachybull ([2a09:bac5:49fa:2da5::48c:65])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218c6a6sm10150311eec.5.2026.12.04.10.16.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 10:16:21 -0800 (PST)
+From: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+To: Lee Jones <lee@kernel.org>
+Cc: mfd@lists.linux.dev,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	linux-i2c@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Cesar Cibrian <cesarcibrian.ai@gmail.com>
+Subject: [PATCH] mfd: core: Remove software node after unregistering platform device
+Date: Fri,  4 Dec 2026 10:16:05 -0800
+Message-ID: <20261204181605.22364-1-cesarcibrian.ai@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -59,54 +99,77 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201-cp2112-docs-v1-0-92156113ac84@plexus.com>
-In-Reply-To: <20261201-cp2112-docs-v1-0-92156113ac84@plexus.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 4 Dec 2026 19:14:50 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0h2i8-A_mo7ortNsk7NTcmh1Yw=2Uc325GTo1Z7dyA20Q@mail.gmail.com>
-X-Gm-Features: Aa3M54rY1W4hczsnC1WJAA7RBPW0QwkF6WyHl003V4nFKzO-k_Bbswyqwy0Tvyg
-Message-ID: <CAJZ5v0h2i8-A_mo7ortNsk7NTcmh1Yw=2Uc325GTo1Z7dyA20Q@mail.gmail.com>
-Subject: Re: [PATCH 0/2] Documentation: ACPI: Document CP2112 enumeration
-To: Danny Kaehn <danny.kaehn@plexus.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
-	Andy Shevchenko <andriy.shevchenko@intel.com>, linux-acpi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 1, 2026 at 7:36=E2=80=AFPM Danny Kaehn <danny.kaehn@plexus.com>=
- wrote:
->
-> The hid-cp2112 driver supports describing the CP2112 and its I2C and GPIO
-> functions via ACPI, but there is no documentation of how the device is
-> expected to be described. Andy requested such documentation in [1].
->
-> Following Andy's suggestion in [2], the first patch moves the existing AC=
-PI
-> I2C muxes document into a new i2c/ subdirectory of the ACPI firmware guid=
-e,
-> and the second patch adds the CP2112 document there, named after its
-> DeviceTree compatible string.
->
-> The example ASL in the CP2112 document compiles with iasl without errors
-> or warnings, and the firmware-guide htmldocs build without new warnings.
->
-> [1]: https://lore.kernel.org/linux-input/autpMnQT8t0Ecu-m@ashevche-desk.l=
-ocal/
-> [2]: https://lore.kernel.org/linux-input/avN2zfSvXs3OOFX4@ashevche-desk.l=
-ocal/
->
-> Signed-off-by: Danny Kaehn <danny.kaehn@plexus.com>
-> ---
-> Danny Kaehn (2):
->       Documentation: ACPI: Move i2c-muxes to i2c/ subdirectory
->       Documentation: ACPI: Add Silicon Labs CP2112 enumeration document
->
->  .../firmware-guide/acpi/{ =3D> i2c}/i2c-muxes.rst    |   0
->  .../firmware-guide/acpi/i2c/silabs,cp2112.rst      | 123 +++++++++++++++=
-++++++
->  Documentation/firmware-guide/acpi/index.rst        |   3 +-
->  3 files changed, 125 insertions(+), 1 deletion(-)
-> ---
+mfd_add_device() attaches cell->swnode before calling
+platform_device_add(), but mfd_remove_devices_fn() calls
+device_remove_software_node() before platform_device_unregister().
 
-Both patches in the series applied as 7.5 material, thanks!
+If the child driver propagates dev_fwnode() to a sub-device (for
+example, i2c-designware sharing its fwnode with the i2c_adapter
+device on Intel LPSS), removing the software node first clears
+fwnode->secondary while the sub-device is still registered. When
+platform_device_unregister() subsequently tears down the child,
+software_node_notify_remove() sees dev_to_swnode() == NULL on the
+sub-device and skips cleanup, leaking a swnode reference and
+leaving a stale sysfs symlink that triggers a warning on rebind:
+
+sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
+
+Move device_remove_software_node() after platform_device_unregister()
+(device_for_each_child_reverse() holds a reference on dev throughout
+mfd_remove_devices_fn()). Because acpi_unbind_one() calls
+set_primary_fwnode(dev, NULL), which skips clearing fn->secondary
+when fn == dev->parent->fwnode, also clear the parent's secondary
+fwnode when the child shared its parent's fwnode so rebinding does
+not fail with -EBUSY.
+
+Fixes: 42e59982917a ("mfd: core: Add support for software nodes")
+Signed-off-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+---
+ drivers/mfd/mfd-core.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/mfd/mfd-core.c b/drivers/mfd/mfd-core.c
+index 16ad4fd26..aa479c2ea 100644
+--- a/drivers/mfd/mfd-core.c
++++ b/drivers/mfd/mfd-core.c
+@@ -358,6 +358,7 @@ static int mfd_remove_devices_fn(struct device *dev, void *data)
+ 	const struct mfd_cell *cell;
+ 	struct mfd_of_node_entry *of_entry, *tmp;
+ 	int *level = data;
++	bool shared_fwnode;
+ 
+ 	if (dev->type != &mfd_dev_type)
+ 		return 0;
+@@ -368,9 +369,6 @@ static int mfd_remove_devices_fn(struct device *dev, void *data)
+ 	if (level && cell->level > *level)
+ 		return 0;
+ 
+-	if (cell->swnode)
+-		device_remove_software_node(&pdev->dev);
+-
+ 	scoped_guard(mutex, &mfd_of_node_mutex) {
+ 		list_for_each_entry_safe(of_entry, tmp, &mfd_of_node_list, list)
+ 			if (of_entry->dev == &pdev->dev) {
+@@ -382,7 +380,17 @@ static int mfd_remove_devices_fn(struct device *dev, void *data)
+ 	regulator_bulk_unregister_supply_alias(dev, cell->parent_supplies,
+ 					       cell->num_parent_supplies);
+ 
++	shared_fwnode = dev->parent && dev_fwnode(dev) &&
++			dev_fwnode(dev) == dev_fwnode(dev->parent);
++
+ 	platform_device_unregister(pdev);
++
++	if (cell->swnode) {
++		if (shared_fwnode)
++			set_secondary_fwnode(dev->parent, NULL);
++		device_remove_software_node(&pdev->dev);
++	}
++
+ 	return 0;
+ }
+ 
+-- 
+2.56.1
+
