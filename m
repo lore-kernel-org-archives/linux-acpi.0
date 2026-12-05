@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796433911;
-	b=jcZiXxKvEsxbPj8sUqyoogtCp37zxajiNTIRlVITpNh0z/J/+oIMUnmnUQz3vYyenrYe
-	 XFjmwOxCeuFbTj18doYNJfxjBy1OLDo81EGuHzhA0BwDbDFkX8Ao0Vr4DdBdBdQhnVM5/
-	 QKO9zuMS6pzkBNHeQKKviExVY2qp4CkKZ6hkZ1y5MgH0t6xqITYV4Emej8FKD/Ek4+hDU
-	 wmbpT8SOC40ekJZlTBJ//4Ndrxe36yA6cJDIe5psOhiB8NllaGER8ghaUcfu98bxikK8/
-	 fjqiuZlYwhuVQuu9LOnEinprQvcXtgEDasF4NWR2Ph0NlmY7IGpvHaeIQmYksEMwziQ==
+	t=1796433914;
+	b=OEWPzJkw8gQH8uQ0+oAb9Li7rvOB9ohfrH/7WAAh6RUT5KVkFN02TM4eZ7wGN/8xCmu5
+	 oxNG2lY5+/y5pXkgpq0RKUP9NdS7//r+pOoYuxaCbEhA7pK/GDH0yXEL7LxjvV9QZsI19
+	 DFlpTMRx293/UnRJ0sUPcZD751sr/wXLpb8BW9nQImd/OKEs6uPCmUu48DHSu+8WLAArm
+	 n34ZjtqX6MNVCRzawuq/6SFiXpLJCmsx3jkJ30/ERxlj8+XOZJFHqAD5tp37xmEnY/AE9
+	 s0+iGEhiMVjZ9nJZZL9uTjB7gpYi32zjxQOKNTC+g+GO5BJ0mDZSoulizhDrROrWrfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796433911;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433914;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=iOokoGKHnb8yIeIJYdAznffFY9uZeenco4bTdXyTGg8=;
-	b=FVUJhhRyFJ52eP4oLIG1v592uYRLFY05Nipnchd0gxL7dnfPjN86GpGijAi5zOgF2ZwR
-	 IvsviT4wK5fm13+8tWeGRj8XxwkkgA87r7LyoZZmhoRDh9zdPLGxyuov36rSo5dvNHId4
-	 mmWL5PB/59Fa4Q7k9AS5IVOqgIEiK81cfl4+PsuuBZnHfcZ3OZkiqcwVXZQF6vcku4VCJ
-	 gckRVBP9Wv1GRDc//BPcYi4Mcq1G0Z6vLwbW78GsvPjc2Bd2DTLwS/6oep5a82Iktg6TM
-	 DWCnq01B1h7N1VhkYmh+8WSyB+N4gQAGCrQctE5Vc6qVZpxXrZr8f9/AVxEqXYRFg1A==
+	bh=owb/YXp+qGWoNtErsVG6hNU0USMiVwxsPxx6DdUcSYU=;
+	b=Ta7ln1oN8j/ndtFisfMb//ExT6v+x5+dnfVKELuVO3nRPTtE/3KNx4nF3DgyXgrqHPrV
+	 +PaBtAiHDv/Jl7E+EPlWfGlGvcKLTjy0N2uH2f7M/R+GKRhg8jH2yi+igRNqIuYwueIPP
+	 I475vuSS14GgDj+ueBKenWmtlQ7aM43ft7Cgd487/zq5KwtNAlajs9RFZuegN6c1ga8CT
+	 xyvG8f1FPhyHemxVMgZWcdgMjFDFzdybz9UcpskXE5FrnVSzS1avMz6v4iJTnBxXqTcg/
+	 bVQ4LCV/rijoKBCqLTCHxoApUUHHaip292lHDptHblAKqp3h47U/fGVGoKr8kPhMzSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Kv7ShQW+;
-	arc=none smtp.remote-ip=115.124.30.98
-Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=AmGJDhyy;
+	arc=none smtp.remote-ip=115.124.30.130
+Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C79BC606A32D;
-	Sat,  5 Dec 2026 01:25:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C79BC606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45435606A697;
+	Sat,  5 Dec 2026 01:25:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45435606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Kv7ShQW+
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=AmGJDhyy
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796433902; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=iOokoGKHnb8yIeIJYdAznffFY9uZeenco4bTdXyTGg8=;
-	b=Kv7ShQW+ccxj6DIJUEcqDrHwARn4frhZcVGzXpmXf6qnyIObRiTWXgJHkLLDKM8AhVgPB3nxYykeIqHpne6G0uxqGxEb84syWjNuCBX9hN7LMrrWZqfRGNsA2O18hVnCRPemwLldyvscmDURM1lhm5G0GuzwzbyEdKBvvcJgmRc=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=75;SR=0;TI=SMTPD_---0XGISF14_1796433893;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGISF14_1796433893 cluster:ay36)
+	t=1796433911; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=owb/YXp+qGWoNtErsVG6hNU0USMiVwxsPxx6DdUcSYU=;
+	b=AmGJDhyyg/EtkSPmc+y2tuEh3Xi0m9ee4RaAyR+qq51EB+a8EkXYVmVWM1ScIFhRvNKOQA3ylI0SVLEfuDGxLmwPLaW0SoIAeYiIFv8Ha2nISR6aHduvarkxc5KpFDYOZ01MG12HlbuAPw0c7pzm3+wZEFKO35dp+G38L/pWwBg=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=73;SR=0;TI=SMTPD_---0XGISF5F_1796433905;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGISF5F_1796433905 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Sat, 05 Dec 2026 09:24:58 +0800
+          Sat, 05 Dec 2026 09:25:07 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: catalin.marinas@arm.com,
 	will@kernel.org,
@@ -115,12 +115,10 @@ Cc: mark.rutland@arm.com,
 	linuxppc-dev@lists.ozlabs.org,
 	x86@kernel.org,
 	linux-kernel@vger.kernel.org,
-	Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
-	Jonathan Cameron <Jonathan.Cameron@huawei.com>,
 	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v16 1/9] uaccess: add generic fallback version of copy_mc_to_user()
-Date: Sat,  5 Dec 2026 09:24:26 +0800
-Message-ID: <20261205012435.1406255-2-jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v16 3/9] arm64: extable: merge UACCESS_ERR_ZERO and KACCESS_ERR_ZERO into ACCESS_ERR_ZERO
+Date: Sat,  5 Dec 2026 09:24:28 +0800
+Message-ID: <20261205012435.1406255-4-jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com>
 References: <20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com>
@@ -135,67 +133,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Tong Tiangen <tongtiangen@huawei.com>
+From: Ruidong Tian <tianruidong@linux.alibaba.com>
 
-x86/powerpc has it's implementation of copy_mc_to_user(), we add generic
-fallback in include/linux/uaccess.h prepare for other architechures to
-enable CONFIG_ARCH_HAS_COPY_MC.
+EX_TYPE_UACCESS_ERR_ZERO and EX_TYPE_KACCESS_ERR_ZERO have identical
+handling in fixup_exception(): both unconditionally invoke
+ex_handler_uaccess_err_zero() to set the error register to -EFAULT,
+zero the destination register, and branch to the fixup address.
 
-Signed-off-by: Tong Tiangen <tongtiangen@huawei.com>
-Acked-by: Michael Ellerman <mpe@ellerman.id.au>
-Reviewed-by: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
-Reviewed-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
-Reviewed-by: Shuai Xue <xueshuai@linux.alibaba.com>
+Merge them into a single EX_TYPE_ACCESS_ERR_ZERO to reduce redundancy
+and renumber the subsequent types accordingly.
+
+The _ASM_EXTABLE_UACCESS_ERR_ZERO and _ASM_EXTABLE_KACCESS_ERR_ZERO
+helper macros are preserved as-is for caller readability, but both now
+emit the unified EX_TYPE_ACCESS_ERR_ZERO type.
+
+Signed-off-by: Ruidong Tian <tianruidong@linux.alibaba.com>
 Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
- arch/powerpc/include/asm/uaccess.h | 1 +
- arch/x86/include/asm/uaccess.h     | 1 +
- include/linux/uaccess.h            | 8 ++++++++
- 3 files changed, 10 insertions(+)
+ arch/arm64/include/asm/asm-extable.h | 15 +++++++--------
+ arch/arm64/mm/extable.c              |  7 +++----
+ 2 files changed, 10 insertions(+), 12 deletions(-)
 
-diff --git a/arch/powerpc/include/asm/uaccess.h b/arch/powerpc/include/asm/uaccess.h
-index 49039074b33f..be6430a230c1 100644
---- a/arch/powerpc/include/asm/uaccess.h
-+++ b/arch/powerpc/include/asm/uaccess.h
-@@ -458,6 +458,7 @@ copy_mc_to_user(void __user *to, const void *from, unsigned long n)
+diff --git a/arch/arm64/include/asm/asm-extable.h b/arch/arm64/include/asm/asm-extable.h
+index d67e2fdd1aee..06b19023939b 100644
+--- a/arch/arm64/include/asm/asm-extable.h
++++ b/arch/arm64/include/asm/asm-extable.h
+@@ -7,12 +7,11 @@
  
- 	return n;
+ #define EX_TYPE_NONE			0
+ #define EX_TYPE_BPF			1
+-#define EX_TYPE_UACCESS_ERR_ZERO	2
+-#define EX_TYPE_KACCESS_ERR_ZERO	3
+-#define EX_TYPE_UACCESS_CPY		4
+-#define EX_TYPE_LOAD_UNALIGNED_ZEROPAD	5
++#define EX_TYPE_ACCESS_ERR_ZERO		2
++#define EX_TYPE_UACCESS_CPY		3
++#define EX_TYPE_LOAD_UNALIGNED_ZEROPAD	4
+ 
+-/* Data fields for EX_TYPE_UACCESS_ERR_ZERO */
++/* Data fields for EX_TYPE_ACCESS_ERR_ZERO */
+ #define EX_DATA_REG_ERR_SHIFT	0
+ #define EX_DATA_REG_ERR		GENMASK(4, 0)
+ #define EX_DATA_REG_ZERO_SHIFT	5
+@@ -43,7 +42,7 @@
+ 
+ #define _ASM_EXTABLE_UACCESS_ERR_ZERO(insn, fixup, err, zero)		\
+ 	__ASM_EXTABLE_RAW(insn, fixup, 					\
+-			  EX_TYPE_UACCESS_ERR_ZERO,			\
++			  EX_TYPE_ACCESS_ERR_ZERO,			\
+ 			  (						\
+ 			    EX_DATA_REG(ERR, err) |			\
+ 			    EX_DATA_REG(ZERO, zero)			\
+@@ -96,7 +95,7 @@
+ #define _ASM_EXTABLE_UACCESS_ERR_ZERO(insn, fixup, err, zero)		\
+ 	__DEFINE_ASM_GPR_NUMS						\
+ 	__ASM_EXTABLE_RAW(#insn, #fixup, 				\
+-			  __stringify(EX_TYPE_UACCESS_ERR_ZERO),	\
++			  __stringify(EX_TYPE_ACCESS_ERR_ZERO),	\
+ 			  "("						\
+ 			    EX_DATA_REG(ERR, err) " | "			\
+ 			    EX_DATA_REG(ZERO, zero)			\
+@@ -105,7 +104,7 @@
+ #define _ASM_EXTABLE_KACCESS_ERR_ZERO(insn, fixup, err, zero)		\
+ 	__DEFINE_ASM_GPR_NUMS						\
+ 	__ASM_EXTABLE_RAW(#insn, #fixup, 				\
+-			  __stringify(EX_TYPE_KACCESS_ERR_ZERO),	\
++			  __stringify(EX_TYPE_ACCESS_ERR_ZERO),	\
+ 			  "("						\
+ 			    EX_DATA_REG(ERR, err) " | "			\
+ 			    EX_DATA_REG(ZERO, zero)			\
+diff --git a/arch/arm64/mm/extable.c b/arch/arm64/mm/extable.c
+index 299a244f68e6..402c5db692ff 100644
+--- a/arch/arm64/mm/extable.c
++++ b/arch/arm64/mm/extable.c
+@@ -41,7 +41,7 @@ get_ex_fixup(const struct exception_table_entry *ex)
+ 	return ((unsigned long)&ex->fixup + ex->fixup);
  }
-+#define copy_mc_to_user copy_mc_to_user
- #endif
  
- extern size_t copy_from_user_flushcache(void *dst, const void __user *src, size_t size);
-diff --git a/arch/x86/include/asm/uaccess.h b/arch/x86/include/asm/uaccess.h
-index f4700ad6b5ec..7a69d407eb3c 100644
---- a/arch/x86/include/asm/uaccess.h
-+++ b/arch/x86/include/asm/uaccess.h
-@@ -442,6 +442,7 @@ copy_mc_to_kernel(void *to, const void *from, unsigned len);
- 
- unsigned long __must_check
- copy_mc_to_user(void __user *to, const void *from, unsigned len);
-+#define copy_mc_to_user copy_mc_to_user
- #endif
- 
- /*
-diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
-index 67cdb0a4f583..689604cb590c 100644
---- a/include/linux/uaccess.h
-+++ b/include/linux/uaccess.h
-@@ -243,6 +243,14 @@ copy_mc_to_kernel(void *dst, const void *src, size_t cnt)
- }
- #endif
- 
-+#ifndef copy_mc_to_user
-+static inline unsigned long __must_check
-+copy_mc_to_user(void __user *dst, const void *src, unsigned long cnt)
-+{
-+	return copy_to_user(dst, src, cnt);
-+}
-+#endif
-+
- static __always_inline void pagefault_disabled_inc(void)
+-static bool ex_handler_uaccess_err_zero(const struct exception_table_entry *ex,
++static bool ex_handler_access_err_zero(const struct exception_table_entry *ex,
+ 					struct pt_regs *regs)
  {
- 	current->pagefault_disabled++;
+ 	int reg_err = FIELD_GET(EX_DATA_REG_ERR, ex->data);
+@@ -98,9 +98,8 @@ bool fixup_exception(struct pt_regs *regs, unsigned long esr)
+ 	switch (ex->type) {
+ 	case EX_TYPE_BPF:
+ 		return ex_handler_bpf(ex, regs);
+-	case EX_TYPE_UACCESS_ERR_ZERO:
+-	case EX_TYPE_KACCESS_ERR_ZERO:
+-		return ex_handler_uaccess_err_zero(ex, regs);
++	case EX_TYPE_ACCESS_ERR_ZERO:
++		return ex_handler_access_err_zero(ex, regs);
+ 	case EX_TYPE_UACCESS_CPY:
+ 		return ex_handler_uaccess_cpy(ex, regs, esr);
+ 	case EX_TYPE_LOAD_UNALIGNED_ZEROPAD:
 -- 
 2.47.3
 
