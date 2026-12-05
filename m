@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796433914;
-	b=OEWPzJkw8gQH8uQ0+oAb9Li7rvOB9ohfrH/7WAAh6RUT5KVkFN02TM4eZ7wGN/8xCmu5
-	 oxNG2lY5+/y5pXkgpq0RKUP9NdS7//r+pOoYuxaCbEhA7pK/GDH0yXEL7LxjvV9QZsI19
-	 DFlpTMRx293/UnRJ0sUPcZD751sr/wXLpb8BW9nQImd/OKEs6uPCmUu48DHSu+8WLAArm
-	 n34ZjtqX6MNVCRzawuq/6SFiXpLJCmsx3jkJ30/ERxlj8+XOZJFHqAD5tp37xmEnY/AE9
-	 s0+iGEhiMVjZ9nJZZL9uTjB7gpYi32zjxQOKNTC+g+GO5BJ0mDZSoulizhDrROrWrfw==
+	t=1796433922;
+	b=VUgD140T1SdFnGBLr9jR436ddbtJ384l/MXwxSzKBq76vj1MQMlacV/CKCeXi0CdXMWx
+	 qLvpMoqBvRNAvrUyDSfDmp6/lZ6iK8R01UTb94ylwpGkjJsmGtjBg5WKPbihC1Ojc1hAx
+	 BU/J0PkpUU7gO54fMUaWn0poJuzNe21iT3kDSrBSSKlSe6F7qRuS8wISwWA6uwwbt7lXm
+	 t1boQLLeung1/PIvyUIDNxuqIXBQ1/DvtepOREAQE41lO3sj1z8E1raL2UoytfMp2h8PI
+	 Q36YzGeSU3mIyRn3oSfyRezjAqEEima2imirQ33YNaz8830/8EaUjPB1y34tLdjnlag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796433914;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433922;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=owb/YXp+qGWoNtErsVG6hNU0USMiVwxsPxx6DdUcSYU=;
-	b=Ta7ln1oN8j/ndtFisfMb//ExT6v+x5+dnfVKELuVO3nRPTtE/3KNx4nF3DgyXgrqHPrV
-	 +PaBtAiHDv/Jl7E+EPlWfGlGvcKLTjy0N2uH2f7M/R+GKRhg8jH2yi+igRNqIuYwueIPP
-	 I475vuSS14GgDj+ueBKenWmtlQ7aM43ft7Cgd487/zq5KwtNAlajs9RFZuegN6c1ga8CT
-	 xyvG8f1FPhyHemxVMgZWcdgMjFDFzdybz9UcpskXE5FrnVSzS1avMz6v4iJTnBxXqTcg/
-	 bVQ4LCV/rijoKBCqLTCHxoApUUHHaip292lHDptHblAKqp3h47U/fGVGoKr8kPhMzSw==
+	bh=yksKetz9UJ/JYQ7oC44ZrBlW6uSJOhuicMHvW8xDMLQ=;
+	b=u27HrG4RTjAIRSlEUifSgO5JmGmYJVIzLZSzSqjjTxBcNwwc2w4QOJvwOfF0QJtaWHuH
+	 1V7UdQ2CK3dz2gqhR7odYYbjAPMDoH2vG7NEiEjsk5zSYT9x/DMctlOmzjx7t51UpxFLJ
+	 5r0gYkxllUbQV4Q5agfXBc1lcrLnEQU/7bHFp2mSJiFk03I1GmtepAd7DtDMOhrnz26Ec
+	 4l4bHKx7pKmG3ePyO2YoTU99gKbi7o4umDxlK1SXLXAI6g61ecsTHWBt/h18kePxmrJzv
+	 jaM8rO2iRLm0t77n7TvmMMCYo70St1GjNEQxd94uyIH6iRAdtfc95P/a1lPGHD7CjqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=AmGJDhyy;
-	arc=none smtp.remote-ip=115.124.30.130
-Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Lp9MlGC4;
+	arc=none smtp.remote-ip=115.124.30.110
+Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45435606A697;
-	Sat,  5 Dec 2026 01:25:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45435606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C53C2606A33D;
+	Sat,  5 Dec 2026 01:25:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C53C2606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=AmGJDhyy
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Lp9MlGC4
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796433911; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=owb/YXp+qGWoNtErsVG6hNU0USMiVwxsPxx6DdUcSYU=;
-	b=AmGJDhyyg/EtkSPmc+y2tuEh3Xi0m9ee4RaAyR+qq51EB+a8EkXYVmVWM1ScIFhRvNKOQA3ylI0SVLEfuDGxLmwPLaW0SoIAeYiIFv8Ha2nISR6aHduvarkxc5KpFDYOZ01MG12HlbuAPw0c7pzm3+wZEFKO35dp+G38L/pWwBg=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=73;SR=0;TI=SMTPD_---0XGISF5F_1796433905;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGISF5F_1796433905 cluster:ay36)
+	t=1796433918; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=yksKetz9UJ/JYQ7oC44ZrBlW6uSJOhuicMHvW8xDMLQ=;
+	b=Lp9MlGC409fBYagZrk+AFLEkqU/6pBA9S09BN8NWFQgvyuskTeoxfAvKONkS2insYSZbk/XcBTSPSfHemIzbbyN4AC5v+7ypZiuZkOhZZLl8vPY5DpMLot/yxDCpsSwz6xhMNN3ppLZJiTX51pevfjH8LbnK9frx+3+v3PGlsWI=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=75;SR=0;TI=SMTPD_---0XGISF8V_1796433912;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGISF8V_1796433912 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Sat, 05 Dec 2026 09:25:07 +0800
+          Sat, 05 Dec 2026 09:25:14 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: catalin.marinas@arm.com,
 	will@kernel.org,
@@ -115,10 +115,12 @@ Cc: mark.rutland@arm.com,
 	linuxppc-dev@lists.ozlabs.org,
 	x86@kernel.org,
 	linux-kernel@vger.kernel.org,
+	Jonathan Cameron <Jonathan.Cameron@huawei.com>,
+	Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
 	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v16 3/9] arm64: extable: merge UACCESS_ERR_ZERO and KACCESS_ERR_ZERO into ACCESS_ERR_ZERO
-Date: Sat,  5 Dec 2026 09:24:28 +0800
-Message-ID: <20261205012435.1406255-4-jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v16 5/9] mm/hwpoison: return -EFAULT when copy fail in copy_mc_[user]_highpage()
+Date: Sat,  5 Dec 2026 09:24:30 +0800
+Message-ID: <20261205012435.1406255-6-jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com>
 References: <20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com>
@@ -133,100 +135,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Ruidong Tian <tianruidong@linux.alibaba.com>
+From: Tong Tiangen <tongtiangen@huawei.com>
 
-EX_TYPE_UACCESS_ERR_ZERO and EX_TYPE_KACCESS_ERR_ZERO have identical
-handling in fixup_exception(): both unconditionally invoke
-ex_handler_uaccess_err_zero() to set the error register to -EFAULT,
-zero the destination register, and branch to the fixup address.
+Currently, copy_mc_[user]_highpage() returns zero on success, or in case
+of failures, the number of bytes that weren't copied.
 
-Merge them into a single EX_TYPE_ACCESS_ERR_ZERO to reduce redundancy
-and renumber the subsequent types accordingly.
+While tracking the number of not copied works fine for x86 and PPC, There
+are some difficulties in doing the same thing on ARM64 because there is no
+available caller-saved register in copy_page()(lib/copy_page.S) to save
+"bytes not copied", and the following copy_mc_page() will also encounter
+the same problem.
 
-The _ASM_EXTABLE_UACCESS_ERR_ZERO and _ASM_EXTABLE_KACCESS_ERR_ZERO
-helper macros are preserved as-is for caller readability, but both now
-emit the unified EX_TYPE_ACCESS_ERR_ZERO type.
+Consider the caller of copy_mc_[user]_highpage() cannot do any processing
+on the remaining data(The page has hardware errors), they only check if
+copy was succeeded or not, make the interface more generic by using an
+error code when copy fails (-EFAULT) or return zero on success.
 
-Signed-off-by: Ruidong Tian <tianruidong@linux.alibaba.com>
+Signed-off-by: Tong Tiangen <tongtiangen@huawei.com>
+Reviewed-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Reviewed-by: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+Reviewed-by: Shuai Xue <xueshuai@linux.alibaba.com>
+Reviewed-by: Ashok Raj <ashok.raj@oss.qualcomm.com>
 Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
- arch/arm64/include/asm/asm-extable.h | 15 +++++++--------
- arch/arm64/mm/extable.c              |  7 +++----
- 2 files changed, 10 insertions(+), 12 deletions(-)
+ include/linux/highmem.h | 8 ++++----
+ mm/khugepaged.c         | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/arch/arm64/include/asm/asm-extable.h b/arch/arm64/include/asm/asm-extable.h
-index d67e2fdd1aee..06b19023939b 100644
---- a/arch/arm64/include/asm/asm-extable.h
-+++ b/arch/arm64/include/asm/asm-extable.h
-@@ -7,12 +7,11 @@
+diff --git a/include/linux/highmem.h b/include/linux/highmem.h
+index d7aac9de1c8a..685c62c10408 100644
+--- a/include/linux/highmem.h
++++ b/include/linux/highmem.h
+@@ -428,8 +428,8 @@ static inline void copy_highpage(struct page *to, struct page *from)
+ /*
+  * If architecture supports machine check exception handling, define the
+  * #MC versions of copy_user_highpage and copy_highpage. They copy a memory
+- * page with #MC in source page (@from) handled, and return the number
+- * of bytes not copied if there was a #MC, otherwise 0 for success.
++ * page with #MC in source page (@from) handled, and return -EFAULT if there
++ * was a #MC, otherwise 0 for success.
+  */
+ static inline int copy_mc_user_highpage(struct page *to, struct page *from,
+ 					unsigned long vaddr, struct vm_area_struct *vma)
+@@ -448,7 +448,7 @@ static inline int copy_mc_user_highpage(struct page *to, struct page *from,
+ 	if (ret)
+ 		memory_failure_queue(page_to_pfn(from), 0);
  
- #define EX_TYPE_NONE			0
- #define EX_TYPE_BPF			1
--#define EX_TYPE_UACCESS_ERR_ZERO	2
--#define EX_TYPE_KACCESS_ERR_ZERO	3
--#define EX_TYPE_UACCESS_CPY		4
--#define EX_TYPE_LOAD_UNALIGNED_ZEROPAD	5
-+#define EX_TYPE_ACCESS_ERR_ZERO		2
-+#define EX_TYPE_UACCESS_CPY		3
-+#define EX_TYPE_LOAD_UNALIGNED_ZEROPAD	4
- 
--/* Data fields for EX_TYPE_UACCESS_ERR_ZERO */
-+/* Data fields for EX_TYPE_ACCESS_ERR_ZERO */
- #define EX_DATA_REG_ERR_SHIFT	0
- #define EX_DATA_REG_ERR		GENMASK(4, 0)
- #define EX_DATA_REG_ZERO_SHIFT	5
-@@ -43,7 +42,7 @@
- 
- #define _ASM_EXTABLE_UACCESS_ERR_ZERO(insn, fixup, err, zero)		\
- 	__ASM_EXTABLE_RAW(insn, fixup, 					\
--			  EX_TYPE_UACCESS_ERR_ZERO,			\
-+			  EX_TYPE_ACCESS_ERR_ZERO,			\
- 			  (						\
- 			    EX_DATA_REG(ERR, err) |			\
- 			    EX_DATA_REG(ZERO, zero)			\
-@@ -96,7 +95,7 @@
- #define _ASM_EXTABLE_UACCESS_ERR_ZERO(insn, fixup, err, zero)		\
- 	__DEFINE_ASM_GPR_NUMS						\
- 	__ASM_EXTABLE_RAW(#insn, #fixup, 				\
--			  __stringify(EX_TYPE_UACCESS_ERR_ZERO),	\
-+			  __stringify(EX_TYPE_ACCESS_ERR_ZERO),	\
- 			  "("						\
- 			    EX_DATA_REG(ERR, err) " | "			\
- 			    EX_DATA_REG(ZERO, zero)			\
-@@ -105,7 +104,7 @@
- #define _ASM_EXTABLE_KACCESS_ERR_ZERO(insn, fixup, err, zero)		\
- 	__DEFINE_ASM_GPR_NUMS						\
- 	__ASM_EXTABLE_RAW(#insn, #fixup, 				\
--			  __stringify(EX_TYPE_KACCESS_ERR_ZERO),	\
-+			  __stringify(EX_TYPE_ACCESS_ERR_ZERO),	\
- 			  "("						\
- 			    EX_DATA_REG(ERR, err) " | "			\
- 			    EX_DATA_REG(ZERO, zero)			\
-diff --git a/arch/arm64/mm/extable.c b/arch/arm64/mm/extable.c
-index 299a244f68e6..402c5db692ff 100644
---- a/arch/arm64/mm/extable.c
-+++ b/arch/arm64/mm/extable.c
-@@ -41,7 +41,7 @@ get_ex_fixup(const struct exception_table_entry *ex)
- 	return ((unsigned long)&ex->fixup + ex->fixup);
+-	return ret;
++	return ret ? -EFAULT : 0;
  }
  
--static bool ex_handler_uaccess_err_zero(const struct exception_table_entry *ex,
-+static bool ex_handler_access_err_zero(const struct exception_table_entry *ex,
- 					struct pt_regs *regs)
- {
- 	int reg_err = FIELD_GET(EX_DATA_REG_ERR, ex->data);
-@@ -98,9 +98,8 @@ bool fixup_exception(struct pt_regs *regs, unsigned long esr)
- 	switch (ex->type) {
- 	case EX_TYPE_BPF:
- 		return ex_handler_bpf(ex, regs);
--	case EX_TYPE_UACCESS_ERR_ZERO:
--	case EX_TYPE_KACCESS_ERR_ZERO:
--		return ex_handler_uaccess_err_zero(ex, regs);
-+	case EX_TYPE_ACCESS_ERR_ZERO:
-+		return ex_handler_access_err_zero(ex, regs);
- 	case EX_TYPE_UACCESS_CPY:
- 		return ex_handler_uaccess_cpy(ex, regs, esr);
- 	case EX_TYPE_LOAD_UNALIGNED_ZEROPAD:
+ static inline int copy_mc_highpage(struct page *to, struct page *from)
+@@ -467,7 +467,7 @@ static inline int copy_mc_highpage(struct page *to, struct page *from)
+ 	if (ret)
+ 		memory_failure_queue(page_to_pfn(from), 0);
+ 
+-	return ret;
++	return ret ? -EFAULT : 0;
+ }
+ #else
+ static inline int copy_mc_user_highpage(struct page *to, struct page *from,
+diff --git a/mm/khugepaged.c b/mm/khugepaged.c
+index 964f78c3856b..4ceb440e242c 100644
+--- a/mm/khugepaged.c
++++ b/mm/khugepaged.c
+@@ -874,7 +874,7 @@ static enum scan_result __collapse_huge_page_copy(pte_t *pte, struct folio *foli
+ 			continue;
+ 		}
+ 		src_page = pte_page(pteval);
+-		if (copy_mc_user_highpage(page, src_page, src_addr, vma) > 0) {
++		if (copy_mc_user_highpage(page, src_page, src_addr, vma)) {
+ 			result = SCAN_COPY_MC;
+ 			break;
+ 		}
+@@ -2515,7 +2515,7 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
+ 		}
+ 
+ 		for (i = 0; i < nr_pages; i++) {
+-			if (copy_mc_highpage(dst, folio_page(folio, i)) > 0) {
++			if (copy_mc_highpage(dst, folio_page(folio, i))) {
+ 				result = SCAN_COPY_MC;
+ 				goto rollback;
+ 			}
 -- 
 2.47.3
 
