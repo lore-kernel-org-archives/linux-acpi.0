@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796433856;
-	b=rNF2xTO+jqxdtBSA8qgvmL53L2GOwktv8h9Zg/oADrxxrdhOR92V+uf12INNUlL0/Pug
-	 9tzQNtBDSXP0FGNtqcvRaxczzRg1kdQMLn93d35BRdHU+5ZJdrblStf0BCelwYmk9Rrcg
-	 rg5wtPiHXzTVsirs4MNWPySGlA36MYcUzQc9PJHrAfNrbAVc1xhFQ5/strxkZT8zI0cJf
-	 6DP3KU+DZB5vTXGBHEQX5xl6Fdbp69QA6urU3FPhNY/fctbXb3qaUs7+3oBQGc57C7Neu
-	 DIbyMkG6WoK4JaCfXn9/Zo3f8mKbIcj9dSRqUC+j/RWiRqVdk35TGbosz867TPslUxw==
+	t=1796433885;
+	b=yRVJTujeFKam5ZNDxj7QW2uT1Yd9CcMwN1aGFaYL7cjaInXs7dJeeaPax0ClJtj+2MqJ
+	 T7hX2yhkunhmagOxJwk+TZKJ7d8HAWV6QY9ZSpJtkknguLQq+i4bLcgYfh46LpBOtSG+5
+	 SXjQUzcG8D4xEwNLpqvxwbF70EkKWkOCXkEU4eza28w+HVa8ixCa5AZ2k0by6ES2oa5K3
+	 7SlYOM9ehrDySoVBq43ZakihzYw4ROni6kDVCHeckRbrdP7qBJZyUjaJevbkbAq2Yx1Lo
+	 VEAVq2COFn66SBu4wLhyC1moKoFfqlhrgrLuknRkLgtn/oG46dgoRyktDAhqDvcbfsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796433856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433885;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
 	bh=WLC6+GNwWQFh0cEeAAMCSOHz9bvXhiCDfphYp42yVmw=;
-	b=Vl+YuqyAOlzIhQ3XpJNm01IbXxCCVp4fdRuaCadW9Cza88msosbWcNUlXncx8dzn/NAQ
-	 1xdvLZbeN6wUKiVmHaXZ/Q/7ZF0gL0hH2wTk4LesfmzHrOQIYfD3cM/zK19OSwQSAm/1f
-	 J7sr7UbHaOTh//Ff8D/IbwefnIe0fNC/xESJ35hPHpACcKeEH+vUSdNaiztsou9dSFUqH
-	 CWajRMmBXbe46KgG826etfC3SWrriC+jVKtO9ufGTLMsaLq/cmfo4PIVZxU8s2yWKD7hF
-	 ibsKrN80qoyuTVYATeOWDy1QCHO/ospetrVYbBfadZlntrzVoclUcjtbd3BPOAkpcWg==
+	b=fvje0Q4KLHNnlbwXQiSZUwyqAXcB7DIopedQxpR04EDdUx9ODbXLpfOVr+gqgMMRTg0j
+	 yF2dYrFRpCy39Ljt4k7P12t2T1EYKPxRj1sOImwur6NlCn3Zb9JHhm2PPfja3OkPUVnfj
+	 kYdBncfLRevFxAMbmvttciAvAySV2SN+2Dt8IPuscp4nOm98gwHglvBMdLvlV7ewkUMYi
+	 QItv9rrYkvxj7vBoFj7uUm5mmN2wOUzWkI/QQpfWqi6cwBw0KU1IxRTGo4PSfSSu/d/cJ
+	 s162Qe+lCJKs5jBnL2LQzELd6on+KQly4jw6B3j1iwqj+DE9D9ygMGBaekeCgSDwkDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sU5YBYry;
-	arc=none smtp.remote-ip=115.124.30.100
-Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=l89cS6TQ;
+	arc=none smtp.remote-ip=115.124.30.118
+Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D465606A32C;
-	Sat,  5 Dec 2026 01:24:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D465606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B344C606A32C;
+	Sat,  5 Dec 2026 01:24:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B344C606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sU5YBYry
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=l89cS6TQ
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796433852; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	t=1796433877; h=From:To:Subject:Date:Message-ID:MIME-Version;
 	bh=WLC6+GNwWQFh0cEeAAMCSOHz9bvXhiCDfphYp42yVmw=;
-	b=sU5YBYry8ShDj7itQPd/SJS8bgonMCAgZTsL8mRSY8oBbtTtcYxI7U4F3nhv7GYr8smylywpJN6LoJEd+vk9uZtz2US6eabsARZbaAJVQR6pgsV3x91AnXhhPYZQZYH+GM2zjU6fi1o56yF5SDHKc3iBLUSczH9+bns5zzRZW1Y=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=73;SR=0;TI=SMTPD_---0XGIK4hI_1796433838;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGIK4hI_1796433838 cluster:ay36)
+	b=l89cS6TQXYXQKd3HC8Pshmn3KuxegRNTIgAYvsBimbD9/2Ln28yRfP2ElC2J7dWEDVXowYSZRHf4cbLgMNsp6SzB8TBim7lDF6Wa3VPI+Nhkkz/5FJqEXW7KAgu79371jisY9cHcqZLQ+/Xe9gzVHE+CvlUgiwp6eTyEPffzWuA=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=73;SR=0;TI=SMTPD_---0XGIK4sG_1796433861;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGIK4sG_1796433861 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Sat, 05 Dec 2026 09:24:09 +0800
+          Sat, 05 Dec 2026 09:24:33 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: tongweilin@linux.alibaba.com
 Cc: catalin.marinas@arm.com,
@@ -117,8 +117,8 @@ Cc: catalin.marinas@arm.com,
 	linux-kernel@vger.kernel.org,
 	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 Subject: Re: [PATCH v3] mm/highmem: refuse to copy hwpoisoned folios in the !copy_mc fallbacks
-Date: Sat,  5 Dec 2026 09:23:55 +0800
-Message-ID: <20261205012355.1405976-1-jiangtianfeng@linux.alibaba.com>
+Date: Sat,  5 Dec 2026 09:24:19 +0800
+Message-ID: <20261205012419.1406200-1-jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261111111033.627610-1-tongweilin@linux.alibaba.com>
 References: <20261111111033.627610-1-tongweilin@linux.alibaba.com>
