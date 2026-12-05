@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796433932;
-	b=dXAuF7vnaGI6/ET3urZPyc7YGHg9/HaozzxlPtSNvyZHdZEYaqnU+ubIAhLz7enoOyzH
-	 0bLvNPH6VDH1Xy8TTPbqlbXpX1OQ03+Iusq9/DpqhpKnf56BTiXnfD8TpGHbl5X1uT4dj
-	 PISbcyPE/8twd6PIW4c337aAxGEEtxiZqYTT8FHs9YGbiWB9XVqC+xgEtveExadGJUVdS
-	 GvG1BFhvoLRjbTXxntSkiZBVhvM+Cap7PWc1CXGIlKFyMN90EADmnCYgBdjUE9VDp0E3N
-	 i8BKjc7CURm+VotWKMNYRKJLKxrhegFYJJDpfyBofAJLRT5bnkEosK2IA4BHnsF4KNQ==
+	t=1796433941;
+	b=fCiLhaVDJ/reuvpVwMv5U4S+xOP0/wvLAICygVoyH6B87G91JnXWRN9A5ck1CiAozPTS
+	 aU6eLFuqBvyezPiKCCfPaRikrwnul8L4jP6I22ql5DjriMv1Hi0MyTl3WF1zT2ujLP/MB
+	 E47ZKhOiKPOS30sCuFpWBqa+yMZ+UiSFGsouhxjQL6jcz1CHPIT+uT+RyLTCmkAl/WChF
+	 vXhkkbvVZ1JAbrp6CFZrSxxcBRtEKKB0VKKyBGRF1O6UtomiFMv9J7HN9TJKtkPS/tvOV
+	 9QgeHJeYWT1pDmmb2K6nnAbzL4lZoNyrfhCnzGKvKHJbVZnefTSvPNJG6uyB7bd91uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796433932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433941;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=oPf6hVQhTUbrqyGSP5YOOcAty6oI0S90rSTaBwOvGVE=;
-	b=S/eLcupTrYDehMd8v4D3EySU+0NG6yj3nxnT8P3NcoqtPDc4CY9aT0tuQmUpeG0EZPrV
-	 8IWfY/lNHRmyw8vei9N4eWCl9nsS09Ay2XxcImDSvW+TGE3paq5fgmlnE72mIwDN0PrrU
-	 anTgslVBOT+duOMuQQMtwx5F1xomHNVoVbpRvJZWnl5aPZuoPBsJ5Zs3pAwU3M8pbo6FV
-	 t75iMNm0QP685hnl7a6QvjWFMp8oUjTcTfEshRdqdPEcoBX/Lw5HJtr2MIE3naCCpU23h
-	 rhzeZ0nvnLOvC+fmvMM+QNl/dHOLFUQwV7/BXzn8v963S8ITHCnzxc+vvCwIJB6p9wA==
+	bh=hgAW9F3kP6RsP9Rju6onAbpDqS3OK9neHrvwtb4ab5s=;
+	b=WqSXk5TzuzyH3usufkDmNWt6yqqDD59bYDgyz1WMOpuWhdMshqlcjPlp1lgmHuwfJxf2
+	 rfYDDTiTXxZ/neLog3vB6qIVDQHQgUwyI7dcKXvO7sGrMIm6DAOnkQ5PgNUQ1DFKM78sG
+	 GsTc/iyGYb7tsotkvjF1O4lgwyfQGLYSrVFtRLtMGDg2V8uZO5UJqyILAMKSiPUK2QijG
+	 qqXJTrDdzyLxwj1+YXjFOfR5qYzzOC8nPR9c2DmegFZNbneOcpA2P4ViZGF1KJ0m8Rpyd
+	 cejybpeNeqfFnxWpWzGPlHFA1tRYK1t5hGsl4CuIkOr0gZ4Bru663JlaXz8fxS9F0vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=VoRvnUrQ;
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=nWVnJoXe;
+	arc=none smtp.remote-ip=115.124.30.131
+Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFF1606A32F;
-	Sat,  5 Dec 2026 01:25:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FFF1606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18063606A684;
+	Sat,  5 Dec 2026 01:25:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18063606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=VoRvnUrQ
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=nWVnJoXe
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796433928; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=oPf6hVQhTUbrqyGSP5YOOcAty6oI0S90rSTaBwOvGVE=;
-	b=VoRvnUrQhzp2cifN+x52YSSTYaoBpUX4/Y8/qorP9zKIk78IeBsKE9LP5iDSIY4Ijm6iDyElJ2DPnB5eQBJtUW5nAtjvP2Kq4TBPGn2QDsPmK/AeLoBBlVKghJvHKrChg+/YjFmdJGAb090ZNC8erBCQlRFJEivCN1QCMRhC9Xg=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R461e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=73;SR=0;TI=SMTPD_---0XGISFCU_1796433923;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGISFCU_1796433923 cluster:ay36)
+	t=1796433938; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=hgAW9F3kP6RsP9Rju6onAbpDqS3OK9neHrvwtb4ab5s=;
+	b=nWVnJoXe9GnMYKirvJmBNDI4qdaN5Yy0oICvmbB+hLjq0TnZy9MpTexqIMgekN7CIohX6JRGE3aYKggWwJuv2crMPNCaeIQk87gW0O/Db2vjFrELhNN6eWnugq5GcWnx5O3Hr8b7qxsHxJ8BCen75b8bIhMIfJhTh+DXgbVJz6c=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=73;SR=0;TI=SMTPD_---0XGISFDT_1796433926;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGISFDT_1796433926 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Sat, 05 Dec 2026 09:25:25 +0800
+          Sat, 05 Dec 2026 09:25:33 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: catalin.marinas@arm.com,
 	will@kernel.org,
@@ -116,9 +116,9 @@ Cc: mark.rutland@arm.com,
 	x86@kernel.org,
 	linux-kernel@vger.kernel.org,
 	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v16 8/9] lib/test: memcpy_kunit: add copy_page() and copy_mc_page() tests
-Date: Sat,  5 Dec 2026 09:24:33 +0800
-Message-ID: <20261205012435.1406255-9-jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v16 9/9] lib/tests: memcpy_kunit: add memcpy_mc() and memcpy_mc_large() test
+Date: Sat,  5 Dec 2026 09:24:34 +0800
+Message-ID: <20261205012435.1406255-10-jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com>
 References: <20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com>
@@ -135,113 +135,161 @@ Content-Transfer-Encoding: 8bit
 
 From: Ruidong Tian <tianruidong@linux.alibaba.com>
 
-Add KUnit tests for copy_page() and copy_mc_page(), modeled after
-the existing memcpy_test() style: a static page-aligned src and a
-two-page dst, filled with random bytes plus non-zero edges, then
-verify byte-for-byte equality and that the adjacent page is
-untouched.
+memcpy_mc() is the Machine-Check safe memcpy variant that returns the
+number of bytes NOT copied on a hardware memory error, or 0 on success.
 
-Keep page_pattern writable because init_page() fills it with memset();
-declaring it const triggers a discarded-qualifier compiler warning.
-
-Qoder, an AI coding assistant, helped identify the build warning and review
-the test-buffer lifecycle.
+Add two test cases modeled after the existing memcpy_test() and
+memcpy_large_test() implementations.
 
 Signed-off-by: Ruidong Tian <tianruidong@linux.alibaba.com>
 Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
- lib/tests/memcpy_kunit.c | 67 +++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 66 insertions(+), 1 deletion(-)
+ lib/tests/memcpy_kunit.c | 121 ++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 120 insertions(+), 1 deletion(-)
 
 diff --git a/lib/tests/memcpy_kunit.c b/lib/tests/memcpy_kunit.c
-index d36933554e46..8bcaaf9ab1ea 100644
+index 8bcaaf9ab1ea..479fc9b880b3 100644
 --- a/lib/tests/memcpy_kunit.c
 +++ b/lib/tests/memcpy_kunit.c
-@@ -493,6 +493,67 @@ static void memmove_overlap_test(struct kunit *test)
- 	}
+@@ -554,6 +554,121 @@ static void copy_mc_page_test(struct kunit *test)
  }
+ #endif /* __HAVE_ARCH_COPY_MC_PAGE */
  
-+/* --- Page-sized copy tests --- */
-+
-+static u8 page_src[PAGE_SIZE] __aligned(PAGE_SIZE);
-+static u8 page_dst[PAGE_SIZE * 2] __aligned(PAGE_SIZE);
-+static u8 page_pattern[PAGE_SIZE] __aligned(PAGE_SIZE);
-+
-+static void init_page(struct kunit *test)
++#ifdef __HAVE_ARCH_MEMCPY_MC
++/*
++ * memcpy_mc() is a Machine-Check safe memcpy variant.
++ * Signature: unsigned long memcpy_mc(void *dst, const void *src, size_t len)
++ * Returns:   0 on success, or number of bytes NOT copied on MC error.
++ *
++ * In the normal (no-poison) path it must behave identically to memcpy()
++ * and always return 0.
++ */
++static void memcpy_mc_test(struct kunit *test)
 +{
-+	/* Get many bit patterns. */
-+	get_random_bytes(page_src, PAGE_SIZE);
++#define TEST_OP "memcpy_mc"
++	struct some_bytes control = {
++		.data = { 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
++			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
++			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
++			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
++		},
++	};
++	struct some_bytes zero = { };
++	struct some_bytes middle = {
++		.data = { 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
++			  0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00,
++			  0x00, 0x00, 0x00, 0x20, 0x20, 0x20, 0x20, 0x20,
++			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
++		},
++	};
++	struct some_bytes three = {
++		.data = { 0x00, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
++			  0x20, 0x00, 0x00, 0x20, 0x20, 0x20, 0x20, 0x20,
++			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
++			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
++			},
++	};
++	struct some_bytes dest = { };
++	unsigned long ret;
++	int count;
++	u8 *ptr;
 +
-+	/* Make sure we have non-zero edges. */
-+	set_random_nonzero(test, &page_src[0]);
-+	set_random_nonzero(test, &page_src[PAGE_SIZE - 1]);
++	/* Verify static initializers. */
++	check(control, 0x20);
++	check(zero, 0);
++	compare("static initializers", dest, zero);
 +
-+	memset(page_dst, 0xA5, ARRAY_SIZE(page_dst));
-+	memset(page_pattern, 0xA5, PAGE_SIZE);
++	/* Verify assignment. */
++	dest = control;
++	compare("direct assignment", dest, control);
++
++	/* Verify complete overwrite. */
++	ret = memcpy_mc(dest.data, zero.data, sizeof(dest.data));
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	compare("complete overwrite", dest, zero);
++
++	/* Verify middle overwrite: 7 bytes at offset 12. */
++	dest = control;
++	ret = memcpy_mc(dest.data + 12, zero.data, 7);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	compare("middle overwrite", dest, middle);
++
++	/* Verify zero-length copy is a no-op. */
++	dest = control;
++	ret = memcpy_mc(dest.data, zero.data, 0);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	compare("zero length", dest, control);
++
++	/* Verify argument side-effects aren't repeated. */
++	dest = control;
++	ptr = dest.data;
++	count = 1;
++	ret = memcpy_mc(ptr++, zero.data, count++);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	ptr += 8;
++	ret = memcpy_mc(ptr++, zero.data, count++);
++	KUNIT_ASSERT_EQ(test, ret, 0);
++	compare("argument side-effects", dest, three);
++#undef TEST_OP
 +}
 +
-+static void copy_page_test(struct kunit *test)
++static void memcpy_mc_large_test(struct kunit *test)
 +{
-+	init_page(test);
++	init_large(test);
 +
-+	/* Copy. */
-+	copy_page(page_dst, page_src);
++	/* Sweep 1..1024 bytes x shifting offset to cover all template paths. */
++	for (int bytes = 1; bytes <= ARRAY_SIZE(large_src); bytes++) {
++		for (int offset = 0; offset < ARRAY_SIZE(large_src); offset++) {
++			int right_zero_pos = offset + bytes;
++			int right_zero_size = ARRAY_SIZE(large_dst) - right_zero_pos;
++			int ret;
 +
-+	/* Verify byte-for-byte exact. */
-+	KUNIT_ASSERT_EQ_MSG(test,
-+		memcmp(page_dst, page_src, PAGE_SIZE), 0,
-+		"copy_page content mismatch with random data");
++			ret = memcpy_mc(large_dst + offset, large_src, bytes);
++			KUNIT_ASSERT_EQ_MSG(test, ret, 0,
++				"memcpy_mc returned %d with size %d at offset %d",
++				ret, bytes, offset);
 +
-+	/* Verify no overflow into second page. */
-+	KUNIT_ASSERT_EQ_MSG(test,
-+		memcmp(page_dst + PAGE_SIZE, page_pattern, PAGE_SIZE), 0,
-+		"copy_page overflow into adjacent page");
++			/* No write before copy area. */
++			KUNIT_ASSERT_EQ_MSG(test,
++				memcmp(large_dst, large_zero, offset), 0,
++				"with size %d at offset %d", bytes, offset);
++			/* No write after copy area. */
++			KUNIT_ASSERT_EQ_MSG(test,
++				memcmp(&large_dst[right_zero_pos], large_zero,
++				       right_zero_size), 0,
++				"with size %d at offset %d", bytes, offset);
++			/* Byte-for-byte exact. */
++			KUNIT_ASSERT_EQ_MSG(test,
++				memcmp(large_dst + offset, large_src, bytes), 0,
++				"with size %d at offset %d", bytes, offset);
++
++			memset(large_dst + offset, 0, bytes);
++		}
++		cond_resched();
++	}
 +}
-+
-+#ifdef __HAVE_ARCH_COPY_MC_PAGE
-+static void copy_mc_page_test(struct kunit *test)
-+{
-+	int ret;
-+
-+	init_page(test);
-+
-+	/* Copy and check return value. */
-+	ret = copy_mc_page(page_dst, page_src);
-+	KUNIT_ASSERT_EQ_MSG(test, ret, 0,
-+		"copy_mc_page returned %d on clean memory", ret);
-+
-+	/* Verify byte-for-byte exact. */
-+	KUNIT_ASSERT_EQ_MSG(test,
-+		memcmp(page_dst, page_src, PAGE_SIZE), 0,
-+		"copy_mc_page content mismatch with random data");
-+
-+	/* Verify no overflow into second page. */
-+	KUNIT_ASSERT_EQ_MSG(test,
-+		memcmp(page_dst + PAGE_SIZE, page_pattern, PAGE_SIZE), 0,
-+		"copy_mc_page overflow into adjacent page");
-+}
-+#endif /* __HAVE_ARCH_COPY_MC_PAGE */
++#endif /* __HAVE_ARCH_MEMCPY_MC */
 +
  static struct kunit_case memcpy_test_cases[] = {
  	KUNIT_CASE(memset_test),
  	KUNIT_CASE(memcpy_test),
-@@ -500,6 +561,10 @@ static struct kunit_case memcpy_test_cases[] = {
- 	KUNIT_CASE_SLOW(memmove_test),
- 	KUNIT_CASE_SLOW(memmove_large_test),
- 	KUNIT_CASE_SLOW(memmove_overlap_test),
-+	KUNIT_CASE(copy_page_test),
-+#ifdef __HAVE_ARCH_COPY_MC_PAGE
-+	KUNIT_CASE(copy_mc_page_test),
+@@ -564,6 +679,10 @@ static struct kunit_case memcpy_test_cases[] = {
+ 	KUNIT_CASE(copy_page_test),
+ #ifdef __HAVE_ARCH_COPY_MC_PAGE
+ 	KUNIT_CASE(copy_mc_page_test),
 +#endif
++#ifdef __HAVE_ARCH_MEMCPY_MC
++	KUNIT_CASE(memcpy_mc_test),
++	KUNIT_CASE_SLOW(memcpy_mc_large_test),
+ #endif
  	{}
  };
- 
-@@ -510,5 +575,5 @@ static struct kunit_suite memcpy_test_suite = {
+@@ -575,5 +694,5 @@ static struct kunit_suite memcpy_test_suite = {
  
  kunit_test_suite(memcpy_test_suite);
  
--MODULE_DESCRIPTION("test cases for memcpy(), memmove(), and memset()");
-+MODULE_DESCRIPTION("test cases for memcpy(), memmove(), memset() and copy_page()");
+-MODULE_DESCRIPTION("test cases for memcpy(), memmove(), memset() and copy_page()");
++MODULE_DESCRIPTION("test cases for memcpy(), memmove(), memset(), copy_page() and memcpy_mc()");
  MODULE_LICENSE("GPL");
 -- 
 2.47.3
