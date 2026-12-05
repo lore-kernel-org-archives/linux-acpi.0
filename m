@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796433910;
-	b=5hLUJ0wTOrRb26J/VBkKPlp3CH6/XSi0DO2jzEFyngAg1Jx/HUoSclBIYAgwizePbITM
-	 jm6Gfc9Zrhc278ufPZO3uEhyNSSklNKVBPeaYrdeF9+25hPB5Yk5lOVKmKls1Th+FUGGL
-	 edMaKHd1q6LiKrCPGTnNWNp3jGb5a92yPoDupoCtBSb861op74ObMo5tuAt4hO8KEunoJ
-	 QbCquYpprkgwhPa/a8XX+AWLzIN3eUVxl+pmzXp+ddMszdB66QrDWebbk2Yp1xquqqdrS
-	 SRtJA6B6lZq9vGJM4Bx0NziioEOHrqBf2b4FBzLzWlnqiAZ8BaU7N/PXeGR1/RvrbKA==
+	t=1796433911;
+	b=jcZiXxKvEsxbPj8sUqyoogtCp37zxajiNTIRlVITpNh0z/J/+oIMUnmnUQz3vYyenrYe
+	 XFjmwOxCeuFbTj18doYNJfxjBy1OLDo81EGuHzhA0BwDbDFkX8Ao0Vr4DdBdBdQhnVM5/
+	 QKO9zuMS6pzkBNHeQKKviExVY2qp4CkKZ6hkZ1y5MgH0t6xqITYV4Emej8FKD/Ek4+hDU
+	 wmbpT8SOC40ekJZlTBJ//4Ndrxe36yA6cJDIe5psOhiB8NllaGER8ghaUcfu98bxikK8/
+	 fjqiuZlYwhuVQuu9LOnEinprQvcXtgEDasF4NWR2Ph0NlmY7IGpvHaeIQmYksEMwziQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796433910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796433911;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=PuLtelT/9rkQmim+BYFK9Dypctueg+lGDKp6p561u9A=;
-	b=4HFxmpWAF4U+5Fk1bsk28cft0uygqMFhZ28e8TdQo/81yco0XPbu43lkuP25MG81GMDW
-	 AqiBEzXKA9xRgPnDuyo7Q99Ci3C+NqrntaOcANeh25CUvJLfpeGJR5Hbya8nStkHT1e+m
-	 U7yZexJI+knpO8tNaugfd/FodI3WQ4WYJFh6AJt5YC/i0D3OMvYK/jnt+nFzqtotVfhYC
-	 V1LAi0FEPQv9g8LBuDEELO89FO9F53dz8bVEHv4R2gMpLNKjCx56HROrhNAZ4WAcuQ571
-	 Hwa8MbSbC0T1HYfcvKxVjS6uHcde+Nr3z6GEzmyW0OQFfn4xUyuV/TlEC9iKoWs4Ikw==
+	bh=iOokoGKHnb8yIeIJYdAznffFY9uZeenco4bTdXyTGg8=;
+	b=FVUJhhRyFJ52eP4oLIG1v592uYRLFY05Nipnchd0gxL7dnfPjN86GpGijAi5zOgF2ZwR
+	 IvsviT4wK5fm13+8tWeGRj8XxwkkgA87r7LyoZZmhoRDh9zdPLGxyuov36rSo5dvNHId4
+	 mmWL5PB/59Fa4Q7k9AS5IVOqgIEiK81cfl4+PsuuBZnHfcZ3OZkiqcwVXZQF6vcku4VCJ
+	 gckRVBP9Wv1GRDc//BPcYi4Mcq1G0Z6vLwbW78GsvPjc2Bd2DTLwS/6oep5a82Iktg6TM
+	 DWCnq01B1h7N1VhkYmh+8WSyB+N4gQAGCrQctE5Vc6qVZpxXrZr8f9/AVxEqXYRFg1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="kg7ZFh/0";
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Kv7ShQW+;
+	arc=none smtp.remote-ip=115.124.30.98
+Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB475606A322;
-	Sat,  5 Dec 2026 01:25:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB475606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C79BC606A32D;
+	Sat,  5 Dec 2026 01:25:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C79BC606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=kg7ZFh/0
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Kv7ShQW+
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796433907; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=PuLtelT/9rkQmim+BYFK9Dypctueg+lGDKp6p561u9A=;
-	b=kg7ZFh/09/JrfynHzp+H5+YX1afcbv3C0uqt1qAQ1DJbSp3U+LX4u1LCSGkV4+nt7/9qQGbzFD5UxDE+YFzeBEi2FWrBexqrjxQABLzqi7kbl9grrSODi17unlt3yKciRLPpWVt0yGOqaGpq+GAiX4unqX9NYsBnmyuW8gl0XRM=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=73;SR=0;TI=SMTPD_---0XGISF3U_1796433900;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGISF3U_1796433900 cluster:ay36)
+	t=1796433902; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=iOokoGKHnb8yIeIJYdAznffFY9uZeenco4bTdXyTGg8=;
+	b=Kv7ShQW+ccxj6DIJUEcqDrHwARn4frhZcVGzXpmXf6qnyIObRiTWXgJHkLLDKM8AhVgPB3nxYykeIqHpne6G0uxqGxEb84syWjNuCBX9hN7LMrrWZqfRGNsA2O18hVnCRPemwLldyvscmDURM1lhm5G0GuzwzbyEdKBvvcJgmRc=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=75;SR=0;TI=SMTPD_---0XGISF14_1796433893;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGISF14_1796433893 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Sat, 05 Dec 2026 09:25:03 +0800
+          Sat, 05 Dec 2026 09:24:58 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: catalin.marinas@arm.com,
 	will@kernel.org,
@@ -115,10 +115,12 @@ Cc: mark.rutland@arm.com,
 	linuxppc-dev@lists.ozlabs.org,
 	x86@kernel.org,
 	linux-kernel@vger.kernel.org,
+	Mauro Carvalho Chehab <mchehab+huawei@kernel.org>,
+	Jonathan Cameron <Jonathan.Cameron@huawei.com>,
 	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v16 2/9] ACPI: APEI: GHES: use exception context to gate SIGBUS on poison consumption
-Date: Sat,  5 Dec 2026 09:24:27 +0800
-Message-ID: <20261205012435.1406255-3-jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v16 1/9] uaccess: add generic fallback version of copy_mc_to_user()
+Date: Sat,  5 Dec 2026 09:24:26 +0800
+Message-ID: <20261205012435.1406255-2-jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com>
 References: <20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com>
@@ -133,304 +135,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Ruidong Tian <tianruidong@linux.alibaba.com>
+From: Tong Tiangen <tongtiangen@huawei.com>
 
-When a GHES SEA (Synchronous External Abort) fires while the CPU
-was executing in kernel mode, it typically means that kernel code
-itself consumed a poisoned memory location -- e.g. copy_from_user()
-/ copy_to_user() invoked from a ioctl() or write() syscall touched
-a poisoned user page or page-cache page on behalf of the task.
+x86/powerpc has it's implementation of copy_mc_to_user(), we add generic
+fallback in include/linux/uaccess.h prepare for other architechures to
+enable CONFIG_ARCH_HAS_COPY_MC.
 
-The expected behaviour in that case is that the faulting kernel
-helper returns via its extable fixup and the syscall returns an
-error (e.g. -EFAULT) to user space. It is NOT appropriate to deliver
-SIGBUS to the current task: the task did not directly dereference
-the poisoned address, the kernel did on its behalf, and the kernel
-is able to recover.
-
-Up to now ghes_handle_memory_failure() unconditionally promoted any
-synchronous recoverable memory error to MF_ACTION_REQUIRED, which
-ends up SIGBUS on current -- regardless of whether the poison was
-consumed from user space or from inside the kernel on the task's
-behalf. That kills tasks that should instead have seen a plain
-syscall error.
-
-To fix this, the execution mode in which the exception was taken
-must be captured at the arch-level entry point, where pt_regs (and
-hence user_mode(regs)) are still available. The estatus node that
-later drains the error in IRQ / process context no longer has
-access to the original regs.
-
-Introduce:
-
-    enum context { ... };
-
-and plumb the value all the way down to the queued estatus node:
-
- * Add an 'enum context context' field to struct ghes_estatus_node
-   and record it in ghes_in_nmi_queue_one_entry().
- * Extend ghes_notify_sea() and the internal
-   ghes_in_nmi_spool_from_list() with an enum context parameter.
-
-Then consume the recorded context in ghes_handle_memory_failure()
-and ghes_handle_arm_hw_error() for the synchronous path:
-
-    flags = sync && context != GHES_CTX_KERNEL ? MF_ACTION_REQUIRED : 0;
-
-MF_ACTION_REQUIRED is retained for user-mode and GHES_CTX_NA poison
-consumption. The latter includes KVM's apei_claim_sea(NULL) guest-SEA path,
-for which sync can still be true. Kernel-mode records use flags=0 because
-the context is captured before the arch decides whether a copy fixup is
-possible: a successful fixup returns a copy error, while a rejected fixup
-continues through the existing fatal SEA path.
-
-Also restrict the existing sync && !queued force-SIGBUS fallback to paths
-other than GHES_CTX_KERNEL, preserving the USER and KVM/NA behavior.
-Duplicate SEA anti-storm handling still returns -ECANCELED for USER and
-KVM/NA, but a duplicate KERNEL record does not bypass the arch fixup path.
-Otherwise a second read of an already reported error source could turn a
-recoverable kernel copy into a fatal exception.
-
-Qoder, an AI coding assistant, helped adapt the context handling to the
-newer queue-aggregation and KVM/NA paths and review the resulting failure
-semantics.
-
-Signed-off-by: Ruidong Tian  <tianruidong@linux.alibaba.com>
+Signed-off-by: Tong Tiangen <tongtiangen@huawei.com>
+Acked-by: Michael Ellerman <mpe@ellerman.id.au>
+Reviewed-by: Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+Reviewed-by: Jonathan Cameron <Jonathan.Cameron@huawei.com>
+Reviewed-by: Shuai Xue <xueshuai@linux.alibaba.com>
 Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
- arch/arm64/kernel/acpi.c |  2 +-
- drivers/acpi/apei/ghes.c | 48 ++++++++++++++++++++++------------------
- include/acpi/ghes.h      | 15 +++++++++++--
- 3 files changed, 40 insertions(+), 25 deletions(-)
+ arch/powerpc/include/asm/uaccess.h | 1 +
+ arch/x86/include/asm/uaccess.h     | 1 +
+ include/linux/uaccess.h            | 8 ++++++++
+ 3 files changed, 10 insertions(+)
 
-diff --git a/arch/arm64/kernel/acpi.c b/arch/arm64/kernel/acpi.c
-index 681aa2bbc399..32be5499ea45 100644
---- a/arch/arm64/kernel/acpi.c
-+++ b/arch/arm64/kernel/acpi.c
-@@ -409,7 +409,7 @@ int apei_claim_sea(struct pt_regs *regs)
- 	 */
- 	local_daif_restore(DAIF_ERRCTX);
- 	nmi_enter();
--	err = ghes_notify_sea();
-+	err = ghes_notify_sea(GHES_CTX(regs));
- 	nmi_exit();
+diff --git a/arch/powerpc/include/asm/uaccess.h b/arch/powerpc/include/asm/uaccess.h
+index 49039074b33f..be6430a230c1 100644
+--- a/arch/powerpc/include/asm/uaccess.h
++++ b/arch/powerpc/include/asm/uaccess.h
+@@ -458,6 +458,7 @@ copy_mc_to_user(void __user *to, const void *from, unsigned long n)
  
- 	/*
-diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-index 5d888c82efea..eb4466aa87f2 100644
---- a/drivers/acpi/apei/ghes.c
-+++ b/drivers/acpi/apei/ghes.c
-@@ -529,7 +529,7 @@ static bool ghes_do_memory_failure(u64 physical_addr, int flags)
+ 	return n;
  }
- 
- static bool ghes_handle_memory_failure(struct acpi_hest_generic_data *gdata,
--				       int sev, bool sync)
-+				       int sev, bool sync, enum ghes_exec_ctx context)
- {
- 	int flags = -1;
- 	int sec_sev = ghes_severity(gdata->error_severity);
-@@ -543,7 +543,7 @@ static bool ghes_handle_memory_failure(struct acpi_hest_generic_data *gdata,
- 	    (gdata->flags & CPER_SEC_ERROR_THRESHOLD_EXCEEDED))
- 		flags = MF_SOFT_OFFLINE;
- 	if (sev == GHES_SEV_RECOVERABLE && sec_sev == GHES_SEV_RECOVERABLE)
--		flags = sync ? MF_ACTION_REQUIRED : 0;
-+		flags = sync && context != GHES_CTX_KERNEL ? MF_ACTION_REQUIRED : 0;
- 
- 	if (flags != -1)
- 		return ghes_do_memory_failure(mem_err->physical_addr, flags);
-@@ -552,10 +552,10 @@ static bool ghes_handle_memory_failure(struct acpi_hest_generic_data *gdata,
- }
- 
- static bool ghes_handle_arm_hw_error(struct acpi_hest_generic_data *gdata,
--				     int sev, bool sync)
-+				     int sev, bool sync, enum ghes_exec_ctx context)
- {
- 	struct cper_sec_proc_arm *err = acpi_hest_get_payload(gdata);
--	int flags = sync ? MF_ACTION_REQUIRED : 0;
-+	int flags = sync && context != GHES_CTX_KERNEL ? MF_ACTION_REQUIRED : 0;
- 	int length = gdata->error_data_length;
- 	char error_type[120];
- 	bool queued = false;
-@@ -954,7 +954,8 @@ static u32 ghes_mem_err_min_len(u64 validation_bits)
- }
- 
- static void ghes_do_proc(struct ghes *ghes,
--			 const struct acpi_hest_generic_status *estatus)
-+			 const struct acpi_hest_generic_status *estatus,
-+			 enum ghes_exec_ctx context)
- {
- 	int sev, sec_sev;
- 	struct acpi_hest_generic_data *gdata;
-@@ -1000,11 +1001,11 @@ static void ghes_do_proc(struct ghes *ghes,
- 			atomic_notifier_call_chain(&ghes_report_chain, sev, mem_err);
- 
- 			arch_apei_report_mem_error(sev, mem_err);
--			queued |= ghes_handle_memory_failure(gdata, sev, sync);
-+			queued |= ghes_handle_memory_failure(gdata, sev, sync, context);
- 		} else if (guid_equal(sec_type, &CPER_SEC_PCIE)) {
- 			ghes_handle_aer(gdata);
- 		} else if (guid_equal(sec_type, &CPER_SEC_PROC_ARM)) {
--			queued |= ghes_handle_arm_hw_error(gdata, sev, sync);
-+			queued |= ghes_handle_arm_hw_error(gdata, sev, sync, context);
- 		} else if (guid_equal(sec_type, &CPER_SEC_CXL_PROT_ERR)) {
- 			struct cxl_cper_sec_prot_err *prot_err = acpi_hest_get_payload(gdata);
- 
-@@ -1037,9 +1038,10 @@ static void ghes_do_proc(struct ghes *ghes,
- 
- 	/*
- 	 * If no memory failure work is queued for abnormal synchronous
--	 * errors, do a force kill.
-+	 * errors, force kill for USER and KVM/NA. Kernel records are left
-+	 * for the arch SEA/extable path to decide whether recovery is possible.
- 	 */
--	if (sync && !queued) {
-+	if (sync && !queued && context != GHES_CTX_KERNEL) {
- 		dev_err(ghes->dev,
- 			HW_ERR GHES_PFX "%s:%d: synchronous unrecoverable error (SIGBUS)\n",
- 			current->comm, task_pid_nr(current));
-@@ -1257,7 +1259,7 @@ static int ghes_proc(struct ghes *ghes)
- 		if (ghes_print_estatus(NULL, ghes->generic, estatus))
- 			ghes_estatus_cache_add(ghes->generic, estatus);
- 	}
--	ghes_do_proc(ghes, estatus);
-+	ghes_do_proc(ghes, estatus, GHES_CTX_NA);
- 
- out:
- 	ghes_clear_estatus(ghes, estatus, buf_paddr, FIX_APEI_GHES_IRQ);
-@@ -1364,7 +1366,7 @@ static void ghes_proc_in_irq(struct irq_work *irq_work)
- 		len = cper_estatus_len(estatus);
- 		node_len = GHES_ESTATUS_NODE_LEN(len);
- 
--		ghes_do_proc(estatus_node->ghes, estatus);
-+		ghes_do_proc(estatus_node->ghes, estatus, estatus_node->context);
- 
- 		if (!ghes_estatus_cached(estatus)) {
- 			generic = estatus_node->generic;
-@@ -1402,7 +1404,8 @@ static void ghes_print_queued_estatus(void)
- }
- 
- static int ghes_in_nmi_queue_one_entry(struct ghes *ghes,
--				       enum fixed_addresses fixmap_idx)
-+				       enum fixed_addresses fixmap_idx,
-+				       enum ghes_exec_ctx context)
- {
- 	struct acpi_hest_generic_status *estatus, tmp_header;
- 	struct ghes_estatus_node *estatus_node;
-@@ -1431,6 +1434,7 @@ static int ghes_in_nmi_queue_one_entry(struct ghes *ghes,
- 	if (!estatus_node)
- 		return -ENOMEM;
- 
-+	estatus_node->context = context;
- 	estatus_node->ghes = ghes;
- 	estatus_node->generic = ghes->generic;
- 	estatus = GHES_ESTATUS_FROM_NODE(estatus_node);
-@@ -1452,11 +1456,10 @@ static int ghes_in_nmi_queue_one_entry(struct ghes *ghes,
- 	/* This error has been reported before, don't process it again. */
- 	if (ghes_estatus_cached(estatus)) {
- 		/*
--		 * Return failure on duplicate SEA entries so that the
--		 * subsequent SEA handler invocation sends a SIGBUS signal to
--		 * the task to prevent it from re-entering the handler loop.
-+		 * Kernel copies must still reach their fixup; retain duplicate
-+		 * SEA anti-storm handling for user and KVM/NA paths.
- 		 */
--		if (is_hest_sync_notify(ghes))
-+		if (is_hest_sync_notify(ghes) && context != GHES_CTX_KERNEL)
- 			rc = -ECANCELED;
- 		goto no_work;
- 	}
-@@ -1473,14 +1476,15 @@ static int ghes_in_nmi_queue_one_entry(struct ghes *ghes,
- }
- 
- static int __maybe_unused ghes_in_nmi_spool_from_list(struct list_head *rcu_list,
--			       enum fixed_addresses fixmap_idx)
-+			       enum fixed_addresses fixmap_idx,
-+			       enum ghes_exec_ctx context)
- {
- 	int ret = -ENOENT;
- 	struct ghes *ghes;
- 
- 	rcu_read_lock();
- 	list_for_each_entry_rcu(ghes, rcu_list, list) {
--		if (!ghes_in_nmi_queue_one_entry(ghes, fixmap_idx))
-+		if (!ghes_in_nmi_queue_one_entry(ghes, fixmap_idx, context))
- 			ret = 0;
- 	}
- 	rcu_read_unlock();
-@@ -1563,7 +1567,7 @@ static LIST_HEAD(ghes_sea);
-  * Return 0 only if one of the SEA error sources successfully reported an error
-  * record sent from the firmware.
-  */
--int ghes_notify_sea(void)
-+int ghes_notify_sea(enum ghes_exec_ctx context)
- {
- 	static DEFINE_RAW_SPINLOCK(ghes_notify_lock_sea);
- 	int rv;
-@@ -1572,7 +1576,7 @@ int ghes_notify_sea(void)
- 		return -ENOENT;
- 
- 	raw_spin_lock(&ghes_notify_lock_sea);
--	rv = ghes_in_nmi_spool_from_list(&ghes_sea, FIX_APEI_GHES_SEA);
-+	rv = ghes_in_nmi_spool_from_list(&ghes_sea, FIX_APEI_GHES_SEA, context);
- 	raw_spin_unlock(&ghes_notify_lock_sea);
- 
- 	return rv;
-@@ -1627,7 +1631,7 @@ static int ghes_notify_nmi(unsigned int cmd, struct pt_regs *regs)
- 		return ret;
- 
- 	raw_spin_lock(&ghes_notify_lock_nmi);
--	if (!ghes_in_nmi_spool_from_list(&ghes_nmi, FIX_APEI_GHES_NMI))
-+	if (!ghes_in_nmi_spool_from_list(&ghes_nmi, FIX_APEI_GHES_NMI, GHES_CTX_NA))
- 		ret = NMI_HANDLED;
- 	raw_spin_unlock(&ghes_notify_lock_nmi);
- 
-@@ -1681,7 +1685,7 @@ static void ghes_nmi_init_cxt(void)
- static int __ghes_sdei_callback(struct ghes *ghes,
- 				enum fixed_addresses fixmap_idx)
- {
--	if (!ghes_in_nmi_queue_one_entry(ghes, fixmap_idx)) {
-+	if (!ghes_in_nmi_queue_one_entry(ghes, fixmap_idx, GHES_CTX_NA)) {
- 		irq_work_queue(&ghes_proc_irq_work);
- 
- 		return 0;
-diff --git a/include/acpi/ghes.h b/include/acpi/ghes.h
-index 7acf209061ea..2cd97f700214 100644
---- a/include/acpi/ghes.h
-+++ b/include/acpi/ghes.h
-@@ -33,10 +33,21 @@ struct ghes {
- 	void __iomem *error_status_vaddr;
- };
- 
-+enum ghes_exec_ctx {
-+	GHES_CTX_NA = -1,
-+	GHES_CTX_KERNEL = 0,
-+	GHES_CTX_USER = 1
-+};
-+
-+#define GHES_CTX(regs)	((regs) ? (user_mode(regs) ? GHES_CTX_USER \
-+						   : GHES_CTX_KERNEL) \
-+				: GHES_CTX_NA)
-+
- struct ghes_estatus_node {
- 	struct llist_node llnode;
- 	struct acpi_hest_generic *generic;
- 	struct ghes *ghes;
-+	enum ghes_exec_ctx context;
- };
- 
- struct ghes_estatus_cache {
-@@ -139,9 +150,9 @@ static inline void *acpi_hest_get_next(struct acpi_hest_generic_data *gdata)
- 	     section = acpi_hest_get_next(section))
- 
- #ifdef CONFIG_ACPI_APEI_SEA
--int ghes_notify_sea(void);
-+int ghes_notify_sea(enum ghes_exec_ctx context);
- #else
--static inline int ghes_notify_sea(void) { return -ENOENT; }
-+static inline int ghes_notify_sea(enum ghes_exec_ctx context) { return -ENOENT; }
++#define copy_mc_to_user copy_mc_to_user
  #endif
  
- struct notifier_block;
+ extern size_t copy_from_user_flushcache(void *dst, const void __user *src, size_t size);
+diff --git a/arch/x86/include/asm/uaccess.h b/arch/x86/include/asm/uaccess.h
+index f4700ad6b5ec..7a69d407eb3c 100644
+--- a/arch/x86/include/asm/uaccess.h
++++ b/arch/x86/include/asm/uaccess.h
+@@ -442,6 +442,7 @@ copy_mc_to_kernel(void *to, const void *from, unsigned len);
+ 
+ unsigned long __must_check
+ copy_mc_to_user(void __user *to, const void *from, unsigned len);
++#define copy_mc_to_user copy_mc_to_user
+ #endif
+ 
+ /*
+diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
+index 67cdb0a4f583..689604cb590c 100644
+--- a/include/linux/uaccess.h
++++ b/include/linux/uaccess.h
+@@ -243,6 +243,14 @@ copy_mc_to_kernel(void *dst, const void *src, size_t cnt)
+ }
+ #endif
+ 
++#ifndef copy_mc_to_user
++static inline unsigned long __must_check
++copy_mc_to_user(void __user *dst, const void *src, unsigned long cnt)
++{
++	return copy_to_user(dst, src, cnt);
++}
++#endif
++
+ static __always_inline void pagefault_disabled_inc(void)
+ {
+ 	current->pagefault_disabled++;
 -- 
 2.47.3
 
