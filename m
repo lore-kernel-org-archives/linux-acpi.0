@@ -1,98 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796453666;
-	b=Si/Ci3Y6evCiq//pY//mo2xlTGOZn/NOPHzRX3nKjDcsvudpBREg7C/dLRP8jb2zBuXW
-	 TVuUPe25xeXETF6OqOcKjXx78xa9ZfzQfc+iccEqp0r3qJ5UGUrbBREYaqgDQ3FnPggak
-	 YjNk/0JJe/nSNpbUVE5GpRqfcT9Q/ohGAMxvaxg+gwPE8R+5SSgznKA0OnA41OUX/ytzT
-	 eXvOWczg2B5zr2BpvP//gsjn7zd1kTdFTzMdsv1qf8/IjZ3hqIDQzf0FK7NgWjz0u2vpX
-	 cY6oIABZRcsQL8B6srnkIN9FDYyw0WDavoOtPmBZl2PfselAFZRsBoRSa0N+sAld2VA==
+	t=1796464507;
+	b=MqGN1CB+13lbYAKy6mvy+bQmqUwr92WTw7LTBUO+s+dZ2JYZbQRuRMamtu186CUO1XEa
+	 vSbk461jhB/Y2sp6zDZA2p2eY6dc/GCIxpoMSG2AQuRREQdnJXMr+EAWIeWH5JtTdHBNj
+	 B7MS6Qx2cHAFy9Fbe26hKlDTVmy3wz2m+YGfElhoSMJqPIV4Qm/05S5+KPODt86KDvOrx
+	 fL1GVHOUfHYvso4GvB6UHrWjUsszJGOpHnASfLgOPhCvmLn/StzSSA/cD6lrqJbSDhFTg
+	 dfom/WNR8b36melwhghXyXeOaYONjWGDacBafjCvOaviVxLXPfAHToc23CgbqXWes5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796453666;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=+8XUU/i+aE1Dtv5N3neG63h4XIyOG7Vo9DTvrx4Y1bY=;
-	b=lOeaH8y6Ax4a4Kmo8lhDTo99y40fwqWZoijr8wYd59bHIpxpzjzTROQgY3Do7x0Zp1Uv
-	 09gPbBwJ7sgs9FVq+iQ43JBWUNTOY01qrnyJdO75KPTbJ6VZpDzti2/PAEu2RO1Gnu2hC
-	 oDX79DbFVPrr0XVsqpu2AMI2LF7FRDfeNOzEdPKU9Xd1vawTpc5FuHnebuZ2PgnyOW8jm
-	 2vBb2dEYrYFh/Y4p0sAdaCmolOenqY4NmQL9gIpiZsDWXp0DGFr32TBUbqUBlizjZgws/
-	 TuJZ3fTI34mCEB8cPmjOTb9a4ypdxJcZjvA4hKJkvb5XU6pRf+Znm8Ribv0NDCQsvsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796464507;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=IR0FO3NFU8/Wd8eMTzy1HV/BWWxHvNm5/r3Q7rIajUY=;
+	b=VOZbnia+lNbrBksUrdz13DxsKKezqgmsh+13SXDhUGPROSH4yav687hNRImBxVVJtWOr
+	 Yr7GmdlEoy6/LvF2WqTP4mCuDrJm4lERZnnlc8uQHmRgOeAr4TTzVvJmThB0l4LvVTp7v
+	 8WAifgyFcbOaKdCCvGruvIV/er3WzpjTw0cctBnWlk7ei8qzF9qL5HZ699tNFwKMiXq+B
+	 gaD+mPfALJbLtsRmrG04TOPQzQiACjWTiGM8VCDAfZGr+1pASZEfvtkaprdKXsi0MQW66
+	 uluApvDXcysgMFdX9wQrtvxY9CtJB2HtBlcfqMttbyYf1QUJVZNYHh0hFmurlESy3sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBuoA43m;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sp2swiH7;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 068C0606A322;
-	Sat,  5 Dec 2026 06:54:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0239A606A32F;
+	Sat,  5 Dec 2026 09:55:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0239A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBuoA43m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4BBA1F00A07;
-	Sat,  5 Dec 2026 06:54:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796453665;
-	bh=+8XUU/i+aE1Dtv5N3neG63h4XIyOG7Vo9DTvrx4Y1bY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lBuoA43mSb1FIboHk10oXfzn8dzB7BfEvSV3VKwzffUPkIrqNMZitK+d1Nqk7FKrs
-	 p6jqSo5Zr37potoKRTbPFAgLnKXP6+nuWB93myQzqW7v1GpaccRQ4hposcHCwMIjuJ
-	 B+LHWJhO0dWQ/KQiE0NqsQ//QLgW+nHBVUuCBwlJgnNebHy9zK/dinUydRKD6BLPVH
-	 KEwiiYLoh5FQesa5GTVh/MQ4DoVlVRE/yFgzzHN77lwLCew4zfO7lBScAYccfOV0M1
-	 qJQP4IXAzVb4WslZbMM9HChEBhFTVuedpYB0wn35rOJd7yILM3xzu2b2qJbUbIbFA7
-	 X1GpKO+1Q1+Qg==
-Date: Sat, 5 Dec 2026 08:54:17 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Sp2swiH7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796464507; x=1828000507;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=IR0FO3NFU8/Wd8eMTzy1HV/BWWxHvNm5/r3Q7rIajUY=;
+  b=Sp2swiH7jCfHNYCoUv2OD8c1unIrc/waS/oiyBzWONDoP2BdGTW11cUG
+   GFg7cf4qt41wVE9I4BgORRSe0IHqEG/AAfuxiwJk9dNE8oXshg10IiEAj
+   ddF40WzzpfNq4HsCQR85XcVTiWGrAFEUkkjLwAwkGu/UKSsG0Lh+FUfi5
+   BUp62WG61taPngQ+AMwSXnW0eZudjJNPuPED223uGeVLXUV8nUh0AzZKo
+   drLL1Tm8rVSweQ54xYWmRhNLikcT650ZRwBK7cWKxsGziSFPA7pAhOqQS
+   2KnnsK0BetJeMREFkHaatunSwT/PRupKgoPTvuU9gbpQrT80q+Dol6pYA
+   Q==;
+X-CSE-ConnectionGUID: iDu7QRfaQDet0YY/y/fuow==
+X-CSE-MsgGUID: V/M23gEATFSVbZTYWk8xbQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="5378796"
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="5378796"
+Received: from orviesa009.jf.intel.com ([10.64.159.149])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 05 Dec 2026 01:55:06 -0800
+X-CSE-ConnectionGUID: 7CuXEl+/TMOfHSLxd2CPuQ==
+X-CSE-MsgGUID: gyJONDBMQCmeN9NyJ84NgA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,80,1794902400"; 
+   d="scan'208";a="14700287"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa009.jf.intel.com with ESMTP; 05 Dec 2026 01:55:00 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xZmTo-00000001m0z-2X6x;
+	Sat, 05 Dec 2026 09:54:56 +0000
+Date: Sat, 5 Dec 2026 17:54:47 +0800
+From: kernel test robot <lkp@intel.com>
+To: Ahmed Tiba <ahmed.tiba@arm.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Tony Luck <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>,
+	Saket Dumbre <saket.dumbre@intel.com>,
+	Davidlohr Bueso <dave@stgolabs.net>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Alison Schofield <alison.schofield@intel.com>,
+	Vishal Verma <vishal.l.verma@intel.com>,
+	Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>,
+	Mahesh J Salgaonkar <mahesh@linux.ibm.com>,
+	Oliver O'Halloran <oohall@gmail.com>,
+	Bjorn Helgaas <helgaas@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>, Takashi Iwai <tiwai@suse.de>
-Subject: Re: [PATCH v5 00/33] driver core: Authorize device trust before
- driver binding
-Message-ID: <20261205065417.GC31440@unreal>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
- <2026120528-unsigned-carnage-fa75@gregkh>
+	Shuah Khan <skhan@linuxfoundation.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org,
+	acpica-devel@lists.linux.dev, linux-cxl@vger.kernel.org
+Subject: Re: [PATCH v8 22/22] RAS: add firmware-first CPER provider
+Message-ID: <20261204162703.D5ogdaSI-lkp@intel.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -102,70 +102,55 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <2026120528-unsigned-carnage-fa75@gregkh>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b@arm.com>
 
-On Sat, Dec 05, 2026 at 05:34:13AM +0900, Greg Kroah-Hartman wrote:
-> On Thu, Dec 03, 2026 at 02:03:22PM +0200, Leon Romanovsky wrote:
-> > Device trust policies need to precede driver setup, including manual
-> > attachment, so userspace can authorize devices before they operate.
-> > 
-> > This series introduces device trust policy, authorization, and lifetime
-> > commitment. Authorization does not reconfigure ATS capabilities or replace
-> > IOMMU domains selected during discovery and further ATS and IOMMU integration
-> > will follow in a separate series.
-> > 
-> > The table below tries to summarize the possible kernel command line
-> > options and system behavior after that:
-> 
-> <snip>
-> 
-> As many/most of these patches (or at least the start of the series),
-> deal with USB locking issues, let me go take those patches now, through
-> the USB tree, so that you can build on top of them for later releases.
-> That way we can get this work into 7.5-rc1 and then we can go and argue
-> policy and naming and the like for the rest of the series, and you
-> aren't having to juggle USB stuff around.
-> 
-> Sound good?  I can make you a named/tagged branch for this as well
-> (which I probably should anyway...)
+Hi Ahmed,
 
-Sounds good. I'll need a named branch so I can rebase the series and resend it
-before then. We are still at v7.4-rc5, with approximately four weeks until
-v7.5-rc1. I'm sure we'll receive comments by then.
+kernel test robot noticed the following build errors:
 
-It would be great if you could take patches 1 through 20, excluding patch 19:
-      wifi: mac80211_hwsim: lock device for manual driver binding
-      Bluetooth: btusb: Fix MediaTek ISO claim locking
-      USB: Lock interfaces during manual driver binding
-      USB: serial: Register USB drivers with their owning module
-      USB: Reject claims of DT-disabled interfaces
-      USB: Reject usbfs connect requests for unregistered interfaces
-      USB: Release interface claims according to binding state
-      USB: Reject claims after interface registration failure
-      ALSA: usb-audio: Release interface claims when probe fails
-      USB: Pin modules for unregistered interface claims
-      USB: Add helpers to release unpublished interface claims
-      USB: Unwind interface claims after registration or binding failure
-      PNP: Attach card devices through the driver core
-      cdx: Propagate DMA configuration errors
-      driver core: Report deferred probes through sysfs drivers_probe
-      driver core: Add a compatibility API for manual driver attachment
-      Input: gameport - use the compatibility driver attachment API
-      Input: serio - use the compatibility driver attachment API
-      USB: Drain usbfs when a device is unregistered
+[auto build test ERROR on fe6ff8d5d675c01793b9f051d16055dd4aa75244]
 
-Note that patch 19 is excluded from this list. I’ll need to send it separately
-to trigger netdev CI, as PHY has many corner cases:
-      net: phy: Use the compatibility driver attachment API
+url:    https://github.com/intel-lab-lkp/linux/commits/Ahmed-Tiba/ACPI-APEI-GHES-wait-for-RCU-readers-before-unmapping/20261203-134006
+base:   fe6ff8d5d675c01793b9f051d16055dd4aa75244
+patch link:    https://lore.kernel.org/r/20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-22-157aac88560b%40arm.com
+patch subject: [PATCH v8 22/22] RAS: add firmware-first CPER provider
+config: riscv-randconfig-1000-20261204 (https://download.01.org/0day-ci/archive/20261204/20261204162703.D5ogdaSI-lkp@intel.com/config)
+compiler: riscv64-linux-gcc (GCC) 9.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261204/20261204162703.D5ogdaSI-lkp@intel.com/reproduce)
 
-If it helps, I can prepare a proper PR for you.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261204162703.D5ogdaSI-lkp@intel.com/
 
-Thanks a lot.
+All error/warnings (new ones prefixed by >>):
 
-> 
-> thanks,
-> 
-> greg k-h
+   In file included from drivers/acpi/apei/ghes_cper.c:42:
+   include/acpi/acpi_io.h: In function 'acpi_os_ioremap':
+>> include/acpi/acpi_io.h:13:15: error: implicit declaration of function 'ioremap_cache'; did you mean 'ioremap_uc'? [-Werror=implicit-function-declaration]
+      13 |        return ioremap_cache(phys, size);
+         |               ^~~~~~~~~~~~~
+         |               ioremap_uc
+>> include/acpi/acpi_io.h:13:15: warning: returning 'int' from a function with return type 'void *' makes pointer from integer without a cast [-Wint-conversion]
+      13 |        return ioremap_cache(phys, size);
+         |               ^~~~~~~~~~~~~~~~~~~~~~~~~
+   cc1: some warnings being treated as errors
+
+
+vim +13 include/acpi/acpi_io.h
+
+652261a7a86c884 include/acpi/acpi_io.h  Mark Salter       2015-03-24   8  
+652261a7a86c884 include/acpi/acpi_io.h  Mark Salter       2015-03-24   9  #ifndef acpi_os_ioremap
+2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19  10  static inline void __iomem *acpi_os_ioremap(acpi_physical_address phys,
+2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19  11  					    acpi_size size)
+2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19  12  {
+2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19 @13         return ioremap_cache(phys, size);
+2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19  14  }
+652261a7a86c884 include/acpi/acpi_io.h  Mark Salter       2015-03-24  15  #endif
+2d6d9fd3a54a28c include/linux/acpi_io.h Rafael J. Wysocki 2011-01-19  16  
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
