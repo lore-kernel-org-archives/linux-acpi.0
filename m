@@ -1,127 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796433941;
-	b=fCiLhaVDJ/reuvpVwMv5U4S+xOP0/wvLAICygVoyH6B87G91JnXWRN9A5ck1CiAozPTS
-	 aU6eLFuqBvyezPiKCCfPaRikrwnul8L4jP6I22ql5DjriMv1Hi0MyTl3WF1zT2ujLP/MB
-	 E47ZKhOiKPOS30sCuFpWBqa+yMZ+UiSFGsouhxjQL6jcz1CHPIT+uT+RyLTCmkAl/WChF
-	 vXhkkbvVZ1JAbrp6CFZrSxxcBRtEKKB0VKKyBGRF1O6UtomiFMv9J7HN9TJKtkPS/tvOV
-	 9QgeHJeYWT1pDmmb2K6nnAbzL4lZoNyrfhCnzGKvKHJbVZnefTSvPNJG6uyB7bd91uQ==
+	t=1796453666;
+	b=Si/Ci3Y6evCiq//pY//mo2xlTGOZn/NOPHzRX3nKjDcsvudpBREg7C/dLRP8jb2zBuXW
+	 TVuUPe25xeXETF6OqOcKjXx78xa9ZfzQfc+iccEqp0r3qJ5UGUrbBREYaqgDQ3FnPggak
+	 YjNk/0JJe/nSNpbUVE5GpRqfcT9Q/ohGAMxvaxg+gwPE8R+5SSgznKA0OnA41OUX/ytzT
+	 eXvOWczg2B5zr2BpvP//gsjn7zd1kTdFTzMdsv1qf8/IjZ3hqIDQzf0FK7NgWjz0u2vpX
+	 cY6oIABZRcsQL8B6srnkIN9FDYyw0WDavoOtPmBZl2PfselAFZRsBoRSa0N+sAld2VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796433941;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hgAW9F3kP6RsP9Rju6onAbpDqS3OK9neHrvwtb4ab5s=;
-	b=WqSXk5TzuzyH3usufkDmNWt6yqqDD59bYDgyz1WMOpuWhdMshqlcjPlp1lgmHuwfJxf2
-	 rfYDDTiTXxZ/neLog3vB6qIVDQHQgUwyI7dcKXvO7sGrMIm6DAOnkQ5PgNUQ1DFKM78sG
-	 GsTc/iyGYb7tsotkvjF1O4lgwyfQGLYSrVFtRLtMGDg2V8uZO5UJqyILAMKSiPUK2QijG
-	 qqXJTrDdzyLxwj1+YXjFOfR5qYzzOC8nPR9c2DmegFZNbneOcpA2P4ViZGF1KJ0m8Rpyd
-	 cejybpeNeqfFnxWpWzGPlHFA1tRYK1t5hGsl4CuIkOr0gZ4Bru663JlaXz8fxS9F0vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796453666;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=+8XUU/i+aE1Dtv5N3neG63h4XIyOG7Vo9DTvrx4Y1bY=;
+	b=lOeaH8y6Ax4a4Kmo8lhDTo99y40fwqWZoijr8wYd59bHIpxpzjzTROQgY3Do7x0Zp1Uv
+	 09gPbBwJ7sgs9FVq+iQ43JBWUNTOY01qrnyJdO75KPTbJ6VZpDzti2/PAEu2RO1Gnu2hC
+	 oDX79DbFVPrr0XVsqpu2AMI2LF7FRDfeNOzEdPKU9Xd1vawTpc5FuHnebuZ2PgnyOW8jm
+	 2vBb2dEYrYFh/Y4p0sAdaCmolOenqY4NmQL9gIpiZsDWXp0DGFr32TBUbqUBlizjZgws/
+	 TuJZ3fTI34mCEB8cPmjOTb9a4ypdxJcZjvA4hKJkvb5XU6pRf+Znm8Ribv0NDCQsvsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=nWVnJoXe;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBuoA43m;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18063606A684;
-	Sat,  5 Dec 2026 01:25:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18063606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 068C0606A322;
+	Sat,  5 Dec 2026 06:54:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=nWVnJoXe
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796433938; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=hgAW9F3kP6RsP9Rju6onAbpDqS3OK9neHrvwtb4ab5s=;
-	b=nWVnJoXe9GnMYKirvJmBNDI4qdaN5Yy0oICvmbB+hLjq0TnZy9MpTexqIMgekN7CIohX6JRGE3aYKggWwJuv2crMPNCaeIQk87gW0O/Db2vjFrELhNN6eWnugq5GcWnx5O3Hr8b7qxsHxJ8BCen75b8bIhMIfJhTh+DXgbVJz6c=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=73;SR=0;TI=SMTPD_---0XGISFDT_1796433926;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGISFDT_1796433926 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Sat, 05 Dec 2026 09:25:33 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: catalin.marinas@arm.com,
-	will@kernel.org,
-	akpm@linux-foundation.org,
-	rafael@kernel.org
-Cc: mark.rutland@arm.com,
-	james.morse@arm.com,
-	robin.murphy@arm.com,
-	nikumbh.adi@gmail.com,
-	tony.luck@intel.com,
-	guohanjun@huawei.com,
-	mchehab@kernel.org,
-	lenb@kernel.org,
-	xueshuai@linux.alibaba.com,
-	tongtiangen@huawei.com,
-	tianruidong@linux.alibaba.com,
-	tongweilin@linux.alibaba.com,
-	baolin.wang@linux.alibaba.com,
-	ashok.raj@oss.qualcomm.com,
-	jonathan.cameron@oss.qualcomm.com,
-	david@kernel.org,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	mhocko@suse.com,
-	ljs@kernel.org,
-	surenb@google.com,
-	shivankg@amd.com,
-	wangkefeng.wang@huawei.com,
-	xiangzao@linux.alibaba.com,
-	ying.huang@linux.alibaba.com,
-	linmiaohe@huawei.com,
-	nao.horiguchi@gmail.com,
-	ziy@nvidia.com,
-	tujinjiang@huawei.com,
-	mgorman@techsingularity.net,
-	kaitao.cheng@linux.dev,
-	chengkaitao@kylinos.cn,
-	muchun.song@linux.dev,
-	nico.pache@linux.dev,
-	ryan.roberts@arm.com,
-	dev.jain@arm.com,
-	baohua@kernel.org,
-	lance.yang@linux.dev,
-	usama.arif@linux.dev,
-	kas@kernel.org,
-	kees@kernel.org,
-	andreyknvl@gmail.com,
-	dvyukov@google.com,
-	glider@google.com,
-	ryabinin.a.a@gmail.com,
-	vincenzo.frascino@arm.com,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	maddy@linux.ibm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	chleroy@kernel.org,
-	ritesh.list@gmail.com,
-	sshegde@linux.ibm.com,
-	aneesh.kumar@kernel.org,
-	naveen.n.rao@linux.ibm.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-acpi@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org,
-	kasan-dev@googlegroups.com,
-	linuxppc-dev@lists.ozlabs.org,
-	x86@kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v16 9/9] lib/tests: memcpy_kunit: add memcpy_mc() and memcpy_mc_large() test
-Date: Sat,  5 Dec 2026 09:24:34 +0800
-Message-ID: <20261205012435.1406255-10-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com>
-References: <20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lBuoA43m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4BBA1F00A07;
+	Sat,  5 Dec 2026 06:54:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796453665;
+	bh=+8XUU/i+aE1Dtv5N3neG63h4XIyOG7Vo9DTvrx4Y1bY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lBuoA43mSb1FIboHk10oXfzn8dzB7BfEvSV3VKwzffUPkIrqNMZitK+d1Nqk7FKrs
+	 p6jqSo5Zr37potoKRTbPFAgLnKXP6+nuWB93myQzqW7v1GpaccRQ4hposcHCwMIjuJ
+	 B+LHWJhO0dWQ/KQiE0NqsQ//QLgW+nHBVUuCBwlJgnNebHy9zK/dinUydRKD6BLPVH
+	 KEwiiYLoh5FQesa5GTVh/MQ4DoVlVRE/yFgzzHN77lwLCew4zfO7lBScAYccfOV0M1
+	 qJQP4IXAzVb4WslZbMM9HChEBhFTVuedpYB0wn35rOJd7yILM3xzu2b2qJbUbIbFA7
+	 X1GpKO+1Q1+Qg==
+Date: Sat, 5 Dec 2026 08:54:17 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>, Takashi Iwai <tiwai@suse.de>
+Subject: Re: [PATCH v5 00/33] driver core: Authorize device trust before
+ driver binding
+Message-ID: <20261205065417.GC31440@unreal>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <2026120528-unsigned-carnage-fa75@gregkh>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -131,166 +102,70 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <2026120528-unsigned-carnage-fa75@gregkh>
 
-From: Ruidong Tian <tianruidong@linux.alibaba.com>
+On Sat, Dec 05, 2026 at 05:34:13AM +0900, Greg Kroah-Hartman wrote:
+> On Thu, Dec 03, 2026 at 02:03:22PM +0200, Leon Romanovsky wrote:
+> > Device trust policies need to precede driver setup, including manual
+> > attachment, so userspace can authorize devices before they operate.
+> > 
+> > This series introduces device trust policy, authorization, and lifetime
+> > commitment. Authorization does not reconfigure ATS capabilities or replace
+> > IOMMU domains selected during discovery and further ATS and IOMMU integration
+> > will follow in a separate series.
+> > 
+> > The table below tries to summarize the possible kernel command line
+> > options and system behavior after that:
+> 
+> <snip>
+> 
+> As many/most of these patches (or at least the start of the series),
+> deal with USB locking issues, let me go take those patches now, through
+> the USB tree, so that you can build on top of them for later releases.
+> That way we can get this work into 7.5-rc1 and then we can go and argue
+> policy and naming and the like for the rest of the series, and you
+> aren't having to juggle USB stuff around.
+> 
+> Sound good?  I can make you a named/tagged branch for this as well
+> (which I probably should anyway...)
 
-memcpy_mc() is the Machine-Check safe memcpy variant that returns the
-number of bytes NOT copied on a hardware memory error, or 0 on success.
+Sounds good. I'll need a named branch so I can rebase the series and resend it
+before then. We are still at v7.4-rc5, with approximately four weeks until
+v7.5-rc1. I'm sure we'll receive comments by then.
 
-Add two test cases modeled after the existing memcpy_test() and
-memcpy_large_test() implementations.
+It would be great if you could take patches 1 through 20, excluding patch 19:
+      wifi: mac80211_hwsim: lock device for manual driver binding
+      Bluetooth: btusb: Fix MediaTek ISO claim locking
+      USB: Lock interfaces during manual driver binding
+      USB: serial: Register USB drivers with their owning module
+      USB: Reject claims of DT-disabled interfaces
+      USB: Reject usbfs connect requests for unregistered interfaces
+      USB: Release interface claims according to binding state
+      USB: Reject claims after interface registration failure
+      ALSA: usb-audio: Release interface claims when probe fails
+      USB: Pin modules for unregistered interface claims
+      USB: Add helpers to release unpublished interface claims
+      USB: Unwind interface claims after registration or binding failure
+      PNP: Attach card devices through the driver core
+      cdx: Propagate DMA configuration errors
+      driver core: Report deferred probes through sysfs drivers_probe
+      driver core: Add a compatibility API for manual driver attachment
+      Input: gameport - use the compatibility driver attachment API
+      Input: serio - use the compatibility driver attachment API
+      USB: Drain usbfs when a device is unregistered
 
-Signed-off-by: Ruidong Tian <tianruidong@linux.alibaba.com>
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
----
- lib/tests/memcpy_kunit.c | 121 ++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 120 insertions(+), 1 deletion(-)
+Note that patch 19 is excluded from this list. I’ll need to send it separately
+to trigger netdev CI, as PHY has many corner cases:
+      net: phy: Use the compatibility driver attachment API
 
-diff --git a/lib/tests/memcpy_kunit.c b/lib/tests/memcpy_kunit.c
-index 8bcaaf9ab1ea..479fc9b880b3 100644
---- a/lib/tests/memcpy_kunit.c
-+++ b/lib/tests/memcpy_kunit.c
-@@ -554,6 +554,121 @@ static void copy_mc_page_test(struct kunit *test)
- }
- #endif /* __HAVE_ARCH_COPY_MC_PAGE */
- 
-+#ifdef __HAVE_ARCH_MEMCPY_MC
-+/*
-+ * memcpy_mc() is a Machine-Check safe memcpy variant.
-+ * Signature: unsigned long memcpy_mc(void *dst, const void *src, size_t len)
-+ * Returns:   0 on success, or number of bytes NOT copied on MC error.
-+ *
-+ * In the normal (no-poison) path it must behave identically to memcpy()
-+ * and always return 0.
-+ */
-+static void memcpy_mc_test(struct kunit *test)
-+{
-+#define TEST_OP "memcpy_mc"
-+	struct some_bytes control = {
-+		.data = { 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+		},
-+	};
-+	struct some_bytes zero = { };
-+	struct some_bytes middle = {
-+		.data = { 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00,
-+			  0x00, 0x00, 0x00, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+		},
-+	};
-+	struct some_bytes three = {
-+		.data = { 0x00, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x00, 0x00, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			},
-+	};
-+	struct some_bytes dest = { };
-+	unsigned long ret;
-+	int count;
-+	u8 *ptr;
-+
-+	/* Verify static initializers. */
-+	check(control, 0x20);
-+	check(zero, 0);
-+	compare("static initializers", dest, zero);
-+
-+	/* Verify assignment. */
-+	dest = control;
-+	compare("direct assignment", dest, control);
-+
-+	/* Verify complete overwrite. */
-+	ret = memcpy_mc(dest.data, zero.data, sizeof(dest.data));
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	compare("complete overwrite", dest, zero);
-+
-+	/* Verify middle overwrite: 7 bytes at offset 12. */
-+	dest = control;
-+	ret = memcpy_mc(dest.data + 12, zero.data, 7);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	compare("middle overwrite", dest, middle);
-+
-+	/* Verify zero-length copy is a no-op. */
-+	dest = control;
-+	ret = memcpy_mc(dest.data, zero.data, 0);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	compare("zero length", dest, control);
-+
-+	/* Verify argument side-effects aren't repeated. */
-+	dest = control;
-+	ptr = dest.data;
-+	count = 1;
-+	ret = memcpy_mc(ptr++, zero.data, count++);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	ptr += 8;
-+	ret = memcpy_mc(ptr++, zero.data, count++);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	compare("argument side-effects", dest, three);
-+#undef TEST_OP
-+}
-+
-+static void memcpy_mc_large_test(struct kunit *test)
-+{
-+	init_large(test);
-+
-+	/* Sweep 1..1024 bytes x shifting offset to cover all template paths. */
-+	for (int bytes = 1; bytes <= ARRAY_SIZE(large_src); bytes++) {
-+		for (int offset = 0; offset < ARRAY_SIZE(large_src); offset++) {
-+			int right_zero_pos = offset + bytes;
-+			int right_zero_size = ARRAY_SIZE(large_dst) - right_zero_pos;
-+			int ret;
-+
-+			ret = memcpy_mc(large_dst + offset, large_src, bytes);
-+			KUNIT_ASSERT_EQ_MSG(test, ret, 0,
-+				"memcpy_mc returned %d with size %d at offset %d",
-+				ret, bytes, offset);
-+
-+			/* No write before copy area. */
-+			KUNIT_ASSERT_EQ_MSG(test,
-+				memcmp(large_dst, large_zero, offset), 0,
-+				"with size %d at offset %d", bytes, offset);
-+			/* No write after copy area. */
-+			KUNIT_ASSERT_EQ_MSG(test,
-+				memcmp(&large_dst[right_zero_pos], large_zero,
-+				       right_zero_size), 0,
-+				"with size %d at offset %d", bytes, offset);
-+			/* Byte-for-byte exact. */
-+			KUNIT_ASSERT_EQ_MSG(test,
-+				memcmp(large_dst + offset, large_src, bytes), 0,
-+				"with size %d at offset %d", bytes, offset);
-+
-+			memset(large_dst + offset, 0, bytes);
-+		}
-+		cond_resched();
-+	}
-+}
-+#endif /* __HAVE_ARCH_MEMCPY_MC */
-+
- static struct kunit_case memcpy_test_cases[] = {
- 	KUNIT_CASE(memset_test),
- 	KUNIT_CASE(memcpy_test),
-@@ -564,6 +679,10 @@ static struct kunit_case memcpy_test_cases[] = {
- 	KUNIT_CASE(copy_page_test),
- #ifdef __HAVE_ARCH_COPY_MC_PAGE
- 	KUNIT_CASE(copy_mc_page_test),
-+#endif
-+#ifdef __HAVE_ARCH_MEMCPY_MC
-+	KUNIT_CASE(memcpy_mc_test),
-+	KUNIT_CASE_SLOW(memcpy_mc_large_test),
- #endif
- 	{}
- };
-@@ -575,5 +694,5 @@ static struct kunit_suite memcpy_test_suite = {
- 
- kunit_test_suite(memcpy_test_suite);
- 
--MODULE_DESCRIPTION("test cases for memcpy(), memmove(), memset() and copy_page()");
-+MODULE_DESCRIPTION("test cases for memcpy(), memmove(), memset(), copy_page() and memcpy_mc()");
- MODULE_LICENSE("GPL");
--- 
-2.47.3
+If it helps, I can prepare a proper PR for you.
 
+Thanks a lot.
+
+> 
+> thanks,
+> 
+> greg k-h
