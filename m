@@ -1,96 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796560572;
-	b=qdXZl9HtJsb3aj37x3FYRVHdT2Zm1wlZB3J8xUU88DB42iDZmSR7NqJH5w7vF9m/udYO
-	 Tso2Gr8au+cZd3VWqmrrEhmW7ztO73+2V/C93XdNVYvHRZGeaS0M+tDcABtIz8wWMIkk5
-	 SHHsuVw2uxkWI5Vyx1xjquzwGEjesJqe3/NvQqECdfQ7z5A87xWLuTMJY1l+/uRgoooVx
-	 9ZFss0GbzffXsJueFsOCQW18FJ+DTrRb5+BiX9nA41c4ct6hecc/Q0hrMCW/tasKiqqWx
-	 LA2tpE2ptQSfNy1JL8ukUfY7b7zbMzEapQe1zZlfx3iFLogqhoghgXndjxqQ+bmjkkw==
+	t=1796572254;
+	b=Jaj4mC49Dr+xSHRlWJSEeaYC9PJUl1TUadSrdpw1K5wiMXHS4qtlUd7zDQlt3KJVgD6Y
+	 gqH1dbkEB3CGGDYE7QlNfzirp3thCoD6OEtTsuvxcPAvhTMc9Zc+3hWmQb6agmQA09iKn
+	 FIbbgc2/nwk5KPdVMpo+3SkGDbiWmrJimCw99vRZeEh7xfsjlJGTD7x+8S3+Tuzbl53ED
+	 EgP2F2jmev8ZL9XQfbNAWojsjdpNOwrOErV8n19aG++rHy5/le9090ygSGxL/+d723587
+	 llaJ91sJ5+g2JMDmY+oi9BfZ/6tFqagE5XE8rbXnDRr79qylo5fpydmgcK62xCw8MJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796560572;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=+lT4onn2gPzgNxXJe50pBpV7IxyEstj2ftzMrgYxPE8=;
-	b=VSct8t6K/952srpuGpRnbAFHezXvJzsKvfiqehhjsbi4n0yr/r1Zaf81D73RAzw4HRwl
-	 dEsCMFtQW80wpSdYzpow2pFxi5Xjv6NJSuyTk2pI/qNWhzYXVXjpqaEhaTa6fdpNoEL0J
-	 P6awPunDViichxWHRNNBgwNHCO2arO6kk05Pi7qanJRoLvkmRQBvPaWwc9Y1jVQIOLrRP
-	 ueJU7JOEmbYnIeOWvndXWaHvQ9dOKduG0Qr4xRDmB6gqwYq14IhSd+Nv3xOblk+jOs6c/
-	 frWgmVZ3NeOseUjGVKO8husmiVyW7KabN3nDuaOczqhXS2SDJv30qD7lqW86yCVNLrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796572254;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=6UlWa4XJSNPa7hhalQDGHV24iu8Eiof3ySI6mnqm0qM=;
+	b=4H6nKdxmCj27voXsPB2HQ43HkCrs6nvTBmaMSL+gS86XweCH3jJtXDOo37DmVTQK3x1f
+	 6FafSVF4R/Y5icnZhz/qd1UGU5G2yxQqKkB9tn/zA3w1fPJuvTolMbLXTbfz0+iXRfO28
+	 knvtA3EhK4Ca9U2hV9sszxvL6ABUq+J1HDcI9ct0BaIBm0i6lRYMh7nN7i5uabA/UVKgA
+	 yt0jQAdgtONkqdd2qlc1IyWYfG1F4SCSMRjsDhCepVGDRoQ8JNSvtS1lYk03hkjhg32fn
+	 3v6Apr92x3tI2Y/xUsvpTnZbvG+Ylol/s9iNL5Lhfp6p3iZdNOmeBVeZbycYkfnglcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=waxDaA0D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SssNP3lp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5536B606A33A;
-	Sun,  6 Dec 2026 12:36:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAC59606A31F;
+	Sun,  6 Dec 2026 15:50:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=waxDaA0D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FCBB1F00A17;
-	Sun,  6 Dec 2026 12:36:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796560572;
-	bh=+lT4onn2gPzgNxXJe50pBpV7IxyEstj2ftzMrgYxPE8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=waxDaA0D1n74FNUCl1gBXCrfWuf09t23ckpt75sBaZmy1+EE2Z63qzxSYwLRSybNm
-	 AfU5X0I63z5sE1ai+veby/XzP7ZFHuWds4ljNUWfOISh2CeNRaO2ns7hk1MNgBgWJ0
-	 HSmge/V3zy2eXvHaN1HKHkbk7N41JpL2dmT+Duz4=
-Date: Sun, 6 Dec 2026 21:36:07 +0900
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Leon Romanovsky <leon@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>, Takashi Iwai <tiwai@suse.de>
-Subject: Re: [PATCH v5 00/33] driver core: Authorize device trust before
- driver binding
-Message-ID: <2026120645-lash-matchbox-0008@gregkh>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
- <2026120528-unsigned-carnage-fa75@gregkh>
- <20261205065417.GC31440@unreal>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SssNP3lp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDA121F0092B;
+	Sun,  6 Dec 2026 15:50:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796572254;
+	bh=6UlWa4XJSNPa7hhalQDGHV24iu8Eiof3ySI6mnqm0qM=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=SssNP3lprbuTz6yCTuHbwYuTQN1mMC39UaK+JH8zZli+UJfdvpqlT3Z9k4536zdTe
+	 thaqavro6ViYpOCcvirsKE8Q14b4Pcn+hRIhJo9N2LraJyFHprsxCrAWLVRm81Xp3w
+	 ex0uJCIHba8u2ydnfccfzdGf82ud3pOWKs2cGi5HL0nesDYTMwkP2bOR82NQNCtXWT
+	 W+0NOYasnfh1ouONs9Nt+8xJS1191kIM2zP4mzdd5n3Hgwu86wpFW8ny036yhjYDvF
+	 vfI7XQJ5dDSTEzDgkZPIagF0gOtejfju9Co6VzJeMG/jku4hdsVt5qHo2hSgkQ7kUL
+	 vukT7Xpqfy/wQ==
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -99,70 +48,123 @@ List-Subscribe: <mailto:linux-acpi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261205065417.GC31440@unreal>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Sun, 06 Dec 2026 16:50:50 +0100
+Message-Id: <DNDRPLVWFR5X.3UDRJJJLFMU5D@kernel.org>
+Subject: Re: [PATCH 1/3] driver core: swnode: only release owned secondary
+ software nodes
+Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Andy Shevchenko"
+ <andriy.shevchenko@linux.intel.com>, "Daniel Scally" <djrscally@gmail.com>,
+ "Heikki Krogerus" <heikki.krogerus@linux.intel.com>, "Sakari Ailus"
+ <sakari.ailus@linux.intel.com>, "Bartosz Golaszewski" <brgl@kernel.org>,
+ <driver-core@lists.linux.dev>, <linux-acpi@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+To: "Dmitry Torokhov" <dmitry.torokhov@gmail.com>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com>
+ <20261202-swnode-shared-primary-fix-v1-1-7ff23caaa1ed@gmail.com>
+ <DND6ANHABYLV.2KXFHPR0YSA58@kernel.org>
+ <052097db57228acd881b7684032e7eb0@gmail.com>
+In-Reply-To: <052097db57228acd881b7684032e7eb0@gmail.com>
 
-On Sat, Dec 05, 2026 at 08:54:17AM +0200, Leon Romanovsky wrote:
-> On Sat, Dec 05, 2026 at 05:34:13AM +0900, Greg Kroah-Hartman wrote:
-> > On Thu, Dec 03, 2026 at 02:03:22PM +0200, Leon Romanovsky wrote:
-> > > Device trust policies need to precede driver setup, including manual
-> > > attachment, so userspace can authorize devices before they operate.
-> > > 
-> > > This series introduces device trust policy, authorization, and lifetime
-> > > commitment. Authorization does not reconfigure ATS capabilities or replace
-> > > IOMMU domains selected during discovery and further ATS and IOMMU integration
-> > > will follow in a separate series.
-> > > 
-> > > The table below tries to summarize the possible kernel command line
-> > > options and system behavior after that:
-> > 
-> > <snip>
-> > 
-> > As many/most of these patches (or at least the start of the series),
-> > deal with USB locking issues, let me go take those patches now, through
-> > the USB tree, so that you can build on top of them for later releases.
-> > That way we can get this work into 7.5-rc1 and then we can go and argue
-> > policy and naming and the like for the rest of the series, and you
-> > aren't having to juggle USB stuff around.
-> > 
-> > Sound good?  I can make you a named/tagged branch for this as well
-> > (which I probably should anyway...)
-> 
-> Sounds good. I'll need a named branch so I can rebase the series and resend it
-> before then. We are still at v7.4-rc5, with approximately four weeks until
-> v7.5-rc1. I'm sure we'll receive comments by then.
-> 
-> It would be great if you could take patches 1 through 20, excluding patch 19:
->       wifi: mac80211_hwsim: lock device for manual driver binding
->       Bluetooth: btusb: Fix MediaTek ISO claim locking
->       USB: Lock interfaces during manual driver binding
->       USB: serial: Register USB drivers with their owning module
->       USB: Reject claims of DT-disabled interfaces
->       USB: Reject usbfs connect requests for unregistered interfaces
->       USB: Release interface claims according to binding state
->       USB: Reject claims after interface registration failure
->       ALSA: usb-audio: Release interface claims when probe fails
->       USB: Pin modules for unregistered interface claims
->       USB: Add helpers to release unpublished interface claims
->       USB: Unwind interface claims after registration or binding failure
->       PNP: Attach card devices through the driver core
->       cdx: Propagate DMA configuration errors
->       driver core: Report deferred probes through sysfs drivers_probe
->       driver core: Add a compatibility API for manual driver attachment
->       Input: gameport - use the compatibility driver attachment API
->       Input: serio - use the compatibility driver attachment API
->       USB: Drain usbfs when a device is unregistered
-> 
-> Note that patch 19 is excluded from this list. I’ll need to send it separately
-> to trigger netdev CI, as PHY has many corner cases:
->       net: phy: Use the compatibility driver attachment API
-> 
-> If it helps, I can prepare a proper PR for you.
+On Sun Dec 6, 2026 at 8:07 AM CET, Dmitry Torokhov wrote:
+> Hi Danilo,
+>
+> On Sun, Dec 06, 2026 at 12:03:54AM +0100, Danilo Krummrich wrote:
+>> On Thu Dec 3, 2026 at 2:34 AM CET, Dmitry Torokhov wrote:
+>> > diff --git a/drivers/base/core.c b/drivers/base/core.c
+>> > index 44f79f427b6b..673dc5941019 100644
+>> > --- a/drivers/base/core.c
+>> > +++ b/drivers/base/core.c
+>> > @@ -5250,12 +5250,19 @@ void set_primary_fwnode(struct device *dev, st=
+ruct fwnode_handle *fwnode)
+>> >  		dev->fwnode =3D fwnode;
+>> >  	} else {
+>> >  		if (fwnode_is_primary(fn)) {
+>> > -			dev->fwnode =3D fn->secondary;
+>> > -
+>> > -			/* Skip nullifying fn->secondary if the primary is shared */
+>> > -			if (parent && fn =3D=3D parent->fwnode)
+>> > +			/*
+>> > +			 * If the primary fwnode is shared with the parent and
+>> > +			 * this device did not attach the secondary node, clear
+>> > +			 * dev->fwnode without leaving it pointing to the
+>> > +			 * parent's secondary node or modifying fn->secondary.
+>> > +			 */
+>> > +			if (parent && fn =3D=3D parent->fwnode &&
+>> > +			    !dev_swnode_added(dev)) {
+>> > +				dev->fwnode =3D NULL;
+>> >  				return;
+>> > +			}
+>>
+>> I think the Sashiko report [1] is valid (though it was present before th=
+is patch
+>> as well).
+>>
+>> I think we need to preserve the borrowed secondary when detaching a non-=
+shared
+>> primary, and ensure device release drops only references the device actu=
+ally
+>> owns.
+>>
+>> [1] https://sashiko.dev/#/patchset/20261202-swnode-shared-primary-fix-v1=
+-0-7ff23caaa1ed%40gmail.com
+>
+> Right, I agree. set_primary_fwnode(dev, NULL) already preserves the
+> borrowed secondary when "fn !=3D parent->fwnode", so the gap is in
+> platform_device_release() and i2c_unregister_device(), which call
+> fwnode_handle_put(dev_fwnode(dev)) assuming
+> device_remove_software_node() cleared any secondary node first.
+>
+> Before I send v2, which direction do you prefer?
+>
+> 1. Track borrowed dev->fwnode pointers with DEV_FLAG_FWNODE_BORROWED and
+>    add device_put_fwnode() in a prep patch (diff below, against the
+>    series base). This also covers ipu-bridge.c and mipi-disco-img.c,
+>    which write primary->secondary directly without ERR_PTR(-ENODEV).
+>
+> 2. Move fwnode_is_primary() to include/linux/fwnode.h and guard the put:
+>
+> 	device_remove_software_node(dev);
+> 	fwnode =3D dev_fwnode(dev);
+> 	if (fwnode_is_primary(fwnode))
+> 		fwnode_handle_put(fwnode);
+>
+>    Smaller diff, though ipu-bridge.c and mipi-disco-img.c stay exposed
+>    until fixed separately. Those two can't set ERR_PTR(-ENODEV) ahead of
+>    DEV_FLAG_SWNODE_ADDED, since fwnode_is_primary() returning true is
+>    what keeps device_remove_software_node() from dropping their ref.
+>
+> I lean toward option 1 since it makes ownership explicit instead of
+> relying on ERR_PTR(-ENODEV).
 
-A proper emailed set of patches would be great, saves me from having to
-hack up just the ones to apply here, thanks!
+Yes, I much prefer option 1. One thing to consider, IIUC a sequence of
 
-greg k-h
+	platform_device_set_fwnode(pdev, fwnode);
+	set_primary_fwnode(&pdev->dev, fwnode);
+
+would leak the reference acquired by platform_device_set_fwnode() if fwnode=
+ is a
+primary software node.
+
+Obviously, it doesn't make sense to do that, but maybe there are cases wher=
+e
+this could still happen through common code paths, subsystem wrappers, etc.=
+?
+
+I think set_primary_fwnode() should explicitly document its borrowing seman=
+tics,
+including that it does not release any reference previously acquired by the
+caller or another layer.
+
+> Longer term it may be worth reworking how primary and secondary fwnodes a=
+re
+> stacked and refcounted, though that is beyond a stable fix.
+
+I think the relationship between primary and secondary could be improved.
+
+Otherwise, I think representing shared ownership, borrowing, and the
+corresponding lifetimes is simply difficult without help from the compiler.
