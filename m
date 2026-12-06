@@ -1,103 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796518699;
-	b=N/ROoKWd5gSPAZH7I6pu3PG1B9HrnVZKxjkK1pv2LnWQ7BEHCyhXv6jiC+hlw1KoG6xd
-	 Nvue18UMRfbe0kxeS77YQCcdKWySKB4qLfAnPrgaPmj4nPCgcirZBV3iW3FJbDVix8E/w
-	 g23F690b8sDRIUzMXiOmgCjSoxd/hRe7X3P5jDtymkt50FcnuWlSPgPYTEZUkXKCkKIrP
-	 Pxrmul+u2FCxwpwybuO4RZ8Wp82H6kHJDbAkw5hqpKv1o8L+438yUwvpiKdg2CyZhjxZw
-	 aiObEovCZrb7BnaK19B/7PrVXC6xKvx/MLHjTK3DAeLiH2iITfXWgbtm4kg1feMSOcA==
+	t=1796540877;
+	b=vk7su9CX+UbDaa9LRnNebl+o4AYIUA0Tf9ORBDirU+0xUm0wUTSICBp3i+OBsCqlXyHf
+	 RoTkwUv45qXmuCH5XVhmW9q0B+id3iHLdwz3wCbopW6HutgxMkKS7fWbmyMYFaGEW+//I
+	 YFvIIgjnm40Z3z4SQ+AVqkTflzK8EfH+uZgYv+SFAD82+deFp7fva4+/x6Pcz6FcA7p+C
+	 n29iN/UZOmYIJZzRnTOj2F9KzvN210DJ+d9zt5RzPMWF8IhMwg4inikia3jozgbmb8onG
+	 zZUJ4gDlaNLYCLsQmbnXC92CLznvVg6SSgSAYT0nB/6kwNHK/ApklHRI4YSrcReQtLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796518699;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796540877;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nKAFCVUj25vr4LNM91fNEUof4E8h3KDKn1/TWnlJV3g=;
-	b=qAhtiSSRq3wmph5avDYFMcme85d56gkFQI95skPjDMVbqGk2KxX94K0bqXrD7u0kwVew
-	 Dxjs//kTI1rvZh4eOLUT4ChTZALrUxVZTuGUPWNhroEjSXrPn5pimpDxgTeCuQXzif6bh
-	 JyT+9UePNwO8J05zQkx1/VkPMSf0zBnX4yu8590v16aa47lva0GfzvgGFHZ9dIPf8iUSJ
-	 Zs6SbV78k2QzP+lNmc6dQwC3Sals6js5s2NuQJonEhdWfft0Y37cC05axag60koSLWDPB
-	 NNya265/VQX1omW2yXadkyLp8h6W/g9utTloAwWScQAqTyt5Xho6wULUtMVORRO6OZw==
+	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Content-Disposition;
+	bh=G1lg4L8WuFri6efpvwoH6OtJVXEL5iHPHP50a4q4oOs=;
+	b=EyKwd5isPJ2Hzmk2FrR4Qrn44UT06+J3QeBt3HuGe9KzfNWu168LkuwfFVc2Egyk07w5
+	 geqoDqiAzoQqYUz6I72bL9iWwe7Oe25N13meZRTP05mLzS5g6sVUdlnQfSJjrOuFAQqnU
+	 IARs4LqmfPNPrFc6Sag+VVievfZ8lov4UMMaJLdq28oM5smgRy2lv4kCPPzlTchGHutFu
+	 nXdRGr0aEqw/4h0bTPjGHhs4FfP4u4gsLiUsYUdPqBpHM/sL6DfNFDyFvkVS+JDPsnPHw
+	 i+Nh4GE+f9ibgwY1fDcP8VGOlIfaqzBglVa0I8T8w3vppLjFCl9Pb88/W+FjNUS73wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jqDChZeC;
-	arc=none smtp.remote-ip=74.125.82.45
-Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eB4Hf4Ei;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B12606A31F
-	for <linux-acpi@vger.kernel.org>; Sun,  6 Dec 2026 00:58:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66B12606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39A1F606A31F
+	for <linux-acpi@vger.kernel.org>; Sun,  6 Dec 2026 07:07:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39A1F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jqDChZeC
-Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so2503999c88.0
-        for <linux-acpi@vger.kernel.org>; Sat, 05 Dec 2026 16:58:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eB4Hf4Ei
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-387504e1934so2433884eec.1
+        for <linux-acpi@vger.kernel.org>; Sat, 05 Dec 2026 23:07:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796518697; x=1797123497; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nKAFCVUj25vr4LNM91fNEUof4E8h3KDKn1/TWnlJV3g=;
-        b=jqDChZeCuzmxXv+if/m4uZgzjiFa/tMo/5KzsMWfVEVFg77q3AjnEa2B9DO3SUp08r
-         QHrdlLgwdO+7TKNu6MeHYJNokzGCqL/CJk1MmIj0I/3rsdJeYy/ouA0D43DObhBHQBCb
-         fRue4bssowxY9JWm3soxnaQ51g/AUDWjZO15xiFEJB8vBBZw7MB4lGzlRbT2792WyKCX
-         uxOYCgYXy1FwR2WD0DpAHfwah6HMkqnp5VYY5hrtzOnvPZOlfXWGR0Md4SNHm2Yol+RO
-         LPCGunRn5mDIPIms3m+SpDOvevynaEzCjSLSN8ZwZBtUaheg/j7nUKGCawQAIDLXkzoP
-         2Niw==
+        d=gmail.com; s=20260707; t=1796540876; x=1797145676; darn=vger.kernel.org;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=G1lg4L8WuFri6efpvwoH6OtJVXEL5iHPHP50a4q4oOs=;
+        b=eB4Hf4EivwPMG3vXgzzTuPCBas0yp3Tq4KRML+wn7ucUILHq+BAN4FKt7nTsUhPjMd
+         urQlL/M8iUQWUeleXf98jT13ez1DUUHAFe9QWz/1dYVkRrCuWzOq1LG7q8GJBJxDDEhH
+         jiYzFwKRKN9nBmgmpD6rlOlxN8Ksf10sbcNH+f0aCbx7A1ljmLKX+s8x14ddsZkHgkzB
+         bdflNTB4SfNXXnC4Uba25lCy+DrmxnGF6yQIZEitTCFjdz7229k0MmPgcLp7RbfU466X
+         v69mHvvTatsK21B4sOIW1pa1bJZag8Rq7ayrYlM3CznQNiKvRUYwGaL32qFYQSbMfePZ
+         EPAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796518697; x=1797123497;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nKAFCVUj25vr4LNM91fNEUof4E8h3KDKn1/TWnlJV3g=;
-        b=LlAtz7BOSBt++MT96ub7Kv4PkeTZAop6ERcbkcSLvM/WwTMe3wuWqleeNgvv/aQ1HU
-         nPB0QtvKGJLGzLizwqmtIVM+qBAZJk6pOV7ZLf3td3nCQ9oBTFcs20A4h0e0OlnVb6Ot
-         WR+RxaOFrs3tkO++r+fOg9OQhh2wLp3oPNG99eEO3w+E1GEp3PHo1PqGoAFHw2py5qZA
-         popmx2sRqJAE7T56arGXxOtcqAwNY5vbpx69JH1paMUjEPXp2lj6tFw7kCmvhY7ysH95
-         NRQUBPZO1KLZzgBIj8DI0Sy2Pz+FlTFSdhjY2Ud034H/IxNESl13/w4n9F9KlgHdLszS
-         5NYQ==
-X-Forwarded-Encrypted: i=1; AL+hErGLjuAlJ4QO71IV738P87w6MfQpUS/FBKHXJOgcbZuR2uoCUhTYgstEl53opbOw9Cd8zh2JK0ZH/kNm@vger.kernel.org
-X-Gm-Message-State: APuU4Z/g5W6cHo+0KCIr5VQD4BFB2QTLH//oC3Ldv0n32QyUjSSgj/d9
-	SLUVojpnXkollXmCwuu+iF3VYEFE0b4798Jo87d7Wu8/+mNAk1lRLtvj
-X-Gm-Gg: AZFdTZeNfGGfaDS3M2sBxMGCacYZPqZtgt1DDmPSMh9fiUYRmmb3MNjI3tFqYJAR0Jj
-	HC5qRVWoVNdCd5EKoXaUH0R4LgrdxXOJZwBz6UoO50OOIzBWVB+gGbwFfSCfCKfuTQItcsQUk/M
-	jzjTeWY1BU8n01Uv2co9nl2cW+Errij5w2skEHhqDeYjLKSb9RF4Q/uRuDl96eAv43bCZsE5GSS
-	diLbUk/ugVWa0u3heDrz5BH8SxxG9XvZbkGbjEZAAUPrqYetoC9xkedvo0nWwS7i/CZJMUEBoDq
-	2vv004HjEd28tiZvwCtO2I/bl7Ks0rj/bvC+kP5trgx8YX+WoRW9xVbmn8C/vwgVk0BUpr//L7f
-	KEivrI9nL4t3tGE2qQDlKPTdMfIP6rNlwHZWQaG0QHOnYi8eCDZOdwgAm/oY0Fg6hdgQ55xlgyz
-	eBVWhso3nP0eeaxsfjX8yT9wQ5AqsxtbMkxwLEM1VhjSmrF2cJfqnM/ZwWmNXcVZrAkBGh0C2yY
-	S4n9BGMcRRmJkOHuSXEVibAzbfnZ/BpUgmo1+XFgsu904uuAGuyyVVOJWz4rQbCwZLxMGQobBi5
-	h+GqX7sNDn3v7TMSmwy/
-X-Received: by 2002:a05:7022:5f0a:b0:1b5:330f:6209 with SMTP id a92af1059eb24-1b5d70e0ffdmr5394301c88.20.1796518697475;
-        Sat, 05 Dec 2026 16:58:17 -0800 (PST)
-Received: from cachybull ([2a09:bac5:49f8:372d::57f:56])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d646ce0fsm19367296c88.12.2026.12.05.16.58.15
+        d=1e100.net; s=20260707; t=1796540876; x=1797145676;
+        h=content-disposition:content-transfer-encoding:content-type
+         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=G1lg4L8WuFri6efpvwoH6OtJVXEL5iHPHP50a4q4oOs=;
+        b=zlIZP0oA1z2Dcl6GXRYyctI7n911jsv6rxcwHdAd83+V4vF5LbV56utFeb/qcE1wmb
+         EdvdaXEJ89Pujmu9BtS1HewMK4kvPoHZ89MarIgQgR+UwEpdXKFsGh62dd9zxmhT34iA
+         4AYoeXyS3jMwlDbh3iNRo73ClyhXGuOu7BT3UjTS2DmkFeUSBNR0zb5eurazKCjazzi1
+         BqVsBh0CtHhYhGBSv5D4jWaJ6EmnXgF/ZtI3XtCbDniK/9FlRWZsax9UbJYgTFezYl3L
+         3xE1nlK8WFK0OZpfGC10BHOaTtr97geIXowsUUMMH1veZfIggc2sCGaTd3kUs+INMqD6
+         8M/A==
+X-Forwarded-Encrypted: i=1; AL+hErHHnarsJ1bwvmrG5+w4plWpITffTJc4pKXZRLWnJRkSHGlb7uGHVi85J9OAHGNIeEgF8qWViTh8/TGl@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQ0gObpJTvIQpsSLKgk5E8pBuHWQG0AUDG4I+L7Vqvcd1btqs5
+	dnb//VcZI1aM/7PQNoqJzBP00aWGsH7Jd43Ek3AojDDZnPr1DL2D/3fz
+X-Gm-Gg: AZFdTZeq7uc1tQ0Jm53r9F8FHRbUQJ8/eEEF35E6zYl0CwsQzFgUdmKSOwmg7yXM5Zy
+	LEG6lGB6iTeKwBoymjoFW0E+DcE0iw0MQpK41CvJd2oHjcEaK0C00nIhcOi3252PsbkXPDV/8NF
+	9DiVygxeF/pl4wLs2eLKLTzMdMVSdA1KDaJyC/qqhozEzffyFoepAXIUB+GlJQlmvoJO47RlQls
+	qGNMQQTOGEYeDq627Yls4V6dwbdsFFGBOwGMt49yP401/qvdKf9Kty0jpXZ+8rPf1x3vqqnUUbO
+	X80M0gfuPkJgF+4bBmT8JkriT2Vwarn4dI+jwNri+EyA6udi2hV779xIt5U0koURy4drhVq144N
+	5pTAhlhaCQ9XuoqlPIBIuaihfAb0fntawQERNKuicQHoQ/Og20fUBS5du7JPgQH0SCCzABCOTMd
+	QQhct6n9LzTYeajdOnhLhVvGHKy+MMaqJ+Vx04nhjKePESeHhPaZPxccUDTwHSw+VYrgzEjry4Z
+	Y0vBZY47Sk8zea1Q+zUk21VutOHJsg+Okv6tVTcVKxbbHC81EQaXgOCEQLV878G2rWW3u70gGNl
+	RCTfp8Pkd2oZ/5anIi3nfnQD4tYJkzPKq2cFDcy4iFS+efVf7IVnpyHyDfka8o9MnmwSMg==
+X-Received: by 2002:a05:693c:62dc:b0:386:c960:278 with SMTP id 5a478bee46e88-38752154359mr7297186eec.17.1796540876258;
+        Sat, 05 Dec 2026 23:07:56 -0800 (PST)
+Received: from localhost ([2a00:79e0:2ebe:8:9c1c:d617:9ac7:42d5])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521c17a3sm30352912eec.11.2026.12.05.23.07.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 16:58:16 -0800 (PST)
-From: Cesar Cibrian <cesarcibrian.ai@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Johan Hovold <johan@kernel.org>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+        Sat, 05 Dec 2026 23:07:55 -0800 (PST)
+Date: Sat, 05 Dec 2026 23:07:54 -0800
+Message-ID: <052097db57228acd881b7684032e7eb0@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
 	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
 	Daniel Scally <djrscally@gmail.com>,
-	mfd@lists.linux.dev,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
 	driver-core@lists.linux.dev,
-	linux-i2c@vger.kernel.org,
 	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] mfd: core: Remove software node after unregistering platform device
-Date: Sat,  5 Dec 2026 16:57:55 -0800
-Message-ID: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 1/3] driver core: swnode: only release owned secondary software nodes
+In-Reply-To: <DND6ANHABYLV.2KXFHPR0YSA58@kernel.org>
+References: <20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com> <20261202-swnode-shared-primary-fix-v1-1-7ff23caaa1ed@gmail.com> <DND6ANHABYLV.2KXFHPR0YSA58@kernel.org>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -107,104 +108,218 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-mfd_add_device() attaches cell->swnode before calling
-platform_device_add(), but mfd_remove_devices_fn() calls
-device_remove_software_node() before platform_device_unregister().
+Hi Danilo,
 
-If the child driver propagates dev_fwnode() to a sub-device (for
-example, i2c-designware sharing its fwnode with the i2c_adapter
-device on Intel LPSS), removing the software node first clears
-fwnode->secondary while the sub-device is still registered. When
-platform_device_unregister() subsequently tears down the child,
-software_node_notify_remove() sees dev_to_swnode() == NULL on the
-sub-device and skips cleanup, leaking a swnode reference and
-leaving a stale sysfs symlink that triggers a warning on rebind:
+On Sun, Dec 06, 2026 at 12:03:54AM +0100, Danilo Krummrich wrote:
+> On Thu Dec 3, 2026 at 2:34 AM CET, Dmitry Torokhov wrote:
+> > diff --git a/drivers/base/core.c b/drivers/base/core.c
+> > index 44f79f427b6b..673dc5941019 100644
+> > --- a/drivers/base/core.c
+> > +++ b/drivers/base/core.c
+> > @@ -5250,12 +5250,19 @@ void set_primary_fwnode(struct device *dev, struct fwnode_handle *fwnode)
+> >  		dev->fwnode = fwnode;
+> >  	} else {
+> >  		if (fwnode_is_primary(fn)) {
+> > -			dev->fwnode = fn->secondary;
+> > -
+> > -			/* Skip nullifying fn->secondary if the primary is shared */
+> > -			if (parent && fn == parent->fwnode)
+> > +			/*
+> > +			 * If the primary fwnode is shared with the parent and
+> > +			 * this device did not attach the secondary node, clear
+> > +			 * dev->fwnode without leaving it pointing to the
+> > +			 * parent's secondary node or modifying fn->secondary.
+> > +			 */
+> > +			if (parent && fn == parent->fwnode &&
+> > +			    !dev_swnode_added(dev)) {
+> > +				dev->fwnode = NULL;
+> >  				return;
+> > +			}
+>
+> I think the Sashiko report [1] is valid (though it was present before this patch
+> as well).
+>
+> I think we need to preserve the borrowed secondary when detaching a non-shared
+> primary, and ensure device release drops only references the device actually
+> owns.
+>
+> [1] https://sashiko.dev/#/patchset/20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed%40gmail.com
 
-sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
+Right, I agree. set_primary_fwnode(dev, NULL) already preserves the
+borrowed secondary when "fn != parent->fwnode", so the gap is in
+platform_device_release() and i2c_unregister_device(), which call
+fwnode_handle_put(dev_fwnode(dev)) assuming
+device_remove_software_node() cleared any secondary node first.
 
-Move device_remove_software_node() after platform_device_unregister()
-so the secondary software node link stays intact until the child
-driver and any sub-devices have been torn down, while still detaching
-cell->swnode synchronously before mfd_remove_devices() returns rather
-than deferring to platform_device_release().
+Before I send v2, which direction do you prefer?
 
-With DEV_FLAG_SWNODE_ADDED, set_primary_fwnode(dev, NULL) called from
-acpi_unbind_one() moves the secondary node attached by this device
-onto dev->fwnode and clears the shared fn->secondary, so the
-subsequent device_remove_software_node() drops the reference taken in
-mfd_add_device(). Without ACPI, dev->fwnode is not detached on unbind,
-so device_remove_software_node() clears the secondary node directly.
+1. Track borrowed dev->fwnode pointers with DEV_FLAG_FWNODE_BORROWED and
+   add device_put_fwnode() in a prep patch (diff below, against the
+   series base). This also covers ipu-bridge.c and mipi-disco-img.c,
+   which write primary->secondary directly without ERR_PTR(-ENODEV).
 
-This change strictly depends on "driver core: swnode: only release
-owned secondary software nodes"; without it, reordering leaves a
-shared ACPI primary node with a dangling fn->secondary
-(use-after-free on rebind).
+2. Move fwnode_is_primary() to include/linux/fwnode.h and guard the put:
 
-Fixes: 42e59982917a ("mfd: core: Add support for software nodes")
-Signed-off-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
----
-Danilo offered to take this patch through the driver-core tree on top
-of Dmitry's series if Lee is fine with providing an Acked-by [2].
+	device_remove_software_node(dev);
+	fwnode = dev_fwnode(dev);
+	if (fwnode_is_primary(fwnode))
+		fwnode_handle_put(fwnode);
 
-Changes in v2:
-- Rebased on top of Dmitry Torokhov's series "driver core: swnode: fix
-  release with shared primary fwnode" [1], which tracks secondary
-  software node ownership via DEV_FLAG_SWNODE_ADDED and handles
-  detaching shared primary fwnodes automatically in set_primary_fwnode().
-- Dropped the shared_fwnode / set_secondary_fwnode(dev->parent, NULL)
-  workaround from v1, which leaked cell->swnode on non-ACPI shared
-  primary fwnodes.
-- Documented why the reorder is safe with DEV_FLAG_SWNODE_ADDED and
-  its hard dependency on Dmitry's patch 1/3 in the commit message, and
-  added an inline comment in mfd_remove_devices_fn().
-- Tested on Lenovo IdeaPad Slim 5 16IRL8 (Intel LPSS / i2c-designware,
-  ELAN06FA:00 touchpad: 10 intel-lpss + 3 i2c_designware unbind/bind
-  cycles) and KUnit (platform-device-swnode, property-entry,
-  software-node-links).
+   Smaller diff, though ipu-bridge.c and mipi-disco-img.c stay exposed
+   until fixed separately. Those two can't set ERR_PTR(-ENODEV) ahead of
+   DEV_FLAG_SWNODE_ADDED, since fwnode_is_primary() returning true is
+   what keeps device_remove_software_node() from dropping their ref.
 
-v1: https://lore.kernel.org/r/20261204181605.22364-1-cesarcibrian.ai@gmail.com
-[1] https://lore.kernel.org/r/20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com
-[2] https://lore.kernel.org/r/DND6CYGDKSSC.1ZXTPX17DK3GF@kernel.org
+I lean toward option 1 since it makes ownership explicit instead of
+relying on ERR_PTR(-ENODEV). Longer term it may be worth reworking how
+primary and secondary fwnodes are stacked and refcounted, though that is
+beyond a stable fix.
 
- drivers/mfd/mfd-core.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+Thanks.
 
-diff --git a/drivers/mfd/mfd-core.c b/drivers/mfd/mfd-core.c
-index 16ad4fd26..c425efce7 100644
---- a/drivers/mfd/mfd-core.c
-+++ b/drivers/mfd/mfd-core.c
-@@ -368,9 +368,6 @@ static int mfd_remove_devices_fn(struct device *dev, void *data)
- 	if (level && cell->level > *level)
- 		return 0;
- 
--	if (cell->swnode)
--		device_remove_software_node(&pdev->dev);
--
- 	scoped_guard(mutex, &mfd_of_node_mutex) {
- 		list_for_each_entry_safe(of_entry, tmp, &mfd_of_node_list, list)
- 			if (of_entry->dev == &pdev->dev) {
-@@ -383,6 +380,14 @@ static int mfd_remove_devices_fn(struct device *dev, void *data)
- 					       cell->num_parent_supplies);
- 
- 	platform_device_unregister(pdev);
-+
-+	/*
-+	 * Sub-devices may share our fwnode; drop the software node only after
-+	 * they are gone (device_for_each_child_reverse() holds a ref on dev).
-+	 */
-+	if (cell->swnode)
-+		device_remove_software_node(&pdev->dev);
-+
- 	return 0;
- }
- 
-
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
-prerequisite-patch-id: ed0efd312ca226c19c3c6916586712f824a1b169
-prerequisite-patch-id: 81bc64d09d9fff08f990ad2644078b100f3ee30d
-prerequisite-patch-id: 411121a99a0e343557184b4b20615ca0b5ceab02
 -- 
-2.56.1
+Dmitry
 
+diff --git a/drivers/base/core.c b/drivers/base/core.c
+index 44f79f427b6b..460dc2485160 100644
+--- a/drivers/base/core.c
++++ b/drivers/base/core.c
+@@ -5252,16 +5252,18 @@ void set_primary_fwnode(struct device *dev, struct fwnode_handle *fwnode)
+ 		if (fwnode_is_primary(fn)) {
+ 			dev->fwnode = fn->secondary;
+ 
+-			/* Skip nullifying fn->secondary if the primary is shared */
+-			if (parent && fn == parent->fwnode)
+-				return;
+-
+-			/* Set fn->secondary = NULL, so fn remains the primary fwnode */
+-			fn->secondary = NULL;
++			/*
++			 * Set fn->secondary = NULL so fn remains the primary
++			 * fwnode, unless the primary is shared with the parent.
++			 */
++			if (!(parent && fn == parent->fwnode))
++				fn->secondary = NULL;
+ 		} else {
+ 			dev->fwnode = NULL;
+ 		}
+ 	}
++
++	dev_assign_fwnode_borrowed(dev, dev->fwnode);
+ }
+ EXPORT_SYMBOL_GPL(set_primary_fwnode);
+ 
+@@ -5279,10 +5281,12 @@ void set_secondary_fwnode(struct device *dev, struct fwnode_handle *fwnode)
+ 	if (fwnode)
+ 		fwnode->secondary = ERR_PTR(-ENODEV);
+ 
+-	if (fwnode_is_primary(dev->fwnode))
++	if (fwnode_is_primary(dev->fwnode)) {
+ 		dev->fwnode->secondary = fwnode;
+-	else
++	} else {
+ 		dev->fwnode = fwnode;
++		dev_assign_fwnode_borrowed(dev, fwnode);
++	}
+ }
+ EXPORT_SYMBOL_GPL(set_secondary_fwnode);
+ 
+@@ -5367,9 +5371,29 @@ void device_set_node(struct device *dev, struct fwnode_handle *fwnode)
+ {
+ 	dev->fwnode = fwnode;
+ 	dev->of_node = to_of_node(fwnode);
++	dev_clear_fwnode_borrowed(dev);
+ }
+ EXPORT_SYMBOL_GPL(device_set_node);
+ 
++/**
++ * device_put_fwnode - Drop the reference to a device's firmware node.
++ * @dev: Device whose firmware node reference is to be dropped.
++ *
++ * Release the firmware node reference held by @dev, matching the lookup
++ * precedence of dev_fwnode(): if an OF node is attached, drop its reference
++ * via of_node_put(); otherwise drop the reference to dev->fwnode unless it was
++ * assigned as a borrowed reference via set_primary_fwnode() or
++ * set_secondary_fwnode().
++ */
++void device_put_fwnode(struct device *dev)
++{
++	if (IS_ENABLED(CONFIG_OF) && dev->of_node)
++		of_node_put(dev->of_node);
++	else if (!dev_fwnode_borrowed(dev))
++		fwnode_handle_put(dev->fwnode);
++}
++EXPORT_SYMBOL_GPL(device_put_fwnode);
++
+ /**
+  * get_dev_from_fwnode - Obtain a reference count of the struct device the
+  * struct fwnode_handle is associated with.
+diff --git a/drivers/base/platform.c b/drivers/base/platform.c
+index 9317bb2ece2a..b71c8149a553 100644
+--- a/drivers/base/platform.c
++++ b/drivers/base/platform.c
+@@ -604,7 +604,7 @@ static void platform_device_release(struct device *dev)
+ 	 * Must be done after device_remove_software_node() which may have
+ 	 * freed a secondary firmware node and cleared the fwnode pointer.
+ 	 */
+-	fwnode_handle_put(dev_fwnode(dev));
++	device_put_fwnode(dev);
+ 
+ 	kfree(pa->pdev.dev.platform_data);
+ 	kfree(pa->pdev.mfd_cell);
+diff --git a/drivers/i2c/i2c-core-base.c b/drivers/i2c/i2c-core-base.c
+index 3f411a7ff592..55157e94e284 100644
+--- a/drivers/i2c/i2c-core-base.c
++++ b/drivers/i2c/i2c-core-base.c
+@@ -1071,7 +1071,7 @@ void i2c_unregister_device(struct i2c_client *client)
+ 	 * Must be done after device_remove_software_node() which may have
+ 	 * freed a secondary firmware node and cleared the fwnode pointer.
+ 	 */
+-	fwnode_handle_put(dev_fwnode(&client->dev));
++	device_put_fwnode(&client->dev);
+ 	device_unregister(&client->dev);
+ }
+ EXPORT_SYMBOL_GPL(i2c_unregister_device);
+diff --git a/include/linux/device.h b/include/linux/device.h
+index 6b082c638d45..5edb70d638e6 100644
+--- a/include/linux/device.h
++++ b/include/linux/device.h
+@@ -608,6 +608,10 @@ struct device_physical_location {
+  *		device and took a reference to the device's software node.
+  *		Indicates to software_node_notify_remove() that it should drop
+  *		the reference.
++ * @DEV_FLAG_FWNODE_BORROWED: Set if dev->fwnode was assigned without taking a
++ *		reference via set_primary_fwnode() or set_secondary_fwnode().
++ *		Indicates to device_put_fwnode() that it should not drop a
++ *		reference to dev->fwnode.
+  * @DEV_FLAG_COUNT: Number of defined struct_device_flags.
+  */
+ enum struct_device_flags {
+@@ -622,6 +626,7 @@ enum struct_device_flags {
+ 	DEV_FLAG_OFFLINE_DISABLED = 8,
+ 	DEV_FLAG_OFFLINE = 9,
+ 	DEV_FLAG_SWNODE_NOTIFIED = 10,
++	DEV_FLAG_FWNODE_BORROWED = 11,
+ 
+ 	DEV_FLAG_COUNT
+ };
+@@ -844,6 +849,7 @@ __create_dev_flag_accessors(of_node_reused, DEV_FLAG_OF_NODE_REUSED);
+ __create_dev_flag_accessors(offline_disabled, DEV_FLAG_OFFLINE_DISABLED);
+ __create_dev_flag_accessors(offline, DEV_FLAG_OFFLINE);
+ __create_dev_flag_accessors(swnode_notified, DEV_FLAG_SWNODE_NOTIFIED);
++__create_dev_flag_accessors(fwnode_borrowed, DEV_FLAG_FWNODE_BORROWED);
+ 
+ #undef __create_dev_flag_accessors
+ 
+@@ -1283,6 +1289,7 @@ int device_online(struct device *dev);
+ void set_primary_fwnode(struct device *dev, struct fwnode_handle *fwnode);
+ void set_secondary_fwnode(struct device *dev, struct fwnode_handle *fwnode);
+ void device_set_node(struct device *dev, struct fwnode_handle *fwnode);
++void device_put_fwnode(struct device *dev);
+ int device_add_of_node(struct device *dev, struct device_node *of_node);
+ void device_remove_of_node(struct device *dev);
+ void device_set_of_node_from_dev(struct device *dev, const struct device *dev2);
