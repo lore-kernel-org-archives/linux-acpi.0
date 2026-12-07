@@ -1,131 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796650646;
-	b=OJPZZ/fD2FX99QHPGbQz7BL5PgsbP/YQQBHpLzjx4hkzpnAjmAA3OIshSISXyxhxzOXF
-	 Ut2SwyhK5YAuFE9yU1xFeRR0C96V6KmOuxfGFxVZBj5CqDFqdY1qXcvW18Ee9i1E7fAKi
-	 5XI0yQ7otEpRPkvvRykEKlhwjblvmOt3a36LF7OM4PrKqOUUWyBLJ3E2WYmciEfqmb0bN
-	 JbDtDqm90DSmbVRaFJFKB10FXXJs8FApbRSKVKpKxbley9D0WuPek2FOJU8Mq19qNz0TT
-	 O5j3bhpcgXpLsQcpqblxfVWHV+pXtKV9YIiF/UVmjr/IgkolGjQjGEKoCgO2mrD8RNg==
+	t=1796661671;
+	b=5TWHYIx0dHRkqfqq4NZ3TOEjJuQux2NhiXdGjL2PkAECrAV++qf6BP4qU5yQt27DA25C
+	 9wCXOsLeVdB7a8ucYErNoPKs/ppCubBzdnc2DEptdgIHRj1iLdbP7zgSAjhLV2WzdMiHo
+	 IuzWMqS8ofsbmBE+cckRkZCecucEE7o0zCdsBsGziZ2w6YFdLvJNH96xtP3Ky3JWgAzu6
+	 snThj7C6H0g9oQGM/x8fbhuW4/1y8vBuPm7zOdvMXbQFlZyGEPIuvUyg+TSXN6lBa0owb
+	 rF+VrBeYrD+ZglVqi3FITqke4MFS7x6lzEZ633p9dlBYtr2L4G2gh15Oc8p+bQI04fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796650646;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
-	b=oUwH7vT0ZNZs1PTEoZw8X+zLe3WnMafh1n7QErxHla6uQnfGZahm0RSLrmA5jgaRynWx
-	 3JWmEtcOXcgb5VBSdhQArzg/ddocVVojgsdoY6ifnv8vndsy6ZU2E8wO4AGHU6AAh205I
-	 MSGYvAVtANF5ySqr1l2lr+LEMVSz2w1PALtHX/cU8LPKUPFw58QpqTjgz3sLOSCOYEyCw
-	 1RDzrIqc5YKVukmk9+kDKxDrJbesIVxAdDPkOQ3bi5vGcmH35pyw0l5523LGlRIcgfKIa
-	 YFzfcsMCk/CYVhBlhc7a5vWoT+EGjcVHOw/VZY+05cvvAvqXyO12WxXAmeoKZZ0RIHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661671;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=2BHA4eD2mm+3xM6GRsCh2Em4Apk6oVvwq/eW2OXb5Kw=;
+	b=O5WzMNzWw2A7I2luO5zNmC+PsJ41VJf/cbrjpRPqmaC8nu0qOWEIO9jUblBTMdIHVCIV
+	 lEUWfX+iWU5BGlsfusvm7HjIeAA3YvNNig0t4/YofreatdkCNXZL9uTqQY2Vp+QSZTZ1x
+	 AmWrE/WPypu1nHx2OQg4A2+FbleemUDYKTY36NUDw7iGCH4q3M2nbDC/QyuQDL60oWeT+
+	 5i8UeKivfMLYgIpxKgbsE3omjTJ5d0+sCcI2elbvbE3sWjXQyyQ61cC4uGmcrYnFR+XP8
+	 g0G+6DihLQH+XJr0bTzQathGDjdK2dyJESKXFFpYrbPOjE7Ra96Ta97e80Wd3jtnorw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ziepe.ca;
-	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=OQwqmSzN;
-	arc=none smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGqDdnJ7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 828C1606A32D
-	for <linux-acpi@vger.kernel.org>; Mon,  7 Dec 2026 13:37:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 828C1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2637606A31D;
+	Mon,  7 Dec 2026 16:41:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=OQwqmSzN
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-921d59aa5d2so25644746d6.0
-        for <linux-acpi@vger.kernel.org>; Mon, 07 Dec 2026 05:37:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796650645; x=1797255445; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
-        b=OQwqmSzNRI6EGk3/lrlLjN9cB21/ZR3w6zSdBvAyLME1LnHPGEG5nlf1qt+qdNqKJK
-         sF/IrmfbZNJmDZP5zFJGNSMHa3SnVXq85j5ztEo7iWMnJbFDiNXH3PeHG0Xgr90s+fXT
-         wKrm/xYly4Lt4c9aP/4KLfvaZ6Uq8T36HjaZ75F7RW5oS3gXnMaUOazi/WmgZ9Jck+c7
-         aTOutFuh/aGXrbOB24rbKMS5ng49hpVHnLIK/RsWy8NoqsJO4nai15IG2sJ2eUA2XBRm
-         0dFeZBd1EfgKvBggP++OyOhbyYkVAaHx9v5zaqfN9pMAwf73Qy6Ubsa+cfMFQlm5Rc9C
-         YYmw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796650645; x=1797255445;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fopdSLjUahFpA9/2RzQXfBMLWAz5Gz7bmrXSp6lvjEk=;
-        b=CHNuS7Ay6xIIFHQ3KTyqpZn920ZEu8e3xy6kEI9Ixu4/REkQfVaKI/qxwVMRdnKjhO
-         1hy0OC1lraNFcSPVybPm/aX/bH3nAiXPW/dPHWCRveXBaHKuBamHyuL6z/JWKrnUQPTc
-         OUFrHqnaY/ES+ptKIQ+BhBb2eomVgMqNFXw232gFQTr5dItNv6TKzhGDqsxwHeES7wa6
-         ycHgCEDHrqOSzNP1nWMVD8Zb7DFbYIGSURrwbcm+IVyuJLOqvWtobHBm6e8tGcPdIfPP
-         favcajUwuoQhsRKpB1FXW+KzHT5NV+adb0LxtapfWwYo0ibhD8qlB8bEqq4juIJ8mUji
-         VxgQ==
-X-Forwarded-Encrypted: i=1; AL+hErF0fizZCZkvNi1YUCbCsO10V/VxC4cWJSW4963goXh8OvICpk3xciapAHvDf1hwRwIstQ9NzySvb3uh@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpQqf1hQreFt0YyvNZRva1Bc0fjW3Tr+VapoFPyyredlLPpTG0
-	P3zQoutopfBnhcUqZrAZ87nAAv4thoxXS7wYwxTwJdhvQu7PVFWF5Vv/POGoPUgIg1c=
-X-Gm-Gg: AZFdTZcjgxMYyBbcS3Q4PPpo6PCN94NRYvpiq1kgzaIqVCBqECADxwkUgyIYjISSVpH
-	aZy9mVdh/hV5NWDMM127WbXeDu1umX18mMATDHtcoyRbx0FDQxt+R+Fe4618Qs94vS7ULC9z065
-	dpZ4E1V2hWm4H5xMyBHWFDteXEq07+aTr6g8l70EqioxBtQBTra9djB4thCCrdC2GjyKMfT0hqc
-	GwgoHVig4m8H+89TXi5w3VxP7pl+1Rt4qouastk6BE3rWe4J6iNcdY/oo0qXm2t+HXuP6BgulNb
-	qEOhgLknvkahAgy8j8YmrDcNwzs0cdfUpUp3lwPakyTxuCMwrPkoOGCKTwb3nCxQlsrad8D2wq+
-	cFydzsaD8FvISW5mp+Kgw3ZS64iIxJaQeK+9WAzRnQZTCOLgWrGSgAR1TxH2WXK7WSkLwM2rgJg
-	j0VezPAH+bpWR8B0rJFmUJycG1VMVSk/hTCaZZjMbkDr20bN2XqPIXBxA4YvIQQ5jz15bqrQzEI
-	3R87bQsVByxt3NPlOvVoK+yfXMRYJ141W9ASJsHGgvD865CTKwPvCYteRwjoU1l64lyhECtS/9u
-	hKGCrBJsv2pDdjnmiY32RS98q0fdhAlgdl0GW89ZPKIOtIQxyCucqaXBsZOqYbgXAcSHhAjiMWn
-	AWU3W/OQO8WGOmKMKy3UU42I7ijstrfc=
-X-Received: by 2002:a05:6214:dae:b0:91f:3230:2a4 with SMTP id 6a1803df08f44-921e2686ab6mr157828926d6.53.1796650645444;
-        Mon, 07 Dec 2026 05:37:25 -0800 (PST)
-Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921e04e24efsm90464566d6.6.2026.12.07.05.37.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 05:37:24 -0800 (PST)
-Received: from jgg by wakko with local (Exim 4.97)
-	(envelope-from <jgg@ziepe.ca>)
-	id 1xaYuC-0000000HZtm-0vp5;
-	Mon, 07 Dec 2026 09:37:24 -0400
-Date: Mon, 7 Dec 2026 09:37:24 -0400
-From: Jason Gunthorpe <jgg@ziepe.ca>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Leon Romanovsky <leon@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev
-Subject: Re: [PATCH 10/17] driver core: Expose device trust authorization
- through sysfs
-Message-ID: <20261207133724.GM1074888@ziepe.ca>
-References: <20261105-device-trust-core-v1-0-1e536825b4eb@nvidia.com>
- <20261105-device-trust-core-v1-10-1e536825b4eb@nvidia.com>
- <yq5a33s9pogf.fsf@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FGqDdnJ7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 525941F00936;
+	Mon,  7 Dec 2026 16:40:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796661670;
+	bh=2BHA4eD2mm+3xM6GRsCh2Em4Apk6oVvwq/eW2OXb5Kw=;
+	h=From:Subject:Date:To:Cc;
+	b=FGqDdnJ7tboZqj/ptFuzGCqGLVfAm6gcshCFn86UrXUd5De8J5gsfNixlR7eOnH7w
+	 NTiF6SVwYdU0hsjAZr59wjbtldmIG6UDp/3ED3v6SX8pRGiXsiZ7IiMg2ECLFdKo5+
+	 qUwvx/QZDS/exuxe9pqxqHNkhPGOEKuVwY82a4sZRuynaaKk60n8K9uY3M5qpWqJ5D
+	 5A3FMR1Mos6fI5VctRG6vij26njkSCXiYU3imnah9aOCWdys+3couooKSPqdXfAJJx
+	 ymTdSN79CmU3s5CHydmBIJK6wTqEhZWFC6nXnr5AQ+9ofHjspCoyKYU49T58dRmFDo
+	 yev+iq3De4ROg==
+From: Konrad Dybcio <konradybcio@kernel.org>
+Subject: [RFT PATCH 00/19] Associate some clocks with a device
+Date: Mon, 07 Dec 2026 17:40:37 +0100
+Message-Id: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -135,47 +53,158 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <yq5a33s9pogf.fsf@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrBswY9Xaq5QidRx1akgkUSmId
+ 2/U5Vv8v0FgLxzgmWzgeZUgzkboWwI0fGzPStpowBQLjWmpZjcJKTJjTYPzXNvFmJZXVXUlYpN
+ lj/yuIdaT505+5/n1vhyW5ss0HzvY9z8EJH/6ewAAAA==
+X-Change-ID: 20261207-topic-clk_chore_nulldev-9f722b338541
+To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+ Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Andrew Jeffery <andrew@codeconstruct.com.au>, 
+ Billy Tsai <billy_tsai@aspeedtech.com>, 
+ Tan Siewert <tan.siewert@9elements.com>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Taichi Sugaya <sugaya.taichi@socionext.com>, 
+ Takao Orito <orito.takao@socionext.com>, 
+ =?utf-8?q?Duje_Mihanovi=C4=87?= <duje@dujemihanovic.xyz>, 
+ Andrew Lunn <andrew@lunn.ch>, Gregory Clement <gregory.clement@bootlin.com>, 
+ Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, 
+ Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
+ Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Santosh Shilimkar <ssantosh@kernel.org>, 
+ Martin Tuma <martin.tuma@digiteqautomotive.com>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>, 
+ Mengyuan Lou <mengyuanlou@net-swift.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Linus Walleij <linusw@kernel.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+ Chanwoo Choi <cw00.choi@samsung.com>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>
+Cc: linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org, 
+ linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ imx@lists.linux.dev, linux-media@vger.kernel.org, mfd@lists.linux.dev, 
+ netdev@vger.kernel.org, linux-gpio@vger.kernel.org, 
+ linux-tegra@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+ linux-samsung-soc@vger.kernel.org, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=5134;
+ i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
+ bh=gK9z+tDwgaNFrQL0bsHjmn7ckJVX8meHspFzB8sHyuU=;
+ b=eJidIXuoAdIdthauNP3X9QgcqDCcUyxN392kgWCN6UfBEImtHnZcyfjHoqKlDonhqG0QyBSFJ
+ XlD2gZrzBHqDKA+Mk5oyCnDy8kYv5JgAqGj0GseIm/Xtpou9372R4Ql
+X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
+ pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 
-On Mon, Dec 07, 2026 at 12:27:52PM +0530, Aneesh Kumar K.V wrote:
-> Leon Romanovsky <leon@kernel.org> writes:
-> 
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> 
->  [ ... 249 lines skipped ... ] 
-> 
-> > +static ssize_t trust_policy_store(struct device *dev,
-> > +				  const struct device_attribute *attr,
-> > +				  const char *buf, size_t count)
-> > +{
-> > +	int policy, ret;
-> > +
-> > +	policy = sysfs_match_string(device_trust_policy_names, buf);
-> > +	if (policy < 0)
-> > +		return policy;
-> > +
-> > +	ret = device_trust_set_policy(dev, policy);
-> > +
-> > +	return ret ? ret : count;
-> > +}
-> > +static DEVICE_ATTR_RW(trust_policy);
-> > +
-> 
-> Should we have a bus-level callback here? For example, for a PCI device
-> in a confidential-computing guest, the callback could reject a
-> transition to the fully trusted state unless the device has been
-> accepted through TDISP and is in the TDISP_RUN state.
+Ideally, all clocks within the CCF would be associated with a device.
+I asked an LLM to scout the tree and find any low-hanging fruits and
+massaged the output a little.
 
-Why?
+Quite obviously not tested on HW, I expect sashiko to have some
+concerns..
 
-It is a weird choice, but there is no technical reason to prevent a
-user from selecting that configuration.
+Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+---
+Konrad Dybcio (19):
+      ACPI: LPSS: Pass struct device * in clock registration
+      clk: aspeed: Pass struct device * in clock registration
+      clk: bm1880: Pass struct device * in clock registration
+      clk: gemini: Pass struct device * in clock registration
+      clk: mediatek: Pass struct device * in clock registration
+      clk: milbeaut: Pass struct device * in clock registration
+      clk: mmp: Pass struct device * in clock registration
+      clk: mvebu: Pass struct device * in clock registration
+      clk: visconti: Pass struct device * in clock registration
+      clk: x86: Pass struct device * in clock registration
+      clk: imx: Pass struct device * in clock registration
+      media: mgb4: Pass struct device * in clock registration
+      mfd: intel-lpss: Pass struct device * in clock registration
+      net: txgbe: Pass struct device * in clock registration
+      pinctrl: tegra: Pass struct device * in clock registration
+      clk: renesas: Pass struct device * in clock registration
+      clk: samsung: Pass struct device * in clock registration
+      soc: tegra: Pass struct device * in clock registration
+      soc: ti: Pass struct device * in clock registration
 
-Realistically there won't often be a difference between adversarial
-and full in a CC VM unless there is special driver support. There is
-rarely a vIOMMU in a CC VM, and we already have forced swiotlb
-protections.
+ drivers/acpi/x86/lpss.c                        |  8 +--
+ drivers/clk/aspeed/clk-aspeed.c                | 16 +++---
+ drivers/clk/aspeed/clk-aspeed.h                |  4 +-
+ drivers/clk/clk-bm1880.c                       | 72 ++++++++++++++------------
+ drivers/clk/clk-gemini.c                       | 19 +++----
+ drivers/clk/clk-milbeaut.c                     | 27 +++++-----
+ drivers/clk/imx/clk-composite-93.c             | 10 ++--
+ drivers/clk/imx/clk-frac-pll.c                 |  7 ++-
+ drivers/clk/imx/clk-fracn-gppll.c              | 18 +++----
+ drivers/clk/imx/clk-imx8mm.c                   | 24 ++++++---
+ drivers/clk/imx/clk-imx8mn.c                   | 24 ++++++---
+ drivers/clk/imx/clk-imx8mp.c                   | 30 +++++++----
+ drivers/clk/imx/clk-imx8mq.c                   | 28 ++++++----
+ drivers/clk/imx/clk-imx8qxp.c                  | 21 +++++---
+ drivers/clk/imx/clk-imx93.c                    | 12 +++--
+ drivers/clk/imx/clk-scu.c                      |  8 +--
+ drivers/clk/imx/clk-scu.h                      | 27 +++++-----
+ drivers/clk/imx/clk-sscg-pll.c                 |  4 +-
+ drivers/clk/imx/clk.h                          | 20 +++----
+ drivers/clk/mediatek/clk-apmixed.c             |  7 +--
+ drivers/clk/mediatek/clk-mt6765.c              |  4 +-
+ drivers/clk/mediatek/clk-mt6795-apmixedsys.c   |  2 +-
+ drivers/clk/mediatek/clk-mt7629.c              |  4 +-
+ drivers/clk/mediatek/clk-mt8173-apmixedsys.c   |  2 +-
+ drivers/clk/mediatek/clk-mt8188-topckgen.c     |  4 +-
+ drivers/clk/mediatek/clk-mt8195-topckgen.c     |  4 +-
+ drivers/clk/mediatek/clk-mt8196-vlpckgen.c     |  2 +-
+ drivers/clk/mediatek/clk-mtk.c                 | 14 ++---
+ drivers/clk/mediatek/clk-mtk.h                 | 11 ++--
+ drivers/clk/mmp/clk-apbc.c                     |  6 +--
+ drivers/clk/mmp/clk-pxa1908-apbc.c             | 11 ++--
+ drivers/clk/mmp/clk-pxa1908-apmu.c             | 11 ++--
+ drivers/clk/mmp/clk.h                          |  2 +-
+ drivers/clk/mvebu/ap806-system-controller.c    |  4 +-
+ drivers/clk/mvebu/armada-37xx-tbg.c            |  2 +-
+ drivers/clk/mvebu/armada-37xx-xtal.c           | 10 +---
+ drivers/clk/mvebu/cp110-system-controller.c    | 21 ++++----
+ drivers/clk/renesas/r7s9210-cpg-mssr.c         |  2 +-
+ drivers/clk/renesas/r8a77970-cpg-mssr.c        |  2 +-
+ drivers/clk/renesas/r9a06g032-clocks.c         | 12 +++--
+ drivers/clk/renesas/rcar-gen2-cpg.c            |  4 +-
+ drivers/clk/renesas/rcar-gen3-cpg.c            |  4 +-
+ drivers/clk/renesas/rcar-gen4-cpg.c            |  4 +-
+ drivers/clk/renesas/renesas-cpg-mssr.c         |  6 +--
+ drivers/clk/samsung/clk-cpu.c                  |  2 +-
+ drivers/clk/samsung/clk-exynos-clkout.c        |  2 +-
+ drivers/clk/samsung/clk-s5pv210-audss.c        | 45 ++++++++--------
+ drivers/clk/visconti/clkc-tmpv770x.c           | 14 ++---
+ drivers/clk/x86/clk-cgu.c                      | 12 ++---
+ drivers/clk/x86/clk-fch.c                      | 21 ++++----
+ drivers/media/pci/mgb4/mgb4_core.c             |  2 +-
+ drivers/mfd/intel-lpss.c                       | 11 ++--
+ drivers/net/ethernet/wangxun/txgbe/txgbe_phy.c |  2 +-
+ drivers/pinctrl/tegra/pinctrl-tegra20.c        | 13 ++---
+ drivers/soc/tegra/pmc.c                        |  4 +-
+ drivers/soc/ti/pruss.c                         |  2 +-
+ 56 files changed, 366 insertions(+), 298 deletions(-)
+---
+base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
+change-id: 20261207-topic-clk_chore_nulldev-9f722b338541
 
-Jason
+Best regards,
+--  
+Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+
