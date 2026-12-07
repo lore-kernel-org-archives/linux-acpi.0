@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661992;
-	b=wHh7ISelbVZVelXTkYU/oSmrtuDgXgD7+F9YZ8v4Dm2SAqI80Lx7mIBpPn4Jc+DqgjYI
-	 JLjrd+qd9rB9UPk1HF7G0gheHY8Jy0msh6eOTVWA4zPU+R351VGs/Xy/pGUgpzFgalZAl
-	 JAxKST0RUUTdj1eGGUuu0L3ar8da4lBiWoLeEB4zVC39apwyANyKP5V3Boko9+Sj9iLVI
-	 Ojjs0BtZbKcuQ2OfGfBP6PgVmY8h05pGI8CGXJ95mJHz8jz59dXiyFJ0t6/aL+By4AG9z
-	 qSFp+5ND0S1aKbT1EY3mZXkr6fMUbR/gsZaKVd0gVQlZmjMCYpsBheNswCxd+fONiCw==
+	t=1796662010;
+	b=lrVvFrElggsa1YnRBLUZZBuHORh+jATzFgNeTE+VF7FAtA48z6PvdFC+ywXCqfrvHHvh
+	 k3mGhGjWpFSnuldkt7PFIFO8MJEGgsMGyp8DEHZoQlwmZ+oNBNI0S4EenDVauSrXSr73A
+	 BusZtgpAs1oHLx0nFr6ovfoePdR2Kn8GKcIEf1gJbnyANSx+Xc870ZzxLDfNxjKFIW67h
+	 icmf/4mnbaWp7Lwaj4iod/uWldERWwCI/4GHp21JUvBKxsj1kF4rSQ9pM33Z7v7yG/6sC
+	 d4KpBUUTDVnVOeD/ksfPcemJZDgpe1Dwf7HP9+crrm3s6Z4kKjE/RtwiVZBCaGB2R9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661992;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662010;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=2MiiA8Lz2LF000upZg18q5sjns/XJ/fAm+44RAr5p/w=;
-	b=kX9XKFn6A3WOxB/CN+1jADgWhBua0s4hDyOf903sb1xpkJT+f81NEP88zuNR/WLfRouZ
-	 6fZwGDXi6HRJw72cYhmdNB9BWru64vrfBpj+VtSb/cr3wSdpM5/14IsrGjlJhJUlWlPwS
-	 g/hY4n/WGaN1HpxicrDQe9ziSou5YTMBFVzzLfm1U2SV6NFMtEqbSdCHC+0Mtn0bu8OLH
-	 BjoIhoeU8G9B0MEzqNj8ni2FIIuOJGdvXiyOyW/26AON77d/oDAnx691rjLreHLbCHv05
-	 P0CuzfMavLb5ty4Z60q/beRLox3B5ZaVfaTGtvUhzfDPnDHqkTGZ1EN0xWLNK2fIp3Q==
+	bh=h2IdmB3yQ2J3DhWjdbuBcrdkWR3g4C1xG1aZiwBrWk8=;
+	b=PA9k4L6egY0hCBDL+eL6fvLaa9bElaHpvrQ/VEiAFo86y2tusltCTk7dMYpsJWo/YLGM
+	 UTYSmzyYc0ROYKb7elho2GaXN8YNSU9fZhkNx6Q/6LyR7eUmDRlSM0B5U8rLvePUc4MuR
+	 u/6qVLOYSu/G59BWxjodIVzRZl7PzYBjkF/r+aBogC2kytb/8RCRBxijenlWx/Hi5NZRz
+	 763qCnLniLj3Lp25BaRXuzMQbkpq+fxYGEX0UAeNzUKCRixZO4weVmSQks42uzb2lWd1q
+	 dO24wdwdAFWawEEUtGfwBkRV3QJ55OKBOZ1kCcx0P0a0DC/lun8uRHEoKQixdvd1eDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gfVXtoEX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QK+AFJ2J;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 501AB606A31D;
-	Mon,  7 Dec 2026 16:46:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E2C606A31F;
+	Mon,  7 Dec 2026 16:46:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gfVXtoEX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7432B1F0093B;
-	Mon,  7 Dec 2026 16:46:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QK+AFJ2J
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69F441F00936;
+	Mon,  7 Dec 2026 16:46:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661991;
-	bh=2MiiA8Lz2LF000upZg18q5sjns/XJ/fAm+44RAr5p/w=;
+	s=k20260515; t=1796662009;
+	bh=h2IdmB3yQ2J3DhWjdbuBcrdkWR3g4C1xG1aZiwBrWk8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=gfVXtoEXFn8WtaZbMfG/Y0QIM2Y2bViuTntTSAGEIZ0rIXlHhDkEggzeFB7gMA9xN
-	 15muEf5Y1N6/4OVv4DqaNcUy+AdWyWovqfMR5LdcjJyNk/mdy1R2sYpnEZJyPnI8yH
-	 xxoY+AIIf5NjjCIv6mV9qsiLLBK5UWJ/qYsyZIzM/5YQPgTzQBjeKwWuDeC7RmYGa1
-	 Ys75A0l6aAwkkqnIFfZRYSy6QyJOybHvglYZca3OdNCw468rIR3ATiGlcmUKSSwneY
-	 Lg3mB1zWeaYCNb9hjzcwPkodmAcoypsyMMeyp6STigJYyppw2VcsHjpQ5dSBYzmgr8
-	 nyje4C/n4ainQ==
+	b=QK+AFJ2JNlUm8Dc/kl6T0XWDtodu5ceUzo8z6NqSwDEbdEExS5j/gDQwlGOOvKT/D
+	 +Hkc04C4M6v8PbQw5zZe8zKspnz3o36gDbvU3Jb8CS5JCbuUhmGaciNpRQoW65NEdY
+	 n/Er4lQAHAub98Q4GYNNFshD/vUYWjtxOyMygc8ltsbgVSKLZOvg87g5lSYKLoj6dQ
+	 Te7L9fRiI998xMf8OGROoid7YfrQhYuOOV78MoVVCj/K+xxwIB8DbPGAB8quBM3AYQ
+	 F7cjsTjkRt03gDfMn9CJiikrChUlPVoGOz97OUC5wTv/Vna3As1g3qgJBM+FyXr6G4
+	 GWfvW47vnij8g==
 From: Konrad Dybcio <konradybcio@kernel.org>
-Date: Mon, 07 Dec 2026 17:40:55 +0100
-Subject: [PATCH RFT 18/19] soc: tegra: Pass struct device * in clock
+Date: Mon, 07 Dec 2026 17:40:56 +0100
+Subject: [PATCH RFT 19/19] soc: ti: Pass struct device * in clock
  registration
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-topic-clk_chore_nulldev-v1-18-c6e928b44ea4@oss.qualcomm.com>
+Message-Id: <20261207-topic-clk_chore_nulldev-v1-19-c6e928b44ea4@oss.qualcomm.com>
 References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
@@ -104,11 +104,11 @@ Cc: linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
  linux-samsung-soc@vger.kernel.org, 
  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=1135;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=871;
  i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=ckkjpnWlE37ANFgbW++FT7Q67iS0cUm6zQo8kg2EN4o=;
- b=95oCWBqc6f7RXERdFrZTcV4VkVWLOGP3MV+TbvAFg19htnviiv9dfUpETPL+LoezJetOV/6cQ
- SRI7YAqC2dYDZ2sYwLj5ZiAAhF9qzkaZxHdyitdCGLfbp8uN5slGQ5M
+ bh=XZwJOm9v189PEW+NqY03Do8gJzOFSZzcbWDpjz1VKwo=;
+ b=EkY2n7Sr5J6LSf2Lwl1Z34+7Dd6J8k185v6IDD9NS8Za4JW7qLDReuqO9W6kSl3iN7lOL1FQy
+ Nv+3qd/QCcrBxe3JKRYSruIMcyr0sOmGiVz6eR85pTx+uzgc0HYhxnn
 X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
  pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 
@@ -120,31 +120,22 @@ struct device ptr to enable that.
 
 Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- drivers/soc/tegra/pmc.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/soc/ti/pruss.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/soc/tegra/pmc.c b/drivers/soc/tegra/pmc.c
-index 01b2a400c2be..d157bb14ac11 100644
---- a/drivers/soc/tegra/pmc.c
-+++ b/drivers/soc/tegra/pmc.c
-@@ -2734,7 +2734,7 @@ tegra_pmc_clk_out_register(struct tegra_pmc *pmc,
- 	pmc_clk->mux_shift = data->mux_shift;
- 	pmc_clk->force_en_shift = data->force_en_shift;
+diff --git a/drivers/soc/ti/pruss.c b/drivers/soc/ti/pruss.c
+index 7a72bb4dacdb..2dfb4a4bc754 100644
+--- a/drivers/soc/ti/pruss.c
++++ b/drivers/soc/ti/pruss.c
+@@ -346,7 +346,7 @@ static int pruss_clk_mux_setup(struct pruss *pruss, struct clk *clk_mux,
  
--	return clk_register(NULL, &pmc_clk->hw);
-+	return clk_register(pmc->dev, &pmc_clk->hw);
- }
+ 	reg = pruss->cfg_base + reg_offset;
  
- static int pmc_clk_gate_is_enabled(struct clk_hw *hw)
-@@ -2790,7 +2790,7 @@ tegra_pmc_clk_gate_register(struct tegra_pmc *pmc, const char *name,
- 	gate->offs = offset;
- 	gate->shift = shift;
- 
--	return clk_register(NULL, &gate->hw);
-+	return clk_register(pmc->dev, &gate->hw);
- }
- 
- static void tegra_pmc_clock_register(struct tegra_pmc *pmc,
+-	clk_mux = clk_register_mux(NULL, clk_mux_name, parent_names,
++	clk_mux = clk_register_mux(dev, clk_mux_name, parent_names,
+ 				   num_parents, 0, reg, 0, 1, 0, NULL);
+ 	if (IS_ERR(clk_mux)) {
+ 		ret = PTR_ERR(clk_mux);
 
 -- 
 2.56.1
