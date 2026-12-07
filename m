@@ -1,81 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796641585;
-	b=spxfsBGQOAd8EPjWkFbwp7f/QNSo2/K+dcjLR3Trtf7OxvXeJkeDidb1luemUWpv6J3W
-	 K6V6ml0+o8Rn5p/UBVuu1I1NgcxtniuDP7DFd6OhNhGt1c1yCqBpUQ9fTDfLfVQJ7S+cb
-	 P7n727rBsZ+H8g+gTjmJMP0/V861zz4WlGPIsUfS1jrDJeCKcdiyY37hToJwGCQdeXhde
-	 Dw8J5EQ/cUvH90VQo9WbSuAqpT5ME0KsgOmrYQIOOXBl+/WTRVQNCmpAKEXY5vZctzlOE
-	 di96XjBd88ZH97tJ820r0nXjbjfDrtU9bv2OLcukwUHKYJAN2UQzUKjlc/0f84c9A2A==
+	t=1796644609;
+	b=uV2j038DOu5OmgugfLCrr62U3yCtf0a3COYgu2NfhIGN/AN/Mo7/95RrP02JR/oI/ZEt
+	 7OMCtmpYcZa6cKBt3ZiW9Mq8bj/RRCm0V43128fo9k8Y9ErDZ9NzqK0qbHZIWP0560JTy
+	 YJFkI+19Dy9nlvayhTLUgXw084My/9zWdErW/rRDf5GQw0VMAXkVipMi1ST/ZQwIKu9wN
+	 ifENSP43yN/3mJOKvQQut/yzqWAmCnNSSPqVua69kXfERCREpBpUV5Cy6G5Z9kwoSr7VT
+	 WoI/AhZL66xoyJHQJAPIvxOJIk1ZFju2lnmsdihgDmzv15bDJEHkF71fuThOcSh3FjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796641585;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644609;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To:Organization;
-	bh=+ya+F18GTI7tL4KMvCNqOXbfhA5Y3Qbsc8u3hrpwck4=;
-	b=UAwHEhlHI0KjSQmDYzWz4PY9qABhT4QhhSdCU00bpYfUP3Bk27cnwdau4K3d8VuhKBgQ
-	 d56IWp27MSlN/4nmyagPWr2ZpmSlSu3aOuvy2IC5tz6XIEYb636qG1M2rv90YD2KZpFs2
-	 rgRcy00Ytp/3+2lsfZjYolQ8kopnwGvY3bGiuYmB9VrVG1XgM2FXL6d/02w9WSm94Ar4U
-	 wtEJlLa0cCMFKsFPVtt5djlCXoG5a46oWYNPe1ReVJ4m8gpQQ+mxeK9VP5DBQKziIUmCe
-	 dfhPBZT7wjHV1Cpp3d2tpxntz5Bg4YfejOmCSw64Zj866cCmZcTUgnAntjZknkhxcKQ==
+	bh=Y+fFhUDih6MLgo/UhTLbeqwXBqrf9o+ROu8PZzgGAP4=;
+	b=I6kcKn8SZcPXK/+dK0QJS1a9U9kEdAhCK2LrjChuhGNWobNrNO8uDNG7fvx/cY4QRs/3
+	 3lMGqXDv2A+Gi8SQXoiJZfZ62mJXlM0AXDc2u93flLMP6/h16d/8JMOvNfRUmdEFsiugq
+	 2zumYlBJwr1SSnVPNCiRdu/7eZowBkdpIv/oJTQkIv+zcAJ9+4wtFLregmKDeUXAl2Odg
+	 xPVq4pM/DSFIATHnogHoKEr2oXl5EGZNfmlDNgC+tV1CCdLUz9vRjQQF04g3uXhwyx0cx
+	 hoQpNUTthjeY810pjH/iBauC7ZfgM/ZMpoJOzLn6xhtpdd31wCs96pEGsXvGdgU4NJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JGHUlesL;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="i//o3M1N";
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F44E606A31D;
-	Mon,  7 Dec 2026 11:06:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F44E606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33F4B606A31D;
+	Mon,  7 Dec 2026 11:56:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33F4B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JGHUlesL
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=i//o3M1N
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796641585; x=1828177585;
+  t=1796644608; x=1828180608;
   h=date:from:to:cc:subject:message-id:references:
    mime-version:in-reply-to;
-  bh=+ya+F18GTI7tL4KMvCNqOXbfhA5Y3Qbsc8u3hrpwck4=;
-  b=JGHUlesLLV81MtZsNYr3Tz5Jjh8HesJ6TPzYN0F1U58QItzsuj8AUw/x
-   pe/DxLJKNbNIktMirvU9AQxsCO7f8eJUgcdXfuvAqE/2JNBJ7D9Wl2GUT
-   YG8d7Zp6yRUHUP0nBtBmx0LX698mbwOgXsQ1VZkc7rqidSYHph1dQZJW0
-   zIo23CgiZ7CQ52OMYez4GD3IWxgFDd9em6BzN/wYLx8sGJrSZ6ujjtTt6
-   r8PAF2KpqwA1lx+3gehXcKQFQNJ8El5ghQq/l+fclyHoqry3oKX3iVRuj
-   F3rJoM+Za4V6M7946XRQU1VicX6TVPTpGMNLUb+KE20Q+1oIhXEVHnVsy
-   A==;
-X-CSE-ConnectionGUID: urDGS7irRCaaW0Kn18fX/A==
-X-CSE-MsgGUID: Qq3nq5VjTWmNFQSxxb1HFA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5623730"
+  bh=Y+fFhUDih6MLgo/UhTLbeqwXBqrf9o+ROu8PZzgGAP4=;
+  b=i//o3M1NuTzz2jTRoidtaL5TuQjrxkJ3sQiL4/rI8Jy7m9jvXivzfVas
+   hTGmu+oVRYDKNfh89lg7andMWgKJ6b2Y2jRLOQYaIcD7Nvlb9gV4VQR0f
+   mfa1Peb3WQthbdZRYEmddgsL5FPGGY66NzGtXfv8gWeT5hy+/K/yESr84
+   TJtWyyta4wuuwGEHNf/fHQy902RQhzZrzXjCCkFb6QPaJ2reShGAi0hwj
+   W66ApMVZDpy7ToGHU0uz2o16Evb4UCvpnsR90f3lzgw8zZnTvPecp6Oev
+   EImhTIyF0IDjUV7Dx9v2T1dvQxVHABE12k4SwIAgBNwLCLv4s3lYVCI9y
+   w==;
+X-CSE-ConnectionGUID: nIEJDsY2SIKenXQGQkkSqQ==
+X-CSE-MsgGUID: HpSV0mtfR3+0vgADFpajMw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5561214"
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5623730"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:06:25 -0800
-X-CSE-ConnectionGUID: mf9nRWJRT9Gk/oYYAU7TUw==
-X-CSE-MsgGUID: nr76gHFmSsuHLAmc/yIGpw==
+   d="scan'208";a="5561214"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:39:56 -0800
+X-CSE-ConnectionGUID: mcop1nrzTH+dSpErEKllhA==
+X-CSE-MsgGUID: xqwg731qT2CMskQ60HYdcg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="14482636"
+   d="scan'208";a="14944472"
 Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:06:22 -0800
-Date: Mon, 7 Dec 2026 13:06:20 +0200
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:39:53 -0800
+Date: Mon, 7 Dec 2026 13:39:50 +0200
 From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Mika Westerberg <westeri@kernel.org>, Linus Walleij <linusw@kernel.org>,
+To: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+Cc: Lee Jones <lee@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
 	Bartosz Golaszewski <brgl@kernel.org>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	linux-gpio@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 02/10] gpiolib: acpi: Hold gpio_device reference in
- acpi_dev_gpio_irq_wake_get_by()
-Message-ID: <axaTLPTNHejbcBn5@ashevche-desk.local>
-References: <20261203205606.3905705-1-lee@kernel.org>
- <20261203205606.3905705-3-lee@kernel.org>
- <axKlkxrjjDD509_s@ashevche-desk.local>
- <20261207103504.GD12361@kernel.org>
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Daniel Scally <djrscally@gmail.com>, mfd@lists.linux.dev,
+	driver-core@lists.linux.dev, linux-i2c@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] mfd: core: Remove software node after unregistering
+ platform device
+Message-ID: <axabBlp2kJ_nSuip@ashevche-desk.local>
+References: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -87,54 +90,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207103504.GD12361@kernel.org>
+In-Reply-To: <20261206005755.27703-1-cesarcibrian.ai@gmail.com>
 Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
  krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 07, 2026 at 10:35:04AM +0000, Lee Jones wrote:
-> On Fri, 04 Dec 2026, Andy Shevchenko wrote:
-> > On Thu, Dec 03, 2026 at 08:55:00PM +0000, Lee Jones wrote:
+On Sat, Dec 05, 2026 at 04:57:55PM -0800, Cesar Cibrian wrote:
+> mfd_add_device() attaches cell->swnode before calling
+> platform_device_add(), but mfd_remove_devices_fn() calls
+> device_remove_software_node() before platform_device_unregister().
+> 
+> If the child driver propagates dev_fwnode() to a sub-device (for
+> example, i2c-designware sharing its fwnode with the i2c_adapter
+> device on Intel LPSS), removing the software node first clears
+> fwnode->secondary while the sub-device is still registered. When
+> platform_device_unregister() subsequently tears down the child,
+> software_node_notify_remove() sees dev_to_swnode() == NULL on the
+> sub-device and skips cleanup, leaking a swnode reference and
+> leaving a stale sysfs symlink that triggers a warning on rebind:
+> 
+> sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
+> 
+> Move device_remove_software_node() after platform_device_unregister()
+> so the secondary software node link stays intact until the child
+> driver and any sub-devices have been torn down, while still detaching
+> cell->swnode synchronously before mfd_remove_devices() returns rather
+> than deferring to platform_device_release().
+> 
+> With DEV_FLAG_SWNODE_ADDED, set_primary_fwnode(dev, NULL) called from
+> acpi_unbind_one() moves the secondary node attached by this device
+> onto dev->fwnode and clears the shared fn->secondary, so the
+> subsequent device_remove_software_node() drops the reference taken in
+> mfd_add_device(). Without ACPI, dev->fwnode is not detached on unbind,
+> so device_remove_software_node() clears the secondary node directly.
+
+> This change strictly depends on "driver core: swnode: only release
+> owned secondary software nodes"; without it, reordering leaves a
+> shared ACPI primary node with a dangling fn->secondary
+> (use-after-free on rebind).
+
+This paragraph is not required inside the commit message and can be
+moved to the comment block after '---' line below.
 
 ...
 
-> > >  	for (i = 0, idx = 0; idx <= index; i++) {
-> > >  		struct acpi_gpio_info info = {};
-> > > +		struct gpio_device *gdev __free(gpio_device_put) = NULL;
-> > >  		struct gpio_desc *desc;
-> > >  
-> > > -		/* Ignore -EPROBE_DEFER, it only matters if idx matches */
-> > > -		desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
-> > > +		scoped_guard(srcu, &gpio_devices_srcu) {
-> > > +			/* Ignore -EPROBE_DEFER, it only matters if idx matches */
-> > > +			desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
-> > > +			if (!IS_ERR(desc))
-> > > +				gdev = gpio_device_get(desc->gdev);
-> > > +		}
-> > >  		if (IS_ERR(desc) && PTR_ERR(desc) != -EPROBE_DEFER)
-> > >  			return PTR_ERR(desc);
-> > 
-> > I would rewrite this as
-> > 
-> > 		struct acpi_gpio_info info = {};
-> > 		struct gpio_desc *desc;
-> > 
-> > 		struct gpio_device *gdev __free(gpio_device_put) = NULL;
-> > 		scoped_guard(srcu, &gpio_devices_srcu) {
-> > 			desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
-> > 			if (IS_ERR(desc)) {
-> > 				/* Ignore -EPROBE_DEFER, it only matters if idx matches */
-> > 				if (PTR_ERR(desc) != -EPROBE_DEFER)
-> > 					return PTR_ERR(desc);
-> > 			} else {
-> > 				gdev = gpio_device_get(desc->gdev);
-> > 			}
-> > 		}
-> 
-> This is just a re-jig, right?  No functional changes?
+Thanks, LGTM now,
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
-I hope so, but if you can check on your side, would be great!
-Basically the check is moved inside the scoped_guard() which
-makes no difference followed by deduplication.
+I also think the best is to route via driver core tree.
 
 -- 
 With Best Regards,
