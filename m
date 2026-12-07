@@ -1,63 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.200.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671145;
-	b=fRiqM53MZAbsXOtGKn5RVBczfhLnBLFFW4v8zwE/p5khTCVfHkfFrnDkpExnJZcKQlNZ
-	 2AyLKEOPICuDoTDm2HDE+FPVSREu2p5ORua6veG/eb4rPtbTOLOcPo51edhmJTmyzwHQW
-	 H2Ql53ue1Q9Scuvu8nTQX5mLM0HNdm8Ty70K8Xao2Ou6qAyMpCCu9hOTBLAW2ySHc3HzK
-	 Vr8dBCsWOjE4bb1RNjBpGMU68eelM22SEUv+NyTJeqbxjro63+gTJfL1dAtWFjWLR2zcj
-	 OtpCHOXR9R5SAlY1hAydGYTSKy77ZMXMCGQDhFPEjp/V7MVVYlf7aiEDbBVSyi8UoeA==
+	t=1796676210;
+	b=o+InCKD5AONza8arL0hgk5CU0o4RNljLxB1QfuNehVrypqh36vU7DxKaCo8qSc7uxT6A
+	 Cf4LH8A9koL39jA2VsYCtluLyFb5q0GBYbreqd9cSSlEbL+X82/qAERGWLa/PpX4ka6Vw
+	 Al9XA8XIHw7yphWCM55ckn4u6N8GpDQoRl9+E0A2cnAO8DkCSzx6I2a+7A9RUaRpyr5IQ
+	 aW1CqdKE7wvNuVI8uEu6Vym8n7kPhp6xpnPMjGnqvD6Gu4aFUaGYfel6qZG143X6O1Y5/
+	 dA+xBr0sLeC+Q2a8pS/ko6yr0I3YDfTkvjUYk8yE7ZrNc57PZG45jWJoXMplV+aw29w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671145;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=r8kOJD7jOk8ubP8CvQccEC+bl1F+1cW2favwPwAyz4w=;
-	b=aaI4wzGWlm17E6Hhte0gz+u3HGyJv+QSg/mdy/O6qQJK0G+3+pHyZ69VkXK4E2Fk/wm0
-	 7sm8xlIfuEZ0lx1OieHJd4IJWENyvuf75cPPpZq8vUI5zahd5SO98TY4YnUW6cAuO3Sqn
-	 99Sz9UZroaorp9ITuqsCtnQODnhJfaG8GlYvg2cL5K6eOg5duYd688JpoxVgWD5EM/TMP
-	 ts8CwVK7haWnrf8vGdmY/wQyL391i+qC9dRAx2d2xLm2QiHH0ZQZkfTedUL2fB7emElUH
-	 KeKQTIw6iVJAFG9d2XYvRxMJv2D8U4Tbwe5Zh4Xvml9ftGA/SPiEBnhNxeCjDkBobZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676210;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NMKNM2EhLdsTVtS6/rp4bGtDa3n8bQIMpE2cHnpKLRs=;
+	b=YCzWQGHwUoVfCUG6Kn357XiRnmqoE6yi1iiWCwEMobAY8CHAr2Po/+OVM4jG02jfDGbl
+	 h9qicDeN0lzm1pFpRNN9AUdIEmuzR/AUacij8DTZqtTFJNmMmTtdB3JRcdsVQuZ0c6GQD
+	 YP1EDiiLJZyFCXOjSz6GdiyZm/XLuToNYuLBz0fYgboq9j8Hw9zH7XlJMfk8BoFF9Wr5p
+	 Y0fRHkcXw1Bz6Qegl2gK/OHbnQ9mq36YSYrFbtqMKNs7DWIBDo/3OcnaOh7HjuxvtzLBH
+	 wbY6V1hWYHC0m0KuqEioawY398XRN7EyMuPzxhwrcXblIcUQHUks++CHJJv4lwi+x3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RP11YkUA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=kernkonzept.com;
+	spf=pass smtp.mailfrom=kernkonzept.com;
+	dkim=pass header.d=kernkonzept.com header.i=@kernkonzept.com header.a=rsa-sha256 header.s=mx1 header.b=UkBvHqkZ;
+	arc=none smtp.remote-ip=159.69.200.6
+Received: from mx.kernkonzept.com (kk1.kernkonzept.com [159.69.200.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1082C606A31D;
-	Mon,  7 Dec 2026 19:19:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F71606A685;
+	Mon,  7 Dec 2026 20:43:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36F71606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernkonzept.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernkonzept.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RP11YkUA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4C981F00936;
-	Mon,  7 Dec 2026 19:19:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796671144;
-	bh=r8kOJD7jOk8ubP8CvQccEC+bl1F+1cW2favwPwAyz4w=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RP11YkUAZmBlSvBrCKbSbGjvX6AIbd6l2xxpkHcHZfEkRbKpndqVwuduFzP+MRLNW
-	 x0s7t4EpBMP37mW3o/BM9WpjwKFYRbwP9XtINle0ZQMLUHOcMLUYgI0K9Gl/bftET3
-	 QF92YaZpkAoSe6m28NRMXym8B0wDO/tdUKZZhixDSdDWbvBhDGLcF0Zj54YkuLPv1r
-	 p3pBn8eZVuChIFttJN+fwsMujgLM6XjC2Ka2aA1hwbG73wFXVSAl2NnFVZGmNQW7e4
-	 7Mk8K16OuyJ5fubsCAZe2X/XhOUsugZOl5+Nnl9np7OB/OYRurLXsdGqh4ROjvaGI+
-	 4xrZnxrjoddpw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Tony Luck <tony.luck@intel.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Hanjun Guo <guohanjun@huawei.com>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Ying Huang <huang.ying.caritas@gmail.com>,
-	linux-edac@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH 01/14] efi/cper, EDAC/ghes: Pass remaining buffer size to cper_dimm_err_location()
-Date: Mon,  7 Dec 2026 19:17:13 +0000
-Message-ID: <20261207191843.1919506-2-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261207191843.1919506-1-lee@kernel.org>
-References: <20261207191843.1919506-1-lee@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernkonzept.com header.i=@kernkonzept.com header.a=rsa-sha256 header.s=mx1 header.b=UkBvHqkZ
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kernkonzept.com; s=mx1; h=Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:References:In-Reply-To:
+	Reply-To:Content-ID:Content-Description;
+	bh=NMKNM2EhLdsTVtS6/rp4bGtDa3n8bQIMpE2cHnpKLRs=; b=UkBvHqkZX8IakqNanIMI17QTWa
+	was83tk0vIZUR03iMy8flXH/qIW87dWS0zj9HxLaTG7LJUx8CW2uCtyvUTfcfn99AwJZakH/1hWRB
+	EqMmC7pRV1rMg7sGM+eaW4zruuvjDQKy8p9g4QIbk2wWZvOw0w8VR/esVQYzubgcA08vbb2zR7xpq
+	bdez+eMqze0r/96REWSgmdd+o6tde9dpcAOGQtE2QcSSCwPl7OJMAObeaZoX3jhFKbDqf5Pxe78d4
+	P+r72ExbjQLWS3/w+6FZ7YvDjrsoKO8F0Fwil84OWIyLNuyOvhHIwl8mJU44P2t6uv84JEDFWAYWV
+	rO2WDBxQ==;
+Received: from pd9fe9894.dip0.t-ipconnect.de ([217.254.152.148] helo=iris.dd1.int.kernkonzept.com)
+	by mx.kernkonzept.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim 4.98.2)
+	id 1xafYM-00000003CPT-2t6v;
+	Mon, 07 Dec 2026 21:43:18 +0100
+From: =?UTF-8?q?Christian=20P=C3=B6tzsch?= <christian.poetzsch@kernkonzept.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: linux-acpi@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power, EC.PUBS power resource left off
+Date: Mon,  7 Dec 2026 21:40:20 +0100
+Message-ID: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -67,113 +66,77 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cper_dimm_err_location() assumes its destination buffer always has
-CPER_REC_LEN (256) bytes available and uses snprintf(), whose return
-value can exceed the buffer size when truncated.  In
-ghes_edac_report_mem_error(), cper_mem_err_location() first writes into
-the LOCATION_SIZE (256-byte) e->location buffer and advances p before
-calling cper_dimm_err_location(&cmem, p), overflowing e->location (and
-adjacent struct edac_raw_error_desc fields) and allowing *(p - 1) = '\0'
-to write out of bounds.
+Hi,
 
-Pass the destination buffer length to cper_dimm_err_location(), switch
-it from snprintf() to scnprintf(), and pass the remaining space in
-e->location from ghes_edac_report_mem_error().
+since 6.12.119 the USB-A ports of my ThinkPad T480 (20L50000GE, BIOS
+1.56, EC 1.22) lose their 5V supply. 6.12.118 works, 6.12.121 (latest
+6.12.y) is still broken. Kernels are the Debian trixie builds
+6.12.118+deb13-amd64 and 6.12.121+deb13-amd64. Mainline not tested yet.
 
-Fixes: ed27b5df3877 ("EDAC/ghes: Unify CPER memory error location reporting")
-Closes: https://sashiko.dev/#/bug/linux-8ff31738-53ca-4e54-b907-536280c5e367
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/edac/ghes_edac.c    |  3 ++-
- drivers/firmware/efi/cper.c | 21 +++++++++------------
- include/linux/cper.h        |  3 ++-
- 3 files changed, 13 insertions(+), 14 deletions(-)
+Symptoms on 6.12.121:
+- As soon as a USB-C power source (the Lenovo charger or a dock) is
+  connected, both USB-A ports on the PCH xHCI (8086:9d2f, 00:14.0) stop
+  working: devices do not enumerate and a phone does not charge.
+- The kernel logs nothing at all, no connect, no error.
+- The ports stay dead after the charger is removed, until a full
+  power-off.
+- In the BIOS setup screen both ports supply power.
 
-diff --git a/drivers/edac/ghes_edac.c b/drivers/edac/ghes_edac.c
-index d80c88818691..340c9a31835c 100644
---- a/drivers/edac/ghes_edac.c
-+++ b/drivers/edac/ghes_edac.c
-@@ -354,7 +354,8 @@ static int ghes_edac_report_mem_error(struct notifier_block *nb,
- 	if (mem_err->validation_bits & CPER_MEM_VALID_MODULE_HANDLE) {
- 		struct dimm_info *dimm;
- 
--		p += cper_dimm_err_location(&cmem, p);
-+		p += cper_dimm_err_location(&cmem, p,
-+					    sizeof(e->location) - (p - e->location));
- 		dimm = find_dimm_by_handle(mci, mem_err->mem_dev_handle);
- 		if (dimm) {
- 			e->top_layer = dimm->idx;
-diff --git a/drivers/firmware/efi/cper.c b/drivers/firmware/efi/cper.c
-index 13b3e72c3b62..c5b6c5650af1 100644
---- a/drivers/firmware/efi/cper.c
-+++ b/drivers/firmware/efi/cper.c
-@@ -353,24 +353,21 @@ int cper_mem_err_location(struct cper_mem_err_compact *mem, char *msg)
- }
- EXPORT_SYMBOL_GPL(cper_mem_err_location);
- 
--int cper_dimm_err_location(struct cper_mem_err_compact *mem, char *msg)
-+int cper_dimm_err_location(struct cper_mem_err_compact *mem, char *msg,
-+			   size_t len)
- {
--	u32 len, n;
- 	const char *bank = NULL, *device = NULL;
- 
--	if (!msg || !(mem->validation_bits & CPER_MEM_VALID_MODULE_HANDLE))
-+	if (!msg || !len || !(mem->validation_bits & CPER_MEM_VALID_MODULE_HANDLE))
- 		return 0;
- 
--	len = CPER_REC_LEN;
- 	dmi_memdev_name(mem->mem_dev_handle, &bank, &device);
- 	if (bank && device)
--		n = snprintf(msg, len, "DIMM location: %s %s ", bank, device);
--	else
--		n = snprintf(msg, len,
--			     "DIMM location: not present. DMI handle: 0x%.4x ",
--			     mem->mem_dev_handle);
-+		return scnprintf(msg, len, "DIMM location: %s %s ", bank, device);
- 
--	return n;
-+	return scnprintf(msg, len,
-+			 "DIMM location: not present. DMI handle: 0x%.4x ",
-+			 mem->mem_dev_handle);
- }
- EXPORT_SYMBOL_GPL(cper_dimm_err_location);
- 
-@@ -422,7 +419,7 @@ const char *cper_mem_err_unpack(struct trace_seq *p,
- 
- 	if (cper_mem_err_location(cmem, rcd_decode_str))
- 		trace_seq_printf(p, "%s", rcd_decode_str);
--	if (cper_dimm_err_location(cmem, rcd_decode_str))
-+	if (cper_dimm_err_location(cmem, rcd_decode_str, sizeof(rcd_decode_str)))
- 		trace_seq_printf(p, "%s", rcd_decode_str);
- 	trace_seq_putc(p, '\0');
- 
-@@ -459,7 +456,7 @@ static void cper_print_mem(const char *pfx, const struct cper_sec_mem_err *mem,
- 		printk("%s""error_type: %d, %s\n", pfx, etype,
- 		       cper_mem_err_type_str(etype));
- 	}
--	if (cper_dimm_err_location(&cmem, rcd_decode_str))
-+	if (cper_dimm_err_location(&cmem, rcd_decode_str, sizeof(rcd_decode_str)))
- 		printk("%s%s\n", pfx, rcd_decode_str);
- }
- 
-diff --git a/include/linux/cper.h b/include/linux/cper.h
-index 440b35e459e5..7682c47926ca 100644
---- a/include/linux/cper.h
-+++ b/include/linux/cper.h
-@@ -600,7 +600,8 @@ void cper_print_proc_arm(const char *pfx,
- void cper_print_proc_ia(const char *pfx,
- 			const struct cper_sec_proc_ia *proc);
- int cper_mem_err_location(struct cper_mem_err_compact *mem, char *msg);
--int cper_dimm_err_location(struct cper_mem_err_compact *mem, char *msg);
-+int cper_dimm_err_location(struct cper_mem_err_compact *mem, char *msg,
-+			   size_t len);
- 
- struct acpi_hest_generic_status;
- void cper_estatus_print(const char *pfx,
--- 
-2.56.1.915.g69d5ec7298-goog
+The xHCI's ACPI companion uses PUBS for D0-D2 and wake (DSDT excerpt,
+PUBS is the only power resource it references):
 
+    Name (_PR0, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
+    Name (_PR1, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
+    Name (_PR2, Package (0x01) { \_SB.PCI0.LPCB.EC.PUBS })
+    Name (_PRW, Package (0x03) { 0x6D, 0x03, \_SB.PCI0.LPCB.EC.PUBS })
+
+    PowerResource (PUBS, 0x03, 0x0000)
+    {
+        Method (_STA, 0, NotSerialized)
+        {
+            If (\H8DR) { Local0 = HUBS }
+            Else { Local0 = (\RBEC (0x3B) & 0x10) }
+            ...
+
+sysfs on 6.12.118:
+
+    \_SB_.PCI0.LPCB.EC__.PUBS in_use=1
+    \_SB_.PCI0.XHC_ state=D0 real=D0
+
+sysfs on 6.12.121 (on battery and with the charger connected, also
+after writing "on" to /sys/bus/pci/devices/0000:00:14.0/power/control):
+
+    \_SB_.PCI0.LPCB.EC__.PUBS in_use=0
+    \_SB_.PCI0.XHC_ state=D3hot real=D3hot
+
+Evaluating \_SB.PCI0.LPCB.EC.PUBS._ON with acpi_call on 6.12.121
+brings both ports back immediately, also with the charger or the dock
+connected.
+
+Reverting these two commits on top of 6.12.121 restores the 6.12.118
+state:
+
+  5b9a6f177d60 ACPI: PM: Avoid initializing power management for
+               absent devices
+               (upstream b91ad39f29ce, 6.12.121, fixes the one below)
+  4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
+               (upstream 2f4ddf2bd1ba, 6.12.119)
+
+    \_SB_.PCI0.LPCB.EC__.PUBS in_use=1
+    \_SB_.PCI0.XHC_ state=D0 real=D0
+
+and both USB-A ports keep working with the dock connected.
+
+Before 2f4ddf2bd1ba, the extra reference described in its commit
+message seems to have kept PUBS on permanently on this machine. Now
+the xHCI companion is in D3hot, PUBS has no user, it is turned off,
+and the EC cuts the port power once external power is connected.
+
+Thx
+C. Pötzsch
+
+#regzbot introduced: 2f4ddf2bd1ba
+#regzbot title: ACPI: ThinkPad T480 USB-A ports lose power, EC.PUBS power resource left off
