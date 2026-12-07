@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.200.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796682574;
-	b=D/q7BxLSwDsq6HKChTE8O5kzqKXgY+iSpO1UYHcvsb3VpNNiOczzHOE3CiXhynjPXlvE
-	 iBDW0rHGhpkQnWBCldFrsfzqdo/EXh8pcnpEVp0ZWnDvHLJFoGBYl1lJayITxNcwJg9Rw
-	 COdecoenx+99MJyjjAJ1BkhrBXttb2Y7V4Djzn5kGe9YQWfuqrzQt316/sPSYn2eRdkOk
-	 n1Y+8TCFLjxq6qI0MvTEwb4h89OwAH7NesMlGZIeUvYI30lqarv+ysHJO5lLONMvPbW/k
-	 L+m+OODouZmpKLnqkqYyWS2lJWzHDuPVgw5BnqROuzoPYia5m2GCP+b2ynZl8aiNhfg==
+	t=1796682596;
+	b=xdRp6zy+1NNk3j0VPWR9T0YWm0mxKipiWiB2I4A5dym3BWsG2efxElV5UQ1Ac53jJDOq
+	 aYxY4z2QfwsW8WHOXdvNJ0BHVFNiowRRKVP7AdcNjdKbZ2OY/7xM91M4ZsIcjJoIybGcl
+	 qi2WKGtv3GexL6c1BXP4407Z4Lhu0kUnljVKjuJYymawaN2a7ZNHxq7HmZxLptTKawlie
+	 rSGZrf1AgSX65J0hVirweRP/ZG4qKADRWeQu4e6W5pu+Sc/CwOeKviYT6kK2Tp9YYLGI/
+	 eN+lvuCsLjQk+F3zIvxapudDK+feWa9toucAbTeZGImX7Va1NaZaAqtT8D4mYYMw/Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796682574;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=/uWVGxR5A/4o3UTVllrgNobHjmNL5OwLOxBZz3ks8bQ=;
-	b=C5aAJeO/q1iDoCSxtaFK+XdgAIlIaJTUEggodK/GzhD8osqCybCdgVjC/VqpxvJ2CCyQ
-	 oSYJ0UpZe4a+NmXaVR84WFfiOASjMsiS9iFHUN38j1iFrctt/S76iWr5KIv3FqQU5W9hB
-	 Jg3RwO1rUkgxZuZQo5MfRTEule0U5wODR+MQb7ETNPoFYGS/NDlz21ml5g6xXuJYsKO16
-	 fy5sTQ5hmatVfONj3kMGArnKOmSp/SKiokF6Tywz2r1wo6cgZwl16zE1EVQ39P+pgalws
-	 g++m2N20FVRyf92A92xtHVGcUdsj/wzt/xNDarjrgI4RYCzAJ1Y8/8m7A95hpXjKW1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796682596;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=wOebTfxEN45lcYowJ/S1tbLoJfAW8Uys/O4hdZ/9IHA=;
+	b=fn01of2h9Gbk76G5K2KAiu1AkORNqANjhpKqxac5jk3Asvy62oUakMZK4wC5GZRyz4rI
+	 kecBfikj54++QqY8uqRLD1teR4HLoVspAa2w+UAgSDLFdpl8genbej7Hdke0JyYnYOAnN
+	 MiWF1T0q4vICB2GWyAb7NMSr6qOWkGBBXKGfLt7Q9XfCk9mmK6N/YUf5OcvVO7Vf+pSKG
+	 y0Jt9qzKHfYGF7MO/N/GFLR+FHBTnSabtnmGqrPyrHTUhbLcN+jMrA4qBR/QPt6S0lYnH
+	 K0kWDLLQWVzd1FLedstThWks6QFOIC1cYK3AlDYihBeYTTnW8A8QnZLoXgAAUd3L/iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernkonzept.com;
-	spf=pass smtp.mailfrom=kernkonzept.com;
-	dkim=pass header.d=kernkonzept.com header.i=@kernkonzept.com header.a=rsa-sha256 header.s=mx1 header.b=g1wAwptl;
-	arc=none smtp.remote-ip=159.69.200.6
-Received: from mx.kernkonzept.com (kk1.kernkonzept.com [159.69.200.6])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cuQXZCuN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32110606A338;
-	Mon,  7 Dec 2026 22:29:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32110606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernkonzept.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernkonzept.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 63C30606A31D;
+	Mon,  7 Dec 2026 22:29:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernkonzept.com header.i=@kernkonzept.com header.a=rsa-sha256 header.s=mx1 header.b=g1wAwptl
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kernkonzept.com; s=mx1; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:
-	Reply-To:Content-ID:Content-Description;
-	bh=/uWVGxR5A/4o3UTVllrgNobHjmNL5OwLOxBZz3ks8bQ=; b=g1wAwptlNoI7CAMTNbcLk8W2Bd
-	dDQfQpuczKFGj+WEiOI5abQBaPJWD2SP3UCc1uE5iS7jVdqXWnz8iRD54lFoAJRU89OwCubzlKtwF
-	1rhwlPR1ma3N8GBjUyggTb0gjaUy26KncK3NlxMDjujDUhiCFyxI3WQXcp5J6dppXOYu5NP0wULDS
-	lI7EfOPTtMUXQIyon8K/JMAZbL266ckFRotkbEz25SjjAL07tFW70H4Qfb1ofY1UGQaovrZbRbDmd
-	ATZ0TOoB7SCB258woqvWtKojxc6drxHIXXXifbw3nAO2qZOKvSWgpUEq8r5yHbEXlLNOx61owi1bT
-	VGuV8qiw==;
-Received: from pd9fe9894.dip0.t-ipconnect.de ([217.254.152.148] helo=[192.168.2.26])
-	by mx.kernkonzept.com with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_128_GCM:128) (Exim 4.98.2)
-	id 1xahD7-00000003FJ3-3waO;
-	Mon, 07 Dec 2026 23:29:30 +0100
-Message-ID: <fba8404d-d967-41b3-8b11-36a6daa0b40b@kernkonzept.com>
-Date: Mon, 7 Dec 2026 23:29:27 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cuQXZCuN
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A5E0B1F0093B;
+	Mon,  7 Dec 2026 22:29:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796682596;
+	bh=wOebTfxEN45lcYowJ/S1tbLoJfAW8Uys/O4hdZ/9IHA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cuQXZCuN0m0v5L2BZ63Qe7O2Ys7pMyrc3q5RNS18S6xioZgHgAqb1cHRnXS9RDuGY
+	 1hRq2zSPdKm6PNwwup66bdCjeYRUuAGIJCc0+f7P6bIJQJ4WLJBhO3bcfKQOE150eB
+	 IbI+PyZNAceQKooYphvjzC9E1JcFxU6SbYka1fFSXlV+DNAuM84OpjePdXo98ORtJ+
+	 GGTRcXR0N9Oz5N35XxTUqyZhm/QlB5LEjMg2D9eivkyJqNU0X9emTjexYFqKWF7C+3
+	 IziuefWqQsPJd1udzDUHDvTwUNH/FpggW+UQZB0vJfQCDG62KP81zimN9YshBrMxs5
+	 6oww8ctLfdTIw==
+Date: Tue, 8 Dec 2026 00:29:52 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Mario Limonciello <mario.limonciello@amd.com>
+Cc: Nasrollah Hilmi <nasrollah.hilmi@gmail.com>,
+	linux-integrity@vger.kernel.org, Peter Huewe <peterhuewe@gmx.de>,
+	Jason Gunthorpe <jgg@ziepe.ca>, linux-acpi@vger.kernel.org
+Subject: Re: [BUG] tpm_crb: 500 ms delay per TPM2 command on HP OMEN
+ 15-en1xxx (board 88D1, BIOS F.30) due to broken ACPI STRT _DSM
+Message-ID: <axczYAmJr6l-l50U@kernel.org>
+References: <CAPuGFs2V=0hS8RugLFDxtBV4+cneaki3ph9GObwhr1RjhDyWJA@mail.gmail.com>
+ <2ee33c62-5767-4a21-9c83-fd64a671ce00@amd.com>
+ <axcvg2JTSQShx2pZ@kernel.org>
+ <1fb78539-2710-41fd-9252-a301f764b488@amd.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -58,123 +62,330 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: Augusto Caringi <acaringi@redhat.com>
-Cc: linux-acpi@vger.kernel.org, linux-usb@vger.kernel.org, rafael@kernel.org,
- mika.westerberg@linux.intel.com, sashal@kernel.org,
- regressions@lists.linux.dev, stable@vger.kernel.org
-References: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
- <20261207221953.212882-1-acaringi@redhat.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_P=C3=B6tzsch?= <christian.poetzsch@kernkonzept.com>
-Autocrypt: addr=christian.poetzsch@kernkonzept.com; keydata=
- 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
- T5WSo993xA==
-In-Reply-To: <20261207221953.212882-1-acaringi@redhat.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <1fb78539-2710-41fd-9252-a301f764b488@amd.com>
 
-Hi,
+On Mon, Dec 07, 2026 at 04:16:08PM -0600, Mario Limonciello wrote:
+> 
+> 
+> On 12/7/26 16:13, Jarkko Sakkinen wrote:
+> > On Mon, Dec 07, 2026 at 03:52:06PM -0600, Mario Limonciello wrote:
+> > > 
+> > > 
+> > > On 12/7/26 15:32, Nasrollah Hilmi wrote:
+> > > > Hello,
+> > > > 
+> > > > I am reporting a firmware/driver interaction bug affecting the AMD fTPM
+> > > > on the HP OMEN Laptop 15-en1xxx (motherboard 88D1, AMI BIOS F.30) across
+> > > > Linux distributions, where every single TPM 2.0 command incurs an
+> > > > unconditional ~506-508 ms delay on Linux (adding ~56 seconds to boot and
+> > > > ~9 seconds to shutdown), while working normally on Windows.
+> > > > 
+> > > > Hardware / System Info
+> > > > ----------------------
+> > > > - System Vendor:  HP
+> > > > - Product Name:   OMEN Laptop 15-en1xxx
+> > > > - Product Family: 103C_5335KV HP OMEN
+> > > > - Product SKU:    3B7M9EA#ABE
+> > > > - Board Vendor:   HP
+> > > > - Board Name:     88D1 (version 75.75)
+> > > > - BIOS Vendor:    AMI
+> > > > - BIOS Version:   F.30 (10/21/2025)
+> > > > - CPU:            AMD Ryzen 7 5800H with Radeon Graphics (family 0x19,
+> > > > model 0x50, stepping 0x0)
+> > > > - Kernel tested:  7.3.6-11-omarchy (also reproduced across multiple
+> > > > other Linux distros/kernels)
+> > > > - ACPI TPM2:      ACPI: TPM2 0x00000000B69D5000 00004C (v04 HPQOEM
+> > > > 88D1 00000001 HP 00000000)
+> > > > - ACPI Device:    \_SB_.TPM_ (_HID: MSFT0101, _UID: 1, driver: tpm_crb_acpi)
+> > > > 
+> > > > Symptoms
+> > > > --------
+> > > > With fTPM enabled in BIOS, tpm_crb_acpi probes with no errors or warnings
+> > > > (only the expected AMD hwrng quirk: `tpm_crb_acpi MSFT0101:00:
+> > > > Disabling hwrng`).
+> > > > However, every single TPM2 command (GetCapability, SelfTest, PCR_Read,
+> > > > PCR_Extend, NV_ReadPublic, FlushContext, etc.) takes ~506-508 ms:
+> > > > 
+> > > >     - tpm_crb_acpi probe (4 cmds):             2.018 s  (~504 ms/cmd)
+> > > >     - IMA boot aggregate (11 cmds):            5.566 s  (~506 ms/cmd)
+> > > >     - systemd-pcrmachine + tpm2-setup-early:  20.213 s
+> > > >     - systemd-pcrproduct + tpm2-setup:        14.728 s
+> > > >     - systemd-pcrphase-sysinit (9 cmds):       4.565 s  (~507 ms/cmd)
+> > > >     - systemd-pcrphase (9 cmds):               4.564 s  (~507 ms/cmd)
+> > > >     - systemd-pcrlogin@1000 (8 cmds):          4.064 s  (~508 ms/cmd)
+> > > >     - Shutdown systemd-pcrphase (18 cmds):     9.127 s  (~507 ms/cmd)
+> > > > 
+> > > > Total boot time exceeds 70 seconds (vs. ~3.6 s userspace boot without
+> > > > the delay).
+> > > > 
+> > > > Root Cause (Decompiled DSDT)
+> > > > ----------------------------
+> > > > Disassembling the HP DSDT (`HPQOEM 88D1`, rev 2) with `iasl -d` reveals
+> > > > a firmware bug in `\_SB_.TPM_.STRT`, which is invoked by `\_SB_.TPM_._DSM`
+> > > > for TCG TPM 2.0 ACPI Start Method UUID `6bbf6cab-5463-4714-b7cd-f0203c0368d4`
+> > > > (`crb_acpi_start_guid`):
+> > > > 
+> > > > 1. At root scope (line 143):
+> > > >          Name (FIRT, One)
+> > > > 
+> > > > 2. Inside `\_SB_.TPM_.STRT` (lines 5935-5994):
+> > > >          Method (STRT, 3, Serialized)
+> > > >          {
+> > > >              If ((FIRT == One))
+> > > >              {
+> > > >                  Sleep (0xFA)
+> > > >                  Sleep (0xFA)
+> > > >              }
+> > > > 
+> > > >              OperationRegion (TPMR, SystemMemory, FTPM, 0x1000)
+> > > >              Field (TPMR, AnyAcc, NoLock, Preserve)
+> > > >              {
+> > > >                  Offset (0x04),
+> > > >                  FERR,   32,
+> > > >                  Offset (0x0C),
+> > > >                  BEGN,   32
+> > > >              }
+> > > > 
+> > > >              Name (TIMR, Zero)
+> > > >              If ((ToInteger (Arg0) != Zero)){}
+> > > >              Switch (ToInteger (Arg1))
+> > > >              {
+> > > >                  Case (Zero)
+> > > >                  {
+> > > >                      Return (Buffer (One) { 0x03 })
+> > > >                  }
+> > > >                  Case (One)
+> > > >                  {
+> > > >                      TIMR = Zero
+> > > >                      If ((AMDT == One))
+> > > >                      {
+> > > >                          While (((BEGN == One) && (TIMR < 0x0200)))
+> > > >                          {
+> > > >                              If ((BEGN == One))
+> > > >                              {
+> > > >                                  Sleep (One)
+> > > >                                  TIMR++
+> > > >                              }
+> > > >                          }
+> > > >                      }
+> > > >                      ...
+> > > >                      Return (Zero)
+> > > >                  }
+> > > >              }
+> > > >              Return (One)
+> > > >          }
+> > > > 
+> > > > 3. Inside `SWAK` and `OWAK` (both called during `_WAK` on S3/S4 resume):
+> > > >          Method (SWAK, 1, NotSerialized) { FIRT = Zero; ... }
+> > > >          Method (OWAK, 1, Serialized)    { FIRT = One;  ... }
+> > > > 
+> > > > Two firmware bugs combine here:
+> > > > - `STRT` sleeps `2 * 250 ms = 500 ms` whenever `FIRT == One`, and NEVER
+> > > >     resets `FIRT = Zero`.
+> > > > - Even after S3/S4 suspend/resume, `_WAK` runs `SWAK` (`FIRT = Zero`)
+> > > >     followed by `WAK_ -> OWAK` (`FIRT = One`), leaving `FIRT` permanently
+> > > >     stuck at `One`.
+> > > > 
+> > > > Because `crb_send()` in `drivers/char/tpm/tpm_crb.c` calls
+> > > > `crb_do_acpi_start()` on every TPM command when `priv->sm` is
+> > > > `ACPI_TPM2_COMMAND_BUFFER_WITH_START_METHOD` (8) or
+> > > > `ACPI_TPM2_START_METHOD` (2),
+> > > > every TPM2 command hits the unconditional 500 ms sleep (~506-508 ms with
+> > > > timer slack).
+> > > > 
+> > > > Note that in the `AMDT == One` path of `STRT`, the ACPI Start method
+> > > > does not even trigger command execution: `crb_send()` has already
+> > > > written `CRB_START_INVOKE` (1) to `ctrl_start` (`BEGN`), and `STRT` only
+> > > > polls `BEGN` waiting for completion—which `tpm_transmit()` already does
+> > > > via `crb_status()`.
+> > > > 
+> > > > Verification
+> > > > ------------
+> > > > Loading an initrd ACPI SSDT override that clears `\FIRT = Zero` at early
+> > > > boot (and in `\_SB_.TPM_._PS0` on resume) completely eliminates the
+> > > > delay:
+> > > > 
+> > > >     Metric                                    Before     After
+> > > >     ----------------------------------------  ---------  --------
+> > > >     tpm_crb_acpi probe                        2018 ms     ~10 ms
+> > > >     IMA boot aggregate (11 cmds)              5566 ms      17 ms
+> > > >     systemd-pcrmachine + tpm2-setup-early    20213 ms      83 ms
+> > > >     systemd-pcrproduct + tpm2-setup          14728 ms      59 ms
+> > > >     systemd-pcrphase-sysinit                  4565 ms      34 ms
+> > > >     systemd-pcrlogin@1000                     4064 ms      52 ms
+> > > >     24x /sys/class/tpm/tpm0/pcr-sha256/*    ~12168 ms     45.8 ms (1.91
+> > > > ms/cmd avg)
+> > > > 
+> > > > Userspace boot time dropped from >50 s to 3.61 s with TPM 2.0 active.
+> > > > 
+> > > > Suggested Kernel Fix
+> > > > --------------------
+> > > > An initrd ACPI SSDT works as a local workaround, but is blocked when
+> > > > UEFI Secure Boot kernel lockdown (`CONFIG_LOCK_DOWN_IN_EFI_SECURE_BOOT`)
+> > > > is enabled.
+> > > > 
+> > > > In `drivers/char/tpm/tpm_crb.c`, a DMI quirk (matching `DMI_SYS_VENDOR`
+> > > > "HP" and `DMI_BOARD_NAME` "88D1", or more generally checking whether
+> > > > skipping `crb_do_acpi_start()` is appropriate on affected AMD fTPM
+> > > > platforms reporting `ACPI_TPM2_COMMAND_BUFFER_WITH_START_METHOD`) that
+> > > > skips calling `crb_do_acpi_start()` in `crb_send()` — while preserving
+> > > > `tpm_crb_has_idle()` behavior so `crb_cmd_ready`/`crb_go_idle` are not
+> > > > unexpectedly enabled — would fix this permanently across all Linux
+> > > > distributions and under Secure Boot lockdown.
+> > > > 
+> > > > I am happy to provide full `acpidump` / `TPM2` table dumps,
+> > > > `tpm2_getcap properties-fixed` output, or test any proposed kernel patch
+> > > > on this hardware.
+> > > > 
+> > > > Best regards,
+> > > > Nasrollah Hilmi
+> > > > 
+> > > > TPM2 ACPI table (hex):
+> > > >    54 50 4d 32 4c 00 00 00 04 08 48 50 51 4f 45 4d
+> > > >    38 38 44 31 20 20 20 20 01 00 00 00 48 50 20 20
+> > > >    00 00 00 00 00 00 00 00 10 05 21 fd 00 00 00 00
+> > > >    02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+> > > >    00 00 01 00 00 c0 d1 b6 00 00 00 00
+> > > > 
+> > > > tpm2_getcap properties-fixed:
+> > > > TPM2_PT_MANUFACTURER:
+> > > >     raw: 0x414D4400
+> > > > --
+> > > > TPM2_PT_VENDOR_STRING_1:
+> > > >     raw: 0x414D4400
+> > > > --
+> > > > TPM2_PT_VENDOR_STRING_2:
+> > > >     raw: 0x0
+> > > > --
+> > > > TPM2_PT_VENDOR_STRING_3:
+> > > >     raw: 0x0
+> > > > --
+> > > > TPM2_PT_VENDOR_STRING_4:
+> > > >     raw: 0x0
+> > > > --
+> > > > TPM2_PT_FIRMWARE_VERSION_1:
+> > > >     raw: 0x3005D
+> > > > TPM2_PT_FIRMWARE_VERSION_2:
+> > > >     raw: 0x20005
+> > > 
+> > > Can you please open up a kernel bugzilla and attach full acpidump.
+> > > 
+> > > Also; please have a try with this debugging patch.  I'm not sure we really
+> > > want to do this, but it would be good to confirm your purported root cause.
+> > > 
+> > > Thanks,
+> > 
+> > >  From a974176207c04c060035de1fdc8df34728d705fb Mon Sep 17 00:00:00 2001
+> > > From: Mario Limonciello <mario.limonciello@amd.com>
+> > > Date: Mon, 7 Dec 2026 15:49:41 -0600
+> > > Subject: [PATCH] tpm_crb: Skip the redundant ACPI start method on AMD fTPMs
+> > > 
+> > > For MSFT0101 devices crb_send() already writes CRB_START_INVOKE to
+> > > ctrl_start itself, and then additionally evaluates the ACPI start _DSM
+> > > when the TPM2 table advertises ACPI_TPM2_START_METHOD. On AMD fTPMs the
+> > > firmware's start method does not trigger anything; it at most polls the
+> > > same ctrl_start register that tpm_transmit() already polls for
+> > > completion.
+> > > 
+> > > Some firmware makes that call expensive. On an HP OMEN 15-en1xxx
+> > > (board 88D1, BIOS F.30) the method sleeps 2 x 250ms whenever a global
+> > > flag is set, which is never cleared, so every TPM command takes about
+> > > 500ms. A boot issues dozens of commands, adding roughly a minute to
+> > > boot and several seconds to shutdown. Overriding the table with an
+> > > SSDT is not an option with Secure Boot lockdown.
+> > > 
+> > > Other AMD firmware confirms the method is not needed: an Insyde-based
+> > > Ryzen 7640U platform reports start method 2 and its start _DSM merely
+> > > returns success, while the TPM works with only the direct CRB start.
+> > > 
+> > > Skip the ACPI start on AMD CPUs for MSFT0101 devices that report
+> > > ACPI_TPM2_START_METHOD. The decision is made once at probe time and
+> > > covers both crb_send() and crb_cancel().
+> > > 
+> > > Reported-by: Nasrollah Hilmi <nasrollah.hilmi@gmail.com>
+> > > Cc: Jarkko Sakkinen <jarkko@kernel.org>
+> > > Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+> > > ---
+> > >   drivers/char/tpm/tpm_crb.c | 24 ++++++++++++++++++++++++
+> > >   1 file changed, 24 insertions(+)
+> > > 
+> > > diff --git a/drivers/char/tpm/tpm_crb.c b/drivers/char/tpm/tpm_crb.c
+> > > index 46cd753c0cab3..6cb8dea3a2340 100644
+> > > --- a/drivers/char/tpm/tpm_crb.c
+> > > +++ b/drivers/char/tpm/tpm_crb.c
+> > > @@ -104,6 +104,7 @@ struct crb_priv {
+> > >   	u32 __iomem *pluton_reply_addr;
+> > >   	u8 ffa_flags;
+> > >   	u8 ffa_attributes;
+> > > +	bool skip_acpi_start;
+> > >   };
+> > >   struct tpm2_crb_smc {
+> > > @@ -395,11 +396,33 @@ static int crb_recv(struct tpm_chip *chip, u8 *buf, size_t count)
+> > >   	return expected;
+> > >   }
+> > > +/*
+> > > + * On AMD fTPMs (MSFT0101) the CRB start register is always written directly
+> > > + * by crb_send(), and the firmware's ACPI start method only polls that same
+> > > + * register for completion, which tpm_transmit() does anyway. Some firmware
+> > > + * additionally sleeps unconditionally in the method, costing ~500ms per
+> > > + * command. Don't call it there.
+> > > + */
+> > 
+> > Could be shorter. E.g., even if the last sentence did not exist, we
+> > still would get this. Trim this paragraph a bit overall, if by any means
+> > possible.
+> > 
+> > > +static bool crb_skip_acpi_start(struct crb_priv *priv)
+> > > +{
+> > > +#ifdef CONFIG_X86
+> > > +	return boot_cpu_data.x86_vendor == X86_VENDOR_AMD &&
+> > > +	       !strcmp(priv->hid, "MSFT0101") &&
+> > > +	       priv->sm == ACPI_TPM2_START_METHOD;
+> > > +#else
+> > > +	return false;
+> > > +#endif
+> > > +}
+> > > +
+> > >   static int crb_do_acpi_start(struct tpm_chip *chip)
+> > >   {
+> > > +	struct crb_priv *priv = dev_get_drvdata(&chip->dev);
+> > >   	union acpi_object *obj;
+> > >   	int rc;
+> > > +	if (priv->skip_acpi_start)
+> > > +		return 0;
+> > > +
+> > >   	obj = acpi_evaluate_dsm(chip->acpi_dev_handle,
+> > >   				&crb_acpi_start_guid,
+> > >   				CRB_ACPI_START_REVISION_ID,
+> > > @@ -872,6 +895,7 @@ static int crb_acpi_probe(struct platform_device *pdev)
+> > >   	priv->sm = sm;
+> > >   	priv->hid = acpi_device_hid(device);
+> > > +	priv->skip_acpi_start = crb_skip_acpi_start(priv);
+> > >   	rc = crb_map_io(dev, priv, buf);
+> > >   	if (rc)
+> > > -- 
+> > > 2.43.0
+> > > 
+> > 
+> > With a quick skim looks ok'ish. Just pre-approving in the sense that if
+> > this turns out to be a resolving fix, then sending this won't completely
+> > overturn the implementation.
+> > 
+> 
+> Thanks, yeah I didn't want to fight with the LLM too much on commentary
+> detail while we're in a debugging phase.  The commit text is also quite
+> heavy.
+> 
+> If we do go forward with this approach I'll trim it all up.
 
-and there is another one on a T470: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1156709
+Yeah that type of negation made me figure out the source. That's why I
+thought it is better to give "this is ok" stamp ;-)
 
-Thx
-Christian
+Everytime I've ended up using similar negation just by coincident, the
+"fooler's syndrome" haunts me the whole day. This year feels living
+in some kind of Claude haiku dystopia...
 
-On 12/7/26 11:19 PM, Augusto Caringi wrote:
-> On Mon, Dec 07, 2026 at 09:43:41PM +0100, Christian Pötzsch wrote:
->> since 6.12.119 the USB-A ports of my ThinkPad T480 [...] lose their 5V
->> supply. [...] Reverting these two commits on top of 6.12.121 restores
->> the 6.12.118 state:
->>
->>    5b9a6f177d60 ACPI: PM: Avoid initializing power management for absent devices
->>                 (upstream b91ad39f29ce)
->>    4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
->>                 (upstream 2f4ddf2bd1ba)
-> 
-> We have a related report in Fedora that appears to be the same class of
-> regression, but on a different subsystem and stable tree:
-> 
->    https://bugzilla.redhat.com/show_bug.cgi?id=2592640
-> 
-> Machine:  NERPA ALOSO I342-14MB165202G (Intel Core i3-1215U, Alder Lake)
-> Device:   SYNA3602:00 (Synaptics I2C HID touchpad, 36B6:C001)
-> Driver:   i2c_hid_acpi + i2c_designware
-> Kernel:   7.3.8-300.fc45.x86_64
-> 
-> The touchpad fails to probe on 3 out of 4 boots with:
-> 
->    i2c_designware i2c_designware.0: controller timed out
->    i2c_hid_acpi i2c-SYNA3602:00: reading report descriptor failed
->    i2c_hid_acpi i2c-SYNA3602:00: can't add hid device: -110
-> 
-> The relevant power resource is \_SB_.PC00.I2C0.PXTC.  Manually
-> rebinding the driver via sysfs after boot restores the touchpad until
-> the next reboot.
-> 
-> In the 7.3.y stable tree the commit that introduced the regression is:
-> 
->    29f3bb41bb31 ACPI: PM: Avoid initializing power management for
->                 absent devices
->                 [ Upstream commit b91ad39f29ce ]
-> 
-> One key difference from Christian's report: 2f4ddf2bd1ba ("ACPI: scan:
-> Stop calling acpi_bus_init_power() early") has been in the 7.3.y tree
-> since v7.3-rc2.  Kernel 7.3.6 — which carries 2f4ddf2bd1ba but not
-> b91ad39f29ce — works correctly on the NERPA machine.
-> 
-> Happy to ask the Fedora reporter to collect the dyndbg boot log you
-> requested (dyndbg="file device_pm.c +p; file glue.c +p") if that would
-> help diagnose the 7.3.y case.
-> 
-
--- 
-http://www.kernkonzept.com
----
-
-Kernkonzept GmbH.  Sitz: Dresden.  Amtsgericht Dresden, HRB 31129.
-Geschäftsführer: Dr.-Ing. Michael Hohmuth
-
+Br, Jarkko
