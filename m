@@ -1,62 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631702;
-	b=OEQ8g892uD3lZjA11dWXZ2aXs3WJ8sOGvUKoZGQq/Gg+azoxd0s0tnb4nMRE3582rMG3
-	 xT2WvZVzezdISN/vqrgrAttO6S/tEl+z7zheWg3QpPKhJgAcoDLmeX7fV7uel/DcGKRQK
-	 ZhaCq1w2LIcgd+nkRdE8BzCQmI2xm24r3wLy35gJ6yHgL/kEWqgaB3SYu2iJy3XU1N+0t
-	 b8zyz31/j1IgKtY0dknNYjvXdG9PLQZw8e3tONknF6nObLDD2rUC6MNOfFLt8py+M7hr5
-	 TZa3ywHzN9l3RC459Y0VH0YGRKNU7LbUense4b4NkoXRZ8wBbJhGJTZStu+194qXT2Q==
+	t=1796634883;
+	b=0mKxhJVAmDqxd8euio5X0sz8/72kxtBPse+WkuRwjGGFHXVPpTIll24nRfupKJ6okQt6
+	 +Pg/aykXTa9ru+8XIh3eph5ZG7jA0nSh+OlZK5iXiUHYqd4kHOcj5AezeUVUU5HdEsMHg
+	 hSTZMKD1KRcZepBZuB0/utSz3yXOrsXy6ABGingvmRU6vUeY+WcJBeMvRCfZvpFUKIxUe
+	 T5sr8v03/5bt6QV/cFXFJpGFoNTN6pfw+rkKKVKY1+o7yaM1RkOZAxE3xYn2sLGa+9/jt
+	 gNQ6e07dstzayCbMxzW1R+G1rA/XiMU9wNNmopA5ElhEmqEQmJIn3UatqeLDU0KWLzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631702;
-	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version:
-	 DKIM-Signature;
-	bh=mKgF0H57vS7Qeao+phFiWv1v2ZekSngE4ULEYMhVBM4=;
-	b=aPmkURnGm6WtQQxgr/Dpqj4rMhSJrFc/BTKuVrVrOPjTUtSDy9dY+iWTx2oEYQv27pC1
-	 9WTXj/aEaQZXzlA06Bwjq2lddFxlvA9bZfcqtw4IS9gIVLA9uD5V89mIRhpTqzrnyUAPP
-	 R0S8OnGsPnT6Sb6CPN4hZfPY9if0ri5fQ2UGR9Zj/w1ThOr5CoPi/WXmcVRlin51+uIl9
-	 8clA8y8kY/+/Zx1J6JLzl+gkuQJWj/XNvkyQRhnOpCMunfg5TyZNIUBqci1xvubu1hKNI
-	 ex4dyo3Rm/KbXo4olKFAGB6Lxcaacl79ZoEUokHRmA445YrgT1VnWxEcG1Omi+oR+rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796634883;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=x1f9FnqSenASrC+9/vE18m5LodCIXuTJFtlkaLWI7v4=;
+	b=xhdcjHfxm+G0Mbv1uFtVHaYruuEmfNGYL41W9eYml2gxJUu6vgP34GZsiclcdPjs11jW
+	 Q7gvJ3xny+RbnlyRSmUf7LmeVt8DiHwRHuEx3cO+kqeoIgEFp3v8m9YMsuYe34D0Z5qQ/
+	 R7Sv/KWPIRj9muCBJ71SKvIgB4jNeof8PLRUqqsb9x/5OqP/Sn4Pp8QhXXtREP0Lq7B8Q
+	 2qC10Zcp4TG6mnBWymOpTw+elZnwVrN+DUWBrNvUg/jkULURo6KZbZ/M1KSJdovj/N4Pd
+	 Np5tlyjrSyXI7WDldlWlDWqt2Lbv2yHhW/AFxP7z61gW55sEjBSURraPcMdW68lp+qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baidu.com;
-	spf=pass smtp.mailfrom=baidu.com;
-	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=h9Mfy1Qo;
-	arc=none smtp.remote-ip=180.76.5.236
-Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
-	by smtp.subspace.kernel.org (Postfix) with SMTP id 11136606A31D;
-	Mon,  7 Dec 2026 08:21:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11136606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NK8807E1;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D37A5606A31D;
+	Mon,  7 Dec 2026 09:14:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=h9Mfy1Qo
-X-MD-Sfrom: lirongqing@baidu.com
-X-MD-SrcIP: 172.31.50.47
-From: "Li,Rongqing" <lirongqing@baidu.com>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-CC: Len Brown <lenb@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
-	"linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: =?utf-8?B?562U5aSNOiBb5aSW6YOo6YKu5Lu2XSBSZTogW1BBVENIIHYzXSBQQ0kvQUNQ?=
- =?utf-8?B?STogSW5pdGlhbGl6ZSB0aGUgaGFuZGxlIGluIGFjcGlfZ2V0X3JjX3Jlc291?=
- =?utf-8?Q?rces()?=
-Thread-Topic: =?utf-8?B?W+WklumDqOmCruS7tl0gUmU6IFtQQVRDSCB2M10gUENJL0FDUEk6IEluaXRp?=
- =?utf-8?B?YWxpemUgdGhlIGhhbmRsZSBpbiBhY3BpX2dldF9yY19yZXNvdXJjZXMoKQ==?=
-Thread-Index: AQHddcMOTk7lO7tXWEaARIrk9PznQLc2cPIAgBrrTrA=
-Date: Mon, 7 Dec 2026 08:21:27 +0000
-Message-ID: <6918b12490b24f1c8977a457cf80b601@baidu.com>
-References: <20261116120721.1713-1-lirongqing@baidu.com>
- <CAJZ5v0gWmUAhiCQDHaazOUh03BToZ=qtwGoEfqpct0O0Nv9t8w@mail.gmail.com>
-In-Reply-To: <CAJZ5v0gWmUAhiCQDHaazOUh03BToZ=qtwGoEfqpct0O0Nv9t8w@mail.gmail.com>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NK8807E1
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1B3B01F00936;
+	Mon,  7 Dec 2026 09:14:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796634883;
+	bh=x1f9FnqSenASrC+9/vE18m5LodCIXuTJFtlkaLWI7v4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NK8807E1LwVjWpXqfyMrSPL10shJWBcIb3kCVWa7f/BFH0PR3D9jWGRDchOOL1IQb
+	 GmYefdjhv+mjnooLXYyGAYCjNMwqNiSwJboLn9Kz7w3OPA2a2HQfvFQNe/wJvloYGC
+	 Ok1AnmX/SculmGhRpClZ2GqKB3r43ejkOOtOvrpU6fa8J1V27GPHmBXKcwsZXRv3hi
+	 /R54DLXaEYULIJdQ4MusYACDsXv2JKwXnt3FYwN72LCGRAKOufwV0FsIHWiF+5iqWe
+	 uOv3PBywE6HypGRt7jI5y+AbHosRri1u9zMB7P6LjIxsJlVeMIV/RMF7ytPAt0HoNB
+	 ZRkBEaX2zobww==
+Date: Mon, 7 Dec 2026 10:14:41 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Alejandro Colomar <alx+linux-hardening@kernel.org>
+Cc: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk@kernel.org>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
+	Geert Uytterhoeven <geert@linux-m68k.org>, Andreas Schwab <schwab@linux-m68k.org>, 
+	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, driver-core@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <tsulqd4bexiv6hmru3lchcoo34aiaiy3vbeqr4kelkepqp7gwy@ulxy5wth3jgf>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
+ <axKxwhUiNoSqZ4kt@devuan>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -66,46 +70,20 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
-	s=selector1; t=1796631690;
-	bh=mKgF0H57vS7Qeao+phFiWv1v2ZekSngE4ULEYMhVBM4=;
-	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
-	b=h9Mfy1QoARf0VBUFaP83BSY0NNTeCTvTOQ4PuENYCUy9qP+eQum2wrBbLRqFkVbsB
-	 k3WrzRyM6KJOtDy1Qiqn23LhPVHvbex4Ad2Tmi/1cvVdIvwL9EkXttEs9mlqg9LLMV
-	 Da0hqZI+NNfrq0GwiE0QtkH4zCjdtImrZZY6/eMZiSbLIEii3V3kFGl65e2QTVkRUU
-	 g1c/EpgquhUtOF2E7AQx0zdhHoTxqAhtxB1/0nU/RJPmLEs3ZlDvnF2txsetZWYMs9
-	 bZn6SbOpyhzr8xiitx3Xpp9WhVBRWQArYC5ZrcEu0xwzWQ/VuqfVcvB2qqhRawHQ+M
-	 L90azYCvtD64A==
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axKxwhUiNoSqZ4kt@devuan>
 
-DQo+ID4gYWNwaV9nZXRfZGV2aWNlcygpIHJldHVybnMgQUVfT0sgZXZlbiB3aGVuIHRoZSBuYW1l
-c3BhY2Ugd2FsayBmaW5pc2hlcw0KPiA+IHdpdGhvdXQgYSBtYXRjaDsgaW4gdGhhdCBjYXNlIGl0
-cyByZXR1cm5fdmFsdWUgYXJndW1lbnQgaXMgbm90DQo+ID4gd3JpdHRlbiwgYmVjYXVzZSBpdCBp
-cyBvbmx5IHVwZGF0ZWQgd2hlbiBhIG1hdGNoIHRlcm1pbmF0ZXMgdGhlIHdhbGsNCj4gPiBlYXJs
-eS4gIFRoZSBjYWxsZXIgcGFzc2VzIGFuIHVuaW5pdGlhbGl6ZWQgYWNwaV9oYW5kbGUsIHNvIG9u
-IHRoZQ0KPiA+IG5vLW1hdGNoIHBhdGggYSBzdGFsZSBzdGFjayB2YWx1ZSBpcyBoYW5kZWQgdG8g
-YWNwaV9mZXRjaF9hY3BpX2RldigpLA0KPiA+IHdoaWNoIHRyZWF0cyBpdCBhcyBhbiBBQ1BJIG5h
-bWVzcGFjZSBub2RlOiBhY3BpX2dldF9kYXRhX2Z1bGwoKQ0KPiA+IHJlamVjdHMgYSBOVUxMIGhh
-bmRsZSB1cCBmcm9udCwgYnV0IHRoZSBnYXJiYWdlIHZhbHVlIHBhc3NlcyB0aHJvdWdoDQo+ID4g
-YW5kIGlzIGRlcmVmZXJlbmNlZCBpbiBhY3BpX25zX3ZhbGlkYXRlX2hhbmRsZSgpLCB3aGljaCBt
-YXkgY3Jhc2ggb3IgeWllbGQgYQ0KPiBib2d1cyBhY3BpX2RldmljZS4NCj4gPg0KPiA+IEluaXRp
-YWxpemUgdGhlIGhhbmRsZSB0byBOVUxMLiAgQSBtaXNzaW5nIG1hdGNoIHRoZW4gbWFrZXMNCj4g
-PiBhY3BpX2ZldGNoX2FjcGlfZGV2KCkgcmV0dXJuIE5VTEwsIGFuZCB0aGUgZXhpc3RpbmcgTlVM
-TCBjaGVjayBvbiB0aGUNCj4gPiByZXR1cm5lZCBhY3BpX2RldmljZSB0dXJucyBpdCBpbnRvIC1F
-Tk9ERVYgYXMgaW50ZW5kZWQuDQo+ID4NCj4gPiBGaXhlczogMTY5ZGU5NjljMDE4ICgiUENJL0FD
-UEk6IFByb3ZpZGUgYWNwaV9nZXRfcmNfcmVzb3VyY2VzKCkgZm9yDQo+ID4gQVJNNjQgcGxhdGZv
-cm0iKQ0KPiA+IFNpZ25lZC1vZmYtYnk6IExpIFJvbmdRaW5nIDxsaXJvbmdxaW5nQGJhaWR1LmNv
-bT4NCj4gDQo+IEFja2VkLWJ5OiBSYWZhZWwgSi4gV3lzb2NraSAoSW50ZWwpIDxyYWZhZWxAa2Vy
-bmVsLm9yZz4NCj4gDQoNClRoYW5rcw0KDQpBbmQgcGluZw0KDQpbTGksUm9uZ3FpbmddIA0KDQoN
-Cj4gPiAtLS0NCj4gPiBEaWZmIHdpdGggdjI6IHJlbW92ZSBjaGVjayBpZiBoYW5kbGUgaXMgTlVM
-TCBEaWZmIHdpdGggdjE6IGFkZCBmaXggdGFnDQo+ID4gZHJpdmVycy9wY2kvcGNpLWFjcGkuYyB8
-IDIgKy0NCj4gPiAgMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0p
-DQo+ID4NCj4gPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9wY2kvcGNpLWFjcGkuYyBiL2RyaXZlcnMv
-cGNpL3BjaS1hY3BpLmMgaW5kZXgNCj4gPiBlMjYwMDg5Li5mMTRmNzRkIDEwMDY0NA0KPiA+IC0t
-LSBhL2RyaXZlcnMvcGNpL3BjaS1hY3BpLmMNCj4gPiArKysgYi9kcml2ZXJzL3BjaS9wY2ktYWNw
-aS5jDQo+ID4gQEAgLTgyLDcgKzgyLDcgQEAgaW50IGFjcGlfZ2V0X3JjX3Jlc291cmNlcyhzdHJ1
-Y3QgZGV2aWNlICpkZXYsIGNvbnN0DQo+ID4gY2hhciAqaGlkLCB1MTYgc2VnbWVudCwgIHsNCj4g
-PiAgICAgICAgIHN0cnVjdCBhY3BpX2RldmljZSAqYWRldjsNCj4gPiAgICAgICAgIGFjcGlfc3Rh
-dHVzIHN0YXR1czsNCj4gPiAtICAgICAgIGFjcGlfaGFuZGxlIGhhbmRsZTsNCj4gPiArICAgICAg
-IGFjcGlfaGFuZGxlIGhhbmRsZSA9IE5VTEw7DQo+ID4gICAgICAgICBpbnQgcmV0Ow0KPiA+DQo+
-ID4gICAgICAgICBzdGF0dXMgPSBhY3BpX2dldF9kZXZpY2VzKGhpZCwgYWNwaV9tYXRjaF9yYywg
-JnNlZ21lbnQsDQo+ID4gJmhhbmRsZSk7DQo+ID4gLS0NCj4gPiAyLjkuNA0KPiA+DQo+ID4NCg0K
+On Fri, Dec 04, 2026 at 01:29:07PM +0100, Alejandro Colomar wrote:
+> Hi,
+> 
+> Here's a gentle ping on this patch set.
+> 
+>
+
+While I agree with the ping and would love to move this series forward
+too, could you please trim your responses? There's no need to include the
+entire cover letter here.
+
+Thanks,
+Bart
