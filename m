@@ -1,47 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796639709;
-	b=Osq8qLOna7oST8cHpM2vgtf4XxHxh+iYaY62GIMPRXbKwZ0BGGOvbb59CXszZJY6euyV
-	 ikMCsoOx+MsIAO2SAQcMJed6Pi49ZxIbQ63WiryMmt8Wew+yLee79VkI7Zmtikbv+eoFJ
-	 agupezlpYzBuyR3T7+QWUKenhZ+tPPWbWoV9WChlTrChlleqSQ8mXFQrO0IvLjLPEMkq6
-	 i6npwwVlMiPaZzM2xLSDVEImfEykCmwJLHCo0FxwstrMP7dYse01VscA6f+4NCaVkYlHD
-	 D3JRgsFtJgBZ7td4yfCJMOSrFuESNWg0/4h2NdQJBYFiB7Q/Hmbwe3LdtqKXe7nu3eg==
+	t=1796641585;
+	b=spxfsBGQOAd8EPjWkFbwp7f/QNSo2/K+dcjLR3Trtf7OxvXeJkeDidb1luemUWpv6J3W
+	 K6V6ml0+o8Rn5p/UBVuu1I1NgcxtniuDP7DFd6OhNhGt1c1yCqBpUQ9fTDfLfVQJ7S+cb
+	 P7n727rBsZ+H8g+gTjmJMP0/V861zz4WlGPIsUfS1jrDJeCKcdiyY37hToJwGCQdeXhde
+	 Dw8J5EQ/cUvH90VQo9WbSuAqpT5ME0KsgOmrYQIOOXBl+/WTRVQNCmpAKEXY5vZctzlOE
+	 di96XjBd88ZH97tJ820r0nXjbjfDrtU9bv2OLcukwUHKYJAN2UQzUKjlc/0f84c9A2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639709;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=85BDWyNGKhD/cYLXMStkCXPgW8Z49eLIMvDZMX+Du/A=;
-	b=A47vsOf84+41kkN/ULF1lVaxDWji2/EgaOgswU60fAEBEgA6eYBlAldsu5kh5x7svSbP
-	 5qRKRqjknrGEMqwS43NnhVW3TYEON2WX7gpHgvoDiTpD2ZlshCznMWKsfqvjou0kYmi+g
-	 4DUhZ4hjxIiNofxAwM9Ez88ZpvMieKKpwSkJ/9tw7xNKh9gmoAenhkNodGhWLl6Oz9ic4
-	 +aOlYItgo0J+rUKSrLc2hSBTnHBHsUhMfnpfxgQGg3bmNOZkEZsA7lx4gRdmrpbtbnpBD
-	 czvh5t7gxSvvl4UMq/OKTx3TKQnIMt2b/jJfl0egMUpN54RGdtGbgsctcNbVEZ6v0Hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796641585;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=+ya+F18GTI7tL4KMvCNqOXbfhA5Y3Qbsc8u3hrpwck4=;
+	b=UAwHEhlHI0KjSQmDYzWz4PY9qABhT4QhhSdCU00bpYfUP3Bk27cnwdau4K3d8VuhKBgQ
+	 d56IWp27MSlN/4nmyagPWr2ZpmSlSu3aOuvy2IC5tz6XIEYb636qG1M2rv90YD2KZpFs2
+	 rgRcy00Ytp/3+2lsfZjYolQ8kopnwGvY3bGiuYmB9VrVG1XgM2FXL6d/02w9WSm94Ar4U
+	 wtEJlLa0cCMFKsFPVtt5djlCXoG5a46oWYNPe1ReVJ4m8gpQQ+mxeK9VP5DBQKziIUmCe
+	 dfhPBZT7wjHV1Cpp3d2tpxntz5Bg4YfejOmCSw64Zj866cCmZcTUgnAntjZknkhxcKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNxoCFaE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JGHUlesL;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 413A0606A31D;
-	Mon,  7 Dec 2026 10:35:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F44E606A31D;
+	Mon,  7 Dec 2026 11:06:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F44E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NNxoCFaE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07D961F0093B;
-	Mon,  7 Dec 2026 10:35:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796639708;
-	bh=85BDWyNGKhD/cYLXMStkCXPgW8Z49eLIMvDZMX+Du/A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NNxoCFaEtW3uj0QIgTQwjELkH3Dnm9/6JY+8x7NnHwr3KYjX9oyaLVmj6juR7maeP
-	 tP8m/ElM0yYZ+ksFqdoMu3XQofKGshYbAxy3gag1r10ES/5ZorVdAfC5AR6CUflWkr
-	 H0gnRIwebByvE1yPQfzqMzIvaSmqfQ9RHEkD68P75tQa7+awoG532OGzmJsiKta0pS
-	 AC0i8HpX+DQY7USvy5JZewexU0n3TcapX5cmE7v4Oj34EUg9aBrF/QodxAO+dqDcQw
-	 jMzprHdeJ98aT0Ejy8dDKduiHiSiN/halhy81Y+AfZUO3Z34/x0Pb8PIWv6f9bzFuI
-	 bTelpuwY/tJxg==
-Date: Mon, 7 Dec 2026 10:35:04 +0000
-From: Lee Jones <lee@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JGHUlesL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796641585; x=1828177585;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=+ya+F18GTI7tL4KMvCNqOXbfhA5Y3Qbsc8u3hrpwck4=;
+  b=JGHUlesLLV81MtZsNYr3Tz5Jjh8HesJ6TPzYN0F1U58QItzsuj8AUw/x
+   pe/DxLJKNbNIktMirvU9AQxsCO7f8eJUgcdXfuvAqE/2JNBJ7D9Wl2GUT
+   YG8d7Zp6yRUHUP0nBtBmx0LX698mbwOgXsQ1VZkc7rqidSYHph1dQZJW0
+   zIo23CgiZ7CQ52OMYez4GD3IWxgFDd9em6BzN/wYLx8sGJrSZ6ujjtTt6
+   r8PAF2KpqwA1lx+3gehXcKQFQNJ8El5ghQq/l+fclyHoqry3oKX3iVRuj
+   F3rJoM+Za4V6M7946XRQU1VicX6TVPTpGMNLUb+KE20Q+1oIhXEVHnVsy
+   A==;
+X-CSE-ConnectionGUID: urDGS7irRCaaW0Kn18fX/A==
+X-CSE-MsgGUID: Qq3nq5VjTWmNFQSxxb1HFA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5623730"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5623730"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:06:25 -0800
+X-CSE-ConnectionGUID: mf9nRWJRT9Gk/oYYAU7TUw==
+X-CSE-MsgGUID: nr76gHFmSsuHLAmc/yIGpw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14482636"
+Received: from carterle-desk.ger.corp.intel.com (HELO localhost) ([10.245.245.251])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 03:06:22 -0800
+Date: Mon, 7 Dec 2026 13:06:20 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Lee Jones <lee@kernel.org>
 Cc: Mika Westerberg <westeri@kernel.org>, Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>,
 	Mathias Nyman <mathias.nyman@linux.intel.com>,
@@ -49,10 +71,11 @@ Cc: Mika Westerberg <westeri@kernel.org>, Linus Walleij <linusw@kernel.org>,
 	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Subject: Re: [PATCH 02/10] gpiolib: acpi: Hold gpio_device reference in
  acpi_dev_gpio_irq_wake_get_by()
-Message-ID: <20261207103504.GD12361@kernel.org>
+Message-ID: <axaTLPTNHejbcBn5@ashevche-desk.local>
 References: <20261203205606.3905705-1-lee@kernel.org>
  <20261203205606.3905705-3-lee@kernel.org>
  <axKlkxrjjDD509_s@ashevche-desk.local>
+ <20261207103504.GD12361@kernel.org>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -64,61 +87,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axKlkxrjjDD509_s@ashevche-desk.local>
+In-Reply-To: <20261207103504.GD12361@kernel.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Fri, 04 Dec 2026, Andy Shevchenko wrote:
+On Mon, Dec 07, 2026 at 10:35:04AM +0000, Lee Jones wrote:
+> On Fri, 04 Dec 2026, Andy Shevchenko wrote:
+> > On Thu, Dec 03, 2026 at 08:55:00PM +0000, Lee Jones wrote:
 
-> On Thu, Dec 03, 2026 at 08:55:00PM +0000, Lee Jones wrote:
-> > acpi_dev_gpio_irq_wake_get_by() obtains a descriptor from
-> > __acpi_find_gpio() without holding gpio_devices_srcu or acquiring a
-> > reference to desc->gdev.  Because acpi_get_gpiod() releases its
-> > gpio_device reference before returning, a concurrent GPIO controller
-> > unbind can free gdev and gdev->descs before gpiod_to_irq() and the
-> > subsequent descriptor configuration helpers run.
+...
+
+> > >  	for (i = 0, idx = 0; idx <= index; i++) {
+> > >  		struct acpi_gpio_info info = {};
+> > > +		struct gpio_device *gdev __free(gpio_device_put) = NULL;
+> > >  		struct gpio_desc *desc;
+> > >  
+> > > -		/* Ignore -EPROBE_DEFER, it only matters if idx matches */
+> > > -		desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
+> > > +		scoped_guard(srcu, &gpio_devices_srcu) {
+> > > +			/* Ignore -EPROBE_DEFER, it only matters if idx matches */
+> > > +			desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
+> > > +			if (!IS_ERR(desc))
+> > > +				gdev = gpio_device_get(desc->gdev);
+> > > +		}
+> > >  		if (IS_ERR(desc) && PTR_ERR(desc) != -EPROBE_DEFER)
+> > >  			return PTR_ERR(desc);
 > > 
-> > Expose gpio_devices_srcu internally within gpiolib, guard the
-> > __acpi_find_gpio() lookup with gpio_devices_srcu, and acquire a scoped
-> > gpio_device reference via gpio_device_get() before leaving the SRCU
-> > read-side critical section.
+> > I would rewrite this as
+> > 
+> > 		struct acpi_gpio_info info = {};
+> > 		struct gpio_desc *desc;
+> > 
+> > 		struct gpio_device *gdev __free(gpio_device_put) = NULL;
+> > 		scoped_guard(srcu, &gpio_devices_srcu) {
+> > 			desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
+> > 			if (IS_ERR(desc)) {
+> > 				/* Ignore -EPROBE_DEFER, it only matters if idx matches */
+> > 				if (PTR_ERR(desc) != -EPROBE_DEFER)
+> > 					return PTR_ERR(desc);
+> > 			} else {
+> > 				gdev = gpio_device_get(desc->gdev);
+> > 			}
+> > 		}
 > 
-> Yep, it sounds possible scenario.
-> 
-> ...
-> 
-> >  	for (i = 0, idx = 0; idx <= index; i++) {
-> >  		struct acpi_gpio_info info = {};
-> > +		struct gpio_device *gdev __free(gpio_device_put) = NULL;
-> >  		struct gpio_desc *desc;
-> >  
-> > -		/* Ignore -EPROBE_DEFER, it only matters if idx matches */
-> > -		desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
-> > +		scoped_guard(srcu, &gpio_devices_srcu) {
-> > +			/* Ignore -EPROBE_DEFER, it only matters if idx matches */
-> > +			desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
-> > +			if (!IS_ERR(desc))
-> > +				gdev = gpio_device_get(desc->gdev);
-> > +		}
-> >  		if (IS_ERR(desc) && PTR_ERR(desc) != -EPROBE_DEFER)
-> >  			return PTR_ERR(desc);
-> 
-> I would rewrite this as
-> 
-> 		struct acpi_gpio_info info = {};
-> 		struct gpio_desc *desc;
-> 
-> 		struct gpio_device *gdev __free(gpio_device_put) = NULL;
-> 		scoped_guard(srcu, &gpio_devices_srcu) {
-> 			desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
-> 			if (IS_ERR(desc)) {
-> 				/* Ignore -EPROBE_DEFER, it only matters if idx matches */
-> 				if (PTR_ERR(desc) != -EPROBE_DEFER)
-> 					return PTR_ERR(desc);
-> 			} else {
-> 				gdev = gpio_device_get(desc->gdev);
-> 			}
-> 		}
+> This is just a re-jig, right?  No functional changes?
 
-This is just a re-jig, right?  No functional changes?
+I hope so, but if you can check on your side, would be great!
+Basically the check is moved inside the scoped_guard() which
+makes no difference followed by deduplication.
 
 -- 
-Lee Jones
+With Best Regards,
+Andy Shevchenko
+
+
