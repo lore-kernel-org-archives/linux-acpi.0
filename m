@@ -1,55 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796669469;
-	b=RKkbkgU0HubK6NK44fQ16MAJxspqhEq/KBiQUhk/twffc0Do+t8AxI0WQgOIK0R8Ekqx
-	 cgDlvTpFCheklPZVyUAHjEoJBvl4ZG/ZumfM4oBmSzwt36T+gkAndvMibSFUIiyLLpta0
-	 eaR6yRi3kPPtTkOGNbtJg952nNHZcDHjNfV+rxH88shx42rRYfUpQ8vFZ/Zg6efuItO/d
-	 Ju1iVVgQvZcSgYFlwCgaJXvHGmqN6AEJJY88GyzhBmaSmi6pV0rRcawvtN/pnNYgzVYtD
-	 ckEEJXzT79cDQaLUX53Or6eYyawXCI52dn8mCg2KVH7Nu3tGCqygVB4mwW/cEo2Ed7A==
+	t=1796671130;
+	b=5fvAygPxbJGzCuNgt0zPaymDcYSijHqjSWN4i/DVJL6l5a6ywtoN7nhgaM1ED8C7oQzh
+	 s9sbJCLSPsX3YrP+Y4i1qInZBDX4LJng/kLexKLJZsm1r5jKGwk/v1MsHujupeyTrC+8Y
+	 CSrxAgwu2f2hKtmaxVZx89GnZHAnePO+v2mtqRKu+wY9mX5MfdRxq4Ie6KF1Ku1T8rFqy
+	 J+Y1SsooFY1cKBnJ59VmFgbofX2OorS3pRMJClN5Hpd/KynSVWXMb1mI9bmo/N1/8CoQl
+	 JLR5Fx7Q3uto819SGRZmNc6cE4MsZX9CrbfwkQIJFF9JgLEHMFk4RLj/psFHl21zdeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796669469;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=QXNXQ3iQ7+9jbOtkMI2PUfNy9m7QyA7f3E3XXxaC1cw=;
-	b=wnyAZscmARDdP7axK5yKo5CaWHC6V+0W+bRwt8ec0inRRXRoH0CV+q9mQ5SNJ7pdXlpL
-	 8b7KwLcqL5nAe4j5gFfSxPUDW18OqWgy6uBqURzDLJIu18ZFruEi/ZvEO/Hc+45ri1ZQu
-	 Tf6EFZNh3RiWpb2v8MPbYrO3Zpbw3QUPuOyMLmtXH0bmkQpFaqYjp9vjLP4EY/il1xcp4
-	 baj/32/cUIiWJVOjiScmgmJGdyO8xf7cwgWwCI6bHdG6R7qFQsYY6dSAnLihVwxXTV9SA
-	 CwEVg5wYT9pdrhuH1+FNbi6wZuXe7lZLUKNF3Q1f6zvOIYhWUnUlZntHyb0p6UjVrrg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671130;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=LYpD807jZq3EEsfqpsNnjPBR4627SkYJ9tSzApC5TSo=;
+	b=EQCgBiOu/ldmGwGRJsLKYbuagHxcCdSnXwNw6keveV4aLEhDHToKUrmOXPJsoim/V/TY
+	 y9KgoN7vPm/XplZiu6s+Mndc8e5E9U2O9dNENGWw1PCvmwH3Urh1g8H3dsPxD1dd8FN9W
+	 HOMa6T2xK5wtwCFsyo/FLT2gAu1es/u+7M+bEdaQgmD6U1/ABvgKze7RNpArCVvSbmCpM
+	 HlxIobaBaZLSRyp+Hfu4bu7YRwdd6bxq2GYbZeF6/c5v2CeGjeOeZjqZ0M+k5bSuL/YZG
+	 rRNFtsufQADWDWVEYFCasZdapkNASxMpecKkllOX5y678KCodJQPSCXhnJPx5EJK7kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WnjJr7hb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="m9seWj/E";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 873BC606A333
-	for <linux-acpi@vger.kernel.org>; Mon,  7 Dec 2026 18:51:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5154E606A31D;
+	Mon,  7 Dec 2026 19:18:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WnjJr7hb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 219971F00A07
-	for <linux-acpi@vger.kernel.org>; Mon,  7 Dec 2026 18:51:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m9seWj/E
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F6661F00936;
+	Mon,  7 Dec 2026 19:18:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796669469;
-	bh=QXNXQ3iQ7+9jbOtkMI2PUfNy9m7QyA7f3E3XXxaC1cw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=WnjJr7hbLp2ptzF/8L2O1xDFWcADqG4NbsydjRip0IAC7vTqZObXydYHm2+oUo8YJ
-	 to1+f2DTTQ60ZDyWR7ekCpAaVvL47zr/2z5+L7iTwZiHITvkGPhGpzxYIx0mwytdHn
-	 fi55UMiB764PZuson7Phtx8iDNeGLNdPeKZrow09L474fHCycFZxqeXEnJq3gxyVpR
-	 y+7Oy7o+D8RD+HKwTMkh6GviUIJ/gCukSHJ/9K01u674iFAPzPgEkp9u9QAb3A0Vzf
-	 LAlYFdtZ5gxmpb6m9JcZRDu+t6UHuJ64MPb9M3CrEm3RRR7SUkYhDpKpH+nq73A1VN
-	 tfa7hVJEf/h6A==
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c39fd557d5so866504e87.0
-        for <linux-acpi@vger.kernel.org>; Mon, 07 Dec 2026 10:51:09 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEhxBPQTRc1EkQP+VLTxOgNHdflscpz4f+ldO3RRgDc6el4gX3Rc5Mnm5FWa4BVzFzMUfzD24PI3p9R@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGXtlWu4RKhcZkSdWoClDraKi+8ey+PK7sOY4mXvHT4xRJyBim
-	U3FOz5RXqEgkM8nlq/KM3szy7DpOrxRCvL0dgWrXD3G9iUAg6TKoiM1WuCPR+lFHEQYN+Axs63K
-	bWvIGHu6k3vPBq7CJLXHD6YByOf8Q1PE=
-X-Received: by 2002:a05:6512:124a:b0:5bf:aa60:26ac with SMTP id
- 2adb3069b0e04-5c3861e745cmr2525144e87.67.1796669467542; Mon, 07 Dec 2026
- 10:51:07 -0800 (PST)
+	s=k20260515; t=1796671130;
+	bh=LYpD807jZq3EEsfqpsNnjPBR4627SkYJ9tSzApC5TSo=;
+	h=From:To:Cc:Subject:Date;
+	b=m9seWj/EjjjAHnoPmF/D9AVCF02rvdbd784xCNggZ9jYorZ51llODA8oPFGrXBJ3i
+	 0PQNMAf9U1mFQFRQh2AUbNLPRmUiZMAfmasPwChhBOwdn3xjEUj1MajTw3sDgZQi29
+	 H+e7UzjO2f4/60+1HBFs0S4VYishGWDbj9iPjCG+j9kIXc+C7xWx2pG9hOtqi1DT1n
+	 G8F6DtZGFAOZW/wAJbiQ7YheCkRW7MBgXdmoi9yMMHIZuKr8jU5/zjBV0Mj0G1F3Og
+	 CTIb4sLZ4LAIOzY07FiHxyZuJYLrT7pZBVAiBHHfIKJCaxgf5FAZI/cZIVMBQECDbW
+	 M+gqsNE/9UNZQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Jiang <djiang@mvista.com>,
+	Dave Peterson <dsp@llnl.gov>,
+	dave_peterson@pobox.com,
+	Dinh Nguyen <dinguyen@kernel.org>,
+	Doug Thompson <norsk5@xmission.com>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	linux-acpi@vger.kernel.org,
+	linux-edac@vger.kernel.org,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Qiuxu Zhuo <qiuxu.zhuo@intel.com>,
+	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	Sergey Temerkhanov <s.temerkhanov@gmail.com>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
+	Thor Thayer <tthayer@opensource.altera.com>,
+	Tony Luck <tony.luck@intel.com>,
+	Yazen Ghannam <yazen.ghannam@amd.com>,
+	Ying Huang <huang.ying.caritas@gmail.com>
+Subject: [PATCH 00/14] EDAC: Fix 14 critical and high bugs across EDAC core and drivers
+Date: Mon,  7 Dec 2026 19:17:12 +0000
+Message-ID: <20261207191843.1919506-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -59,129 +76,75 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126-ssd-fix-v2-1-32c91f6532e3@beagleboard.org>
- <CAJZ5v0hDfmVNPVoJ+HOpRGjTh-4_OY6+eQtmToJGuvSsT1LEcA@mail.gmail.com> <87zeuj6edz.fsf@beagleboard.org>
-In-Reply-To: <87zeuj6edz.fsf@beagleboard.org>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Mon, 7 Dec 2026 19:50:55 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0iWgKCiAiwan7S0E_Wr-SGQTfvmNoa1awMBwD9e1sv39Q@mail.gmail.com>
-X-Gm-Features: Aa3M54r4UuSvyIkBel-fHcfbEf3SXXm00VsEkafp2JiRlT7V3TPMgK1V1yR1sug
-Message-ID: <CAJZ5v0iWgKCiAiwan7S0E_Wr-SGQTfvmNoa1awMBwD9e1sv39Q@mail.gmail.com>
-Subject: Re: [PATCH v2] ACPI: power: Evaluate power resource _ON methods exclusively
-To: Ayush Singh <ayush@beagleboard.org>
-Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, linux-acpi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 5, 2026 at 2:33=E2=80=AFPM Ayush Singh <ayush@beagleboard.org> =
-wrote:
->
-> "Rafael J. Wysocki (Intel)" <rafael@kernel.org> writes:
->
-> > On Thu, Nov 26, 2026 at 6:21=E2=80=AFPM Ayush Singh <ayush@beagleboard.=
-org> wrote:
-> >>
-> >> On the Lenovo Yoga Pro 7 14AKP10 (83KG, AMD Krackan), the NVMe drive i=
-n
-> >> the second M.2 slot is frequently lost after resuming from s2idle:
-> >>
-> >>   pcieport 0000:00:02.1: broken device, retraining non-functional down=
-stream link at 2.5GT/s
-> >>   pcieport 0000:00:02.1: retraining failed
-> >>   pcieport 0000:00:02.1: Data Link Layer Link Active not set in 100 ms=
-ec
-> >>   nvme nvme1: Disabling device after reset failure: -19
-> >>
-> >> The _ON methods of the two M.2 slots' power resources update a clock
-> >> control register shared by both slots without any locking, and sleep i=
-n
-> >> the middle of the update. Since the root ports are resumed
-> >> asynchronously, the two methods can run concurrently, and one of them
-> >> can undo the other's change, leaving that slot's reference clock
-> >> disabled. Its link then never trains.
-> >>
-> >> The same symptom has been reported on the closely related IdeaPad Pro =
-5
-> >> 14AKP10 (83JL) [0], which likely has the same problem and should be
-> >> fixed by this as well.
-> >>
-> >> Evaluate power resource _ON methods one at a time using the
-> >> acpi_evaluate_object_exclusive() helper. With this, 20/20
-> >> s2idle cycles succeeded, versus failure within 1-2 cycles before.
-> >> Also tested in normal laptop usage for a few days.
-> >>
-> >> [0]: https://ratatoskr.run/linux-pci/2026/04/6586201/t
-> >>
-> >> Suggested-by: Rafael J. Wysocki <rafael@kernel.org>
-> >> Assisted-by: claude-opus-5-5
-> >> Signed-off-by: Ayush Singh <ayush@beagleboard.org>
-> >> ---
-> >> On the Lenovo Yoga Pro 7 14AKP10 (83KG, AMD Krackan, BIOS QFCN29WW),
-> >> the NVMe drive behind root port 00:02.1 (ACPI GPP3) is lost on nearly
-> >> every s2idle resume, while the drive in the other M.2 slot (GP10) alwa=
-ys
-> >> comes back. Updating to the latest BIOS did not help, and neither did
-> >> disabling SSD power management via kernel parameters or recovering the
-> >> device from userspace.
-> >>
-> >> The "broken device, retraining non-functional downstream link at
-> >> 2.5GT/s" / "retraining failed" messages come from the Target Speed qui=
-rk
-> >> reacting to a link that cannot train at all. The actual cause is a rac=
-e
-> >> between the two slots' power resource _ON methods in firmware, which
-> >> can leave one slot's reference clock disabled, as described in the
-> >> patch. I can share the relevant AML and debug logs if useful.
-> >>
-> >> Testing: 20/20 s2idle cycles with real S0i3 residency, versus failure
-> >> within 1-2 cycles without the patch. I have also done normal daily use
-> >> testing outside of synthetic suspend.
-> >>
-> >> The IdeaPad Pro 5 14AKP10 (83JL) appears to have the same problem on
-> >> the same root port [0].
-> >>
-> >> As suggested, we now use acpi_evaluate_object_exclusive
-> >> unconditionally.
-> >>
-> >> [0]: https://ratatoskr.run/linux-pci/2026/04/6586201/t
-> >> ---
-> >> Changes in v2:
-> >> - Switch to using acpi_evaluate_object_exclusive() unconditionally
-> >> - Link to v1: https://lore.kernel.org/r/20261124-ssd-fix-v1-1-ee8ef431=
-90b1@beagleboard.org
-> >> ---
-> >>  drivers/acpi/power.c | 2 +-
-> >>  1 file changed, 1 insertion(+), 1 deletion(-)
-> >>
-> >> diff --git a/drivers/acpi/power.c b/drivers/acpi/power.c
-> >> index 23a4e207a01e..82c8af6f8c7a 100644
-> >> --- a/drivers/acpi/power.c
-> >> +++ b/drivers/acpi/power.c
-> >> @@ -368,7 +368,7 @@ static int __acpi_power_on(struct acpi_power_resou=
-rce *resource)
-> >>         struct acpi_power_dependent_device *dep;
-> >>         acpi_status status =3D AE_OK;
-> >>
-> >> -       status =3D acpi_evaluate_object(handle, "_ON", NULL, NULL);
-> >> +       status =3D acpi_evaluate_object_exclusive(handle, "_ON", NULL,=
- NULL);
-> >>         if (ACPI_FAILURE(status)) {
-> >>                 resource->state =3D ACPI_POWER_RESOURCE_STATE_UNKNOWN;
-> >>                 return -ENODEV;
-> >>
-> >> ---
-> >
-> > Unfortunately, this doesn't work for reasons explained by Sashiko:
-> >
-> > https://sashiko.dev/#/patchset/20261126-ssd-fix-v2-1-32c91f6532e3%40bea=
-gleboard.org
-> >
-> > So after all, using a separate lock around _ON and _OFF evaluation is
-> > a better approach.
->
-> In patch v1, I was only serializing _ON. At least in my particular case,
-> there was no problem related to _OFF methods. Do you want both serialized=
-?
+These issues were reported by Sashiko.
 
-Yes, as per Sashiko's comments, it's better to serialize them both.
+This series addresses fourteen critical and high issues across GHES,
+EDAC PCI core, ThunderX, Altera, Versal NET, i82875p, i10nm, and
+AMD64, grouped by driver.  The fixes cover CPER location buffer
+bounds, EDAC PCI kobject lifecycle and private data release, ThunderX
+string bounds and IRQ teardown, Altera Port B unwinding, Versal NET
+RPMsg validation, address decoding, logging, and teardown, PCI
+refcounting, i10nm munit discovery, and AMD64 ECC state restoration.
+
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: Dave Jiang <djiang@mvista.com>
+Cc: Dave Peterson <dsp@llnl.gov>
+Cc: dave_peterson@pobox.com
+Cc: Dinh Nguyen <dinguyen@kernel.org>
+Cc: Doug Thompson <norsk5@xmission.com>
+Cc: Hanjun Guo <guohanjun@huawei.com>
+Cc: linux-acpi@vger.kernel.org
+Cc: linux-edac@vger.kernel.org
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Qiuxu Zhuo <qiuxu.zhuo@intel.com>
+Cc: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+Cc: Sergey Temerkhanov <s.temerkhanov@gmail.com>
+Cc: Shuai Xue <xueshuai@linux.alibaba.com>
+Cc: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+Cc: Thor Thayer <tthayer@opensource.altera.com>
+Cc: Tony Luck <tony.luck@intel.com>
+Cc: Yazen Ghannam <yazen.ghannam@amd.com>
+Cc: Ying Huang <huang.ying.caritas@gmail.com>
+
+Lee Jones (14):
+  efi/cper, EDAC/ghes: Pass remaining buffer size to
+    cper_dimm_err_location()
+  EDAC/pci: Fix kobject lifecycle and cleanup on sysfs creation failure
+  EDAC/pci: Free pci->pvt_info on instance release
+  EDAC/thunderx: Use scnprintf() in decode_register()
+  EDAC/thunderx: Free threaded IRQs before freeing EDAC control
+    structures
+  EDAC/altera: Tear down SDMMC Port B via devm action on Port A failure
+  EDAC/versalnet: Validate RPMsg message length and offsets in
+    rpmsg_cb()
+  EDAC/versalnet: Fix channel count calculation in init_one_mc()
+  EDAC/versalnet: Fix bit shifts and 64-bit arithmetic in
+    convert_to_physical()
+  EDAC/versalnet: Avoid NULL cdx->rpdev dereference in mcdi_request()
+  EDAC/versalnet: Guard against NULL mci in remove_one_mc()
+  EDAC/i82875p: Balance overflow PCI device reference counting
+  EDAC/i10nm: Acquire common PCI munits before DDR and HBM discovery
+  EDAC/amd64: Restore ECC state if enable_ecc_error_reporting() fails
+
+ drivers/edac/altera_edac.c    | 32 +++++++++++---
+ drivers/edac/amd64_edac.c     |  4 +-
+ drivers/edac/edac_pci.c       |  1 +
+ drivers/edac/edac_pci.h       |  3 ++
+ drivers/edac/edac_pci_sysfs.c | 52 +++++++++++++----------
+ drivers/edac/ghes_edac.c      |  3 +-
+ drivers/edac/i10nm_base.c     | 27 ++++++++----
+ drivers/edac/i82875p_edac.c   |  9 ++--
+ drivers/edac/thunderx_edac.c  | 79 +++++++++++++++++++++--------------
+ drivers/edac/versalnet_edac.c | 54 +++++++++++++++---------
+ drivers/firmware/efi/cper.c   | 21 ++++------
+ include/linux/cper.h          |  3 +-
+ 12 files changed, 186 insertions(+), 102 deletions(-)
+
+-- 
+2.56.1.915.g69d5ec7298-goog
+
