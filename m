@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796661904;
-	b=Wa/xEtKSyEWNNypqDutlu5O69nEVJfyMop0X3FyMHxmF0xXNfAoJPrFGo/ur63G/RM4s
-	 OsfUGoKO2JGvJFvSA0vli3aPU7jBcjHse+pZReokQ8CVhuscCdH7MKK7GVGfJ7ICR7qYd
-	 tYT6G9qDqtMb+spwibfG9PkwIuLTGJBLMvxlmFj4UiaV3VjqzjUt/tFacTktMOZS59cTL
-	 Xq04vbLnUobbkKo66mwE/MZ+/gsRannKU2YUXEXFvYCVd+4jY9pNLzjKTCR+NtY67ntYV
-	 ZQP78IaQOdvHzkVgjOmgkh1+EY0hWr27hmBvC6cCWTNgzRjRh9Ah1I4QSip1BtShnBQ==
+	t=1796661921;
+	b=jIRBZ1QHJvokadj6SAeBgl8wSpGbXCufM6jyb9P3quv4pmHaSkyCPnHTdSz1VfX7/7Wg
+	 p9lI0vCKb7FrIA6iV8CpcK4Ftcls33QGpNbt0Mg5tbrWV4u/OyDVvHh0v9q+0hGuTujA2
+	 8cRNRlJZGyCHAMK9ELqGk/h9giw8Wb5dw9GNNukAqrpR7MMPbybGU7REB4HF5udmTx9rs
+	 MMf4F6Ggv1Bn5pArHV2OjbcmLt/0IGLBX/WFSRN3ee8HClDjzdWRVRwGWXyh3Zl5RCKOr
+	 mJMBzokP2/wIDspso3GE3m2Bhu0Zz2wAN2oJRPXMVTAiC4SwEv+WYEZfpwZ1pSm9CSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796661904;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796661921;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=W3cGyOJ/sIg35dx7CtDKXyD/wJYzPwC0I449buKYT70=;
-	b=Ci1fsqZX8/s7sneeynDWe7v+Md5I5Zp7z+q+6C5Mg2nWUWRMgOoM7xiuSA2C3eQa7IS3
-	 9L+XGykKmhctuyfsShlpzMt4d3LLfnMrz2isAsjLKLBEnr7qmTlbDG0V7AZDrPSpBNI82
-	 OxSwCAwEzFf7OncOrZtAEx4DmcW02OrATg06vVjgSoJVq4D2fB8vxP/38lQyY/AhE2n9S
-	 qowuYVlTpPITCo68VN02BXut3Bdop2qAJQnx3QSaePvlb79uI8nEnbYAZO9LceF6IHc3S
-	 y8SW3k+JFS1d84fFE+GqQIom/k3+HFtMN5DOdvqRF00RjHnMGIcv0Z1o0Jh202L/AxA==
+	bh=1etGboXRQS3b8+6ENmKuN4q4ruTnCY+ewh6RkG2i5DQ=;
+	b=RDbiV7ICt2fHBWOxOU/Fcztq8iwhn4IuCBCF1PjSsXQHZkqWOk7LIddr+I9/SFfLNmjm
+	 dMuBSfNrAQosFQn/wpHQ6uCbuI2qcUZs0ShQiDSTp2zUQpiOS5D3MWkz7QMCtBh63+0SE
+	 wlxzQ/upkkm/s/sKUb0OkcK4OduG7+8m7YBvjrxNQJC/v3QPsVS66Ashy9dYYwu5ASk36
+	 Ied5st2umvk58c8iSh6cTrieLUKdGeMHZQdC0csqKJA5t3vMDqh7ZKVcugHeGYYYdcIvX
+	 sPzifAl0GAlzIovCn2hx4KrZwJhgrjt3Gm642VO0Jkcx+6YkWkJ5dh5bvSq7dxqsh6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BX/xcS8V";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBjnnvEj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B7AC606A321;
-	Mon,  7 Dec 2026 16:45:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C437606A31F;
+	Mon,  7 Dec 2026 16:45:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BX/xcS8V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 927601F00A13;
-	Mon,  7 Dec 2026 16:44:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EBjnnvEj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A42111F00A12;
+	Mon,  7 Dec 2026 16:45:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796661904;
-	bh=W3cGyOJ/sIg35dx7CtDKXyD/wJYzPwC0I449buKYT70=;
+	s=k20260515; t=1796661921;
+	bh=1etGboXRQS3b8+6ENmKuN4q4ruTnCY+ewh6RkG2i5DQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=BX/xcS8V4Zn878cClJWXxpX6d39vyOIihWf4Dsc+vfZ4mcCTd+C5SlLB7KaCZE+9b
-	 9Gee/ul9CNnMEoQFrkRULEcbilHArrMOfVZ0U6Cq79uXyiKDw9fxJDioeijFRG8wlV
-	 i+4c4tb1WlGhxlZFbmhgDOV48NVLP88TC80nLoBVT+IdeDikETzK52gBxoiRwkP2+L
-	 Ten8i10XkMtoicb1+VRa+68a+p5KSG90jef8fSkbLCAS82K26xi7+P4n91huXRpl1t
-	 JqmNuNgzsB4/P+Z6GX6cmEJY0gLOQgsrn7+GgE+j7Ug5qS7H/erYLzqO/+Kqu1xeA/
-	 2x3efgfahfDZg==
+	b=EBjnnvEjKbI8Hbz2fE01vzSkf4ONlaqHfKIJWRm6INH7zIrOlCCSryr8zdLnIFjs4
+	 MNtLiXuqWLKAyx7xrWTeDJBvVBEA7Ca4Oz8HSjeFkGjt5zS/HgIrUJCFWDo/tAR2AE
+	 UXQ91H+Zkl8f6YEDZr2BDMpxK+VhraHMGp6neCqk94IojZnkwvlizCeNHFR+wEDBhl
+	 vQlZL/ZUb+8SJTJ3oQm7MAqy+XJ3tvRicv++yjC9QS5/FIbAM/aTXTluAPJMYc6RAo
+	 b/RUIgWZdG1gxRe50OA/l2+LqFF0uTi0jCYdumyjyIHEsrFQfdlOretyFqTmVSb4uY
+	 E1x/IY6JRXR1A==
 From: Konrad Dybcio <konradybcio@kernel.org>
-Date: Mon, 07 Dec 2026 17:40:50 +0100
-Subject: [PATCH RFT 13/19] mfd: intel-lpss: Pass struct device * in clock
+Date: Mon, 07 Dec 2026 17:40:51 +0100
+Subject: [PATCH RFT 14/19] net: txgbe: Pass struct device * in clock
  registration
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-topic-clk_chore_nulldev-v1-13-c6e928b44ea4@oss.qualcomm.com>
+Message-Id: <20261207-topic-clk_chore_nulldev-v1-14-c6e928b44ea4@oss.qualcomm.com>
 References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
@@ -104,11 +104,11 @@ Cc: linux-acpi@vger.kernel.org, linux-clk@vger.kernel.org,
  linux-samsung-soc@vger.kernel.org, 
  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=2011;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796661650; l=981;
  i=konrad.dybcio@oss.qualcomm.com; s=20230215; h=from:subject:message-id;
- bh=7MCziM9hTG8WiezvRg45TOjQSwE3b5UEuSpUivuBY1E=;
- b=EwSigsvyBcZvxEDbUjp1HtVwjR841CAXHfrpWtzdMZIkVa25Ep9rEkm0Mah7WCasqauRXoRiH
- y5KXDXhJnwVBriMsMYtBGBDGmrUklbKKB90RT8Bc9g0kEsEapgUUKtJ
+ bh=gfLO0XQSlaiCa3sCSfRLbVJnrQlzkD75FD0HgcyqpIQ=;
+ b=6rFwK0rwQ0RyzyKvmHXYe5LAJ6CslEZhQiRiyjZVNLe7ep58B7cidonIRFI+gP5LqfG+ap7PR
+ BFtuWfghqQUB7/2RUbI3f4NHes/Uq7M4xXs67kPEqKFNBem9DkLzrwA
 X-Developer-Key: i=konrad.dybcio@oss.qualcomm.com; a=ed25519;
  pk=iclgkYvtl2w05SSXO5EjjSYlhFKsJ+5OSZBjOkQuEms=
 
@@ -120,50 +120,22 @@ struct device ptr to enable that.
 
 Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- drivers/mfd/intel-lpss.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ drivers/net/ethernet/wangxun/txgbe/txgbe_phy.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/mfd/intel-lpss.c b/drivers/mfd/intel-lpss.c
-index 4e5fd6302c39..29dca4a4c26a 100644
---- a/drivers/mfd/intel-lpss.c
-+++ b/drivers/mfd/intel-lpss.c
-@@ -296,14 +296,15 @@ static int intel_lpss_register_clock_divider(struct intel_lpss *lpss,
- 	int ret;
+diff --git a/drivers/net/ethernet/wangxun/txgbe/txgbe_phy.c b/drivers/net/ethernet/wangxun/txgbe/txgbe_phy.c
+index f40ee2935e6b..e149a1d824a2 100644
+--- a/drivers/net/ethernet/wangxun/txgbe/txgbe_phy.c
++++ b/drivers/net/ethernet/wangxun/txgbe/txgbe_phy.c
+@@ -428,7 +428,7 @@ static int txgbe_clock_register(struct txgbe *txgbe)
+ 	snprintf(clk_name, sizeof(clk_name), "i2c_designware.%d",
+ 		 pci_dev_id(pdev));
  
- 	snprintf(name, sizeof(name), "%s-enable", devname);
--	tmp = clk_register_gate(NULL, name, __clk_get_name(tmp), 0,
-+	tmp = clk_register_gate(lpss->dev, name, __clk_get_name(tmp), 0,
- 				lpss->priv, 0, 0, NULL);
- 	if (IS_ERR(tmp))
- 		return PTR_ERR(tmp);
- 
- 	snprintf(name, sizeof(name), "%s-div", devname);
--	tmp = clk_register_fractional_divider(NULL, name, __clk_get_name(tmp),
--					      0, lpss->priv, 1, 15, 16, 15,
-+	tmp = clk_register_fractional_divider(lpss->dev, name,
-+					      __clk_get_name(tmp), 0,
-+					      lpss->priv, 1, 15, 16, 15,
- 					      CLK_FRAC_DIVIDER_POWER_OF_TWO_PS,
- 					      NULL);
- 	if (IS_ERR(tmp))
-@@ -317,7 +318,7 @@ static int intel_lpss_register_clock_divider(struct intel_lpss *lpss,
- 	}
- 
- 	snprintf(name, sizeof(name), "%s-update", devname);
--	tmp = clk_register_gate(NULL, name, __clk_get_name(tmp),
-+	tmp = clk_register_gate(lpss->dev, name, __clk_get_name(tmp),
- 				CLK_SET_RATE_PARENT, lpss->priv, 31, 0, NULL);
- 	if (IS_ERR(tmp))
- 		return PTR_ERR(tmp);
-@@ -337,7 +338,7 @@ static int intel_lpss_register_clock(struct intel_lpss *lpss)
- 		return 0;
- 
- 	/* Root clock */
--	clk = clk_register_fixed_rate(NULL, dev_name(lpss->dev), NULL, 0,
-+	clk = clk_register_fixed_rate(lpss->dev, dev_name(lpss->dev), NULL, 0,
- 				      lpss->info->clk_rate);
+-	clk = clk_register_fixed_rate(NULL, clk_name, NULL, 0, 156250000);
++	clk = clk_register_fixed_rate(&pdev->dev, clk_name, NULL, 0, 156250000);
  	if (IS_ERR(clk))
  		return PTR_ERR(clk);
+ 
 
 -- 
 2.56.1
