@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796733839;
-	b=qesbWI3cUByNAP7GHazAageT9HquiiW266tQ5Xhd6+AxgOdQ5KghnlTX0HdnBzFfthTd
-	 yLPiv5vs7gTT3T8Gs/X4nS9NpP8NYEbs7W7ET6JUU8X5pafinv9Q9y3YbP1UXomad0t9i
-	 QYQSnhO0qP9zFvwVEmnu8w8Ut5F/dB9xQ8Q+UOtEqDvJgnXzE0rmGsDs+DgDAhlj2Xu9P
-	 KSypXb02iP3m9dTuSkUOwp7o0hOst380EbKKPobz69KLz0FbMKwp6lqf//8R5nw0NfreC
-	 HD3i+Rcl7jbcm6Qlih6O8tYuTYEDDzGZs5lQmQ188GDQg1QTFdoJN1amqmsRSvUruSA==
+	t=1796736690;
+	b=cSFCOVlQEuzmpRKWFvkg5SHzaNqAM4P6eqXKpV8RHXvbPEPpCq5dpFru9R3N6606fRk0
+	 Ni+tDxD0rY+d7pV/YsindVbHq9UWbcLh9G2kt5tdxq/+SiEEFLDrZhbe2TbQLEPWGSmfu
+	 5p+HqPFjwnr5PQB5wfHtRm4wp1N3x7xLUNOyJM88iTexCtpW/8zGx3+HCS/8wsjJAqI4O
+	 SqO7BO8721ZCAh0ToS1QhVuTskG0DiB4Tdf04pXJfy9YJjyVyTM8ptgO8olwOypX7jtD1
+	 5qxG7A5g/9KtRUOTY5s5+2T0stUxm/cXd04ETqzbvutcjuS7IijxlaEY5XoQQKIlgAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796733839;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=90SbW/90zS9yAuCuKO3bCOU/WOknwtJ1ilePbdUNu5U=;
-	b=y5ZIR8fznjm0lhzZ17LCbMjehglSXlzUbRJ2RsGPpi051WlLt5oWx7/wRimA3HFJD7AQ
-	 uTeOEsSKbbtyydFJIvVNkxkZm6gLaervrsxNF2YwEpNiKax4TodyT+rXK7mLWNdN8nfya
-	 yKuI60xeK8NfOvVPO/wC39lh6ddaVSbibe626FMpqkQLAoSh6YFVzxZZGkocZhc78gcyY
-	 r9JyqVKk1xulltFPfVJWz2fdvpLirxkyc1VZd7M8z6/gRye1ycgcvB0ShUGzONvZ1Y7H3
-	 6TQRZTPK4qW/V6ZVMly8fvySU/lAsKrIZFWqhyYqrIuZy63KVAbKN/RccqymKWY0Cow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796736690;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=hIX1SJbecwjULHtr6zQP5yjiJccMhD6mwavRKkrDS3k=;
+	b=nUUp/q3eimNhmvgt/gpb+HvIoJSsY2sXDwXZ8D1Ebc1T+Z6Qex5X1RX4BcGGSKURv63q
+	 QX60ZqJho4QWN5557X5ZW2hLX3AuUDLxaoWWUAsdiMm2qKl2sVvgzToOSrIHxQb/m5NIJ
+	 n37nQNve0nl4kuoectuOM3G7u3gLDGc99ZPJG/cQ59oVvfptC+RwQsExJhTpK3m4Ssnxx
+	 CnXmqHOiGUnXUckDJ6woFvBibxdPWCiXZoVBFC3UYI1cSxc9jZiBCCtOMNT8MUCpfFqpV
+	 QoeWufd7jetRUWGQIde+lt6xgQjivVI/g3UzZR81sji15BpIaK72GIsynW19wHDeC/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQyzN6OP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbCRmwJp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56684606A31D;
-	Tue,  8 Dec 2026 12:43:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33637606A31D
+	for <linux-acpi@vger.kernel.org>; Tue,  8 Dec 2026 13:31:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jQyzN6OP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB86F1F0092B;
-	Tue,  8 Dec 2026 12:43:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbCRmwJp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDB561F00A13
+	for <linux-acpi@vger.kernel.org>; Tue,  8 Dec 2026 13:31:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796733839;
-	bh=90SbW/90zS9yAuCuKO3bCOU/WOknwtJ1ilePbdUNu5U=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=jQyzN6OP9U704nCiq/uX0JpsLND74JX4VHaRVELRHzCpf/mLn/GTQR1Iy3nCmNnI0
-	 EdE85vwej0Z6Xy5tocaM814BmMN7Q+dUDISTebda2fsF9PBldkwV33X92OhYmatUpJ
-	 zfBWTPJHXZKKGohC72wyiJdWzOP8cKMilL2iVe7y3lirLl3BsQ1Kxn95AMNT4oMcFy
-	 b4kL8DEdUVQRFHRDDwvhKjKaLa9DI2JcXgIXOkOtwLGZJI5KmI8otzjI0RQQ7KIg04
-	 DJ7WLUOWyVVEN2t3q6NqTPkzB4oxjRYLZoZbpbUyRspUI1MYhOImjjFzOCBRqS3Y5a
-	 86iMpJIA52xUw==
-Date: Tue, 8 Dec 2026 06:43:57 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: "Li,Rongqing" <lirongqing@baidu.com>
-Cc: "Rafael J . Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: =?utf-8?B?562U5aSNOiBbPz8/P10gUmU6IFtQ?= =?utf-8?Q?ATCH_v3?=
- =?utf-8?Q?=5D?= PCI/ACPI: Initialize the handle in acpi_get_rc_resources()
-Message-ID: <20261208124357.GA1552279@bhelgaas>
+	s=k20260515; t=1796736689;
+	bh=hIX1SJbecwjULHtr6zQP5yjiJccMhD6mwavRKkrDS3k=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=gbCRmwJpFMvgN77NhQyOWkkJ8hsS4u21vMrb8rs2u0J6yHY1bFxXm8lLMjbssJJpg
+	 AXxU0oIXjtJeeetZNAwO6LieKk3Zybni1LPf6x1LUoc91SwQ2jCulRQlvtfF6UYLLK
+	 0NZSsC2YBzAvQbqCEEtLbFlRZzOOqRKHneZa1YFHDEMR9j0XIoomo6ZgeMd4R5jwud
+	 2B1Q+I1WNxxs0SwiDUUWxNjoId8slU1TBts39JSmN3/2/YEUsef/MRp7srro+m/lMY
+	 3AF37WBIWYbASLi0qoFFt2jFE47NU1qrsNe+sxP/T34qVIeEc8nSN7Orz305wDL/+9
+	 dYxAG9vWIzVpQ==
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b0399a8e99so6899921fa.3
+        for <linux-acpi@vger.kernel.org>; Tue, 08 Dec 2026 05:31:29 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFWm9s8I7USFGB6N0cFf42u/4pecY/v6ilbgl4Gi40/640222laiatROujA2hzFMK1AHLls0MqHZOMe@vger.kernel.org
+X-Gm-Message-State: AB4q+uHBprBI1/cRkNSAittut0vLCVvYde1u2RFoUPa/jUbH1xXy3fly
+	nj+4Vy2AqHZi95vXzPM2OUJDaqyS632e5mwH9I1m/spa4IEOI7lZ0MyJWx2545bKTz0dW09v9OK
+	Bo5medNQhxEr8P6nSEIyXxa27OMP+pHE=
+X-Received: by 2002:a05:6512:2312:b0:5c3:a0f1:c37 with SMTP id
+ 2adb3069b0e04-5c3a0f10d3bmr1400466e87.50.1796736688172; Tue, 08 Dec 2026
+ 05:31:28 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -59,65 +59,84 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <bdd81bf2c07443ed9850d578f1cbe7c0@baidu.com>
+References: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com> <20261207221953.212882-1-acaringi@redhat.com>
+In-Reply-To: <20261207221953.212882-1-acaringi@redhat.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Tue, 8 Dec 2026 14:31:15 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0goJ=AYe915R1kp0Bm012NA3oEO028n+ADU-6R+yRik3w@mail.gmail.com>
+X-Gm-Features: Aa3M54oJNRuBAa6GmxAfByQw5YIbVzg7IY62YgSzvCUO5vfl4bmik8IoRQ4Vxdw
+Message-ID: <CAJZ5v0goJ=AYe915R1kp0Bm012NA3oEO028n+ADU-6R+yRik3w@mail.gmail.com>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+To: Augusto Caringi <acaringi@redhat.com>
+Cc: christian.poetzsch@kernkonzept.com, linux-acpi@vger.kernel.org, 
+	linux-usb@vger.kernel.org, rafael@kernel.org, mika.westerberg@linux.intel.com, 
+	sashal@kernel.org, regressions@lists.linux.dev, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 08, 2026 at 02:57:32AM +0000, Li,Rongqing wrote:
-> > > acpi_get_devices() returns AE_OK even when the namespace walk finishes
-> > > without a match; in that case its return_value argument is not
-> > > written, because it is only updated when a match terminates the walk
-> > > early.  The caller passes an uninitialized acpi_handle, so on the
-> > > no-match path a stale stack value is handed to acpi_fetch_acpi_dev(),
-> > > which treats it as an ACPI namespace node: acpi_get_data_full()
-> > > rejects a NULL handle up front, but the garbage value passes through
-> > > and is dereferenced in acpi_ns_validate_handle(), which may crash or yield a
-> > bogus acpi_device.
-> > >
-> > > Initialize the handle to NULL.  A missing match then makes
-> > > acpi_fetch_acpi_dev() return NULL, and the existing NULL check on the
-> > > returned acpi_device turns it into -ENODEV as intended.
-> > 
-> > Thanks.  Can you distill the subject line and commit log into
-> > something more meaningful?  This is basically line-by-line
-> > description of the code, but I'd like to connect it to the
-> > higher-level issue.
-> > 
-> > I see that we end up dereferencing a garbage pointer, but I don't
-> > what situation causes this.  Since you mention 169de969c018, I
-> > guess it's because acpi_get_devices() looked for a device
-> > ("AMZN0001", "HISI0081", or "CAVA02B"?) with a _UID that matches
-> > the _SEG value from a PNP0A03/PNP0A08 PCI host bridge and didn't
-> > find one?  So is this a symptom of a firmware defect?  Obviously
-> > we shouldn't crash even if there is a firmware defect; I just want
-> > a little back story here.
-> > 
-> Yes, that's exactly the trigger.  The three callers ask for
-> "CAVA02B"/"HISI0081"/"AMZN0001" and acpi_match_rc() then compares
-> _UID against the segment taken from the host bridge _SEG.  If
-> firmware doesn't provide that device (or provides it without a
-> matching _UID), the walk completes without a match;
-> acpi_get_devices() returns AE_OK in that case and leaves handle
-> untouched.
-> 
-> It can be a firmware defect, but at least the Cavium PEM driver
-> treats "not found" as a supported old-firmware configuration:
-> thunder_pem_acpi_init() falls back to computing the PEM resources
-> from the segment number when the lookup fails, and the other two
-> drivers should just fail probe.  With the stale handle they
-> dereference it in acpi_ns_validate_handle() and crash during host
-> bridge enumeration instead.
-> 
-> There is no field report; this was found by inspection while looking
-> at the AE_OK-on-no-match behaviour, and the PEM fallback shows the
-> no-match path is reachable with existing firmware.  It probably
-> stayed unnoticed because a leftover zero is rejected by
-> acpi_get_data_full() and zero-init-stack builds hide it completely;
-> with CONFIG_INIT_STACK_NONE it is whatever the previous user of that
-> stack slot left there, which CONFIG_INIT_STACK_ALL_PATTERN turns
-> into a deterministic oops.  V4 will rewrites the subject and
-> changelog to describe the problem and this back story.
+On Mon, Dec 7, 2026 at 11:20=E2=80=AFPM Augusto Caringi <acaringi@redhat.co=
+m> wrote:
+>
+> On Mon, Dec 07, 2026 at 09:43:41PM +0100, Christian P=C3=B6tzsch wrote:
+> > since 6.12.119 the USB-A ports of my ThinkPad T480 [...] lose their 5V
+> > supply. [...] Reverting these two commits on top of 6.12.121 restores
+> > the 6.12.118 state:
+> >
+> >   5b9a6f177d60 ACPI: PM: Avoid initializing power management for absent=
+ devices
+> >                (upstream b91ad39f29ce)
+> >   4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
+> >                (upstream 2f4ddf2bd1ba)
+>
+> We have a related report in Fedora that appears to be the same class of
+> regression, but on a different subsystem and stable tree:
+>
+>   https://bugzilla.redhat.com/show_bug.cgi?id=3D2592640
+>
+> Machine:  NERPA ALOSO I342-14MB165202G (Intel Core i3-1215U, Alder Lake)
+> Device:   SYNA3602:00 (Synaptics I2C HID touchpad, 36B6:C001)
+> Driver:   i2c_hid_acpi + i2c_designware
+> Kernel:   7.3.8-300.fc45.x86_64
+>
+> The touchpad fails to probe on 3 out of 4 boots with:
+>
+>   i2c_designware i2c_designware.0: controller timed out
+>   i2c_hid_acpi i2c-SYNA3602:00: reading report descriptor failed
+>   i2c_hid_acpi i2c-SYNA3602:00: can't add hid device: -110
+>
+> The relevant power resource is \_SB_.PC00.I2C0.PXTC.  Manually
+> rebinding the driver via sysfs after boot restores the touchpad until
+> the next reboot.
+>
+> In the 7.3.y stable tree the commit that introduced the regression is:
+>
+>   29f3bb41bb31 ACPI: PM: Avoid initializing power management for
+>                absent devices
+>                [ Upstream commit b91ad39f29ce ]
 
-Nice work noticing this all by inspection!  We don't need *all* the
-details, just a brief description of the higher-level circumstances
-that lead to this.
+Has this been actually confirmed?
+
+It isn't very likely that this is the case because commit b91ad39f29ce
+effectively restores behavior already present before 2f4ddf2bd1ba.
+
+Can you please ask the reporter to simply revert 29f3bb41bb31 and retest?
+
+> One key difference from Christian's report: 2f4ddf2bd1ba ("ACPI: scan:
+> Stop calling acpi_bus_init_power() early") has been in the 7.3.y tree
+> since v7.3-rc2.  Kernel 7.3.6 =E2=80=94 which carries 2f4ddf2bd1ba but no=
+t
+> b91ad39f29ce =E2=80=94 works correctly on the NERPA machine.
+
+Exactly, which is rather key.
+
+> Happy to ask the Fedora reporter to collect the dyndbg boot log you
+> requested (dyndbg=3D"file device_pm.c +p; file glue.c +p") if that would
+> help diagnose the 7.3.y case.
+
+The problem there is that the I2C controller (\_SB_.PC00.I2C0.TPD0)
+times out after being put into D0 (from D3hot), not the touchpad
+(\_SB_.PC00.I2C0.TPD0) itself that is the user of the power resource
+(\_SB_.PC00.I2C0.PXTC).
+
+At this point it is unlikely to be the same issue.
