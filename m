@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745742;
-	b=2eONTsV4dqQ1V4Z7NbT0d+MsSHrVMgW6Yl1coPl3FDr13AmUcvza9OBgFoJTY/iGDWpH
-	 v2z+MGxTcc549uTDNuucoE+9niiIWGSPFFduLscONl0rY6rm7/0wEmMYbRFdRYflioSC7
-	 jFLIcy4RxTr2Rlj4PHrv0aJ7VAxYaL0Q7VroNORvM9+BIeSgYFkQKpwbWhbHD3lw7X80f
-	 4d32cvL+kxhVspu4iiCN4D1KoPA9++1Hcl7Rh4zQFDZ+wyeZKBJ7EVoqr7fGPXaMaug+j
-	 wUXaULKqf1LurytbHFxggHnVrd5Sn+lBkaCOfM/X9t0AVShuF9uOfcow0xmDsbUtmgg==
+	t=1796745749;
+	b=dpvCCklQKZjpHOS5HlRf2jWd91UIfzg0+5WbijyEuGWOmoNw0pIOj8+TtdY2VVoulOQ7
+	 hVZdvZFaEUVrvOPYxT8dv5vreWJvNgb9BHtrPQenkVKwQl0wXpMHgWuqvfQqcJnN5LFrN
+	 KvpQxxfk7s/QbZmJYeCrqwi0/lC7YG/uF1YeqV5skuXdERYzry61vW3FCb2ObifPiOBPs
+	 kEJ9HB00hpqnSaqPa94aselWTRUnoC1LHyxrypB7CSFvJM0rHwepr0ZfM1FYdkCdu3UK0
+	 ZMwlN6khQRvfGYEKXldYK2YzhQh+ns8sLXbfBwc6I4lR7A0lGIkW2YJ/IPzBUuSXkyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745742;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745749;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=IakwPYZsYuPQSFLWMFYPRsJ48NKQAXnT2UAx+30rIFI=;
-	b=K5eC4bJrBm+iSUSvk6jcbRbAD3FHeZOOhaDj+mqOXnAE6ZeVjhwPXN6Rj39+GlvX7iWB
-	 G8ZwY5REcKqLLn51nhYSkHI46phIFGMw/2kCljC6uvlQ7CqCciJrUChpq2O5PIjWIJEP+
-	 DBooefP0yvtxykHh5buIrAFa6yV9wryAltytc8vlaomCLUlwtRVrcuyAI1DNNTGaSsSUn
-	 A7eieY4fhWWoCtM3fvO0wcddSqtti16My4kREA0ltAybgQo3GSE/yqSoGji6YIaP4gCzr
-	 XajyYnHockXUpSkovL0PXIzldqkvf8hnbDmAf4IXbruAgZIgWgmjDk0yKWPJ5M1TEfQ==
+	bh=cTMO5Y24NzwFSOhnTvKi0WkgdOMJGh9uGX3qwsFMkps=;
+	b=g3d4JVIFRB7HOWJY9H2/g8Qr8ezO4Q3LMJ/iFwtKI+3OUrrYaHZpsWa6xHKD+X4jyTcm
+	 9GbRCCPjVsysEAUuE6wwrChOzwt92ZzxZdqpj4/XpPamGrQGIoMHww2ugPnSN5LuS1xVd
+	 Y+fp0/hwaE74i52tSfXH1ykK/RDQlfBU88MZt+1s+aMBHCVrbrnuynOuGJEDspSuKLgi8
+	 77LMUme+hXnaCo+43EBcb4oA0GXm/qpIj4DGBOeO0B1f482hqHTFJ58eQsBl1A5yTma6i
+	 LIktnQn9GaZu903ZODuCpAZYktk8V/FmOQ287hbW9uMoF5UtfMWGIBT5JEnrxnjADHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aKYcQGMy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbtSUGhV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE3CE606A339;
-	Tue,  8 Dec 2026 16:02:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC10606BA9A;
+	Tue,  8 Dec 2026 16:02:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aKYcQGMy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B9EE1F0092B;
-	Tue,  8 Dec 2026 16:02:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbtSUGhV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E0E31F00936;
+	Tue,  8 Dec 2026 16:02:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745742;
-	bh=IakwPYZsYuPQSFLWMFYPRsJ48NKQAXnT2UAx+30rIFI=;
+	s=k20260515; t=1796745748;
+	bh=cTMO5Y24NzwFSOhnTvKi0WkgdOMJGh9uGX3qwsFMkps=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aKYcQGMyLt71h7r4qd2gXJtofNZqHFQ6lSDTuWDbaPcr8AiOQXLMAI0vcHkQhSIei
-	 i1nnwH58S/jvLvCXsKVyRS5D9E325VNAy2N6Nievamm2vvJylOIVNRKicRpktwFPaU
-	 wJhUMgr6vBOniwNXYB6USaWKJtWoQI/HVQ8lSz054aBh7PmPq5fXJ7L53xClXMVExE
-	 vWWiz34/E3hTUhnTavmxxjUn2AYSLPtnrQBeNhtlehUlfcPSJIHsOGOtMZYFelC3ph
-	 0TOycdcWt4OIpsE+Wn1eRKsNzrxw4RxE+aXFF6dkAhJxin81q9s0Ga10HYXxDea0hi
-	 l9mo+Z1vmx6fQ==
+	b=LbtSUGhVWP678bI72VrCPLRdL73cA+FGNUQCO5mr/SRVqFQi+sA7udM5TVYcXgSYF
+	 xjnCePMT/6DRaVeU2jdl0xCLPQrlpQV9i3dctPuQtjddg8NIh9T+6gsOuvp8pQJGJ/
+	 uvy2ZpcymwGvmlYT4h9mttuEjbkKdcjQgyCZIJhOj7C9/OqV5dhZnVPo1mJrfQvUHY
+	 U9NGZyiXEKMe/lIY+K8hFRhUuz41H0FxJ9OGYamiH+6lQcbqzxv17sCu8bOVJ3q6XH
+	 1tFIzc3FYzeIDIKNl0kCP6MpXsOW7JqR4qu6norT3oVf8hrUDkjhZZW+bO7ZtgvBnT
+	 sVp49XdHnLQMw==
 From: Leon Romanovsky <leon@kernel.org>
 To: Johannes Berg <johannes@sipsolutions.net>,
 	Marcel Holtmann <marcel@holtmann.org>,
@@ -76,9 +76,9 @@ Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	driver-core@lists.linux.dev,
 	linux-input@vger.kernel.org
-Subject: [PATCH 11/19] USB: Add helpers to release unpublished interface claims
-Date: Tue,  8 Dec 2026 18:01:21 +0200
-Message-ID: <20261208-usb-fixes-v1-11-61674379a6f3@nvidia.com>
+Subject: [PATCH 17/19] Input: gameport - use the compatibility driver attachment API
+Date: Tue,  8 Dec 2026 18:01:27 +0200
+Message-ID: <20261208-usb-fixes-v1-17-61674379a6f3@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
 References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
@@ -97,77 +97,57 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-An early USB claim can require disconnect even though driver core never
-bound the interface. Binding failure may also have cleared the claimant
-pointer.
+Manual gameport binding calls the driver's connect callback without the
+device lock, allowing it to race with generic sysfs probing. Normal
+probing would run CONFIG_DEBUG_TEST_DRIVER_REMOVE under gameport_mutex;
+a disconnect callback that unregisters a child port would then deadlock
+trying to acquire the same mutex.
 
-Add release helpers so registration rollback and configuration removal
-can unwind these claims through USB.
+Use device_driver_attach_unrestricted() to centralize binding and failure
+cleanup without the debug removal cycle. Take the device lock with
+device_trylock() to serialize attachment with generic probing. Return
+-EBUSY on contention because waiting while holding gameport_mutex could
+deadlock with probe cleanup that needs it.
 
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/usb/core/driver.c | 26 ++++++++++++++++++++++++++
- drivers/usb/core/usb.h    |  3 +++
- 2 files changed, 29 insertions(+)
+ drivers/input/gameport/gameport.c | 22 +++++-----------------
+ 1 file changed, 5 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/usb/core/driver.c b/drivers/usb/core/driver.c
-index a03ea60edc50..9dd022c1ca15 100644
---- a/drivers/usb/core/driver.c
-+++ b/drivers/usb/core/driver.c
-@@ -637,6 +637,14 @@ static void usb_unbind_claim(struct usb_interface *iface)
- 	usb_put_claim_owner(iface);
- }
- 
-+void usb_release_unregistered_interface(struct usb_interface *iface)
-+{
-+	device_lock(&iface->dev);
-+	if (iface->condition == USB_INTERFACE_BOUND)
-+		usb_unbind_claim(iface);
-+	device_unlock(&iface->dev);
-+}
-+
- /**
-  * usb_driver_release_interface - unbind a driver from an interface
-  * @driver: the driver to be unbound
-@@ -679,6 +687,24 @@ void usb_driver_release_interface(struct usb_driver *driver,
- }
- EXPORT_SYMBOL_GPL(usb_driver_release_interface);
- 
-+bool usb_driver_release_refused_claim(struct usb_interface *iface,
-+				      struct device_driver *claimant)
-+{
-+	struct device *dev = &iface->dev;
-+
-+	device_lock(dev);
-+	if (iface->condition != USB_INTERFACE_BOUND || device_is_bound(dev)) {
-+		device_unlock(dev);
-+		return false;
-+	}
-+	dev->driver = claimant;
-+	usb_unbind_interface(dev);
-+	dev_set_drvdata(dev, NULL);
-+	dev->driver = NULL;
-+	device_unlock(dev);
-+	return true;
-+}
-+
- /* returns 0 if no match, 1 if match */
- int usb_match_device(struct usb_device *dev, const struct usb_device_id *id)
+diff --git a/drivers/input/gameport/gameport.c b/drivers/input/gameport/gameport.c
+index 9707b155bc94..88b1a3464bf3 100644
+--- a/drivers/input/gameport/gameport.c
++++ b/drivers/input/gameport/gameport.c
+@@ -216,24 +216,12 @@ static int gameport_bind_driver(struct gameport *gameport, struct gameport_drive
  {
-diff --git a/drivers/usb/core/usb.h b/drivers/usb/core/usb.h
-index dfa48f43046d..1b2de58fd6ce 100644
---- a/drivers/usb/core/usb.h
-+++ b/drivers/usb/core/usb.h
-@@ -50,6 +50,9 @@ extern int usb_get_bos_descriptor(struct usb_device *dev);
- extern void usb_release_bos_descriptor(struct usb_device *dev);
- extern int usb_set_configuration(struct usb_device *dev, int configuration);
- void usb_put_claim_owner(struct usb_interface *intf);
-+void usb_release_unregistered_interface(struct usb_interface *iface);
-+bool usb_driver_release_refused_claim(struct usb_interface *iface,
-+				      struct device_driver *claimant);
- extern int usb_choose_configuration(struct usb_device *udev);
- extern int usb_generic_driver_probe(struct usb_device *udev);
- extern void usb_generic_driver_disconnect(struct usb_device *udev);
+ 	int error;
+ 
+-	gameport->dev.driver = &drv->driver;
+-	if (drv->connect(gameport, drv)) {
+-		gameport->dev.driver = NULL;
+-		return -ENODEV;
+-	}
++	if (!device_trylock(&gameport->dev))
++		return -EBUSY;
+ 
+-	error = device_bind_driver(&gameport->dev);
+-	if (error) {
+-		dev_warn(&gameport->dev,
+-			 "device_bind_driver() failed for %s (%s) and %s, error: %d\n",
+-			gameport->phys, gameport->name,
+-			drv->description, error);
+-		drv->disconnect(gameport);
+-		gameport->dev.driver = NULL;
+-		return error;
+-	}
+-
+-	return 0;
++	error = device_driver_attach_unrestricted(&drv->driver, &gameport->dev);
++	device_unlock(&gameport->dev);
++	return error;
+ }
+ 
+ static void gameport_find_driver(struct gameport *gameport)
 
 -- 
 2.56.1
