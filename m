@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745755;
-	b=iRsXysB+p8Hq1h0KABWMbWGfhF7AUWvYkLI2sNkaMJ7fMvKUTPQwNHS8I9XAOrj7bA+4
-	 shLBn+U6jLRwiMln+fXnjuFA5XPUqsn8eBNGyxXdwNxDaZM3B8WYZB01JL8m4ut+l86jc
-	 wqJkhZ1500HD01uoVMBOGJyflL0r151tRyVaaCtDP2CDOhkI47bvT+/sNbkYXmdEVZlxz
-	 ohj/dy+1pLpm7Uts7tvMLxywKos7+bVPe6Y6pREhnz2XoQzrBkc04uwhgRBWFLiDk7xY9
-	 9fis2XhdesIxbD18iWXN0Z5jQ4wIWanI+Q8NU4habnSScJpe3pRP5Hnf2hWCQc806Hw==
+	t=1796745752;
+	b=rj45kHmIo8Pp/fQyk7qe9FeCLiiGPFDMO8CRNvXqIknIkxBluoHfrDEF5M08nPkFehiE
+	 L0tHvA9rpHdN0xrXdlMOTc+KtFE/kUt1lfHayp+8smBIsO/314WLK44z0SLHeW6PM/ro+
+	 C4f0+tivtzEJRSNRFgkunllHBBAYxM1uF1QHMyvxx2pPi1uYhSzmt5/SF7BaJq7k3pgY5
+	 llwCz42Cfq4NbrxRwe94W0ssPdCwkUzzDh8TQWtRwyrMSXrtybAmkm2LfifRuFjg7ONJD
+	 iSIxFqeMnQkPadepcP6QqsowEW4CJL6A0nJMu1TpYOXz5MfQ2txcE+Mi2emMiiHuz9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745755;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745752;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=WCIQAzfZxk+3wH9rDl/boTJuHKegfsbvJfOLIy6r3VI=;
-	b=5nV0PgXSmOvKNpdOutmknNVdhKZ206sITgWg6S1k/WMml1XsPm6kbTH6UOh51b2sQC45
-	 aagy5LfDhidfQb77i2P8kUIYQiWFmElozupFG/rTAJDn3Duq7XpSHm5c5mHqFJqGxL6+w
-	 NRadPg25Ti/554TUue9BSbM4BCpdYJuQvIgQYCA3eGsfG4Yaelf//fIyn/IDv4l4te1AK
-	 Xld5W8zWGPLEpd0R0ZuaR2Q5ASBCl77vZID2HH+2IE5oDkJi2S6IauBPE1WifJk40Boho
-	 OEUekUPAWoem3vcaDIMAk641G0aUmNlXYnbPltMYA1b7RugGwbBAIt4IocqaiSGAn5A==
+	bh=nC+ulJqMvilFgNHO2tTVhKAB5qSzbF3Geobxjj15X10=;
+	b=U5S9Mzx57R04opUWo6IuW/eUHqxc10qVEW9jQd8PefMFH4uGKTxzvKyfNDnYNVdyGCQq
+	 /OpgsHAGLIQ7VWFqk4uVNSfTHb3cQBE6kwevIYgVeluzl5VYh03ziRdDUoPjs7hOYKgi8
+	 1hvcoiHR/t2nNANevp1liaqfx4MhVNHUM3mwnNmx8F617OuLwPsljfoIWjyoSXs6G7n6C
+	 Kt4GOyUgK3DLGJmOqYPjFsWxYeHEH+iEB6x7jKIpD7sv0WsuAuCjEBO36hChfoIHv7TTT
+	 Uw6KMaNrjW5jzZ6Zw8y+uimtiW0mJeHMoE8V5xVeIafZFZYi4o07dT5mJxDeh4q/Evw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnPGKWMD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HL6kxNwq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 069FC606BA9E;
-	Tue,  8 Dec 2026 16:02:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA802606BABB;
+	Tue,  8 Dec 2026 16:02:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnPGKWMD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CD2B1F00936;
-	Tue,  8 Dec 2026 16:02:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HL6kxNwq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 167361F0092B;
+	Tue,  8 Dec 2026 16:02:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745754;
-	bh=WCIQAzfZxk+3wH9rDl/boTJuHKegfsbvJfOLIy6r3VI=;
+	s=k20260515; t=1796745751;
+	bh=nC+ulJqMvilFgNHO2tTVhKAB5qSzbF3Geobxjj15X10=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cnPGKWMDYz/lxYQiHY81kx++vUyKdfcWrAY82I8/R0G4+ahP0kjfSSAwywOLNxDL8
-	 kFeG2vb62Ar2Vi1V5sq4ldgfxg6FPavTchZl1vd7ebX/jMV0tv9Nbt972Nrr4cKUl7
-	 aiw1XuFxwsQ4vJlBD96I3/felvR2yIz4kl8YrI0wun6Y9WbFJQOD70ivdSPPtgDHYa
-	 alwpGtzyCBCKVOUXKIDRvlkjHEbwM3xwqdqorYvwHKQzn3ZFH5YYg52e/hNv2CpPLV
-	 gxWKH8JVVh3H8aUIkBNtlWvcKJpP3fqo2tFANul4hFA6qjgvuHUyYH5xJ4bkE6JLqE
-	 jivfXrx6uAcmQ==
+	b=HL6kxNwq9jkj1CEA1patnzq49osYdAv3KTBDvTiBHFWpm5YiTSybI7VpdlUK4BLKf
+	 OrDTcvAAw8HiL2goSzYEa+RyJUj8/yTGzYrRL8k+zJo89eVTj2CArRuwubJ+713iDb
+	 iamM4F+55PiBaC7G/fnWtuZI2kX4zvPYo04CrzCAkdxYWLQLUMkZIXx2SEsDLnORbN
+	 8lKurwfJj/t5s065+iF4w5x6EkuK7Ump7+g4Yfy8q/vk8Fm4m4jOsM2h+ipxoO6gaT
+	 0B+zQHEaGtoMU6toC6ESQRStsEEPxGXdx7JtPRHopgrQ7RuromfCvTxhznO4csUJxU
+	 vVT4nSXUfdslw==
 From: Leon Romanovsky <leon@kernel.org>
 To: Johannes Berg <johannes@sipsolutions.net>,
 	Marcel Holtmann <marcel@holtmann.org>,
@@ -76,9 +76,9 @@ Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	driver-core@lists.linux.dev,
 	linux-input@vger.kernel.org
-Subject: [PATCH 19/19] USB: Drain usbfs when a device is unregistered
-Date: Tue,  8 Dec 2026 18:01:29 +0200
-Message-ID: <20261208-usb-fixes-v1-19-61674379a6f3@nvidia.com>
+Subject: [PATCH 18/19] Input: serio - use the compatibility driver attachment API
+Date: Tue,  8 Dec 2026 18:01:28 +0200
+Message-ID: <20261208-usb-fixes-v1-18-61674379a6f3@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
 References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
@@ -97,73 +97,72 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-Only the generic USB device driver tells usbfs that a device is gone.
-A device without that driver bound, such as one unbound through sysfs,
-is unplugged without any notification. usbdev_open() does not check for
-a driver, so a process can open such a device and sleep in poll() on its
-idle descriptor. The unplug never wakes it or sends its disconnect
-signal.
+Manual serio binding holds serio_mutex, but generic sysfs probing does
+not take that mutex. The two paths can race while updating driver state
+or cleaning up a failed probe.
 
-Drain usbfs from usb_disconnect() before device_del(). The device is
-already marked as not attached, so no new user can open it. The later
-drain from the generic driver finds nothing left.
+Use device_driver_attach_unrestricted() after the port ID check to
+centralize binding and cleanup. Acquire the device lock with
+device_trylock() to exclude generic probing, returning -EBUSY instead of
+waiting while holding serio_mutex. Map legacy -1 connect failures to
+-ENODEV in the probe callback so they are not reported as -EPERM, while
+preserving errors returned by the attachment helper.
 
-Fixes: 782da727b0d59 ("usbcore: make usb_generic a usb_device_driver")
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/usb/core/devio.c | 4 ++--
- drivers/usb/core/hub.c   | 3 +++
- drivers/usb/core/usb.h   | 1 +
- 3 files changed, 6 insertions(+), 2 deletions(-)
+ drivers/input/serio/serio.c | 29 ++++++++++-------------------
+ 1 file changed, 10 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/usb/core/devio.c b/drivers/usb/core/devio.c
-index 1491ba015bcd..a881f06361bf 100644
---- a/drivers/usb/core/devio.c
-+++ b/drivers/usb/core/devio.c
-@@ -2862,7 +2862,7 @@ const struct file_operations usbdev_file_operations = {
- 	.release =	  usbdev_release,
- };
- 
--static void usbdev_remove(struct usb_device *udev)
-+void usbfs_notify_remove(struct usb_device *udev)
+diff --git a/drivers/input/serio/serio.c b/drivers/input/serio/serio.c
+index 54dd26249b02..f239217d7de4 100644
+--- a/drivers/input/serio/serio.c
++++ b/drivers/input/serio/serio.c
+@@ -83,26 +83,15 @@ static int serio_bind_driver(struct serio *serio, struct serio_driver *drv)
  {
- 	struct usb_dev_state *ps;
+ 	int error;
  
-@@ -2889,7 +2889,7 @@ static int usbdev_notify(struct notifier_block *self,
- 	case USB_DEVICE_ADD:
- 		break;
- 	case USB_DEVICE_REMOVE:
--		usbdev_remove(dev);
-+		usbfs_notify_remove(dev);
- 		break;
- 	}
- 	return NOTIFY_OK;
-diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
-index 199d3f535a89..372bd6368cc9 100644
---- a/drivers/usb/core/hub.c
-+++ b/drivers/usb/core/hub.c
-@@ -2379,6 +2379,9 @@ void usb_disconnect(struct usb_device **pdev)
- 	if (udev->usb4_link)
- 		device_link_del(udev->usb4_link);
+-	if (serio_match_port(drv->id_table, serio)) {
++	if (!serio_match_port(drv->id_table, serio))
++		return 0;
  
-+	/* usbfs is otherwise notified only by a bound generic driver */
-+	usbfs_notify_remove(udev);
-+
- 	/* Unregister the device.  The device driver is responsible
- 	 * for de-configuring the device and invoking the remove-device
- 	 * notifier chain (used by usbfs and possibly others).
-diff --git a/drivers/usb/core/usb.h b/drivers/usb/core/usb.h
-index 1b2de58fd6ce..cbee73183747 100644
---- a/drivers/usb/core/usb.h
-+++ b/drivers/usb/core/usb.h
-@@ -195,6 +195,7 @@ extern const struct file_operations usbdev_file_operations;
+-		serio->dev.driver = &drv->driver;
+-		if (serio_connect_driver(serio, drv)) {
+-			serio->dev.driver = NULL;
+-			return -ENODEV;
+-		}
++	if (!device_trylock(&serio->dev))
++		return -EBUSY;
  
- extern int usb_devio_init(void);
- extern void usb_devio_cleanup(void);
-+void usbfs_notify_remove(struct usb_device *udev);
+-		error = device_bind_driver(&serio->dev);
+-		if (error) {
+-			dev_warn(&serio->dev,
+-				 "device_bind_driver() failed for %s (%s) and %s, error: %d\n",
+-				 serio->phys, serio->name,
+-				 drv->description, error);
+-			serio_disconnect_driver(serio);
+-			serio->dev.driver = NULL;
+-			return error;
+-		}
+-	}
+-	return 0;
++	error = device_driver_attach_unrestricted(&drv->driver, &serio->dev);
++	device_unlock(&serio->dev);
++	return error;
+ }
  
- /*
-  * Firmware specific cookie identifying a port's location. '0' == no location
+ static void serio_find_driver(struct serio *serio)
+@@ -744,8 +733,10 @@ static int serio_driver_probe(struct device *dev)
+ {
+ 	struct serio *serio = to_serio_port(dev);
+ 	struct serio_driver *drv = to_serio_driver(dev->driver);
++	int error;
+ 
+-	return serio_connect_driver(serio, drv);
++	error = serio_connect_driver(serio, drv);
++	return error == -1 ? -ENODEV : error;
+ }
+ 
+ static void serio_driver_remove(struct device *dev)
 
 -- 
 2.56.1
