@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796740682;
-	b=IJHLZ/gPhc+XTzetW0Myx7RGkem86gifCZSwARggg+dSHeA4hZj51yIH8Phc5ExyhB+R
-	 tZbcB5zs9cGaAh5dJa5Mk9eygH/Gm8/mAEcQo3eLIaBFf9G0brVCOaK1oN+GndgCH3xjW
-	 tqfojasgg85ON/NTbxWuMnZZ9IZqslu6FKfPo+YBi0zbRxC8PklzA/h1Lvn1CJyyI9BmH
-	 HntARMw133Qs0AxUyrve7F8duZ8pihQuVp/1/sqvmGsju6YwdkTvPw4jeZ9xGFvNt6b9o
-	 yBxSP8942E+y12GSF7SNUOGqqQXJ5RYEJD/qcyqnP9/g21ZdXXJCRFs9VzkB6+1h3dQ==
+	t=1796741552;
+	b=DA+AzgqfMjdN3Y1fKucxrrX4puX6Reh0dsY1Huym01Ha1ptdHILkddTDws788L2Ocmov
+	 LGcZ60O6kheHOivNl47R/d5c8JbnbzSjIlG0Cr21eMkhI7cZFWmsDI2aQFDENF9Gn5hqJ
+	 2cxfcdl/pyO91PmeQqrSnIMa/Y2cqyJ6B0w1/6R6D76l7zRFhTsvXFr/3Bd6lxZv7vcSV
+	 Hsq+wtPjUfa5QOUHA+lRu6BodkEwCa+66jBv6kG04IkGtCjNLLEUIY89MzwlZXq+r5S9j
+	 wJee3mxgn4bM6F/vtTqd46fwvYRq5am+I7zaJs+VGX8Di6rdr5NlQxafauVYyxFvEYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796740682;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=94yrUL174QL3QG2yTJQSSEMNOTfTZdgqiubQ6XXuDh4=;
-	b=EFhld6afSRTXJEnPOdoeePWslhn1pXEPdDSEZQDiEB5idMncs8P0IPji4n4shtbE099E
-	 FjdXl2UpCiYbRXmTr6dI+oOC3/t+FOnYefS8P7R9MEc9MnKOdXF0XLzmA8qna++c8x3IO
-	 PLZnBqte6r/5gfY6fU9XHPhuYVMRM2zk5onOsQRcZfGPJv495uBrDBHpyysPkeYZXzia1
-	 u8zliqI5InOcOfaxajZ87PHz8Dzo4Vb9TTxO2JcdobwzgmSV94dVvO2aU6+9u/DIgg1kU
-	 C4GKmRbyPMatU5qkZVK7LZSYDGLsV/5WxzqmMyE3mopiSZIUTxo/9x7zyx1HQj24XOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796741552;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=bKbFfGT54rTlzp6jIKKja2npQc1ASS5XtfkAltmGpH8=;
+	b=s7kc6GWrgap1axpy4AXKiDihGClrJSvuIz09+jocye8k4Jj3pYq+x9ezE9aNc3fCQZUV
+	 IID3ZabL+J0TF7YunC097KlOHOWLGxe+5xC03DIp/d6zksqXvRsuJ2bBmVA+gisnVdox8
+	 U+agkYOwuUEBli/WfttoXTd2tyKrz7NDUenPTzYIV/uYS17xGMWcBfiegiwmUoJxor5KH
+	 kUtWopR4coNrT/SdXiIKbN0d5s+5UiMMW4mP1A1C0QRwGuq2Sgl7ITPND+/ziP6/5zLML
+	 4ZMaUD/2BEf2ZWzctH4BGiG+wjxi51vAunJz5zoh89Z5Igr/5eLtJ1c0iyvkh9xr4Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWiBYWcO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzRU7AyY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 492A5606A31D;
-	Tue,  8 Dec 2026 14:38:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 500AA606A32D
+	for <linux-acpi@vger.kernel.org>; Tue,  8 Dec 2026 14:52:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWiBYWcO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7661C1F00936;
-	Tue,  8 Dec 2026 14:38:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzRU7AyY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2CC941F00A13
+	for <linux-acpi@vger.kernel.org>; Tue,  8 Dec 2026 14:52:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796740682;
-	bh=94yrUL174QL3QG2yTJQSSEMNOTfTZdgqiubQ6XXuDh4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iWiBYWcOVMnP3XWAw2erVEfDh9b1kCsapOFEVpoulZCZTnV3fFLo6d17pNbYdb4b0
-	 9WxIF7vY/BQ4vPw3wCDwpiYqukb1ehQwSDq/xbCt7nM4zRGWhFQs2dYwnV9vjz/fOd
-	 1LGbq6UJpnHBHdhJNCsgtj68dZ3cQarHOVXyBrKeov0aptZPzoS5ULzgH1AWUde0KB
-	 GzKU5jthcFcpleE/2n2kAYdg/KIG5XikBYpFI+NZgON3xxVrsBzr3YARWvHNzcLPfy
-	 K+x3ycboThbuZ8LN1tNTsSzTohXrydSPm56cq6yRMhUCIvsNVztPHQIw+7V4+XtA4/
-	 4IWFAQNlrV00g==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Mika Westerberg <westeri@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	linux-gpio@vger.kernel.org,
-	linux-acpi@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 2/9] gpiolib: acpi: Hold gpio_device reference in acpi_dev_gpio_irq_wake_get_by()
-Date: Tue,  8 Dec 2026 14:36:22 +0000
-Message-ID: <20261208143729.732005-3-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261208143729.732005-1-lee@kernel.org>
-References: <20261208143729.732005-1-lee@kernel.org>
+	s=k20260515; t=1796741552;
+	bh=bKbFfGT54rTlzp6jIKKja2npQc1ASS5XtfkAltmGpH8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=BzRU7AyYdzu6AeEwe6A35F8VZlkMQO6iLQN6P2EHymxOPj4gj/JBmQN3jPlj1829n
+	 NxhraqpwQ9KSoQe8II/aGjYXlZiVlqWBQgAJUvIrkTNNiSSkGCentQ5A5DdcRaUwLr
+	 1zH8Fu8qts2bbGVgynDGXMOCrMHD7TIvNhrfYGVvhYjWyCnWIsqRT40CypEj9k2H5d
+	 poRfRh4+TM97Z7KdQdy+XX5ATRanG6x4wZQrsR7ozTSel2r3JvrYLnwozUMZzYNJrg
+	 myPcfZmD4h2dpkw+juA9W843pMOq/Xinz97zJi18ErFcP9pC14hR9sR+NOkYvKYMXc
+	 6U3PTg3EV5A7Q==
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c3a2476ee5so1528555e87.1
+        for <linux-acpi@vger.kernel.org>; Tue, 08 Dec 2026 06:52:32 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGfqxHbxTMfic1wYE1xNXX5AJQpA3fYlFbGAPXqwX6kMEo2V8Uyxq1wAlJIf61xDb0Z1g2Xk6bmCJ3g@vger.kernel.org
+X-Gm-Message-State: AB4q+uH2GabmJbbQL18SwSXNDyK2TLegUlJjpSsI4I+OA9m0H2VA3XHu
+	zVw/Uw6rRlzCkB/9MLnHECjQZSTVLwlxwfvpduz47mn0Wn+RASLjJP3ccAyvBLFJzPRQrskSLf0
+	bJaWcq/7wDN2+PUQpzgB/6tZAWH68Wp0=
+X-Received: by 2002:a05:6512:3d0f:b0:5c0:4cb:2415 with SMTP id
+ 2adb3069b0e04-5c386179abcmr3516130e87.28.1796741550631; Tue, 08 Dec 2026
+ 06:52:30 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -65,86 +59,118 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
+ <20261207221953.212882-1-acaringi@redhat.com> <fba8404d-d967-41b3-8b11-36a6daa0b40b@kernkonzept.com>
+In-Reply-To: <fba8404d-d967-41b3-8b11-36a6daa0b40b@kernkonzept.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Tue, 8 Dec 2026 15:52:18 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0gNZKoACHVHn2C-48fW-iHaSCY7brecgA=m4Z-AoahJdQ@mail.gmail.com>
+X-Gm-Features: Aa3M54qtGQ6mDZyDFGvj4PXIJAbdk_4wSiGq8uKK7NW7iopxcvRgR4FyKZsDPbQ
+Message-ID: <CAJZ5v0gNZKoACHVHn2C-48fW-iHaSCY7brecgA=m4Z-AoahJdQ@mail.gmail.com>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+To: =?UTF-8?Q?Christian_P=C3=B6tzsch?= <christian.poetzsch@kernkonzept.com>
+Cc: Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org, 
+	linux-usb@vger.kernel.org, rafael@kernel.org, mika.westerberg@linux.intel.com, 
+	sashal@kernel.org, regressions@lists.linux.dev, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-acpi_dev_gpio_irq_wake_get_by() obtains a descriptor from
-__acpi_find_gpio() without holding gpio_devices_srcu or acquiring a
-reference to desc->gdev.  Because acpi_get_gpiod() releases its
-gpio_device reference before returning, a concurrent GPIO controller
-unbind can free gdev and gdev->descs before gpiod_to_irq() and the
-subsequent descriptor configuration helpers run.
+On Mon, Dec 7, 2026 at 11:29=E2=80=AFPM Christian P=C3=B6tzsch
+<christian.poetzsch@kernkonzept.com> wrote:
+>
+> Hi,
+>
+> and there is another one on a T470: https://bugs.debian.org/cgi-bin/bugre=
+port.cgi?bug=3D1156709
 
-Expose gpio_devices_srcu internally within gpiolib, guard the
-__acpi_find_gpio() lookup with gpio_devices_srcu, and acquire a scoped
-gpio_device reference via gpio_device_get() before leaving the SRCU
-read-side critical section.
+That's a very similar platform though and I'm starting to suspect that
+the issue may be specific to the 6.12.y stable series.
 
-Fixes: e348544f7994 ("gpio: protect the list of GPIO devices with SRCU")
-Closes: https://sashiko.dev/#/bug/linux-97d822c4-1532-47ad-ab8d-717448607bc1
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+Would it be practical to try the newest 6.18.y kernel or the newest
+mainline -rc on one of the affected machines?  Especially trying the
+latest mainline -rc might speed up the investigation considerably.
 
-v1 => v2:
- - Rewrite using scoped_guard(srcu, &gpio_devices_srcu) and __free(gpio_device_put) per Andy Shevchenko
+Anyway, it follows from the log that you have two XHCI controllers,
+one corresponding to \_SB_.PCI0.XHC_ (0000:00:14.0) and one
+corresponding to \_SB_.PCI0.RP09.PXSX.TBDU.XHC_ (0000:3c:00.0).
 
- drivers/gpio/gpiolib-acpi-core.c | 15 +++++++++++----
- drivers/gpio/gpiolib.c           |  2 +-
- drivers/gpio/gpiolib.h           |  2 ++
- 3 files changed, 14 insertions(+), 5 deletions(-)
+The first one apparently starts in D3hot and never transitions to D0
+at the ACPI level.  The other one starts in D0 and goes between it and
+D3hot both ways a few times.
 
-diff --git a/drivers/gpio/gpiolib-acpi-core.c b/drivers/gpio/gpiolib-acpi-core.c
-index f94f456dbe5f..4737963e9acb 100644
---- a/drivers/gpio/gpiolib-acpi-core.c
-+++ b/drivers/gpio/gpiolib-acpi-core.c
-@@ -1029,10 +1029,17 @@ int acpi_dev_gpio_irq_wake_get_by(struct acpi_device *adev, const char *con_id,
- 		struct acpi_gpio_info info = {};
- 		struct gpio_desc *desc;
- 
--		/* Ignore -EPROBE_DEFER, it only matters if idx matches */
--		desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
--		if (IS_ERR(desc) && PTR_ERR(desc) != -EPROBE_DEFER)
--			return PTR_ERR(desc);
-+		struct gpio_device *gdev __free(gpio_device_put) = NULL;
-+		scoped_guard(srcu, &gpio_devices_srcu) {
-+			desc = __acpi_find_gpio(fwnode, con_id, i, true, &info);
-+			if (IS_ERR(desc)) {
-+				/* Ignore -EPROBE_DEFER, it only matters if idx matches */
-+				if (PTR_ERR(desc) != -EPROBE_DEFER)
-+					return PTR_ERR(desc);
-+			} else {
-+				gdev = gpio_device_get(desc->gdev);
-+			}
-+		}
- 
- 		if (info.gpioint && idx++ == index) {
- 			unsigned long lflags = GPIO_LOOKUP_FLAGS_DEFAULT;
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index fe2d67c5f8a4..972d1efd36af 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -102,7 +102,7 @@ static LIST_HEAD(gpio_devices);
- /* Protects the GPIO device list against concurrent modifications. */
- static DEFINE_MUTEX(gpio_devices_lock);
- /* Ensures coherence during read-only accesses to the list of GPIO devices. */
--DEFINE_STATIC_SRCU(gpio_devices_srcu);
-+DEFINE_SRCU(gpio_devices_srcu);
- 
- const char *const gpio_suffixes[] = { "gpios", "gpio", NULL };
- 
-diff --git a/drivers/gpio/gpiolib.h b/drivers/gpio/gpiolib.h
-index d5eb47e5c517..258db09ca02a 100644
---- a/drivers/gpio/gpiolib.h
-+++ b/drivers/gpio/gpiolib.h
-@@ -283,6 +283,8 @@ int gpiochip_get_ngpios(struct gpio_chip *gc, struct device *dev);
- struct gpio_desc *gpiochip_get_desc(struct gpio_chip *gc, unsigned int hwnum);
- const char *gpiod_get_label(struct gpio_desc *desc);
- 
-+extern struct srcu_struct gpio_devices_srcu;
-+
- /* With descriptor prefix */
- 
- #define __gpiod_pr(level, desc, fmt, ...) \
--- 
-2.56.1.987.g2ec0ab4260-goog
+What probably happens is that on the 0000:00:14.0, the PCI config
+space reads power state D0 to start with and it never
+runtime-suspends, so the power resource is "off" all the time.  Note
+that the later kernels would attempt to put it into D0 during PCI PM
+initialization which would activate the power resource, but 6.12.y
+don't do that.
 
+It is unclear to me why it worked before (upstream) commit
+2f4ddf2bd1ba TBH.  If \_SB_.PCI0.XHC_ starts in D3hot, the power
+resource is initially off.  Turning it on would require another user
+that for some reason is skipped after 2f4ddf2bd1ba.
+
+I think it would help if you could send dmesg output with dyndbg=3D"file
+device_pm.c +p; file scan.c +p; file power.c +p" from both the failing
+6.12.121 and the working 6.12.118.
+
+> On 12/7/26 11:19 PM, Augusto Caringi wrote:
+> > On Mon, Dec 07, 2026 at 09:43:41PM +0100, Christian P=C3=B6tzsch wrote:
+> >> since 6.12.119 the USB-A ports of my ThinkPad T480 [...] lose their 5V
+> >> supply. [...] Reverting these two commits on top of 6.12.121 restores
+> >> the 6.12.118 state:
+> >>
+> >>    5b9a6f177d60 ACPI: PM: Avoid initializing power management for abse=
+nt devices
+> >>                 (upstream b91ad39f29ce)
+> >>    4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
+> >>                 (upstream 2f4ddf2bd1ba)
+> >
+> > We have a related report in Fedora that appears to be the same class of
+> > regression, but on a different subsystem and stable tree:
+> >
+> >    https://bugzilla.redhat.com/show_bug.cgi?id=3D2592640
+> >
+> > Machine:  NERPA ALOSO I342-14MB165202G (Intel Core i3-1215U, Alder Lake=
+)
+> > Device:   SYNA3602:00 (Synaptics I2C HID touchpad, 36B6:C001)
+> > Driver:   i2c_hid_acpi + i2c_designware
+> > Kernel:   7.3.8-300.fc45.x86_64
+> >
+> > The touchpad fails to probe on 3 out of 4 boots with:
+> >
+> >    i2c_designware i2c_designware.0: controller timed out
+> >    i2c_hid_acpi i2c-SYNA3602:00: reading report descriptor failed
+> >    i2c_hid_acpi i2c-SYNA3602:00: can't add hid device: -110
+> >
+> > The relevant power resource is \_SB_.PC00.I2C0.PXTC.  Manually
+> > rebinding the driver via sysfs after boot restores the touchpad until
+> > the next reboot.
+> >
+> > In the 7.3.y stable tree the commit that introduced the regression is:
+> >
+> >    29f3bb41bb31 ACPI: PM: Avoid initializing power management for
+> >                 absent devices
+> >                 [ Upstream commit b91ad39f29ce ]
+> >
+> > One key difference from Christian's report: 2f4ddf2bd1ba ("ACPI: scan:
+> > Stop calling acpi_bus_init_power() early") has been in the 7.3.y tree
+> > since v7.3-rc2.  Kernel 7.3.6 =E2=80=94 which carries 2f4ddf2bd1ba but =
+not
+> > b91ad39f29ce =E2=80=94 works correctly on the NERPA machine.
+> >
+> > Happy to ask the Fedora reporter to collect the dyndbg boot log you
+> > requested (dyndbg=3D"file device_pm.c +p; file glue.c +p") if that woul=
+d
+> > help diagnose the 7.3.y case.
+> >
+>
+> --
+> http://www.kernkonzept.com
+> ---
+>
+> Kernkonzept GmbH.  Sitz: Dresden.  Amtsgericht Dresden, HRB 31129.
+> Gesch=C3=A4ftsf=C3=BChrer: Dr.-Ing. Michael Hohmuth
+>
+>
