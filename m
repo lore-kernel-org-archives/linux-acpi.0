@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745698;
-	b=azZ6ICTSEp4Oh4R2trlWomMQHeByRKvdOap+LZ+qe2aCmW88o1lwU6D4lG4rQSq2qfhh
-	 RgkFHTe0PjgO9RIl3HwQIJSa/XvTf/MUz3XBoclScOhJOxjRFCvPf6zNiCZK8a9tuuRcJ
-	 GR5ISjSVqsDsiECfILlGUvYPgiJZnsZQjAUFX4MdEzXowhIBRaNdMarK0VFafyxv2z8uA
-	 f93OcPYiBeaBee8MF8IQa32cmHqadYXlfiz2qjScn8mdiwF7jgxz5tWi7i+s0bHKbSkV1
-	 voTHBxItzF6NJVo5nC5EyUudfiGLkPJZDzh2HZrtFqO8nSEjvn5feaK1+hWnPKjyWkA==
+	t=1796745707;
+	b=UzD3Jc2hE/3FYhfbZbw4X2luB1wMoBE1v6FB11OoCtv56F9WgiZXQN3FA7ji2yTfwqRT
+	 MaUaIvOWYlO0FQuV+T8LG9+rNUmU9u9/g0vznmEm6sl6vfl6LEsAbc/LBFJYkOfkpoLko
+	 sM/2zHAdvW+wu8Cq4DErgUXdJ6lxRusSMKmIFUVZQkwjKOU30hlS9bDSmCOHoqvoAUQh2
+	 5yZUiqRWUYuxhMFsFccptc/t/cLzb6uJlkrIuNQui1qywxgUbdOIPZ1AmKVBk10wEtDcI
+	 KhlyQKvia6J6TIbffTNImFLkwjmIql6VclmHka6chnvTgrWQU+Mk0FDY2S7sxk/H9Sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745707;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:X-Change-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=zmc3jm7HkMG9Qezh71+fFEO4UjvZZRfOMMVCYjPtPlg=;
-	b=yuFZKfG+Y/sELN8sBI0SRVd06m2un9mVneKjAjByHsAUVyWzhqwzMRutSj3oEgP9oRPc
-	 ze/smi4ZfWaC5UE5kMQPVaMlad72qZU5T0oeaAzfcplupDCi3rPzhGNxFidMFLGexxxFU
-	 NMOwP+XqCmtzhfrtGXzOE1KtBfyDCpBEZxiKcaBN0sXoD7HCUkgXTh9m/kILPuqm8ddtQ
-	 g1IjHYnrNe8kEpezE0H32kkPSHft5MXJPhfqYHWW3KF7qgyyH0h68Fb1WVdpP8TD9Itx5
-	 mplXt/XnzVEd/QkFXffC9yG5IYYgK2qIu0df6QLoWv4KI7UnbbGgzPOV2PnA+nu9oZg==
+	bh=v600VY2aNTqtS+aOBRMYSk5cMkTX81jpmowUcV1SjX8=;
+	b=Lu1IKcKSpkLnaXyguHHTGddZjJb5E+6cULLyCMLpIKH0z2JiF3urGrONFuW8hRQ6cjLg
+	 PmS9/dz8/KqPnMSjgIxHHq6AJKcVMwS2YpYUsvzKiq0D7uaSPF17bp/NhpwK7jxPkP3hn
+	 GUlqcEAE2LzXYUAwCBw732GMrkP+IhEt/Uee1gi5VfBITcY7e4aEVnavfufx0HRUbY5GD
+	 JaWVsHVPEFkDZNDFr7eyFVtdFUbUkfJMWpaBTJSh278c3HOX+WCAD8K+Pi9jK8UDml8Ym
+	 o39xQAxqACgpuOTvu+AHIL0OqT2/QyjenkpFl0xznWr2uRruEsWg2uYbdLaL3U31JwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kGDQ82tO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFSbIsXV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 056CB606A31D;
-	Tue,  8 Dec 2026 16:01:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2745D606A687;
+	Tue,  8 Dec 2026 16:01:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kGDQ82tO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C48101F0092B;
-	Tue,  8 Dec 2026 16:01:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RFSbIsXV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D1571F00A06;
+	Tue,  8 Dec 2026 16:01:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745697;
-	bh=zmc3jm7HkMG9Qezh71+fFEO4UjvZZRfOMMVCYjPtPlg=;
-	h=From:To:Cc:Subject:Date;
-	b=kGDQ82tOfOU8RKTZskhAGvpWnBuiJCURCR9N7Z6GpzW7+/kdbIoza/PoV/aiPf0BQ
-	 3Z1sK8KKCit3D6KV4IRCmHspTLflml6ccNWYkgcCsvHWTS/SFJm3yBxUxB8YTUAmC1
-	 hSVZClbgBT6eAxQAT0/RMUhgZNsL6dbESPuYXiqHi6fUH2uukESEsQh3vBv8i9fSeC
-	 aDn8forWAmzhvUItQ4X/md7KYrJ1NbDC8B/40vG7ESWsdnS9J2F/HkFimc4V3kQshn
-	 bgR5zBeDalIeQzlcibebnxK+hJRlgs/bsEK1rNISFaS5rpmPv1ZphZCt6F9FzNvWCE
-	 L+gcQuBrtIG5A==
+	s=k20260515; t=1796745707;
+	bh=v600VY2aNTqtS+aOBRMYSk5cMkTX81jpmowUcV1SjX8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RFSbIsXVSctIDlsiR22qqMJIFKwad7GBmnpE8IFd6m4Gn7Iby4Vpu5UCz2KW9xoyD
+	 asJm414Da9FK3V+Cb6nbJzGt1vPRPnXsTdZErYtrIbI1ZFXgp5M7zBn1Yl1LPzksne
+	 3z6xzxYt4M5II5bIcCauLMqu19nMfL0zBT5itybgLCcW4q92lcQQKTcL1QPUyW8c88
+	 yX1gNkpVqFVeYszDVrrQwIINqXDmF9mPPzZxD5diPsCKb882Wl2IJYW/BqZE3oHv+W
+	 GOQsHFKRJUkB326wpoif+pHHR+I7Ibcdt1mFGMFsOSJRerHDnylgONodVDmfBnCgBr
+	 YKBjunTX68kwA==
 From: Leon Romanovsky <leon@kernel.org>
 To: Johannes Berg <johannes@sipsolutions.net>,
 	Marcel Holtmann <marcel@holtmann.org>,
@@ -75,12 +75,13 @@ Cc: linux-wireless@vger.kernel.org,
 	linux-acpi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org,
-	Takashi Iwai <tiwai@suse.de>
-Subject: [PATCH 00/19] USB and other fixes from device trust series
-Date: Tue,  8 Dec 2026 18:01:10 +0200
-Message-ID: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
+	linux-input@vger.kernel.org
+Subject: [PATCH 04/19] USB: serial: Register USB drivers with their owning module
+Date: Tue,  8 Dec 2026 18:01:14 +0200
+Message-ID: <20261208-usb-fixes-v1-4-61674379a6f3@nvidia.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
+References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -91,106 +92,74 @@ List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-X-Change-ID: 20261208-usb-fixes-a47f5a040967
 X-Mailer: b4 0.17-dev-d2b70
 Content-Transfer-Encoding: 8bit
 
-This is subset of the fixes collected and two changes
-during development of driver trust functionality in
-driver core [1].
+From: Leon Romanovsky <leonro@nvidia.com>
 
-Thanks
+The USB-serial core allocates each USB driver on behalf of its serial
+module, which deregisters and frees it during module exit. Registering
+through usb_register() instead identifies the USB-serial core as its
+owner, so a module reference does not retain the driver's allocation.
 
-[1] https://lore.kernel.org/driver-core/20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com/
+Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
+Keep the module name separate from the USB driver name so built-in drivers
+also link to the correct module.
 
-Cc: linux-wireless@vger.kernel.org
-Cc: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Cc: linux-bluetooth@vger.kernel.org
-Cc: linux-usb@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@suse.de>
-Cc: linux-sound@vger.kernel.org
-Cc: linux-acpi@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: driver-core@lists.linux.dev
-Cc: linux-input@vger.kernel.org
-To: Johannes Berg <johannes@sipsolutions.net>
-To: Marcel Holtmann <marcel@holtmann.org>
-To: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-To: Chris Lu <chris.lu@mediatek.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Johan Hovold <johan@kernel.org>
-To: Mans Rullgard <mans@mansr.com>
-To: Dan Williams <djbw@kernel.org>
-To: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-To: Alexander Duyck <alexander.h.duyck@linux.intel.com>
-To: Bart Van Assche <bvanassche@acm.org>
-To: Lukas Wunner <lukas@wunner.de>
-To: Alan Stern <stern@rowland.harvard.edu>
-To: Jaroslav Kysela <perex@perex.cz>
-To: Takashi Iwai <tiwai@suse.com>
-To: Cornelia Huck <cornelia.huck@de.ibm.com>
-To: Andrew Morton <akpm@linux-foundation.org>
-To: "Rafael J. Wysocki" <rafael@kernel.org>
-To: Andrew Morton <akpm@osdl.org>
-To: Jeff Garzik <jeff@garzik.org>
-To: Nipun Gupta <nipun.gupta@amd.com>
-To: Nikhil Agarwal <nikhil.agarwal@amd.com>
-To: Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>
-To: Danilo Krummrich <dakr@kernel.org>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-
+Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
-Leon Romanovsky (19):
-      wifi: mac80211_hwsim: lock device for manual driver binding
-      Bluetooth: btusb: Fix MediaTek ISO claim locking
-      USB: Lock interfaces during manual driver binding
-      USB: serial: Register USB drivers with their owning module
-      USB: Reject claims of DT-disabled interfaces
-      USB: Reject usbfs connect requests for unregistered interfaces
-      USB: Release interface claims according to binding state
-      USB: Reject claims after interface registration failure
-      ALSA: usb-audio: Release interface claims when probe fails
-      USB: Pin modules for unregistered interface claims
-      USB: Add helpers to release unpublished interface claims
-      USB: Unwind interface claims after registration or binding failure
-      PNP: Attach card devices through the driver core
-      cdx: Propagate DMA configuration errors
-      driver core: Report deferred probes through sysfs drivers_probe
-      driver core: Add a compatibility API for manual driver attachment
-      Input: gameport - use the compatibility driver attachment API
-      Input: serio - use the compatibility driver attachment API
-      USB: Drain usbfs when a device is unregistered
+ drivers/usb/serial/usb-serial.c | 4 +++-
+ include/linux/usb/serial.h      | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
- Documentation/ABI/testing/sysfs-bus-drivers-probe  |  14 +++
- MAINTAINERS                                        |   1 +
- drivers/base/base.h                                |   3 +
- drivers/base/bus.c                                 |   9 +-
- drivers/base/core.c                                |  32 ++++--
- drivers/base/dd.c                                  | 117 ++++++++++++++++++---
- drivers/bluetooth/btusb_main.c                     |  55 ++++++----
- drivers/cdx/cdx.c                                  |   2 +-
- drivers/input/gameport/gameport.c                  |  22 +---
- drivers/input/serio/serio.c                        |  29 ++---
- drivers/net/wireless/virtual/mac80211_hwsim_main.c |   2 +
- drivers/pnp/card.c                                 |  12 +--
- drivers/usb/core/devio.c                           |  12 ++-
- drivers/usb/core/driver.c                          |  98 +++++++++++++----
- drivers/usb/core/hub.c                             |   3 +
- drivers/usb/core/message.c                         |  57 +++++++++-
- drivers/usb/core/usb.h                             |   5 +
- drivers/usb/serial/usb-serial.c                    |   4 +-
- include/linux/device.h                             |   2 +
- include/linux/usb.h                                |   2 +
- include/linux/usb/serial.h                         |   4 +-
- sound/usb/card.c                                   |   7 ++
- 22 files changed, 379 insertions(+), 113 deletions(-)
----
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/rdma/rdma.git linus
-change-id: 20261208-usb-fixes-a47f5a040967
+diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
+index 4a19621f08ba..ccbd0875339a 100644
+--- a/drivers/usb/serial/usb-serial.c
++++ b/drivers/usb/serial/usb-serial.c
+@@ -1513,6 +1513,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
+  * @serial_drivers: NULL-terminated array of pointers to drivers to be registered
+  * @owner: owning module
+  * @name: name of the usb_driver for this set of @serial_drivers
++ * @mod_name: name of the module containing the serial drivers
+  * @id_table: list of all devices this @serial_drivers set binds to
+  *
+  * Registers all the drivers in the @serial_drivers array, and dynamically
+@@ -1520,6 +1521,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
+  */
+ int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
+ 				  struct module *owner, const char *name,
++				  const char *mod_name,
+ 				  const struct usb_device_id *id_table)
+ {
+ 	int rc;
+@@ -1559,7 +1561,7 @@ int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers
+ 		}
+ 	}
+ 
+-	rc = usb_register(udriver);
++	rc = usb_register_driver(udriver, owner, mod_name);
+ 	if (rc)
+ 		goto err_free_driver;
+ 
+diff --git a/include/linux/usb/serial.h b/include/linux/usb/serial.h
+index 5866f19d3c7b..fcfd0e26e0ff 100644
+--- a/include/linux/usb/serial.h
++++ b/include/linux/usb/serial.h
+@@ -321,9 +321,11 @@ struct usb_serial_driver {
+ 	container_of(d, struct usb_serial_driver, driver)
+ 
+ #define usb_serial_register_drivers(serial_drivers, name, id_table) \
+-	__usb_serial_register_drivers(serial_drivers, THIS_MODULE, name, id_table)
++	__usb_serial_register_drivers(serial_drivers, THIS_MODULE, name, \
++				      KBUILD_MODNAME, id_table)
+ int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
+ 				  struct module *owner, const char *name,
++				  const char *mod_name,
+ 				  const struct usb_device_id *id_table);
+ void usb_serial_deregister_drivers(struct usb_serial_driver *const serial_drivers[]);
+ void usb_serial_port_softint(struct usb_serial_port *port);
 
-Best regards,
---  
-Leon Romanovsky <leonro@nvidia.com>
+-- 
+2.56.1
 
