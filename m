@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796745730;
-	b=vLWgyQjT3P7eYrAY/k8nHiXKgnN0siqRDEnBJiJEKsQEUkip7mM+zNE67QBDt41r6/q1
-	 f6l7e4HZEPCDDCFgJEBwxdFsf/f9AnzSVO7hgS+Q5roBLNL9LSrLejPOn5gr+0PrqtsBq
-	 DVdJ3zybWJPdyHd4O5+JbQArJfRTkCXTukCjIIYxTbNx6b+gliBNksAwL9UZjF/rdFAfs
-	 Ze5n0uvNd33j274dXsnIzLcwPnje3Tss1OuxjmGXUw1DWCiVFvwOgHNLMy9yFcLfRHGke
-	 ShS7HyBLOqWQOUkcOS2FCRykKr+uImM7y47WSz77J1MlL2x+e9E1KMVxATltisjcGBA==
+	t=1796745736;
+	b=4AEwJHE5+rsVG7hxwZ8SVzkX31Dd2BXy9Sq6G4grXFbgNooSKRea7McnAYxwSRbrHvcM
+	 1v1wrMQ6GywYlaUwL1Tq7HTsOVzpEvGGRB/rK7wrcE0uYMJ0hKruLHxTs+HXD7ItZyWvD
+	 57bvNt1ASgNJbufd/yWEWcgeTxRUb+MFynVkJBodvJeXJxc1zQvWZnGFk1FAPXmTTU44+
+	 OnveMM8UGi3WA0q75S7QUB43EIK1CSAwSMV3rY+jNThmv6vPVv1PlSIUknS/pXV9jOG11
+	 KEuctaAEzp+yjGG6G9Z+k+c4lRHOQq5vZaxTM94I+lOHBw3rjFDGZQYdPtmwSkntm7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796745730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745736;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=K3M3pYvTEMMehCkE0Ic8gyOwhu5oLFPO11od9rZ1Ovo=;
-	b=CSPk9mw5mJgSsV77Ep5zYHTRKNqn3G15YFgibwUBhe7XWud1ERofAK22dhUeLjKzydVU
-	 3fJM+Ypjoe+66+vakP/EdwNGrBjpATf8Mpa7RIBkXDQOpEgL/GO6kyrQJRnharCgro29X
-	 kaEB9Uwn9KU8/ieNBZUFLMLfCFpsUn/Hti/OIQazsacSssxN8DbTR5nUFNTThfHb1RbDU
-	 EEgIzC6qqbY4p3euFbRCqHPVRSQP2fJOnkYOYZ6JWJuaLWJ1lfh4klMcyGGY1TdK+ixvK
-	 tukJ7zvNo6cL8cnhc9WlR6HVaRcz/5JORiDqMsCDjOmdlc8Y0kN6zfZz/LYlNo7Jm1A==
+	bh=GMZkvQvuRm2foY15tai88L8bD05lS7NeKm3V5iYMmUg=;
+	b=AHd/XBphJRspdhRwASczeN+fVKAK6KEmBFNcD9zyjnvK+l/u59bIJMR8KICebyo9xcxs
+	 7WIB6s8PEE+pFZhXIbbdyPOUaZDcRk1aIspUKoSzatm2FpEGXv1hXMilRB8xDh0c0r9Gl
+	 DT5msmnlubXxSZAgl8Ll7ZuV34oZBiBkRp2nkdDNu01ncmCMFClWLpabrygHgI1gHChlH
+	 00dq2l8EuJOt1+fwWnpqb/Pml7xDPAyF4mbYQAT/Rb8qW381DECXfjKB3xxioFv073q1U
+	 I2+UjFmAqCzwN747IRJjdgSEK7EOmLqxEJ+Vw6dnIw/fQh4aC/TPrdc0u+/5SbVtpwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mz5Cyp3H;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJ5wXLhQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F263960A2639;
-	Tue,  8 Dec 2026 16:02:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6597460A2602;
+	Tue,  8 Dec 2026 16:02:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mz5Cyp3H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDA411F00A04;
-	Tue,  8 Dec 2026 16:02:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJ5wXLhQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3626E1F00A1B;
+	Tue,  8 Dec 2026 16:02:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796745729;
-	bh=K3M3pYvTEMMehCkE0Ic8gyOwhu5oLFPO11od9rZ1Ovo=;
+	s=k20260515; t=1796745736;
+	bh=GMZkvQvuRm2foY15tai88L8bD05lS7NeKm3V5iYMmUg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Mz5Cyp3H+GCbZNxDKi08Dx6ysoHp9XO7Fph28yCG5Yj+fuzF6m3jxq1W91TE2g5gQ
-	 337TRTlI/SHM2wF05BrfTds9xnYzRS8kuoUHSs1ShJuYz/s4FBGCqIc1ZLSrKpzJja
-	 9goZ0Sj3JUwZnEJck7q60Jl2XPMfqnLoAou3xC4rUO/hOCESXvqK8Jr+opgvmN+HZ/
-	 ep12vXIl9h3uQxYnERETWD3HhbXH8rTe2nMNYZRykEUQEdRaMvqRIigFaVEIyhvKmu
-	 bD3E/vJECWvQTz0fJsBPf8sOUmrUFqqbZOFJnLerf0220PsHy7VpgMJEAdqdwMC6mF
-	 7dbzthYJ62thg==
+	b=RJ5wXLhQ015exkxeqvHEPgw9fhH5a+ToibBiudtKzM41TWyAtQuKyya+GpLbmIxCk
+	 lMd8z6TeRirVEM5d4ms7Zdjyn6o0EuqTu+Bdka/I0f9Rd257K9+mchunXO/LE7fuG9
+	 na6pcCP2qiMjz/0bADQJtpBcXmBpW70fdjT2gzwlLqsEPcIiI33kND8xacloNguhhi
+	 FeonGQXi1FqQlw0yRJdpTFjoJAUt3vzXyZfTdwacdlg/AeEhGMctDeCB20SWgswMy7
+	 PtVmn5rFQtACv1feu6Ix6lbrsaka1I8OE1PFxssKwQobwV7fNmZYl3dUq4ghPByxc3
+	 ep5JJordEr1nQ==
 From: Leon Romanovsky <leon@kernel.org>
 To: Johannes Berg <johannes@sipsolutions.net>,
 	Marcel Holtmann <marcel@holtmann.org>,
@@ -76,9 +76,9 @@ Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	driver-core@lists.linux.dev,
 	linux-input@vger.kernel.org
-Subject: [PATCH 06/19] USB: Reject usbfs connect requests for unregistered interfaces
-Date: Tue,  8 Dec 2026 18:01:16 +0200
-Message-ID: <20261208-usb-fixes-v1-6-61674379a6f3@nvidia.com>
+Subject: [PATCH 13/19] PNP: Attach card devices through the driver core
+Date: Tue,  8 Dec 2026 18:01:23 +0200
+Message-ID: <20261208-usb-fixes-v1-13-61674379a6f3@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
 References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
@@ -97,47 +97,64 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-USB core does not register DT-disabled interfaces, and an interface whose
-registration failed stays in the active configuration. USBDEVFS_CONNECT
-still asks driver core to attach a driver to such an interface:
+pnp_request_card_device() calls the PnP bus probe directly, bypassing
+the driver core's supplier checks and power management setup. If
+device_bind_driver() then fails to create the sysfs links, the device
+remains attached and may stay active, but the caller receives NULL and
+cannot release it.
 
-proc_ioctl()
-  device_attach()
-    __device_attach()
+Use device_driver_attach() for synchronous probing with the driver
+core's setup and error handling. Preserve the card link until binding
+completes, so probe cleanup and CONFIG_DEBUG_TEST_DRIVER_REMOVE cannot
+clear or free a link still owned by the enclosing card probe.
 
-The interface has no driver-core private data, so the request
-dereferences a NULL pointer.
-
-Return -ENODEV for an unregistered interface. An interface claimed by a
-sibling driver keeps reporting -EBUSY.
-
-Fixes: ef0ff68351be ("driver core: Probe devices asynchronously instead of the driver")
-Fixes: 654888327e9f ("driver core: Avoid binding drivers to dead devices")
+Fixes: bfc7ee207078 ("[PATCH] PNP: handle sysfs errors")
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/usb/core/devio.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/pnp/card.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/usb/core/devio.c b/drivers/usb/core/devio.c
-index 101cb9425480..1491ba015bcd 100644
---- a/drivers/usb/core/devio.c
-+++ b/drivers/usb/core/devio.c
-@@ -2366,10 +2366,12 @@ static int proc_ioctl(struct usb_dev_state *ps, struct usbdevfs_ioctl *ctl)
+diff --git a/drivers/pnp/card.c b/drivers/pnp/card.c
+index df5e3d3cbf6c..9aaaa03d5ffa 100644
+--- a/drivers/pnp/card.c
++++ b/drivers/pnp/card.c
+@@ -52,13 +52,17 @@ static const struct pnp_card_device_id *match_card(struct pnp_card_driver *drv,
  
- 	/* let kernel drivers try to (re)bind to the interface */
- 	case USBDEVFS_CONNECT:
--		if (!intf->dev.driver)
--			retval = device_attach(&intf->dev);
--		else
-+		if (intf->dev.driver)
- 			retval = -EBUSY;
-+		else if (!device_is_registered(&intf->dev))
-+			retval = -ENODEV;
-+		else
-+			retval = device_attach(&intf->dev);
- 		break;
+ static void card_remove(struct pnp_dev *dev)
+ {
+-	dev->card_link = NULL;
++	if (device_is_bound(&dev->dev))
++		dev->card_link = NULL;
+ }
  
- 	/* talk directly to the interface's driver */
+ static void card_remove_first(struct pnp_dev *dev)
+ {
+ 	struct pnp_card_driver *drv = to_pnp_card_driver(dev->driver);
+ 
++	/* The card probe still owns its link until this device is bound. */
++	if (!device_is_bound(&dev->dev))
++		return;
+ 	if (!dev->card || !drv)
+ 		return;
+ 	if (drv->remove)
+@@ -331,16 +335,12 @@ struct pnp_dev *pnp_request_card_device(struct pnp_card_link *clink,
+ 
+ found:
+ 	dev->card_link = clink;
+-	dev->dev.driver = &drv->link.driver;
+-	if (pnp_bus_type.probe(&dev->dev))
+-		goto err_out;
+-	if (device_bind_driver(&dev->dev))
++	if (device_driver_attach(&drv->link.driver, &dev->dev))
+ 		goto err_out;
+ 
+ 	return dev;
+ 
+ err_out:
+-	dev->dev.driver = NULL;
+ 	dev->card_link = NULL;
+ 	return NULL;
+ }
 
 -- 
 2.56.1
