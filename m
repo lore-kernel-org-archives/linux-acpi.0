@@ -1,100 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.16
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796685787;
-	b=I7gslp3lNnus+8Ltb2JwJS2oBgrfCaBajLXMO6Fxi8aVe6yOKl8fHjGYoKAmg1k1+onM
-	 4WIU7iUM/U87oAH2M5+MulFhM1g8aoEqC4kzxLpJaENvxDuOUaYNSoZCIePBM5Tb7JKS+
-	 wqqxHTJ7asIRSWEiEXWFxRWRJoEjj1KBsooSze3LmhV3HHofqrRtcEmBZWKoKidp+vjHO
-	 uFqeg0FDRe7LMy/dWnCuQRgHBR88Ed/QWTb4uDfw/obB/0A+R3DfuwaF9TvRkRx0o1Aya
-	 i/ClBxnKvEGIzBg/tE0fLtgI14EckKuIuO0soqR2Pe0+D7xQNBhFtX5m6spWg37etfw==
+	t=1796688151;
+	b=PjfsQ5WWpOzByYGm97hIkosVjKu/zq7HyAKkBXRjV9JUIJKvuiXRwgEdgmI6P9EGwwsz
+	 2tAMuIUnbZQX3JK3w4GGEiwzi2gLmCSWa2/0KhPC/QkIbUGLsrmJxYBO22m8ifLyNsrSY
+	 XsyMoopDE6JfpxO7PHer8di9pdTCWGu0mzagfz2t6S/kQLWRMb8+kKYOJIuAeOfkUb1Zo
+	 QxyXr4BnwxNlYTXZEikWqpL041AUQTLEAP0hhk27iRR2YUb6eqx05HGOTk0Nv9MvWIiYh
+	 safLqAX7H1akD1StH2OQNwJuED0yXyZ1zMmNYLFtN0vq6XIyNN1DnFW1H9oB/7DRdKQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685787;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qeP96K6rBFQ+BIszCRtWmJgc1yIrNLZsyLuQBnpq93I=;
-	b=av9v8Q+sQgBkdtUjQ1apYKaySGSR8YZXI/9OMRi98xQr4PhYyX7yjfBBXzv4qdtYmzG9
-	 FHSAYAkdkgj41NKJELQ1RAK6eNgAiDMfwDED3W/mKTbcP3jok6E1zO7w82qtJz0Q7PQKO
-	 TeUvKYabCGz5Q60ndSso4RktpXJkvxkla7OhDWNS1OqFo5MaUn1CyOaq5uAoNefQ12JTg
-	 qO2m3sMaUGC5bd0YRchfIydIob7oL0UVKMtXjmoQj8EQ8L9ZJpYmDz4ZH2pA56hCcRJ0g
-	 Bg6DYjAwmTvPeqSLUpldZEtzYFn1FHkX48NlLj5uBsggwaUZFw4Iif5+arWrjcqzl9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796688151;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=jmc+T4/548Z+mzx3gmjUG3CsY5QPG4GtlGnAMmCKeP0=;
+	b=2qp5uP1SOvyZ6dthXeuMqDC3nye5OVlfZKg9pRogHA5j/4Iaz1EWhiCuM2Xrc74cdGze
+	 aUPU2Q6ThkVyjOh6ZhYRjQTj04wCNT2A502lTFSxr0zhxIT9Au+Fkh7OdiHnpKN6/AhUG
+	 njz79ZTVJJ9JN7zqm8WnHQaopVzkUpSNayZPh/hov5ogi+whkHxaE1Je1Fc8gnACSii0L
+	 d+TMJBKc/ZNGJOhyo0E3a5X882iyInuDQipu5a5Hue86X++FfJhofEgD1T8tiZpPrUFTM
+	 a4kvIMyQsd6Ss3YyA0xJwdb9a2xiD4+Bt8XPlixudnSgnryoriAnfxZymVlwg86wIKA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MFs+inHP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZL3OstMS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.16
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010016.outbound.protection.outlook.com [52.101.201.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 958E2606A32F
-	for <linux-acpi@vger.kernel.org>; Mon,  7 Dec 2026 23:23:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 958E2606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF449606A31D;
+	Tue,  8 Dec 2026 00:02:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF449606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MFs+inHP
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a440c9e13aso593273f8f.3
-        for <linux-acpi@vger.kernel.org>; Mon, 07 Dec 2026 15:23:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796685785; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VwZYuJGq27BLyujFlw6rkXjRV2QHI7wu5rfmeyy+w3yRUYAF7DY23I08ASOJ0DakUf
-         /84rUWnkFBK9BYiEQ0P8zIGbyxSWe0v/na+S1KDKelCPNZpm4jA3X3NgUeSWkzc/r2Sf
-         8tRe3AW9kKh0ZVsmUyIdkMsosY89kaeOEC44KEsnYOCVx8Vcs59QZE75ZGuTRkMMMPa4
-         NAt+5no90MVxcP5Ek7zPBl9Wtcwc9exH++0rb1aL/goWi8tEQkauj/Lm7KEO9qVtdY7E
-         /N5MXBdYLuAh/xldM/bY7Z++FaZTnyESuFjMuzndaLDaomab4o7euq5mU0pfrgenNIWV
-         Pl2g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=qeP96K6rBFQ+BIszCRtWmJgc1yIrNLZsyLuQBnpq93I=;
-        fh=A7DuKbjKp1E4MayZRfZ1+BO+SZPhZo/Cr+R0/0kzwcY=;
-        b=sCDXhXeKKGkXCGZY832hh8MSXfBT1EeSRSNuoKDwTtbZSNJmmYd5twtIBy9cwhscS9
-         ffXr1JRxJdt+Aahpsa0UDHlFIK5wReH4xwl/8F95sxNIIX0UYAaXXkrSaw4WTBmdkFch
-         hteBYHBI6N9fSjVJs0hjPlhl0pqF22TkQVMEMWFgt3giN02lO10mcBSbnsaw8LRKV8z9
-         Lodc+/BAPIn6Wna+sC6XTioi/CQUTqdd03ZLE0j94+08jyFjg19RwhfvKWC7oueOrOHV
-         5iQzBJdzPZKC4tpvIiR+BRfKHSbQ6kJqqSNBiMLCUS/gZR0TrLJlG6HU1b4n3BD+bMQP
-         gNyQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796685785; x=1797290585; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qeP96K6rBFQ+BIszCRtWmJgc1yIrNLZsyLuQBnpq93I=;
-        b=MFs+inHPurYrFUvZTS5qhsRH6PLYb/JmO2U2v17GdaP0Gn1RkG1AQh6hG9K/nyorYV
-         j/FIneoUZEw3WEQRIswXVNuZBwcCS5XTxh/TvIxogw1qT+Q63kORU9H3fZSaEriYaac6
-         IkjRxU3mWo2iihX7GcbFIZLK1d2ytGpfk10S4HN4JNeuGWJpH8G3XNUXxObMiO+6kXK3
-         UIqrvOg/se3VgcYx2j+xrqXNlKMk/LI5FXriFoMbEluW/6f+y1HN2dCj5RltTHRvB1xN
-         zhz+KjKvyoLl67pKh+eRPrRbZb2YgTZV3T5FQfFoDFpTg29znmYF2Y+iR2YbEMopbxGU
-         g5LA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796685785; x=1797290585;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qeP96K6rBFQ+BIszCRtWmJgc1yIrNLZsyLuQBnpq93I=;
-        b=sMZCehPfqN3X9gPzqRghNoWxqQhcnKKT+PRbRTAJCOFdDzycYhF7UZqKA7JkyWQccl
-         Z2+SfmAgJ8GSs5imxICt9O7IWYCpB91onuZLlU7hgKTnky3Jjrpb2hIF+rI8Bm6Y+mRV
-         dJnlH6XLlSUfaQsDjuG3TWg3LocoLluxFLxBOquCwTNPji3lLMrEhUqp0gDFND2d/V4Y
-         yjAWpuYQuoX/uIAfBp6jgOCDxKrs0zddR4xF9fdp+FAYMTyVuzGfchHELXdrxRyGiaB+
-         rIRVJoG7kuVO27LV+VhkOOa/vYmKtO3RNzk85ndIcQWizLcJNaHEoN/Q+0EM5n/9ANCS
-         jOtQ==
-X-Forwarded-Encrypted: i=1; AL+hErHnxq/+V8kDwkz0efpQlvgXq8C4tOE/UJ6tfT2IjzbobNon14ZvJNgijgZSE3yrxQhAGfu8b2pkM3ty@vger.kernel.org
-X-Gm-Message-State: AB4q+uH1C28Tz17JlUDHD0c7BZp8vvtVBqzzNbhxJw032GVYSZD7HNVg
-	J+rKzRn6VtKbxokGspTNhl4LKkJqy5j8YhGc4FsKLQ0VWYrI+fi0qw2GXQvvyF31nZiraCc8sl6
-	NCUWDo/0vjGOkduuV18Hi2skm29PDHt0=
-X-Gm-Gg: AZFdTZd9XOgI3HzIWtiZJ3saj2kOKWBHn9c4YAIBXz2PcBk4tQgpvn9LgBHbaerJFKj
-	PcuSFA2YiFlfCqgM3iKZY0N2jIZEfS2djexos1a5pB65PYOZRSHdwh/fUcZ/tIG5VU4/Oi6llyB
-	9T6iGEl9HbylbdyUp0/txXOHvPgUqlKupyMSINXUVPzY+mtMP8hdmI8i69mCsSy3YGfRnVNaClH
-	Gq3fwwgHpbhY+wgX1ae8qrgClXXKsXAeCbpAiKDU0CZw1NANzZCcI34Iyd83F/3nsqClnVbo1Ih
-	lQsQCm13a3IsMQsrNLpoMjWT1sH28cLuMGFRTYoM5niswa2mKE4ZMqPrqIpZJKVDVCq8+g9ii6v
-	lmJHa33mK9COX98bybsIJ7dc2xd1APyE0ti+9
-X-Received: by 2002:a5d:5f89:0:b0:48e:5d5e:c27b with SMTP id
- ffacd0b85a97d-4d43007bb4emr18347796f8f.6.1796685784728; Mon, 07 Dec 2026
- 15:23:04 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZL3OstMS
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GN5sjbBbwk6mSKCkpzBp9BWqsMEnPNTZyjW3qzbxt9VtoMvMvvnJuwe1HvnaT0ahFlDhQw2PqmvirlxSqdr/ExV6FIe7/zaSgjdz9p/lVMSZuUEtkFgvp3WDXz6qz/uk9nE8ckEUWRRScjmgKZvuDCiN0iTcc+ioxvoDHU+NHY1frMbaFy6XtXDoLwgb78YQdYNs3Bkyr5bsZXPJRR0bPy7pKzQp3h3kZ3G9RZciEfbLDau98i3fhqybKVb2t6NBfV8WZQZcCrQOwf0yGww6VH4sRkI59mexX1EeI3H6SOB0w3JyTpShXKN1LVvgCo1byIiyHI6ARFDNQXmCNfncww==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=jmc+T4/548Z+mzx3gmjUG3CsY5QPG4GtlGnAMmCKeP0=;
+ b=k8gfa/Zo5EEe++7du/DjoOSAOL1EIcoofKlAQxL0M/Y9bAY2Bs7T/tlinuF10OG42NtG0lwtwTuwKTFq0zxq15lEgR1BikQY8jnMfUyoWRg/Ei/Ti0uIsXdbMWfxAru2xBepjmHdTflngQYnnfFq4/KeZcApU3U1eoMATO/QCMFQCAZnbBLMErtgkYmVCdcrj1CdZdq09DdiT20/uA/OKukUeHDRSc+e5Cmbsy9x8APU5XGML7cIAn2dXo9cB5nWf96o2f4Gmfy0TD/tv5lMJGGHa7L3gBuVkaiUqhGlQSP7DRjEtsHK7d8FZCvbvC9UL5krx/mEYiySjwsqqfzp3g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=jmc+T4/548Z+mzx3gmjUG3CsY5QPG4GtlGnAMmCKeP0=;
+ b=ZL3OstMSVhaxNJ9jZxfuEGiyMjeUS04LScq+JUEk9DqptjBDzafohl482nSJ9yvC4v82ssCmhuHX1VZ9QZYZQ57JzdFWdqU289KwiE5Ts4nsKifYNnBz17+YZeepFJMNS5Iz+TTHYRIIiTv1t/GGmsiI/BhEy6r2upX/eSXm2vPDdWD1omGu88/d3B1k/C4CXlT5yFkWqLsk8mblAiS8Aa4nFkcgwPAbPGIyE87Z/GXRbPfl09l+PMaWbNNaNygliW/eXJeFGbF3E8zDmPXw4rxxjj9r39pq8iBQUZNTRJM0t8OTpY0Kbi/t/15DJZBrOeUAccDAYW+84uydCn/Q9w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CH0PR12MB5089.namprd12.prod.outlook.com (2603:10b6:610:bc::8)
+ by DM4PR12MB5915.namprd12.prod.outlook.com (2603:10b6:8:68::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 00:02:20 +0000
+Received: from CH0PR12MB5089.namprd12.prod.outlook.com
+ ([fe80::cb31:7ebf:51e3:d9f6]) by CH0PR12MB5089.namprd12.prod.outlook.com
+ ([fe80::cb31:7ebf:51e3:d9f6%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 00:02:20 +0000
+From: David Cemin <dcemin@nvidia.com>
+To: "Rafael J . Wysocki" <rafael@kernel.org>
+Cc: Len Brown <lenb@kernel.org>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ACPI: TAD: Check for a missing _GRT return object
+Date: Mon,  7 Dec 2026 16:02:05 -0800
+Message-ID: <20261208000205.1191421-1-dcemin@nvidia.com>
+X-Mailer: git-send-email 2.56.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: BY3PR04CA0030.namprd04.prod.outlook.com
+ (2603:10b6:a03:217::35) To CH0PR12MB5089.namprd12.prod.outlook.com
+ (2603:10b6:610:bc::8)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -104,451 +96,105 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAPuGFs2V=0hS8RugLFDxtBV4+cneaki3ph9GObwhr1RjhDyWJA@mail.gmail.com>
- <2ee33c62-5767-4a21-9c83-fd64a671ce00@amd.com> <axcvg2JTSQShx2pZ@kernel.org>
- <1fb78539-2710-41fd-9252-a301f764b488@amd.com> <axczYAmJr6l-l50U@kernel.org>
-In-Reply-To: <axczYAmJr6l-l50U@kernel.org>
-From: Nasrollah Hilmi <nasrollah.hilmi@gmail.com>
-Date: Mon, 7 Dec 2026 23:22:52 +0000
-X-Gm-Features: Aa3M54oDzo4DumUtW5PHWrQ-FIVltTnIrXGumaZsVhTFrcPfmPImffzoKS50_bk
-Message-ID: <CAPuGFs06O_3-6QFBh1saD__1zHLPvaK5KFoaoViR9aRo8gKJoA@mail.gmail.com>
-Subject: Re: [BUG] tpm_crb: 500 ms delay per TPM2 command on HP OMEN 15-en1xxx
- (board 88D1, BIOS F.30) due to broken ACPI STRT _DSM
-To: Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Mario Limonciello <mario.limonciello@amd.com>, linux-integrity@vger.kernel.org, 
-	Peter Huewe <peterhuewe@gmx.de>, Jason Gunthorpe <jgg@ziepe.ca>, linux-acpi@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH0PR12MB5089:EE_|DM4PR12MB5915:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4bf0b595-7263-4fc5-e160-08df54be8754
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|23010399003|366016|1800799024|11063799006|261009223027099003|3023799007|18002099003|56012099006|261021123027099003|261102123227099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	x5HsF56FtfkvecRUgjGqYGV5XptRU83vJ90ph0pyT6fnP5as61RAXpIYXfdUZ5uiJTK3tNH/JBuGPeKl/yjvs8v7sS3O/F9MxiWDWgQNgoDb3dKGzHk7/rbRcP87uZ8Z4c+ZYxZnaFXyvVoR3pWN9Tc3JVIUeXBdHHqbU1fD4gCGXa5OgXx/jOjyeIaHCjK3UhFudbsGX5PHPBHH5WlaZCS+vfasTuTWXhW8qehGr5x0UKBHUNLI+ogF8aow3tkETzmd6TC1jVRVvr2My6/2nuM0Ry6//ksA1E4AWc9OPFGuIYCbZ0N8TMHBNIHgmMDMvxeMa1RDJlvIjRpf/kLD01LhVHJaWCc+VcsGVi/BAtkqVmEUw0BwPkWgx6QDkdI+sUivRUiofSsOnOoAvMmPLDnHpzetY0FQSatIbhNnirb9Zzf4B/IopOu5kbW4KWaEhON9fN84BwbeH8XdoCXcKV6DSRiRIQKSkDt810lfoogakoZXCkXhovMEpMzzyAkRE/49C1gpcWxz6OH8SIW3H8x9F0XA9v0E48lUvK3rqKt4sL+z811fEDfk+4sOEj19h1GDfjIJBzk9tS2jcwEv8zeZxYooWja+JE/buwpZkwLpKHCHvuwRbtUtHv6hYfGFz8Qxg6zetBbBR3QLwO7nn2pF3LkJ9IKo13M3u0Tkv+o=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR12MB5089.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(11063799006)(261009223027099003)(3023799007)(18002099003)(56012099006)(261021123027099003)(261102123227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?jcZnSeAGDMrEcacTfBYlWSLVJZ/GTSMlT/Y/86dufUF8/W0+zb6Ma3pSN44t?=
+ =?us-ascii?Q?dbGq4ntXAk9VEEGAlj1yb7XtKg7QvwxKBMWoNnrS4lHCLYs5OhrvplPV/lms?=
+ =?us-ascii?Q?puilCNPCFXmsrOXK2AV/xh3I2kqbcdZHlFzQMppI0tgK3HUDZogITDUxzsry?=
+ =?us-ascii?Q?hwVtvYfCmU9jEaK89xs6wH0x1W37v/JAGnZmDG6lZAdtBuPK4HlLiiJBxyHY?=
+ =?us-ascii?Q?BhwogUFQ0kqjTW5BkvTz47jjHz9Tgshhr4fwNBxpGqqBYT8pidOyaflAG11L?=
+ =?us-ascii?Q?p/g8MgmCU0KgMiKovTxF/zRFA5OKPAR2cZFsW7f5Z3C7D7nhzRhXSXGg7TwZ?=
+ =?us-ascii?Q?yEn03c7B5uGi+bCe+MZehdrTCeyW1wmWCA5y6Xex5tTN2SNw6HdFRf/3VQ/w?=
+ =?us-ascii?Q?unlkh7GWIiKPArocEVGkhli5n7KFukI7BT3DGrN4bW6HvjPPtLemqdiObY/1?=
+ =?us-ascii?Q?VUtUWX22S/5fLwA5/mtKkLK4pTydCbK7cUR/JzlGerdMJdOOrrIEEI2DdZdJ?=
+ =?us-ascii?Q?oqbNNBEnBUW71dSaxLT7VlY1K8YzOl4Fp6wt1s1LQ4QZ5GZnD4Tx5m9KKMNC?=
+ =?us-ascii?Q?1tbKsWCjWyNbwjr9bwSfFv8BGhGkHPIs5zsfNHizbjZasUasA6IfgY6/8zPU?=
+ =?us-ascii?Q?NNStvHfynRSVbiOMtao+9UHf1SubfSMZCt3/pn2hmGcRdAP2I6FYmhi+wvaH?=
+ =?us-ascii?Q?vMLKmganWROeZcJ5zcXZMvBpYCeBzoUA3zj23tmI8aYvH9KwvOw1HeEuFJMq?=
+ =?us-ascii?Q?WRSdZ2EDEH+CGTPcepY1W5xanGJftHm96eW0Ru+s4OH95RvxF1wTHznY0Oy9?=
+ =?us-ascii?Q?fu7yypa6QxYeW0YqW+4u/iThBueo4PtI/2YhAygnlBEhWuFCROBUolcic+MO?=
+ =?us-ascii?Q?frRQRd9xkk3I/75tGOcDEsJLVAUAixAZAs65/7Jq80ZvBVWmv9Ap0vWuL6jo?=
+ =?us-ascii?Q?KnS9f9rz3NN0iUXgeTIl+JdEDdMEqUEjGxY0Rrtotk2Zm/DXSvNHpmVwJDSQ?=
+ =?us-ascii?Q?bxwqke8itNExh3FjiIw5E4BOggYfOvl0oqXytyfP+S1AmzD8VdSmZU46LLrh?=
+ =?us-ascii?Q?YRgKmxX0RKX+/nIDowbAZfN18EsTols+rXE9OvfcGMvAQIlMb+LH7cjcUeSo?=
+ =?us-ascii?Q?rp62YvEh3N5OjRX5kFTLtJOzyewoKQQ7Vdt3EUVe3u9lsuCIa5qETNelY2Uk?=
+ =?us-ascii?Q?3c2c2ROUUJxDLwpDyjagAoluuGdqQiO5pqlTp2QeAMSoTzvX5wCo0ypqqQd8?=
+ =?us-ascii?Q?5bdUDQEfy4HNy+V5hLpmI7bT2Adw4JXmUdSgkZewIZmX8ieVC38lVC+Dzmy5?=
+ =?us-ascii?Q?D07mKzstHjMXZz/K0z8hCjgwA86vgzwawB/hXVmjOi/0wTMWSMPohz7roMFH?=
+ =?us-ascii?Q?a4Q9+g5maY0ARcmjvM16YSqyNKwu5uCPmt5kv0ChfpNhScSBk2PceIL+OUne?=
+ =?us-ascii?Q?UPAjR9Y+fRN+8IVB9G8dIE1dqba4ya3Cs46kmVVq/sDrdcfnwrXGbMjmjM/t?=
+ =?us-ascii?Q?eKwq4fmc1uEBqEP+mgUazydXMzcRKiIWZTXcsrDNpkBUXnXY+ZxeRCDYWPWV?=
+ =?us-ascii?Q?2sBnp4AuVamBb0Rm/wyWZ69MiKjBjMdAgsJRg6pXR9ugj/8xASs1clKuiq2R?=
+ =?us-ascii?Q?U5QKwWgIHJCwSHCiR02eCXnTSf/w9b4zCfBnd7qqFWw10+inwy/oV3xFVko+?=
+ =?us-ascii?Q?FBKQVakFZTJm5c0BsO3Qv0oaz7fAeVlcAgO3Mw6tFxNiR9Rp/cqYiHlO2seC?=
+ =?us-ascii?Q?d5+KgjRUdg=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4bf0b595-7263-4fc5-e160-08df54be8754
+X-MS-Exchange-CrossTenant-AuthSource: CH0PR12MB5089.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 00:02:20.2696
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: MyKJrOjf27fMKBYlceL7jjOLR9IvLyr4qihJK3IQHUMyD13mXctB4Sb8mJ+GuAfpD/1TOJG+9ajITGw1Yndt1w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB5915
 
-Hi Mario,
+acpi_evaluate_object() reports success for a method that completes
+without returning anything, and leaves the output pointer NULL. Firmware
+in the field has a _GRT implementation with one error path that falls
+off the end of the method without a Return, and acpi_tad_evaluate_grt()
+dereferences the NULL object:
 
-Thanks for the quick reply and debugging patch! Sorry for the slight
-delay in getting back to you =E2=80=94 I got a bit carried away bragging to=
- my
-friends about contributing to upstream Linux :)
+  ACPI Warning: \_SB.RTC._GRT: Missing expected return value
+  ACPI Warning: \_SB.RTC._GRT: Expected return object of type Buffer
+  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000000
+  pc : acpi_tad_evaluate_grt+0x90/0x130 [acpi_tad]
+  Call trace:
+   acpi_tad_evaluate_grt
+   acpi_tad_get_real_time
+   acpi_tad_rtc_read_time
+   rtc_read_time
+   rtc_initialize_alarm
+   __devm_rtc_register_device
+   acpi_tad_probe
 
-> Can you please open up a kernel bugzilla and attach full acpidump.
+Since the driver registers an RTC class device and the RTC core reads the
+time at registration, this crashes at probe on every boot on such
+firmware. Treat a missing return object like any other invalid result
+and return -EIO.
 
-Done =E2=80=94 I opened Bugzilla #222400 and attached the full unmodified
-acpidump (TPM enabled, without any local ACPI SSDT override):
+Fixes: 95c513ec84f7 ("ACPI: Add Time and Alarm Device (TAD) driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: David Cemin <dcemin@nvidia.com>
+---
+ drivers/acpi/acpi_tad.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-  https://bugzilla.kernel.org/show_bug.cgi?id=3D222400
+diff --git a/drivers/acpi/acpi_tad.c b/drivers/acpi/acpi_tad.c
+index 5fcb0bee3710..981506df808c 100644
+--- a/drivers/acpi/acpi_tad.c
++++ b/drivers/acpi/acpi_tad.c
+@@ -135,7 +135,7 @@ static int acpi_tad_evaluate_grt(struct device *dev, struct acpi_tad_rt *rt)
+ 	guard(mutex)(&acpi_tad_aml_lock);
+ 
+ 	status = acpi_evaluate_object(handle, "_GRT", NULL, &output);
+-	if (ACPI_SUCCESS(status)) {
++	if (ACPI_SUCCESS(status) && output.pointer) {
+ 		union acpi_object *out_obj;
+ 
+ 		out_obj = output.pointer;
+-- 
+2.56.1
 
-For completeness, the TPM2 table reports start_method =3D 2
-(ACPI_TPM2_START_METHOD) and AMD fTPM firmware version 3.93.2.5
-(TPM2_PT_FIRMWARE_VERSION_1=3D0x3005D, TPM2_PT_FIRMWARE_VERSION_2=3D0x20005=
-).
-
-> Also; please have a try with this debugging patch.  I'm not sure we
-> really want to do this, but it would be good to confirm your purported
-> root cause.
-
-I applied your patch on top of vanilla Linux 7.3.8 and booted it with
-NO ACPI SSDT override loaded (`7.3.8-tpmtest`). It cleanly confirms the
-root cause and eliminates the 500 ms/command delay completely, with zero
-errors or warnings from `tpm_crb_acpi`:
-
-  - tpm_crb_acpi probe:       2018 ms -> ~10 ms (completed at 0.865s)
-  - IMA boot aggregate (11x): 5566 ms -> 12.4 ms (0.9038s -> 0.9162s)
-  - 24x SHA-256 PCR reads (/sys/class/tpm/tpm0/pcr-sha256/*):
-      Before patch:          ~12168 ms (~507 ms/cmd)
-      With ACPI SSDT hack:     45.8 ms (1.91 ms/cmd avg)
-      With your patch:         30.9 ms (1.29 ms/cmd avg, min 0.95 ms,
-max 7.93 ms)
-
-Userspace boot (`graphical.target`) finished in 2.68 s.
-
-Tested-by: Nasrollah Hilmi <nasrollah.hilmi@gmail.com>
-
-Best regards,
-Nasrollah
-
-On Mon, Dec 7, 2026 at 10:29=E2=80=AFPM Jarkko Sakkinen <jarkko@kernel.org>=
- wrote:
->
-> On Mon, Dec 07, 2026 at 04:16:08PM -0600, Mario Limonciello wrote:
-> >
-> >
-> > On 12/7/26 16:13, Jarkko Sakkinen wrote:
-> > > On Mon, Dec 07, 2026 at 03:52:06PM -0600, Mario Limonciello wrote:
-> > > >
-> > > >
-> > > > On 12/7/26 15:32, Nasrollah Hilmi wrote:
-> > > > > Hello,
-> > > > >
-> > > > > I am reporting a firmware/driver interaction bug affecting the AM=
-D fTPM
-> > > > > on the HP OMEN Laptop 15-en1xxx (motherboard 88D1, AMI BIOS F.30)=
- across
-> > > > > Linux distributions, where every single TPM 2.0 command incurs an
-> > > > > unconditional ~506-508 ms delay on Linux (adding ~56 seconds to b=
-oot and
-> > > > > ~9 seconds to shutdown), while working normally on Windows.
-> > > > >
-> > > > > Hardware / System Info
-> > > > > ----------------------
-> > > > > - System Vendor:  HP
-> > > > > - Product Name:   OMEN Laptop 15-en1xxx
-> > > > > - Product Family: 103C_5335KV HP OMEN
-> > > > > - Product SKU:    3B7M9EA#ABE
-> > > > > - Board Vendor:   HP
-> > > > > - Board Name:     88D1 (version 75.75)
-> > > > > - BIOS Vendor:    AMI
-> > > > > - BIOS Version:   F.30 (10/21/2025)
-> > > > > - CPU:            AMD Ryzen 7 5800H with Radeon Graphics (family =
-0x19,
-> > > > > model 0x50, stepping 0x0)
-> > > > > - Kernel tested:  7.3.6-11-omarchy (also reproduced across multip=
-le
-> > > > > other Linux distros/kernels)
-> > > > > - ACPI TPM2:      ACPI: TPM2 0x00000000B69D5000 00004C (v04 HPQOE=
-M
-> > > > > 88D1 00000001 HP 00000000)
-> > > > > - ACPI Device:    \_SB_.TPM_ (_HID: MSFT0101, _UID: 1, driver: tp=
-m_crb_acpi)
-> > > > >
-> > > > > Symptoms
-> > > > > --------
-> > > > > With fTPM enabled in BIOS, tpm_crb_acpi probes with no errors or =
-warnings
-> > > > > (only the expected AMD hwrng quirk: `tpm_crb_acpi MSFT0101:00:
-> > > > > Disabling hwrng`).
-> > > > > However, every single TPM2 command (GetCapability, SelfTest, PCR_=
-Read,
-> > > > > PCR_Extend, NV_ReadPublic, FlushContext, etc.) takes ~506-508 ms:
-> > > > >
-> > > > >     - tpm_crb_acpi probe (4 cmds):             2.018 s  (~504 ms/=
-cmd)
-> > > > >     - IMA boot aggregate (11 cmds):            5.566 s  (~506 ms/=
-cmd)
-> > > > >     - systemd-pcrmachine + tpm2-setup-early:  20.213 s
-> > > > >     - systemd-pcrproduct + tpm2-setup:        14.728 s
-> > > > >     - systemd-pcrphase-sysinit (9 cmds):       4.565 s  (~507 ms/=
-cmd)
-> > > > >     - systemd-pcrphase (9 cmds):               4.564 s  (~507 ms/=
-cmd)
-> > > > >     - systemd-pcrlogin@1000 (8 cmds):          4.064 s  (~508 ms/=
-cmd)
-> > > > >     - Shutdown systemd-pcrphase (18 cmds):     9.127 s  (~507 ms/=
-cmd)
-> > > > >
-> > > > > Total boot time exceeds 70 seconds (vs. ~3.6 s userspace boot wit=
-hout
-> > > > > the delay).
-> > > > >
-> > > > > Root Cause (Decompiled DSDT)
-> > > > > ----------------------------
-> > > > > Disassembling the HP DSDT (`HPQOEM 88D1`, rev 2) with `iasl -d` r=
-eveals
-> > > > > a firmware bug in `\_SB_.TPM_.STRT`, which is invoked by `\_SB_.T=
-PM_._DSM`
-> > > > > for TCG TPM 2.0 ACPI Start Method UUID `6bbf6cab-5463-4714-b7cd-f=
-0203c0368d4`
-> > > > > (`crb_acpi_start_guid`):
-> > > > >
-> > > > > 1. At root scope (line 143):
-> > > > >          Name (FIRT, One)
-> > > > >
-> > > > > 2. Inside `\_SB_.TPM_.STRT` (lines 5935-5994):
-> > > > >          Method (STRT, 3, Serialized)
-> > > > >          {
-> > > > >              If ((FIRT =3D=3D One))
-> > > > >              {
-> > > > >                  Sleep (0xFA)
-> > > > >                  Sleep (0xFA)
-> > > > >              }
-> > > > >
-> > > > >              OperationRegion (TPMR, SystemMemory, FTPM, 0x1000)
-> > > > >              Field (TPMR, AnyAcc, NoLock, Preserve)
-> > > > >              {
-> > > > >                  Offset (0x04),
-> > > > >                  FERR,   32,
-> > > > >                  Offset (0x0C),
-> > > > >                  BEGN,   32
-> > > > >              }
-> > > > >
-> > > > >              Name (TIMR, Zero)
-> > > > >              If ((ToInteger (Arg0) !=3D Zero)){}
-> > > > >              Switch (ToInteger (Arg1))
-> > > > >              {
-> > > > >                  Case (Zero)
-> > > > >                  {
-> > > > >                      Return (Buffer (One) { 0x03 })
-> > > > >                  }
-> > > > >                  Case (One)
-> > > > >                  {
-> > > > >                      TIMR =3D Zero
-> > > > >                      If ((AMDT =3D=3D One))
-> > > > >                      {
-> > > > >                          While (((BEGN =3D=3D One) && (TIMR < 0x0=
-200)))
-> > > > >                          {
-> > > > >                              If ((BEGN =3D=3D One))
-> > > > >                              {
-> > > > >                                  Sleep (One)
-> > > > >                                  TIMR++
-> > > > >                              }
-> > > > >                          }
-> > > > >                      }
-> > > > >                      ...
-> > > > >                      Return (Zero)
-> > > > >                  }
-> > > > >              }
-> > > > >              Return (One)
-> > > > >          }
-> > > > >
-> > > > > 3. Inside `SWAK` and `OWAK` (both called during `_WAK` on S3/S4 r=
-esume):
-> > > > >          Method (SWAK, 1, NotSerialized) { FIRT =3D Zero; ... }
-> > > > >          Method (OWAK, 1, Serialized)    { FIRT =3D One;  ... }
-> > > > >
-> > > > > Two firmware bugs combine here:
-> > > > > - `STRT` sleeps `2 * 250 ms =3D 500 ms` whenever `FIRT =3D=3D One=
-`, and NEVER
-> > > > >     resets `FIRT =3D Zero`.
-> > > > > - Even after S3/S4 suspend/resume, `_WAK` runs `SWAK` (`FIRT =3D =
-Zero`)
-> > > > >     followed by `WAK_ -> OWAK` (`FIRT =3D One`), leaving `FIRT` p=
-ermanently
-> > > > >     stuck at `One`.
-> > > > >
-> > > > > Because `crb_send()` in `drivers/char/tpm/tpm_crb.c` calls
-> > > > > `crb_do_acpi_start()` on every TPM command when `priv->sm` is
-> > > > > `ACPI_TPM2_COMMAND_BUFFER_WITH_START_METHOD` (8) or
-> > > > > `ACPI_TPM2_START_METHOD` (2),
-> > > > > every TPM2 command hits the unconditional 500 ms sleep (~506-508 =
-ms with
-> > > > > timer slack).
-> > > > >
-> > > > > Note that in the `AMDT =3D=3D One` path of `STRT`, the ACPI Start=
- method
-> > > > > does not even trigger command execution: `crb_send()` has already
-> > > > > written `CRB_START_INVOKE` (1) to `ctrl_start` (`BEGN`), and `STR=
-T` only
-> > > > > polls `BEGN` waiting for completion=E2=80=94which `tpm_transmit()=
-` already does
-> > > > > via `crb_status()`.
-> > > > >
-> > > > > Verification
-> > > > > ------------
-> > > > > Loading an initrd ACPI SSDT override that clears `\FIRT =3D Zero`=
- at early
-> > > > > boot (and in `\_SB_.TPM_._PS0` on resume) completely eliminates t=
-he
-> > > > > delay:
-> > > > >
-> > > > >     Metric                                    Before     After
-> > > > >     ----------------------------------------  ---------  --------
-> > > > >     tpm_crb_acpi probe                        2018 ms     ~10 ms
-> > > > >     IMA boot aggregate (11 cmds)              5566 ms      17 ms
-> > > > >     systemd-pcrmachine + tpm2-setup-early    20213 ms      83 ms
-> > > > >     systemd-pcrproduct + tpm2-setup          14728 ms      59 ms
-> > > > >     systemd-pcrphase-sysinit                  4565 ms      34 ms
-> > > > >     systemd-pcrlogin@1000                     4064 ms      52 ms
-> > > > >     24x /sys/class/tpm/tpm0/pcr-sha256/*    ~12168 ms     45.8 ms=
- (1.91
-> > > > > ms/cmd avg)
-> > > > >
-> > > > > Userspace boot time dropped from >50 s to 3.61 s with TPM 2.0 act=
-ive.
-> > > > >
-> > > > > Suggested Kernel Fix
-> > > > > --------------------
-> > > > > An initrd ACPI SSDT works as a local workaround, but is blocked w=
-hen
-> > > > > UEFI Secure Boot kernel lockdown (`CONFIG_LOCK_DOWN_IN_EFI_SECURE=
-_BOOT`)
-> > > > > is enabled.
-> > > > >
-> > > > > In `drivers/char/tpm/tpm_crb.c`, a DMI quirk (matching `DMI_SYS_V=
-ENDOR`
-> > > > > "HP" and `DMI_BOARD_NAME` "88D1", or more generally checking whet=
-her
-> > > > > skipping `crb_do_acpi_start()` is appropriate on affected AMD fTP=
-M
-> > > > > platforms reporting `ACPI_TPM2_COMMAND_BUFFER_WITH_START_METHOD`)=
- that
-> > > > > skips calling `crb_do_acpi_start()` in `crb_send()` =E2=80=94 whi=
-le preserving
-> > > > > `tpm_crb_has_idle()` behavior so `crb_cmd_ready`/`crb_go_idle` ar=
-e not
-> > > > > unexpectedly enabled =E2=80=94 would fix this permanently across =
-all Linux
-> > > > > distributions and under Secure Boot lockdown.
-> > > > >
-> > > > > I am happy to provide full `acpidump` / `TPM2` table dumps,
-> > > > > `tpm2_getcap properties-fixed` output, or test any proposed kerne=
-l patch
-> > > > > on this hardware.
-> > > > >
-> > > > > Best regards,
-> > > > > Nasrollah Hilmi
-> > > > >
-> > > > > TPM2 ACPI table (hex):
-> > > > >    54 50 4d 32 4c 00 00 00 04 08 48 50 51 4f 45 4d
-> > > > >    38 38 44 31 20 20 20 20 01 00 00 00 48 50 20 20
-> > > > >    00 00 00 00 00 00 00 00 10 05 21 fd 00 00 00 00
-> > > > >    02 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
-> > > > >    00 00 01 00 00 c0 d1 b6 00 00 00 00
-> > > > >
-> > > > > tpm2_getcap properties-fixed:
-> > > > > TPM2_PT_MANUFACTURER:
-> > > > >     raw: 0x414D4400
-> > > > > --
-> > > > > TPM2_PT_VENDOR_STRING_1:
-> > > > >     raw: 0x414D4400
-> > > > > --
-> > > > > TPM2_PT_VENDOR_STRING_2:
-> > > > >     raw: 0x0
-> > > > > --
-> > > > > TPM2_PT_VENDOR_STRING_3:
-> > > > >     raw: 0x0
-> > > > > --
-> > > > > TPM2_PT_VENDOR_STRING_4:
-> > > > >     raw: 0x0
-> > > > > --
-> > > > > TPM2_PT_FIRMWARE_VERSION_1:
-> > > > >     raw: 0x3005D
-> > > > > TPM2_PT_FIRMWARE_VERSION_2:
-> > > > >     raw: 0x20005
-> > > >
-> > > > Can you please open up a kernel bugzilla and attach full acpidump.
-> > > >
-> > > > Also; please have a try with this debugging patch.  I'm not sure we=
- really
-> > > > want to do this, but it would be good to confirm your purported roo=
-t cause.
-> > > >
-> > > > Thanks,
-> > >
-> > > >  From a974176207c04c060035de1fdc8df34728d705fb Mon Sep 17 00:00:00 =
-2001
-> > > > From: Mario Limonciello <mario.limonciello@amd.com>
-> > > > Date: Mon, 7 Dec 2026 15:49:41 -0600
-> > > > Subject: [PATCH] tpm_crb: Skip the redundant ACPI start method on A=
-MD fTPMs
-> > > >
-> > > > For MSFT0101 devices crb_send() already writes CRB_START_INVOKE to
-> > > > ctrl_start itself, and then additionally evaluates the ACPI start _=
-DSM
-> > > > when the TPM2 table advertises ACPI_TPM2_START_METHOD. On AMD fTPMs=
- the
-> > > > firmware's start method does not trigger anything; it at most polls=
- the
-> > > > same ctrl_start register that tpm_transmit() already polls for
-> > > > completion.
-> > > >
-> > > > Some firmware makes that call expensive. On an HP OMEN 15-en1xxx
-> > > > (board 88D1, BIOS F.30) the method sleeps 2 x 250ms whenever a glob=
-al
-> > > > flag is set, which is never cleared, so every TPM command takes abo=
-ut
-> > > > 500ms. A boot issues dozens of commands, adding roughly a minute to
-> > > > boot and several seconds to shutdown. Overriding the table with an
-> > > > SSDT is not an option with Secure Boot lockdown.
-> > > >
-> > > > Other AMD firmware confirms the method is not needed: an Insyde-bas=
-ed
-> > > > Ryzen 7640U platform reports start method 2 and its start _DSM mere=
-ly
-> > > > returns success, while the TPM works with only the direct CRB start=
-.
-> > > >
-> > > > Skip the ACPI start on AMD CPUs for MSFT0101 devices that report
-> > > > ACPI_TPM2_START_METHOD. The decision is made once at probe time and
-> > > > covers both crb_send() and crb_cancel().
-> > > >
-> > > > Reported-by: Nasrollah Hilmi <nasrollah.hilmi@gmail.com>
-> > > > Cc: Jarkko Sakkinen <jarkko@kernel.org>
-> > > > Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
-> > > > ---
-> > > >   drivers/char/tpm/tpm_crb.c | 24 ++++++++++++++++++++++++
-> > > >   1 file changed, 24 insertions(+)
-> > > >
-> > > > diff --git a/drivers/char/tpm/tpm_crb.c b/drivers/char/tpm/tpm_crb.=
-c
-> > > > index 46cd753c0cab3..6cb8dea3a2340 100644
-> > > > --- a/drivers/char/tpm/tpm_crb.c
-> > > > +++ b/drivers/char/tpm/tpm_crb.c
-> > > > @@ -104,6 +104,7 @@ struct crb_priv {
-> > > >           u32 __iomem *pluton_reply_addr;
-> > > >           u8 ffa_flags;
-> > > >           u8 ffa_attributes;
-> > > > + bool skip_acpi_start;
-> > > >   };
-> > > >   struct tpm2_crb_smc {
-> > > > @@ -395,11 +396,33 @@ static int crb_recv(struct tpm_chip *chip, u8=
- *buf, size_t count)
-> > > >           return expected;
-> > > >   }
-> > > > +/*
-> > > > + * On AMD fTPMs (MSFT0101) the CRB start register is always writte=
-n directly
-> > > > + * by crb_send(), and the firmware's ACPI start method only polls =
-that same
-> > > > + * register for completion, which tpm_transmit() does anyway. Some=
- firmware
-> > > > + * additionally sleeps unconditionally in the method, costing ~500=
-ms per
-> > > > + * command. Don't call it there.
-> > > > + */
-> > >
-> > > Could be shorter. E.g., even if the last sentence did not exist, we
-> > > still would get this. Trim this paragraph a bit overall, if by any me=
-ans
-> > > possible.
-> > >
-> > > > +static bool crb_skip_acpi_start(struct crb_priv *priv)
-> > > > +{
-> > > > +#ifdef CONFIG_X86
-> > > > + return boot_cpu_data.x86_vendor =3D=3D X86_VENDOR_AMD &&
-> > > > +        !strcmp(priv->hid, "MSFT0101") &&
-> > > > +        priv->sm =3D=3D ACPI_TPM2_START_METHOD;
-> > > > +#else
-> > > > + return false;
-> > > > +#endif
-> > > > +}
-> > > > +
-> > > >   static int crb_do_acpi_start(struct tpm_chip *chip)
-> > > >   {
-> > > > + struct crb_priv *priv =3D dev_get_drvdata(&chip->dev);
-> > > >           union acpi_object *obj;
-> > > >           int rc;
-> > > > + if (priv->skip_acpi_start)
-> > > > +         return 0;
-> > > > +
-> > > >           obj =3D acpi_evaluate_dsm(chip->acpi_dev_handle,
-> > > >                                   &crb_acpi_start_guid,
-> > > >                                   CRB_ACPI_START_REVISION_ID,
-> > > > @@ -872,6 +895,7 @@ static int crb_acpi_probe(struct platform_devic=
-e *pdev)
-> > > >           priv->sm =3D sm;
-> > > >           priv->hid =3D acpi_device_hid(device);
-> > > > + priv->skip_acpi_start =3D crb_skip_acpi_start(priv);
-> > > >           rc =3D crb_map_io(dev, priv, buf);
-> > > >           if (rc)
-> > > > --
-> > > > 2.43.0
-> > > >
-> > >
-> > > With a quick skim looks ok'ish. Just pre-approving in the sense that =
-if
-> > > this turns out to be a resolving fix, then sending this won't complet=
-ely
-> > > overturn the implementation.
-> > >
-> >
-> > Thanks, yeah I didn't want to fight with the LLM too much on commentary
-> > detail while we're in a debugging phase.  The commit text is also quite
-> > heavy.
-> >
-> > If we do go forward with this approach I'll trim it all up.
->
-> Yeah that type of negation made me figure out the source. That's why I
-> thought it is better to give "this is ok" stamp ;-)
->
-> Everytime I've ended up using similar negation just by coincident, the
-> "fooler's syndrome" haunts me the whole day. This year feels living
-> in some kind of Claude haiku dystopia...
->
-> Br, Jarkko
