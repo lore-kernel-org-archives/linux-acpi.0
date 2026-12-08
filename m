@@ -1,76 +1,145 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796718513;
-	b=oEXBtceyyGPqnEe99rjFPr2A1xeczanLr51GA/kTR4g7G7tJYzlgFJxa6k1B97U82gOT
-	 O5fxQpyQQFEl6+jATb1MtKx0MLNFa4boo67IeOd3ATz6LyFlE2jaygWw7mxyYf6UldCK6
-	 9h3K8J4r5NJHKmFP5Hvx5g3DWGUUW7owVyJM0laQnmBnbSOtmmpGFvdLJlDPOcFom4p0r
-	 JsOynfW97AjStzIES2UGhHFpmKwzk4XzuB3E4QWJ/x9XF9W4XIEtZ9k4DgUmYkwq0r41y
-	 BaF+Qpk5U4q22bdtWOlOd675gwUbcQ7ksYfvhmYb3Up4GNs1tzGFbJAlW/iG3NQRg6g==
+	t=1796720131;
+	b=RY5v2AWbtbmZZusdxt4xEgp9BgNWUuEe8Gl2LZvBIQAeo+JVw1YR5bL8ug0Wzv4M7jv9
+	 198SEWOq5lza/IO/WzlIJQxDbv6oWcHtLC3ZjUtKz9Eiusb8KzX5rVqjWwWbWAYR9ujJb
+	 Wcuo9LACfDYC/k21+IzRpAQ5t9aCBCpuKTbUJfCSIE7DyjA8vv0fkO33H67CSLjkL78gm
+	 TDdmwnhmgK2N8ReHN+43WomO6VOnhiXis0XCZljUINEGGFkUNQM2GSK/zVBJebItCySPm
+	 gNN3SffQCYRBifBSiZb3aeU0grhtytIXsFA6AzVGeUGITfuVIhiX7Dgv6O1GQ1tB3WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796718513;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=RkBzZJMiD5jCdXNJavkuWS8woj3BPDoAYJ51nrLZSEk=;
-	b=Q/P8Vh95ruIIS/Yu47hlCcpdK5IT56/yVj9fSHBlYKrPt+UB2kfk+lNtOW7r9rDzt3Fh
-	 Tz4QgG86/3V0KuFpOu/JdbhMTP7pwmDDH/el3Cu3Dq4Ubx7kzd/Oge2vuo5jwuGXJ3TcF
-	 VZW8sxgwM63z6+5Pcg0pQl6JqTsIyIvI15phiHV01OL9qtl+pxbRPGpQEtgwtumoZCc7d
-	 oBES0G1yTsA4eNTvXhcOxf6E66rZajZmiMfiUIS7yd9tRzoHWWB6/B4BBfuOFuyDTn/V8
-	 GmF8/C2NN/PmHZ8UeL1B2sQ9JRlKBieYQUcFzEj76lWgvxbcD22GmrZJfedXEPDntBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796720131;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=IWpH01BZhGlrU3ml7GHirrIKb8W5vtuuTYZo5K4e5Vo=;
+	b=zm0kQdZJW1gRzWIgZp18Krr4Yzc6qq9vNRPfFkD80z/5REQlIFAtE5EcpEKEsmfeaY/m
+	 LsaXlxzOqEFgLT6Z5NHCae3aev0VAV4a/lxRGs8txyK95F486TJYN4sWMWyRakGrGW73d
+	 LxDavdRAzamFE+6VP2i0WBBGDbwC2bKykyWtuvuPm3plQmkcvhe1ge9KiKPXcgggfriG7
+	 pS1XXNdUQqoahfAULBxJcWr5hdXKxllkNABiY0YR7u2LkQgGqZu8oz1u+D1zNBDXmLYNj
+	 n5OYhPupuve9A9pO10HMt1pDglCFaUOO3luBAYrtrVbnodiOSd8LcC6CdcQiMqPz2fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fa4ZgsPi;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mi7mSfGI;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 933F6606A334;
-	Tue,  8 Dec 2026 08:28:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 933F6606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EEF7606A680
+	for <linux-acpi@vger.kernel.org>; Tue,  8 Dec 2026 08:55:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EEF7606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fa4ZgsPi
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mi7mSfGI
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-387486ad5abso7682467eec.0
+        for <linux-acpi@vger.kernel.org>; Tue, 08 Dec 2026 00:55:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796718513; x=1828254513;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=RkBzZJMiD5jCdXNJavkuWS8woj3BPDoAYJ51nrLZSEk=;
-  b=fa4ZgsPiWRuh+WaII2+iLPqd81CZqnXVxUCKm+Yi4AcUb6jRWYcoYo4e
-   1mkdDxYIXEi8gSZpjvE6b3TqXFlk4mTQHKtQ3uDYUjMWPc3qHZAIdvXJ5
-   j5Q/PFIOelRG3HTmRgaHTXjDJh3hN8+DXpSv5cX2KNamKE7i5fykwxn9V
-   9mbay4eEdVQSa/FSkuf9WVB0KINu2f3vwgnuqpD8p6ZW+mi2Qe4qCIQUe
-   egtWPZKA+zB2MgcHQMNhwNtvo6WdB8CXWvzlV8BMuErG5GJStxfkDTUtr
-   TbrEH38UO2PgfUzSclqhZv+zdnYCMtyYK7SVyTJ5GUjJm4IipoDIb1sv8
-   A==;
-X-CSE-ConnectionGUID: Bu2XxwG0SdqDg1MZHQberw==
-X-CSE-MsgGUID: 0L6bZns3Txui3P2LaJc5NA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5576310"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5576310"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:28:33 -0800
-X-CSE-ConnectionGUID: IsIpJ98XQXackz65jFBYyg==
-X-CSE-MsgGUID: hWQTUR9aQPams0dKAq1Ntg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="14722034"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.95])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:28:31 -0800
-Date: Tue, 8 Dec 2026 10:28:29 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Mingyou Chen <qby140326@gmail.com>
-Cc: Mika Westerberg <westeri@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org,
-	linux-acpi@vger.kernel.org
-Subject: Re: [PATCH] gpiolib: acpi: Ignore wakeup on pin 4 for Lecoo Bellator
- N176
-Message-ID: <axe_raK6uKKsDGKA@ashevche-desk.local>
-References: <20261208-fix-lecoo-n176-gpio-wake-v1-1-0925d86a2f5d@gmail.com>
+        d=gmail.com; s=20260707; t=1796720130; x=1797324930; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IWpH01BZhGlrU3ml7GHirrIKb8W5vtuuTYZo5K4e5Vo=;
+        b=Mi7mSfGILVv07ka/pE2gsH+gezWSmNlFnM7HRcWmfQ6+jOsXZjzWJDnfMNs32Vu5eC
+         ik+KoE8Ed0Llm0lVDlcc4dvVC5YVHaBAHw/QtLJSofEqm5eUPC5QO2kSPG0v3dF0FeUO
+         xxgZv582Qk2ejy+y4ZH7S1XMWndiPeX0q+Iv5zlxEWdFuPwoPeVW+VPaLkxn28Q3ejTw
+         xlTWnabonFdYEFkJCdCHTkFR8l+lE2Tk2XuLEU8goySAIE6cTZB+HGxo9QoxjtHWUGGA
+         TkEdtdWi+qsNmPVKy558fPiv/VkKSkm7uYv2JiKd6MshcNjVUr6HYawZ7Ak2plJKjdFn
+         w48g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796720130; x=1797324930;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IWpH01BZhGlrU3ml7GHirrIKb8W5vtuuTYZo5K4e5Vo=;
+        b=Z70jAJo0XzTJjFBrP6t1dIJv6Qmz/CEuSZpvMp5cUt2AKUHf/GN8t4mjYdUxgH26wX
+         vvgV+ct9knxWHszwlB4Wyja9O5IxZhJdgI1Reudth494LvX/46KNRaGryi6IK8E1Qy7+
+         +2CCnYCFENS5kLk99OT+0sys3WfeLPjCxgldBcn5/fWO89VnF0Tor+eURSAnCScGp5O9
+         vqFlhZzqtbtksnPoDauxaBipZe/71uHXabaGR1nnWgPeTgGU3UAvzKIjh1smoCKXQ8k0
+         WrwKXC/oSUU45C0c6Lnty01xjDQZ1xmvutP2VbnWzyG0EpGacWIc2J2oyOYQJE/t/IDI
+         3Suw==
+X-Forwarded-Encrypted: i=1; AL+hErEF4LujBgjBXO2uzFBEqW3HWF8KKuimjdKcP4F5gD5z0BCSV+kzfppXnPnJZBca4HTMlY8b3oWQAhOo@vger.kernel.org
+X-Gm-Message-State: AB4q+uE95EZfpMMlD/+I1FIiSjHwoEXRSnrZ/bYjo4/8KWgoJUG58YX3
+	fwc5zidUUUExswYHxIjEmcI387dgtqUPs/LPU+xgiGhwX87Gdv1AOMc=
+X-Gm-Gg: AZFdTZeLlUn70VD5UbAqzM+YXN/n+8+koiFb6NGXrez3Hffk/x3tckg2Ac+g9MriR6V
+	KpCofi15TMXzSKnnr2NzwSHmZ0WfQFlJYUrPzXhW8qbeKzCCPIiXVWUCcZiMnWokQkTaxks6Sl0
+	amZvNCYdqV0tHkINxuiteZlAaw3dp9j+E0ziEHUEIkWtGo8XIfWjCRTlXbc7b1iSTsk9AQtVY8t
+	lo5qId4cfFl5/k6Z5NQMksBBsjA8gQcMZdBkRsiBKD/nib8kdNGSC901WlPsCbaQEOpJ33D0L+2
+	OvFuN4Jge5YN1bVVx/z8TD6q7yjCGNTsNEFXntzmTdSCuaqlkvyZBs/iXqWQ55/p6itISsxufmO
+	muMSuROdtv+wVRr38sm2tVkOybCN9KfQMlu9Mt8jGizHa634C0ZYO9/GCkTTedjV6C2lVbOfUNM
+	8cG00c4F+V7fNJcpP1sKukK7oekZOOvQTtSZhMYM6F6QJPn+kjH7EQBOe2jZ98wC41qQ3Vgfoif
+	o7ct2lgLJeAGbB7Xib+t/ILHUWw6X9iUm4tlCC9dd3/Dw04jZL3YiT75SAiX0zVKMDmkLDOaYzI
+	PmOLe8aT4gwO6J3j3Vyzd82MGya/OlxD4Lx/PxliGagjO3LdSBinCTXO9t9XqvPDcQ==
+X-Received: by 2002:a05:7300:6d2c:b0:386:aff0:6109 with SMTP id 5a478bee46e88-38751fe24b0mr18970076eec.2.1796720129270;
+        Tue, 08 Dec 2026 00:55:29 -0800 (PST)
+Received: from at-Standard-PC-Q35-ICH9-2009 ([106.221.69.127])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521e5e7dsm56475527eec.19.2026.12.08.00.55.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 00:55:28 -0800 (PST)
+From: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
+To: jic23@kernel.org
+Cc: alexandre.belloni@bootlin.com,
+	andy@kernel.org,
+	asahi@lists.linux.dev,
+	atharvatiwarilinuxdev@gmail.com,
+	bhelgaas@google.com,
+	bp@alien8.de,
+	brgl@kernel.org,
+	dave.hansen@linux.intel.com,
+	dlechner@baylibre.com,
+	dmitry.kasatkin@gmail.com,
+	eric.snowberg@oracle.com,
+	griffin@kroah.com,
+	hansg@kernel.org,
+	hpa@zytor.com,
+	ilpo.jarvinen@linux.intel.com,
+	j@jannau.net,
+	jarkko@kernel.org,
+	jmorris@namei.org,
+	keyrings@vger.kernel.org,
+	lee@kernel.org,
+	lenb@kernel.org,
+	linusw@kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-rtc@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	linux@roeck-us.net,
+	mfd@lists.linux.dev,
+	mingo@redhat.com,
+	neal@gompa.dev,
+	nuno.sa@analog.com,
+	paul@paul-moore.com,
+	pavel@kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	pv4k@odayny.com,
+	rafael@kernel.org,
+	roberto.sassu@huawei.com,
+	serge@hallyn.com,
+	sidemantoine@gmail.com,
+	sre@kernel.org,
+	sven@kernel.org,
+	tglx@kernel.org,
+	wim@linux-watchdog.org,
+	x86@kernel.org,
+	zohar@linux.ibm.com
+Subject: Re: [PATCH 04/14] iio/light: add new driver for macsmc
+Date: Tue,  8 Dec 2026 03:55:06 -0500
+Message-ID: <20261208085507.5348-1-atharvatiwarilinuxdev@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261206225510.5bda292a@jic23-hlaptop>
+References: <20261206225510.5bda292a@jic23-hlaptop>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -80,25 +149,17 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208-fix-lecoo-n176-gpio-wake-v1-1-0925d86a2f5d@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 10:00:51AM +0800, Mingyou Chen wrote:
-> On the Lecoo Bellator N176, ACPI GPIO pin 4 (AMDI0030:00) triggers
-> spurious wakeups from S3 suspend when an HDMI/DP cable is plugged in.
+> This turns up quite a bit with devm_ actions added to unregister it again.
+> Can we perhaps consider a standard devm_blocking_notifier_chain_register().
+> I would be a little more complex as it would need to allocate storage for
+> the two pointers needed to unregister but not too hard and there
+> are a lot of devres examples that do this to copy.
 > 
-> Add a DMI quirk to ignore wakeup events on AMDI0030:00 pin 4 for this
-> model.
+> If that's for some reason not acceptable outside this driver you could
+> still have a local version.
 
-See discussion in
-https://lore.kernel.org/r/20261125-legion-gpio-wake-v1-1-8d49be040868@proton.me
-and act accordingly.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+I agree that this should be a devm_ action but IMO it should be a separate patch
+outside of this patchset, as it does not really make sense for a generic change to
+be in a driver addition.
