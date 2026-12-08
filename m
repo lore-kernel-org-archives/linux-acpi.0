@@ -1,79 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744511;
-	b=k06BQ8a+eVnnUEx0HKaCjf3GZTYM/KUimkFQJm8pbEI16IH0qlxGOCXtSDgQcMEZFcZw
-	 dqBGCq0W5FgNIvZ5syyXk4Z9ja/wicIvuf7Q93xVjYDydKphdgFOzI8bRR9WThMO4yYY4
-	 kTfYOhU8TwSdyRTlHA9eYD1ToWoee7VbMXNcLggnU2QTpUnCy1pRnd5D3gCw+MWw0kKca
-	 1khstjQAk7i2nolQJPgCqycqFZI46xBD4+9RhImdPXsQd/vnDSkB+uSUj35KUdBskdX4W
-	 /qxy40ibbOKtI+E/j/zxDC56/hxbWBHA0/97POMREaKfm95qtAta4MZYuG9uV0+K25w==
+	t=1796745700;
+	b=41pRXy30YXXfphZ9VGHwvgPT5tYyWPnzl4DqvP6QcMRJDNGvMczHXpOdLy27cTYqXd/F
+	 MTaIg8manJ1gt2yn5U/7rNiiSlSSoiuypKH6ndLmdTSmZH283OV/nZfQ23ccHg4M0zq2W
+	 RaeBz1JAt2eqQNgsqv/Wpx5puarQlJ+k5umj8bNCNhAUDpH1wRLUiroNlFS+mcVogA/Z8
+	 2EZiArN9l9DLMQQD+Uy0ICfBPLe0kK8lVtLkR9yOSbTtaKpOS3J0bMcP0yHQHBGMqAw5E
+	 3KlEcZxIjxi+kywcfDjk2/QMFqULu5AppyYGm56WA4T5TIhHtCNbWbLuAH1G4SCje3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744511;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=SkcLf7iIfe+eGyipVIUVA038M7w6yXGs19V4+B+s56I=;
-	b=p1yVOcYJPfRjY0qG9Fk54eG4aviMwCqNkt6eIY18isu5STu2k6NNPEFTl9HC7lxP0xNK
-	 5uvCFiP5xbhIX2adqJL0vdIk1HugdPQ9i5pa10GLXzJI8hnFmS6Ob7Slp2HcBvgK0TtIC
-	 rdeVuYapYYnyZfxCLjshbXvDAWWlmH5+ieEa/+dPONaGLGAJLqAjcBDr47Yr0FfyS1E7I
-	 KFTpHVH7eASbzJaUaeLhcbi6boY1XnglSaMnxIm77ar+IYudaGyWHjC2QhhDg8ReItjtC
-	 e6wacZTngJrXX1rf3JfjwPR+sd/ce82wLPtfWaHvXc2WNRxJXVz8ScxIDo9QGG2V2Qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745700;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
+	 Content-Transfer-Encoding;
+	bh=nB5li0bL+EJpaY45hJlCLVnL0iVGwmPT96n3vb0fRdU=;
+	b=dQ7uRb8R4PS6SsSm/WrDaj+jxSfBG7+o2SnMkSZh8sn+gveOrsn+mw4Bjzu+H6ryC6Sw
+	 W25Bu9bCQnij4Q2771Fx/HIyMDMwmQeCKGJqZK3zVfkuy2IqvT7csDUlRREJSiz6Zb00n
+	 VmUYnRX33nUe4mhPiaFUM1+ujltvRwQPJ5jkwIZD5TiQC8HKT2fVT60IHyQXi5xxVGdiZ
+	 elusViPaGj5hVT+TcgCZ8eyna2GA+2yQb9CJMlbnP9wBAkLwDcUeuBEN78Jcbvb3F088s
+	 dJSNXjkQDaYp3kA3k9BOhDzE3NW1d1UnG7ubhrwx1E0tvp2yCsqKxkQ6Pzs7SCMC77Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kYSDWGgR;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAnfWPCR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1EC3606A32D;
-	Tue,  8 Dec 2026 15:41:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1EC3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5752606A682;
+	Tue,  8 Dec 2026 16:01:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kYSDWGgR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796744511; x=1828280511;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=SkcLf7iIfe+eGyipVIUVA038M7w6yXGs19V4+B+s56I=;
-  b=kYSDWGgR3cMsXDn8YPl9OiOuEozKbItZrA20bPLR8zGd3iG4XCPPOEEW
-   btl01b4rCtKyb8/PIRhVjob/vuYRUP8GWCjd5WZ5CgQ7xZ07a+AVyT/6V
-   cjUWA8wRNCCCd0o0TghASfThq6n4EH0jWi3Y+T7OVtbH37LfvXGroEzI6
-   ZHSiHM53yp94go8d9F/+pyNgjB3l651gm4omSajzqbVoDixB7LC8XBT6c
-   XYKuQMDkNLQIaVJTJg8hzqAWJoEYNHncfMnqMJ2Zvw/SfmZbHm7Jr5A8p
-   GK9T24eI8virYdz3X3+3Fkqxe1ouu5DPQ+9HqozqiFSFqeuEesYyk6tDG
-   g==;
-X-CSE-ConnectionGUID: 8VKD4MrKS0+h2SOm38C3Aw==
-X-CSE-MsgGUID: OLA3uMfmSdC3U3GG+UnA0w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5670407"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5670407"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 07:41:50 -0800
-X-CSE-ConnectionGUID: uBF6u7zBSzKhuEbp1weaCQ==
-X-CSE-MsgGUID: ynK6CcGqSWWLcDqOchVytg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15619174"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.199])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 07:41:48 -0800
-Date: Tue, 8 Dec 2026 17:41:45 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Mika Westerberg <westeri@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	linux-gpio@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/9] gpiolib: acpi: Hold gpio_device reference in
- acpi_dev_gpio_irq_wake_get_by()
-Message-ID: <axglOcjj3OVFMJNV@ashevche-desk.local>
-References: <20261208143729.732005-1-lee@kernel.org>
- <20261208143729.732005-3-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAnfWPCR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF40D1F00A07;
+	Tue,  8 Dec 2026 16:01:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796745700;
+	bh=nB5li0bL+EJpaY45hJlCLVnL0iVGwmPT96n3vb0fRdU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oAnfWPCR3JNITr8cvUJXdPxaHbWI5IcvMY+oTJQRbNhn5HuF926YNUSgV1wTFN1BC
+	 jXKJvqfwL9sXfIRv1JMsojKkk7YEfslW9P6MTzF8HFp5MzVXm4v4RgisNWWanyssCg
+	 kX6WHjRkcc6T5tuOqI3e1/vdguVRNfFVw2Kv6cBjYem4DLSrtiHM9gLaVZwJ1gpQwo
+	 aU5zxgvdeEfCaDrcvFYbXSbdA+/qSrcqZrq7PdxUvcK2tGrTZHVqdqDvsRf+WubMeE
+	 uxvVwecnaQTR+NsZARALVdZgBTuWPUgMtC3fWZbwyErZt7fctySWhPJP3b0+3owIRg
+	 14ho2mrKqOvIg==
+From: Leon Romanovsky <leon@kernel.org>
+To: Johannes Berg <johannes@sipsolutions.net>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Chris Lu <chris.lu@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Johan Hovold <johan@kernel.org>,
+	Mans Rullgard <mans@mansr.com>,
+	Dan Williams <djbw@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@osdl.org>,
+	Jeff Garzik <jeff@garzik.org>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-wireless@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	linux-bluetooth@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@suse.de>,
+	linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org
+Subject: [PATCH 01/19] wifi: mac80211_hwsim: lock device for manual driver binding
+Date: Tue,  8 Dec 2026 18:01:11 +0200
+Message-ID: <20261208-usb-fixes-v1-1-61674379a6f3@nvidia.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
+References: <20261208-usb-fixes-v1-0-61674379a6f3@nvidia.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -83,29 +91,37 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261208143729.732005-3-lee@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+X-Mailer: b4 0.17-dev-d2b70
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 02:36:22PM +0000, Lee Jones wrote:
-> acpi_dev_gpio_irq_wake_get_by() obtains a descriptor from
-> __acpi_find_gpio() without holding gpio_devices_srcu or acquiring a
-> reference to desc->gdev.  Because acpi_get_gpiod() releases its
-> gpio_device reference before returning, a concurrent GPIO controller
-> unbind can free gdev and gdev->descs before gpiod_to_irq() and the
-> subsequent descriptor configuration helpers run.
-> 
-> Expose gpio_devices_srcu internally within gpiolib, guard the
-> __acpi_find_gpio() lookup with gpio_devices_srcu, and acquire a scoped
-> gpio_device reference via gpio_device_get() before leaving the SRCU
-> read-side critical section.
+From: Leon Romanovsky <leonro@nvidia.com>
 
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+The documented API contract for device_bind_driver() requires the device
+lock. mac80211_hwsim uses it for a newly created class device with no bus,
+so no automatic driver-core path can bind the device concurrently and the
+missing lock was safe.
+
+Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+---
+ drivers/net/wireless/virtual/mac80211_hwsim_main.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/net/wireless/virtual/mac80211_hwsim_main.c b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
+index 49ec2948c68a..0ff5e97fcb91 100644
+--- a/drivers/net/wireless/virtual/mac80211_hwsim_main.c
++++ b/drivers/net/wireless/virtual/mac80211_hwsim_main.c
+@@ -5769,7 +5769,9 @@ static int mac80211_hwsim_new_radio(struct genl_info *info,
+ 		goto failed_drvdata;
+ 	}
+ 	data->dev->driver = &mac80211_hwsim_driver.driver;
++	device_lock(data->dev);
+ 	err = device_bind_driver(data->dev);
++	device_unlock(data->dev);
+ 	if (err != 0) {
+ 		pr_debug("mac80211_hwsim: device_bind_driver failed (%d)\n",
+ 		       err);
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.56.1
 
