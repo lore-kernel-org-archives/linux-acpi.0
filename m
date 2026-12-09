@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796808241;
-	b=hHDu7qL4SephCShR849ZyMs/UG2nueNb0wHYPxbRs9lxSPKHVv2cD1UMSV3QLy5Xekcg
-	 qxfk7DFI8fLEw7RegXlGs7zhVdH0qSR9q/R2FNDTX2vGVWcWumG9N5+kLm1uTGMdti/Ht
-	 WR3PEra0jTKYuvealiVUDogPSL1xtPjWj3VoD9kZvGfivTC5QY2HzYxNQX2GG3k5QKyXT
-	 oK1YSZRd6cXFWT/Nlb5coyUjhO3YE8Qo07QpdjdiGGg0SRmfrjaki9AJRHbuWs0bHHgVZ
-	 AExRCK9BlQcKE+J8xxmgLBOHNcVk1IPNPusBhWfuiya4bknzlJhqGWuVjLiaG986AaQ==
+	t=1796808658;
+	b=Sz22mOkBsCDFanjWird8N/qST0badK0GqK/k/z2De0hoiqW/neesn5PlpgRT9bGgLRO/
+	 VJD/0zVrYCnMNreMwXCdkEoQr9mWPy+dQj24Rs1Zp4yy2qHiYXS4lTqvfUWxKP/nh+3oU
+	 Lx7aaFAAXukerQQtHhkSe3NMao5w9BZAu+Fw2OFeWHyqmo6uegXU1m86mwJqr7/zj9JAG
+	 nlg0vItqCGv4QuqZv9MpmOc8YckiEiPw+uiDLTXyK6u4rv1Bh7MIjpSQO6eu3po95yj4+
+	 IlQt/k4e2OYHkzcfAZ0esvt00FE/KD/7TKGB0FLGE5dCpiBsdZ8VKQf9O4h2Yc9Pang==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796808241;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808658;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0Pb8Z6Uzz3dg/qcivtMFOT2EofESOCPqjBRRQSWBSDI=;
-	b=KJWXJ7FPhWqDbF1IWz6rNPZhdKit0wD1Dlgc3HFcMCxn9LwOGlhHtYff5yBEaaxlHJyF
-	 mKqkbWlhldgnh5SNVYZF+WndkXw3itN7aWLbEW98H4j4kPCiRlj9DtxygE1vk+5hm4QIk
-	 VgU/J5g/UXuzVG9qDdN7yp/j7itz5bp862kgDRqC0UgHXBY0U99Hb3U2zjH9U6rUnL/Y3
-	 cbOdIJnymSAOD2r/qA0cNPC3PfWmOUZcmFfTUcD69QTB0eHHGpNHRMkLnWRJYdd1NQDbL
-	 9p9w+X1pbdmG3zs6j/4j26SAAoktS+q6B8+jL4Tf41qk+gu0ME/P3/y8Lo496KiQWtw==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=yVvfKqzZhCeprqwIYOy1yNGDLVjTe+jn39xr1qvbGTU=;
+	b=GikHLZZlRCAfAO8NDueIUD1mnE1mLtqm3UoTHcIzVDAPpM04yOwUthkZz5nif8rbi/kv
+	 b2UtujTnRIRtRoaFsOzJBv6DL/0hmdMJr+sAJN5ibjAa1eydik+r/cQrwarfvDEFK/n/d
+	 NxnW2m04Tec8OUpNDg/L6O8e8Zf3BB+Y39yV2h57BCJjeZVSsnzjTKs/bttfmFI77JWpr
+	 pW39jKszHS4XqDDaLAOKMTse24tjEjJlj3pLblaQEjFSKCxAgjaHnSSHp5y53OdD0Q2Sa
+	 FriOI0NYIYue5ECDT6V2fJy4Cc4iAcHllRjn/b35JCgQdKzd2UGZMpD6x8iZiKo9HlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emK3aFlH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3tm8zKr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9C04606A330;
-	Wed,  9 Dec 2026 09:24:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2F86606A33C;
+	Wed,  9 Dec 2026 09:30:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=emK3aFlH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D95A01F0092B;
-	Wed,  9 Dec 2026 09:23:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e3tm8zKr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9A4D1F0092B;
+	Wed,  9 Dec 2026 09:30:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796808241;
-	bh=0Pb8Z6Uzz3dg/qcivtMFOT2EofESOCPqjBRRQSWBSDI=;
+	s=k20260515; t=1796808658;
+	bh=yVvfKqzZhCeprqwIYOy1yNGDLVjTe+jn39xr1qvbGTU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=emK3aFlHVpXJ0XmMIFf2Fo3kDA/c3i7H+1kBYExuRWctApsiYG/MtFxZ7lZmdDQPf
-	 apBJoqnjw4n41P8DHcJxIkTvAtT/SzPBfnirOvJiJAzJDC7RW2RRNld1uRum+dpcWb
-	 oTn7zJFMnflyj5/enmMBu/5oxCuEOpSabAqxsdN2uZ0trzRtw6rRQLf/4Pt2BgHKY6
-	 a1xlrlbBaX7v84izrFP5v2zH2Lee3KZ439tjHrCRCsWmirY502GUt7APn6SwBSYXYa
-	 r+LbJTvdxdxrGemmVgXvGbdZhNayru7ug0ZqqfR9bqYZcOc8tqPhkDzkpgtbLCmTFD
-	 d4zr07rhhYk7w==
-Date: Wed, 9 Dec 2026 10:23:54 +0100
+	b=e3tm8zKr2+7K8icuEwswSXevvc/0k7FEO5Nw8xKm6/YTl/VbqDfzLjB1ev26YAbvd
+	 61j/GWykmAOWjstJRBO2ziu25qKPZZ7ByaUUnWi2IHILA0YA3SJ4FIHqLFviLgesIR
+	 xv3ngtcns6HcRuIGzkneLFybS/4Qdek0p4Aw2V4qSysgqm7Gh8xAy3EyHyEmoE9nS7
+	 bXKxA3OIa1uq3D4+65ErqXBwnjTkdp3ondP1rTnASJr2xgnkMsv//NY2YY3VIXTwUU
+	 fkuTSsZxIDeFWNh+lYJ6SGoXvXRJK671OQCD2QGky86Cn7Q/AktOXyVMTscXMKPiDK
+	 OR73RwV6NksEQ==
+Date: Wed, 9 Dec 2026 10:30:51 +0100
 From: Lorenzo Pieralisi <lpieralisi@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>,
 	Daniel Lezcano <daniel.lezcano@kernel.org>,
 	Thomas Gleixner <tglx@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -53,15 +53,16 @@ Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
 	Robin Murphy <robin.murphy@arm.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, Leo Yan <leo.yan@arm.com>,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, driver-core@lists.linux.dev
-Subject: Re: [PATCH RFC v2 5/9] clocksource/drivers/arm_arch_timer_mmio:
- Implement arch mem timer deferred probe
-Message-ID: <axkeKlWUmWW3LOeC@red-moon>
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Leo Yan <leo.yan@arm.com>, linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	driver-core@lists.linux.dev
+Subject: Re: [PATCH RFC v2 2/9] ACPI: Introduce IRQ methods for static fwnodes
+Message-ID: <axkfy5OjP6DDFbtp@red-moon>
 References: <20261130-acpi-static-table-irq-probe-defer-v2-0-7e854fe7aecd@kernel.org>
- <20261130-acpi-static-table-irq-probe-defer-v2-5-7e854fe7aecd@kernel.org>
- <axMDsQTXprYMTO7e@ashevche-desk.local>
+ <20261130-acpi-static-table-irq-probe-defer-v2-2-7e854fe7aecd@kernel.org>
+ <CAJZ5v0j1CumCEoMUFzo6YJA2R_fO1TRxRg2d==JmYY7z9fBafA@mail.gmail.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -71,61 +72,120 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <axMDsQTXprYMTO7e@ashevche-desk.local>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAJZ5v0j1CumCEoMUFzo6YJA2R_fO1TRxRg2d==JmYY7z9fBafA@mail.gmail.com>
 
-On Fri, Dec 04, 2026 at 08:17:21PM +0200, Andy Shevchenko wrote:
-> On Mon, Nov 30, 2026 at 09:54:37AM +0100, Lorenzo Pieralisi wrote:
-> > Resolving the arch mem timer IRQ on ACPI systems might require
-> > two-steps if the IRQ is wired to an interrupt controller whose
-> > driver has not probed yet at the time the IRQ mapping is carried
-> > out through acpi_register_gsi(), which would result in an
-> > -EPROBE_DEFER return value that in turn should trigger a
-> > driver probe deferral.
-> > 
-> > Instead of trying to map an IRQ when the arch mem timer device is
-> > created, stash the GSIs number and flag values in the arch_timer_mem_frame
-> > data structure and use it at driver probe time to map the GSIs.
-> > 
-> > Add -EPROBE_DEFER handling to the arch mem timer driver so
-> > that it can cope with GSIs that are routed to interrupt controllers
-> > whose driver has not yet probed at the time acpi_register_gsi() is
-> > invoked.
-> 
-> ...
-> 
-> > +#ifdef CONFIG_ACPI
-> > +static int arch_timer_mmio_map_gsi(struct platform_device *pdev, u32 gsi,
-> > +				   u32 flags, int *irq)
+On Fri, Dec 04, 2026 at 07:35:34PM +0100, Rafael J. Wysocki (Intel) wrote:
+> On Mon, Nov 30, 2026 at 9:55 AM Lorenzo Pieralisi <lpieralisi@kernel.org> wrote:
+> >
+> > To describe and map GSIs for firmware nodes created out of ACPI static
+> > table entries in a uniform way later than at static tables parsing time,
+> > it is required to store GSI data (number, trigger/polarity and name) in
+> > the ACPI static fwnode for late retrieval.
+> >
+> > Define an ACPI static fwnode structure and add to it data that can store
+> > GSI number/flag/names to describe GSIs and their trigger mode/polarity,
+> > and implement irq_get()/property_read_string_array() callbacks for static
+> > fwnodes so that core code can retrieve and map IRQs for ACPI static fwnodes
+> > in standard manner.
+> >
+> > Signed-off-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
+> > ---
+> > Cc: Bartosz Golaszewski <brgl@kernel.org>
+> > Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+> > Cc: "Rafael J. Wysocki" <rafael@kernel.org>
+> > ---
+> >  drivers/acpi/property.c | 41 ++++++++++++++++++++++++++++-
+> >  include/linux/acpi.h    | 68 +++++++++++++++++++++++++++++++++++++++++++------
+> >  2 files changed, 100 insertions(+), 9 deletions(-)
+> >
+> > diff --git a/drivers/acpi/property.c b/drivers/acpi/property.c
+> > index 8ee5a1f0eb48..4df29c725e44 100644
+> > --- a/drivers/acpi/property.c
+> > +++ b/drivers/acpi/property.c
+> > @@ -1766,7 +1766,46 @@ static int acpi_fwnode_irq_get(const struct fwnode_handle *fwnode,
+> >
+> >  DECLARE_ACPI_FWNODE_OPS(acpi_device_fwnode_ops);
+> >  DECLARE_ACPI_FWNODE_OPS(acpi_data_fwnode_ops);
+> > -const struct fwnode_operations acpi_static_fwnode_ops;
+> > +
+> > +static int acpi_static_fwnode_read_string_array(const struct fwnode_handle *fwnode,
+> > +                                               const char *propname,
+> > +                                               const char **val, size_t nval)
 > > +{
-> > +	int trigger, polarity, ret;
+> > +       const struct acpi_static_fwnode *node = container_of(fwnode,
+> > +                                               struct acpi_static_fwnode, fwnode);
+> > +       unsigned int i;
 > > +
-> > +	if (!gsi || *irq)
-> > +		return 0;
+> > +       if (strcmp(propname, "interrupt-names") || !node->irq_count || !node->irqs[0].name)
+> > +               return -EINVAL;
 > > +
-> > +	trigger = (flags & ACPI_GTDT_INTERRUPT_MODE) ? ACPI_EDGE_SENSITIVE
-> > +						     : ACPI_LEVEL_SENSITIVE;
-> > +	polarity = (flags & ACPI_GTDT_INTERRUPT_POLARITY) ? ACPI_ACTIVE_LOW
-> > +							  : ACPI_ACTIVE_HIGH;
+> > +       if (!val)
+> > +               return node->irq_count;
 > > +
-> > +	ret = acpi_register_gsi(&pdev->dev, gsi, trigger, polarity);
-> > +	if (ret < 0)
-> > +		return ret;
+> > +       nval = min_t(size_t, nval, node->irq_count);
 > > +
-> > +	*irq = ret;
+> > +       for (i = 0; i < nval; i++)
+> > +               val[i] = node->irqs[i].name;
 > > +
-> > +	return 0;
+> > +       return nval;
 > > +}
+> > +
+> > +int acpi_static_fwnode_irq_get(const struct fwnode_handle *fwnode, unsigned int index)
+> > +{
+> > +       const struct acpi_static_fwnode *node = container_of(fwnode,
+> > +                                               struct acpi_static_fwnode, fwnode);
+> > +       const struct acpi_static_irq *irq;
+> > +
+> > +       if (index >= node->irq_count)
+> > +               return -ENXIO;
+> > +
+> > +       irq = &node->irqs[index];
+> > +       return acpi_register_gsi(NULL, irq->gsi, irq->trigger, irq->polarity);
+> > +}
+> > +
+> > +const struct fwnode_operations acpi_static_fwnode_ops = {
+> > +       .property_read_string_array = acpi_static_fwnode_read_string_array,
+> > +       .irq_get = acpi_static_fwnode_irq_get,
+> > +};
+> >
+> >  bool is_acpi_device_node(const struct fwnode_handle *fwnode)
+> >  {
+> > diff --git a/include/linux/acpi.h b/include/linux/acpi.h
+> > index 9d3f039ebd94..8a4d218841c2 100644
+> > --- a/include/linux/acpi.h
+> > +++ b/include/linux/acpi.h
+> > @@ -64,17 +64,58 @@ static inline acpi_handle acpi_device_handle(struct acpi_device *adev)
+> >  #define ACPI_HANDLE_FWNODE(fwnode)     \
+> >                                 acpi_device_handle(to_acpi_device_node(fwnode))
+> >
+> > -static inline struct fwnode_handle *acpi_alloc_fwnode_static(void)
+> > -{
+> > -       struct fwnode_handle *fwnode;
+> >
+> > -       fwnode = kzalloc_obj(struct fwnode_handle);
+> > -       if (!fwnode)
+> > +struct acpi_static_irq {
+> > +       u32 gsi;
+> > +       u8 trigger;
+> > +       u8 polarity;
+> > +       const char *name;
+> > +};
+> > +
+> > +struct acpi_static_fwnode {
+> > +       struct fwnode_handle fwnode;
+> > +       unsigned int irq_count;
+> > +       unsigned int nr_irqs;
 > 
-> This is almost a dup of map_gt_gsi(). Can you deduplicate?
+> Or irqs_size.
+> 
+> > +       struct acpi_static_irq irqs[];
+> 
+> And is a __counted_by annotation missing?
 
-Do you mean make it global ? I can do that though it will require a
-!CONFIG_ACPI stub as well - not sure it will clean things up much.
-
-First I'd like to know whether I should move the MMIO timer to the
-fwnode approach, which would remove the need for this GSI mapping
-completely in this compilation unit.
+Yep, I will fix it.
 
 Thanks,
 Lorenzo
