@@ -1,54 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796858690;
-	b=xuCTYwWefjsPANKYxqOEYfXL2MfpOeryaqbcI77yfXa4ukYchGaFn8LjlDCYhj17PYzB
-	 2aHr6v13Cgy4ErLkYU/rAlN50dea55i5ZJnipCY84ErxkV3G6gRH3gsX5tLrhKH4ooVdT
-	 bJ1D3Saw0pl11Vzu07GS2aK1dKFYVSTZ2NtXwFwI701GCkuFEmI64ZY9h2zEI7JoaG4p/
-	 cpz2doDvVGnhZHZTGPcNz9Fksmv3Fhcf8cXsruEq5C4TTGgtA21Y/0EkqO09zhhpndgOL
-	 6IxgHYCY0DpxIRiqZP0b/AixKY8vncmCzn/PblWNKN7o2AURH4ceyIdut1UZlO3rqgQ==
+	t=1796858927;
+	b=WdG3Jm/SlhX7xyaHWGGE8XCgHtiGThHAI0+yfyQ81Sjo5t9EqsYn2sJPo58QO64SDACg
+	 CAQOzS4gu6WuLPlJkUH9Q1139VnHh3XDeqo/JKhRxwobC6GwDzxauKYj8H+XWGdeFVqQD
+	 f7b9H6R1Kz5/AhKCfB/Lrl2ad9oxoqNx6ZCkSm9RJyPfwbAPFyo3HHINbbGlJMGwXDhYP
+	 cu3bEQQK3yyROjyiucHy+F/iNu2BpQIzIwLAoQxd82HPIHKaGukeYT1M86y/cMLcIlbJb
+	 2ZnuWhGl8fhkWwtBGKP7+NdrOVmgDZ+CJEBSozHU5d90OpOjKZlfSkbgCgrkHC+7rDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796858690;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=u7BlBA+ojarSyzjgvSdGKIH/IYrKtQHsEY/WCcB1/zw=;
-	b=StrnRefItGXg/ZUllEYyJHjHwPNTfoEyRF2M9N/Eetr5rnACVAJmZ3EeIJ+3aoMH5SW9
-	 Wg4FmTKACrlksNJIeVH9C8Q6Jj2rM0b63kzG3H5p/WsGzYs8vg0EUMf1NCHgGeUTf/4aX
-	 JZhfdd2Br2d8+IQJaBR/+qekmDGarxgQYWjZBHtRa/MgFKl0h+vtYDOuhqfO4LUlza9cr
-	 w+BNiJU0rbKs0hYbe5dC1r5q/2CuYrb4aVrDjcJWo0tEEugvQg7I3dyg70tUU56lf59r2
-	 tm+phGyN0afPpT0FDS4eQZWTh6IIJ9KefkxeX442lVg5YjVaC6X8F76lycjD2neJILQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796858927;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=MuZn343Ofxtaf1cL5gFD+fAt9AZl7QVRu63AXv0Lkmk=;
+	b=wYwpxaUndjqhDEc2st3S9dKyoceZ+Fc/kObPDFSj/x7/ire2soNnEMcqHaIsU0nmf1t5
+	 DeZlUlGFCdXFf+DOzMLe2csg0rMMTbkZzWaw06smCX+MnbNVULFQfvB8kOs0N54P58lOH
+	 KWvrdNmumPMrdPW/djmC04V1+r3pxUYFFgIg3nJcMT85Vtks6XFGxNqD0HH00FYWPSbX7
+	 TPvwKkbGZJSZgZQDSi7jyfuwihUKBCCYd3uyycovuRcHGwyt/fgOOBTGw56cOVrfCf3LR
+	 h5mQzFRHV8BvaY/Gd8jHTx7BwaMC/k8wgL4mGPZWOV5FucjbouaAduf+C1nG96Hx0Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xtui6zrw;
-	arc=none smtp.remote-ip=91.218.175.131
-Received: from mta0.migadu.com (out-131.mta0.migadu.com [91.218.175.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5wljixm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07A47606A31A
-	for <linux-acpi@vger.kernel.org>; Wed,  9 Dec 2026 23:24:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07A47606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBEA3606A31A;
+	Wed,  9 Dec 2026 23:28:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=xtui6zrw
-X-Envelope-To: linux-acpi@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/1eWWAIsGzpMVzZQsgfzZ+QrvHaCjln7YGpCmZANLQw=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796858687; v=1; x=1797463487;
- b=xtui6zrwK1JXg6EROR+ie4uUlrTqcxlRk3Tilu2kwK/ww5Qq8JyAwc0MFfKtT/PVq1+x5mHf
- DzVuF8Ssc696/2D1siI63B+BQ7HDFbt5TNE/LAy9VupJBzwkf5/OptC8zrWWbuv86XbCghd0m47
- 2cHW3011R609xCXRN5SSGZ6U=
-X-Envelope-To: linux-acpi@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 266abe1700b8f12a;
-	Wed, 09 Dec 2026 23:24:47 +0000
-X-Mizu-Trace-ID: 266abe1700b8f12a
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <3cd277a2-1617-44ce-ac37-49f97243b661@linux.dev>
-Date: Thu, 10 Dec 2026 00:24:42 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S5wljixm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22D4C1F0092B;
+	Wed,  9 Dec 2026 23:28:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796858927;
+	bh=MuZn343Ofxtaf1cL5gFD+fAt9AZl7QVRu63AXv0Lkmk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=S5wljixmG7sruGC7Ux/QRvXWw29NwwbcQifp1MHb45Ig52MJ2ayhwBhSbSpFdp6jW
+	 1qIlAfxMF+rFrmKDmPJQecHQYaLSlxOkyIm39OxW2YColL4RT5dwc2KsjVN4vR+S/V
+	 t/cLlNLqgjfJkLku7RkHdAB1Dud5T9zW6pqsW/tnK/a7W4PKpRWPEuTXLaVRdrapSI
+	 YPlicF6YhpzCzkFovfbPpFH4nOCKrCFMz08eESV0uMkjXZxTo3F7gDInZfMYhXnhPj
+	 2Fze5W5Iq/FX/WPPBnfBhxGaZ12QKTKHrUiz44paYjgdqBxsBDa0i3PykJAkzavtkU
+	 hppSZS4sX2grA==
+Date: Wed, 9 Dec 2026 23:28:32 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Ahmed Tiba <ahmed.tiba@arm.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck
+ <tony.luck@intel.com>, Borislav Petkov <bp@alien8.de>, Hanjun Guo
+ <guohanjun@huawei.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai
+ Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, Saket Dumbre
+ <saket.dumbre@intel.com>, Davidlohr Bueso <dave@stgolabs.net>, Dave Jiang
+ <dave.jiang@intel.com>, Alison Schofield <alison.schofield@intel.com>,
+ Vishal Verma <vishal.l.verma@intel.com>, Dan Williams <djbw@kernel.org>,
+ Ira Weiny <iweiny@kernel.org>, Li Ming <ming.li@zohomail.com>, Mahesh J
+ Salgaonkar <mahesh@linux.ibm.com>, Oliver O'Halloran <oohall@gmail.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan
+ <skhan@linuxfoundation.org>, linux-kernel@vger.kernel.org,
+ linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev,
+ linux-cxl@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ linux-pci@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-edac@vger.kernel.org, linux-doc@vger.kernel.org,
+ pawel.chmielewski@intel.com, rdunlap@infradead.org, justin.he@arm.com,
+ David.Hu2@arm.com, Michael.Zhao2@arm.com, icheng@nvidia.com,
+ Dmitry.Lamerov@arm.com, maciej.wieczor-retman@intel.com,
+ sourabhjain@linux.ibm.com, sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 01/22] ACPI: APEI: GHES: wait for RCU readers before
+ unmapping
+Message-ID: <20261209232832.2b13afe6@jic23-hlaptop>
+In-Reply-To: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-1-157aac88560b@arm.com>
+References: <20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-0-157aac88560b@arm.com>
+	<20261203-topics-ahmtib01-ras_ffh_arm_internal_review-v8-1-157aac88560b@arm.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -58,167 +80,64 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ACPI: video: Add quirk for improper dynamic backlight
- source reporting
-To: Daniel Dadap <ddadap@nvidia.com>, "Rafael J . Wysocki"
- <rafael@kernel.org>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: "linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>,
- "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
- Armin Wolf <W_Armin@gmx.de>, "Luke D . Jones" <luke@ljones.dev>,
- =?UTF-8?Q?Riccardo_Zangh=C3=AD?= <riccardo.z.dev@gmail.com>
-References: <CAMnz_-D1tuK1th52nOUDX0FCF6dpzuXAbaacmVAtviMf5-NhiA@mail.gmail.com>
- <20261208055336.462758-1-ddadap@nvidia.com>
-Content-Language: en-US
-From: Denis Benato <denis.benato@linux.dev>
-In-Reply-To: <20261208055336.462758-1-ddadap@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
+On Thu, 03 Dec 2026 13:40:06 +0000
+Ahmed Tiba <ahmed.tiba@arm.com> wrote:
 
-On 12/8/26 06:54, Daniel Dadap wrote:
-> Some notebooks, such as the ASUS TUF Gaming A16, require a different
-> backlight source depending on GPU mode (e.g. iGPU/Hybrid vs dGPU-only),
-> but incorrectly request the same backlight source regardless of the
-> current GPU mode. As a result, the backlight control only works when
-> the GPU mode happens to align with the reported backlight handler.
->
-> Inspection of the ACPI tables for an affected system revealed that the
-> implementation of the WMI-wrapped ACPI method for reporting the active
-> backlight handler had a conditional which tested the value of an EC
-> register mapped to a named ACPI field, but returned the same backlight
-> handler ID regardless of the outcome of that conditional. Experiments on
-> the same system revealed that the value stored at that field correlated
-> with the GPU mode, strongly supporting a hypothesis that the field was
-> meant to reflect the current GPU mode, to help select the correct GPU
-> mode dependent backlight handler.
->
-> Add a new quirk handler callback that can evaluate a named ACPI field,
-> and then select a different backlight handler based on the truthiness of
-> the field's evaluated value, and plumb this quirk handler up in the DMI
-> quirks table for the affected notebook model. This allows the correct
-> backlight handler to be selected regardless of GPU operation mode.
->
-> The issue has been observed on at least the two following notebook SKUs
-> identified with these DMI product_name strings (both with the sys_vendor
-> string of "ASUSTeK COMPUTER INC."):
->
-> "ASUS TUF Gaming A16 FA608UM_FA608UM"
-> "ASUS TUF Gaming A16 FA608WI_FA608WI"
->
-> There appear to be six different models of "ASUS TUF Gaming A16 FA608*"
-> notebooks, including the two listed above. All are hybrid systems with
-> AMD iGPU and NVIDIA dGPU, and the NVIDIA Advanced Optimus feature which
-> is associated with the EC backlight interface that is controlled by the
-> nvidia-wmi-ec-backlight driver: It seems likely that these models are
-> sufficiently related to each other that they would exhibit the same bug.
-> It also seems likely that other TUF Gaming models besides the A16 might
-> have the bug as well, but I haven't seen reports of that, yet.
->
-> SKU      | Year | CPU               | GPU      | Tested?
-> =========|======|===================|==========|==========
-> FA608WV  | 2024 | Ryzen AI 9 HX 370 | RTX 4060 | No
-> FA608WI  | 2024 | Ryzen AI 9 HX 370 | RTX 4070 | Partially
-> FA608UMI | 2025 | Ryzen 7 260       | RTX 5060 | No
-> FA608UM  | 2025 | Ryzen 7 260       | RTX 5060 | Yes
-> FA608PM  | 2025 | Ryzen 9 8940HX    | RTX 5060 | No
-> FA608UP  | 2025 | Ryzen 9 270       | RTX 5070 | No
->
-> Information collected from the ASUS spec sheets published at:
->
-> https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2024-fa608/techspec/
-> https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2025/techspec/
->
-> Add the partial product_id string "ASUS TUF Gaming A16 FA608" for now;
-> this can be tightened to individual model entries later if it is found
-> that other TUF Gaming A16 FA608 SKUs besides FA608WI and FA608UM do not
-> exhibit the same bug, and additional quirk entries can be added if it is
-> later discovered that more ASUS TUF Gaming notebooks are affected also.
+> ghes_has_active_errors() walks the SEA and NMI source lists under RCU
+> and reads the mapped error status register for each source. The
+> corresponding removal paths delete the source from the list, but unmap
+> the register before waiting for existing RCU readers.
+> 
+> A reader that obtained the source before list_del_rcu() can therefore
+> dereference the mapping after it has been released. Keep the mapping
+> valid until synchronize_rcu() has drained those readers.
+> 
+> Reported-by: sashiko-bot@kernel.org
+> Link: https://sashiko.dev/#/message/20260708141859.0FA971F000E9%40smtp.kernel.org
+> Fixes: f2edc1fb9c81 ("ACPI: APEI: GHES: Improve ghes_notify_nmi() status check")
+> Fixes: b73cf7eaa6ee ("ACPI: APEI: GHES: Improve ghes_notify_sea() status check")
+> Signed-off-by: Ahmed Tiba <ahmed.tiba@arm.com>
+Looks like a correct fix to me.
 
-Thanks for taking a look at this!
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
-I will notify ASUS in an attempt to have these kinds of issues disappear.
-
-I am not familiar with video_detect.c, but for what concerns the ACPI in these models:
-
-Reviewed-by: Denis Benato <denis.benato@linux.dev>
-
-> Reported-by: Riccardo Zanghí <riccardo.z.dev@gmail.com>
-> Closes: https://lore.kernel.org/linux-acpi/CAMnz_-Dgg2eCgZxcCaGuKPV=3-kCfg7ajd9w=vs2fGL-Cb6hvw@mail.gmail.com/
-> Tested-by: Riccardo Zanghí <riccardo.z.dev@gmail.com>
-> Signed-off-by: Daniel Dadap <ddadap@nvidia.com>
 > ---
->  drivers/acpi/video_detect.c | 52 +++++++++++++++++++++++++++++++++++++
->  1 file changed, 52 insertions(+)
->
-> diff --git a/drivers/acpi/video_detect.c b/drivers/acpi/video_detect.c
-> index 2050b8ff5384..2c4f94bfae62 100644
-> --- a/drivers/acpi/video_detect.c
-> +++ b/drivers/acpi/video_detect.c
-> @@ -131,6 +131,44 @@ static int video_detect_portege_r100(const struct dmi_system_id *d)
->  	return 0;
+>  drivers/acpi/apei/ghes.c | 7 ++++---
+>  1 file changed, 4 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
+> index 5d888c82efea..18dc77491277 100644
+> --- a/drivers/acpi/apei/ghes.c
+> +++ b/drivers/acpi/apei/ghes.c
+> @@ -1598,8 +1598,10 @@ static void ghes_sea_remove(struct ghes *ghes)
+>  	mutex_lock(&ghes_list_mutex);
+>  	list_del_rcu(&ghes->list);
+>  	mutex_unlock(&ghes_list_mutex);
+> -	ghes_unmap_error_status(ghes);
+> +
+> +	/* Wait for RCU readers before unmapping the error status. */
+>  	synchronize_rcu();
+> +	ghes_unmap_error_status(ghes);
 >  }
+>  #else /* CONFIG_ACPI_APEI_SEA */
+>  static inline int ghes_sea_add(struct ghes *ghes) { return -EINVAL; }
+> @@ -1660,13 +1662,12 @@ static void ghes_nmi_remove(struct ghes *ghes)
+>  		unregister_nmi_handler(NMI_LOCAL, "ghes");
+>  	mutex_unlock(&ghes_list_mutex);
 >  
-> +
-> +/*
-> + * Handle cases where the correct driver depends on runtime state that can be
-> + * looked up via a named ACPI field
-> + */
-> +struct video_detect_runtime_dependent_data {
-> +	acpi_string acpi_path;
-> +	enum acpi_backlight_type backlight_type_if_true;
-> +	enum acpi_backlight_type backlight_type_if_false;
-> +};
-> +
-> +static struct video_detect_runtime_dependent_data asus_fa608_dmi_drvdata = {
-> +	.acpi_path = "\\_SB.PCI0.SBRG.EC0.G40C",
-> +	.backlight_type_if_true = acpi_backlight_native,
-> +	.backlight_type_if_false = acpi_backlight_nvidia_wmi_ec,
-> +};
-> +
-> +static int video_detect_runtime_dependent(const struct dmi_system_id *d)
-> +{
-> +	const struct video_detect_runtime_dependent_data *data = d->driver_data;
-> +	unsigned long long val;
-> +	acpi_status status;
-> +
-> +	status = acpi_evaluate_integer(NULL, data->acpi_path, NULL, &val);
-> +	if (ACPI_FAILURE(status)) {
-> +		pr_warn("Unable to read %s (%s); skipping video detect quirk\n",
-> +			data->acpi_path, acpi_format_exception(status));
-> +		return 0;
-> +	}
-> +
-> +	if (val)
-> +		acpi_backlight_dmi = data->backlight_type_if_true;
-> +	else
-> +		acpi_backlight_dmi = data->backlight_type_if_false;
-> +
-> +	return 0;
-> +}
-> +
->  static const struct dmi_system_id video_detect_dmi_table[] = {
+> -	ghes_unmap_error_status(ghes);
+> -
 >  	/*
->  	 * Models which should use the vendor backlight interface,
-> @@ -986,6 +1024,20 @@ static const struct dmi_system_id video_detect_dmi_table[] = {
->  		DMI_MATCH(DMI_PRODUCT_NAME, "Mipad2"),
->  		},
->  	},
-> +
-> +	/*
-> +	 * ASUS TUF Gaming A16 FA608 models have been observed to require different
-> +	 * backlight control devices based on the GPU mode, but request the WMI EC
-> +	 * driver regardless of which GPU mode is selected.
-> +	 */
-> +	{
-> +	 .callback = video_detect_runtime_dependent,
-> +	 .matches = {
-> +		DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
-> +		DMI_MATCH(DMI_PRODUCT_NAME, "ASUS TUF Gaming A16 FA608"),
-> +		},
-> +	 .driver_data = &asus_fa608_dmi_drvdata,
-> +	},
->  	{ },
->  };
->  
+>  	 * To synchronize with NMI handler, ghes can only be
+>  	 * freed after NMI handler finishes.
+>  	 */
+>  	synchronize_rcu();
+> +	ghes_unmap_error_status(ghes);
+>  }
+>  #else /* CONFIG_HAVE_ACPI_APEI_NMI */
+>  static inline int ghes_nmi_add(struct ghes *ghes) { return -EINVAL; }
+> 
+
