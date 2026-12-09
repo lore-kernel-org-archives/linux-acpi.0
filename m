@@ -1,134 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796815189;
-	b=F1vIb4uJdIPzNz3GoUH9rsZ3RXoULHEPhuDlWR4r+8CxiEejBVIxFWtnFqQw7frwa0ZI
-	 i6rWLP21pFnR7GvrSmxJxA73ndNeP2N4UkDqVUtca+2aLH7L6TAUyXmfY/fWUIGEw1yPQ
-	 86FpGe3HduOa2k0kQWu/O19A7VBwC9ITgJQfRYvTzbZmN2YRPZwq8GdapzbicAlAMGYM+
-	 ICKQ/j1Gxw24otXNSEtw/jR4CRUJm5v0WK5hhmtqKpRqZBTqvaD3UYVquL7dIxryDOjvQ
-	 0T3nxnFjmBQBQwpB+3dN8jtGZ7yc7lM7E4B7UD3HS6QgZfxYogkSqLQoQS3fD5kaPWw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815189;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=4lzjxwP+z79zziMsS108Suya0cEGoz8v1o1VPTcER/Q=;
-	b=xqUM4oEOYW1kRxUwwqCFEaCCF9heqiytAML2nuYC/e83bkw0x5ioM9Yhq2lQ/piQ/4Lf
-	 TmcswqI9EmRPJVSq3mcUoUe9Vvyk25kMdhSN5oMNn+xWiAMSlVpUUyQviyGxnpBSfHr5w
-	 q7VPIhq3p3ZcpOpgfXOsDqoSFf8MkOLl7U+uyqmQm2jMzS0PkmVYvawBZ5fBFFQ8FZzRP
-	 MeM6rexbIEXj70TTZfnLKz93azWXH+oWEqb6O57QESZcvTsL8e/SZSX/9TSFGjQRS61/G
-	 eJOgDBjSZNvzzqpjc073WbNs8pI/uF2KwnfZGpcI/2FJFWExpG0WCdM/1tRWbowfhrA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IBCFWS97;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R+im3OtN;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796818175;
+	b=d2WIR+Kt4MRffZUjqu4wsbOYFGQLfV7csOQ0+LNryvOLq3hNsbXDHCzKZ5yeN/TV18nL
+	 si8wm1tLKUP3wJId8piKd8v3ajeCFY4XX5cQM5StV1gcxfSZALQYyDQT6VuUF6W656zu3
+	 lH5BCpGiBhioZLOxcWJUDImUMEeyJ5/xhTuzfddSbKn5gZqqucxw/va4oVGro28JyROO4
+	 SAhvXai1f3wWwYkAItFzkzb3wYXZIT8EClYFEdb7s09iaJHo51nAocAjCMbUA5z30/v+F
+	 EsJoPS+xYeQGDHZjk5GvVsF5FyFKmZNpq4R91yr2Ip0rikC0/sDDgS+HVVZvk7iYchQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796818175;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:MIME-Version:
+	 From:Date:X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=qAAV/+DYl7zyeazQVOJPzpzv+gRpTXY/S2mUiUIABpg=;
+	b=06g86gx0uCuMSWvfVoR/wBmoZ/d55c6zKD3UGbOPl7FMQ9MGhosBKHZ6eDkAVY/wBmKZ
+	 D0mokmo7ebWVENqxA2PnyCuAXOuCIr82zRn2aiuDMCHzGW9v3RvNGhwLCUE1aYK49N8PU
+	 c81Dg2og5SuCPqxKb+YH/cZUNN1zUOfZ3MSJLcWFYVAjMzkkp/7PzWMtf5RXiUK4mDrOB
+	 YTEKwP0MAzU1Pbv8Y44Elv2KPO4K0hj6lxq/rFDT3RTofsd7IWZQOsgatoazyjFucpSpx
+	 8AxbW81b4i1+SXbY6DKIXsiNtN92b+xjQEyieZQxGb5PPIpwZ2wG8xCWbIMuTsyg06Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OtZDMtvU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55799606A32D
-	for <linux-acpi@vger.kernel.org>; Wed,  9 Dec 2026 11:19:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55799606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CA0B606A336
+	for <linux-acpi@vger.kernel.org>; Wed,  9 Dec 2026 12:09:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CA0B606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IBCFWS97;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=R+im3OtN
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASMro1498664
-	for <linux-acpi@vger.kernel.org>; Wed, 9 Dec 2026 11:19:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	4lzjxwP+z79zziMsS108Suya0cEGoz8v1o1VPTcER/Q=; b=IBCFWS97+Dqa6A57
-	kWcW8CSAfLelj9G2kk2ypT79GTvqeCoigzEFw7PW+Zxb+yM47iMO6r4kHJlNgUNy
-	Ff659VFKfeNsjd8kWUMT9qQViuPY0gsdlZNMj1nzQ+3mAmDaZadAOmWMu5Rehc3K
-	e6YSk43ozmhStlASrsYNdfw0cYxvBM5YoRkSygO0lYoRWLW2RGG61EptDIqZc+y7
-	aTThynbVmoOs4uPGj2+24s4js544l1Ob4wyHg9paapAu+Es1u9XLxyOqJ9QFvl1A
-	zz5NEnm5WFLXPf9RTk075hsfNUXTF6Bk8w9Y02b0S7sbwdin0oDFuRKWKmH+XpLi
-	35q0+A==
-Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com [209.85.222.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jeqh1ba6k-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-acpi@vger.kernel.org>; Wed, 09 Dec 2026 11:19:47 +0000 (GMT)
-Received: by mail-ua1-f72.google.com with SMTP id a1e0cc1a2514c-99064f8c7efso403858241.2
-        for <linux-acpi@vger.kernel.org>; Wed, 09 Dec 2026 03:19:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OtZDMtvU
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c5545be0390so109910266b.2
+        for <linux-acpi@vger.kernel.org>; Wed, 09 Dec 2026 04:09:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796818173; cv=none;
+        d=google.com; s=arc-20260327;
+        b=D2XGOTes04M8gBfZ2Z5/0UJebyQFLlq9SZMe0sln7sSQS/gXFVSHymL5W35Op2g/d8
+         OwBvCLdQV8AQB7AcQa/2AH4HKXE3fA9qLQAFfpSXSbHSTl8xfwMlWvpHAFJPVFOimJPt
+         JEsBNbKvWDwBR9djnWrLGzopUiw1xxBWuPV+IVwnFTVJ2vzJJfmKkI0Qj09DkpRWrgLX
+         gfc8F4H1g/dPFCeWZLwXoxrGoVk2tau/B01pcKsOVRrFvToqeIZRIorzhcNBnYXaiQ5u
+         dOwFFMdna3jxUP3AZdIdlyngqf+awFZfZ/LD8kTijnwNEFY2JAQOGzw164z5wF0Ygbw3
+         1Okg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=qAAV/+DYl7zyeazQVOJPzpzv+gRpTXY/S2mUiUIABpg=;
+        fh=GmFy5nA39On4RWbrn/GETH8dUHq8oY5XORs93v5i3qg=;
+        b=X4O21nyja6hRzlRI9gUuVgy/1YVOBZesEVErWQCoBghXZ8uP4nO3xSjbSE72VpHbkh
+         bmXkP2ves6gqcA7UTNgsDjK2jswmlWqlxqayqVhA2bEjohP4cAYHD3XF2n4l2N9Vb+42
+         Q5a9Wv2qdnkORJ+lqljflGSriSkrKhYA/jz2xZ3UwQHtaMOmso46gIJs13t92TNsFV0E
+         4WAW14DkenAAJjoP1muZM9rF/ybOJa6HSdpJN3+s1cxiIbioCZPuE0klDhrEKuey1Elz
+         XAPkOdbafd4or4QyCGDbkxjNmLj8/TI+v8RZFuDLSurQmP5E4rgVh5TPXwEGZujApbNH
+         D1Cg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796815187; x=1797419987; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4lzjxwP+z79zziMsS108Suya0cEGoz8v1o1VPTcER/Q=;
-        b=R+im3OtNfm3f+YvpKtYx2NerpAaBXodd/6EwOlDfOXbVjaOyIQgsyGRFFWgYL78RIz
-         3d3HSDy0qz6rMhFpzhM2mH6+TT0KbXQnCbNYZNA1+vsby5VZo5JMIjCPeYh//PIhfDJV
-         5rlPGiHrpSalJvXHzRpYj8jCy9xfSR1zyCndabpNa+UktZ0uFNrvG/Q18sPsHklqxYU2
-         +0zc925zrgMA+j7ufi+IDSR1uwCEaH+y2eSWwxa1R5JANn6ddFtk0xkY4VMgMLQMcFL1
-         VERVRFN2601UhjZOr1nzLYZC95IPFvKOwNkp61Bae6zPjpSrTH/UQO5JW3uTsJWzvrGZ
-         qaxA==
+        d=gmail.com; s=20260707; t=1796818173; x=1797422973; darn=vger.kernel.org;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=qAAV/+DYl7zyeazQVOJPzpzv+gRpTXY/S2mUiUIABpg=;
+        b=OtZDMtvUuMXllqKlA3ezk+mv1CNbWGf37jnYzaZxXZYh6RZ0ZMgGnee1ITXKp7P7Ne
+         MlO+dF2kyFkl3aZrvWYi4/wtcPps7GpSR9RPIdTsd0B0UI+wjy0asKMiZCzhkPXXzXoq
+         vPzfkRoHuI5xl8LNIJcxuqyB8ELpzDwC5Cigs0XNP2cpb1XuJoiGdQ2dqrMIurFGFdmF
+         bPtMi9+uX+UzCGoigUMO5m8Xa/cKH87r+cMhSPntrmju8XxXU+EvQA0LnZROSIv//2ol
+         es/aTMnTNMzmh1w4hYxRo/nThZyZO5v3sEoVDw7cXojfiWkp4CO2wIsmfMqFruw2YHgH
+         fFxg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796815187; x=1797419987;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796818173; x=1797422973;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4lzjxwP+z79zziMsS108Suya0cEGoz8v1o1VPTcER/Q=;
-        b=kynVKpFg/IAxrntOc5pumPQulYX9JyYgEUgtUfsomQ7cmAWRf81dJSCZZMVrBzR25w
-         3GfRV39pZ/XUVQcez4hikryMq+Mzb8S/r7lPtxsfzCse4JEgOvxxNDmXrz4Wrf9HV6jt
-         wcHrRwz0usJ8x/GyJMm+GtV4hqGg/lnBdTW11Pyp/ABollvWDor3S3qLF/cqJjIcIa7u
-         E2KK7uSf3ooYK69Hy0fCOABAeP1tT5R1vYPHbcko9BgLOMKWq1NNraoUpPE+0dPdiVVy
-         2/mDd1Pyiu8L6I2kZzlqvPJ73FTUk1zB9eGpE58sx15kQOSWO1Cv4PDyJ68/AFXMultw
-         e7ZQ==
-X-Gm-Message-State: AB4q+uFn1MBPGV1b+NaG6jOSxr2BoXGk2tp0uEoZ5dO7lwcdEdYCfhsO
-	gaMjpGfTPx7kXG0iDCU5zZN121TqVbyDHXbhWEFtXsbUCh48RA4g1lmDJwsDj9RPyJLQ/l8rKJZ
-	rHzamsUYOTdElQvAjA9wkqnaYPZTWi+YBxrICjgB8tADdjd6L4TRMxO8t2qJ93Wmr
-X-Gm-Gg: AZFdTZdcibRZ9v8DkujxPwZc9sv8RxX71wGefOR7zZDX/oD/OIMKZdIApGfZ56ltfhv
-	NfPvxrdGbUB3R8MRuWDDCe0tUbP/9lNSiRrXO9ujpigC9znkYTEEE/hS+VXGDYE4hhmxbV76YV4
-	jqF1y+AS5DFjzrcCl8STDdRHK5ZGGZdddrBR8rBWLpd+F0dAZ448bMWZtF73FY3pEp46dvgTsxL
-	RM72q8oye+ugh0bHHfB65hPqmIFxsHRtruujp5Md6Kdj3ABxXUL1pAnQdan4UqwiPp5A6AW2dXZ
-	F/bSj+pfHCLNm9gttkPVmEDYsR60Ur3D9doBV+wObP1Lh+1IoLeaniqJGp6OfSkT19YHF950FFW
-	rplKO3Yi+hEE+/Jy7wOLVQ1FCHU+3Mog9wqqf4FqaWjzELTqQZR/aWilQl+jQXvc+dZY7kzcLQ2
-	9lREfIG9ugA0z8Z0+480NJvsBkltF2ioIdR1bbhAUAy09gM7tAkbUQtEx+jUIb5Q==
-X-Received: by 2002:a05:6102:26d2:b0:7cc:2c52:47aa with SMTP id ada2fe7eead31-7db4887a12bmr1003182137.0.1796815186704;
-        Wed, 09 Dec 2026 03:19:46 -0800 (PST)
-X-Received: by 2002:a05:6102:26d2:b0:7cc:2c52:47aa with SMTP id ada2fe7eead31-7db4887a12bmr1003157137.0.1796815186221;
-        Wed, 09 Dec 2026 03:19:46 -0800 (PST)
-Received: from brgl-qcom.home (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298aa4cfsm5733105f8f.44.2026.12.09.03.19.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:19:45 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-        Daniel Scally <djrscally@gmail.com>,
-        Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-        Sakari Ailus <sakari.ailus@linux.intel.com>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-        Hans Verkuil <hverkuil@kernel.org>,
-        Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-        Kees Cook <kees@kernel.org>, Andy Shevchenko <andy@kernel.org>,
-        Len Brown <lenb@kernel.org>, Rob Herring <robh@kernel.org>,
-        Saravana Kannan <saravanak@kernel.org>,
-        Linus Walleij <linusw@kernel.org>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        "Gustavo A. R. Silva" <gustavoars@kernel.org>,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: linux-acpi@vger.kernel.org, driver-core@lists.linux.dev,
-        linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v5 09/10] gpio: shared: remove unused field from struct gpio_shared_entry
-Date: Wed,  9 Dec 2026 12:19:42 +0100
-Message-ID: <179681514904.54133.11469910087885381930.b4-ty@oss.qualcomm.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261130-fwnode-for-each-prop-v5-9-2eac6c4937f9@oss.qualcomm.com>
-References: <20261130-fwnode-for-each-prop-v5-0-2eac6c4937f9@oss.qualcomm.com> <20261130-fwnode-for-each-prop-v5-9-2eac6c4937f9@oss.qualcomm.com>
+        bh=qAAV/+DYl7zyeazQVOJPzpzv+gRpTXY/S2mUiUIABpg=;
+        b=t94MKyE9f17tfEuSEdqLhjvvmX0InW/aRFg77nam2sKp24bwZTjI/oVbi708F5N7Xa
+         Gxpj9ftQ0GiTK3bSLnb7e3lIaZ0ArxQvqSuhDEjIkdvGyGSBDOLvQosTTN//BfsG9Yic
+         eLUN/zsji2ZHEVLJNn/JfNzdl1izA0nhQMBvBcXF97U8YzpLmqssNT6IocUGga2lbOQh
+         xYbcFbnjy0XdGCnu6Zmv+clj0/uV+g7/WhsElXqdM9edFnIQ7FHGVhDrYFwuI2m+4zb4
+         fpxbfxjOztQ3NNyi3/cIApPOceTjA5aBDmhOU6ZSE9IC4GzeCQUgSYtNmRVpLr4golSK
+         eZFA==
+X-Gm-Message-State: APuU4Z9esiIs/RKnft9UQbFwloi+Q3d4yQQSJ6PepK/VOS17OSwzuz4o
+	lP7HV6Hv2seM5BbqpT5TG9pPUo6Ithf3VwDiFzz3nUEtycUO028BAkVsMsd616FJacxoU6ArsL3
+	M85MwoK5HNj7jgf37fv05fE3DqNmmoC4hJsaO2Es=
+X-Gm-Gg: AZFdTZdhb7p/U1/FP+gUIr5dBHko8Wb9KUw6YnWAH60wU4kWv4xTuRLKClV2wxd0sOi
+	gJFVz6W2m21my75TUhbRkg51S+dvsUV/O7use805NCkWMukXDZfIexras4DgN3ot1MtbhDtKJZr
+	RJdSBnScp6Uo0oRQfEoDX3VD/OrCBSxWHVhqz8dx/+5w5f3ADWSnxXPVJdyHhNAlGmmN5L7VfF8
+	vNX8KzeeQcGD3GAPzFvQGuS+8NY1kkQR/BB+gTJcgtvmERHbQFG0GTYBg+kRRAmHFH4qVrm5rMt
+	x8fA7hLU8wQ4mZ2q2b900WBtWqZgIcHS/N5s/UTfShZvFJa9uCl9NhGs5V4M/BJ+taTmkScByo9
+	+ElLHZVa2brE6skicrQ178uuFLoUEQwN95gmdh/voaxxVIYTV04KNmmiggZIkCi9C4MMY2A==
+X-Received: by 2002:a17:907:2d2c:b0:c46:6a50:40c2 with SMTP id
+ a640c23a62f3a-c55966c9a29mr203830266b.39.1796818172638; Wed, 09 Dec 2026
+ 04:09:32 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Wed, 9 Dec 2026 13:09:31 +0100
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Wed, 9 Dec 2026 13:08:51 +0100
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -138,50 +103,46 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: -zT-pXTh445ggxAL3Ujw_K2-WSqPugil
-X-Authority-Analysis: v=2.4 cv=Wc2Z+EhX c=1 sm=1 tr=0 ts=6b193953 cx=c_pps
- a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=RlthYGfdBLm5Zfim5RgA:9 a=QEXdDO2ut3YA:10
- a=1WsBpfsz9X-RYQiigVTh:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA0MSBTYWx0ZWRfX52rgar8Kyeev
- tuO/jRk2BF5Iq0tmdKi8W4lA6/LJ91VO2Mw090Enf5buIfAEk2TuVoaToDugpdLL34N3e1fTr1X
- upVvZY6k9oIV3KcBT85V8GZZhImdX35IGpyD1eQVUoIV6gsYFpqOcV1OqW21Tebv50Fgk1p0C9r
- cfHw06ZRU+NG9votQrr2PPHD8IG8yC4PalrRaTps8grlIgIHpOjdhZqCNwxogMnwZziJwOhW56X
- xOWh2XE6CEESvo3aDsb/GI+LeceTrfc+MmVPam+C/XdNQpNa+dnU4Vyzift1JFihNcgSsL244Dq
- DKUHm/T865LY5JXmJwuyz8vFP6H8nTwLOklRSQNjz1OALMoQtR0BUdhcgddgH4CQjWrzPYkFvXc
- JstvWrPfCwmSn/2rwq0aK3ekl+wNCJ95OoOm7F485xQQ/J7A2GgADRzwpS3658lR9iKfgAb++M+
- CWmJdWuV3W++dfAF/cw==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA0MSBTYWx0ZWRfX39VDDApGWMgG
- NGU9UBEAOMjtQtGHmkAmwyVGg01icdQBCK+4hNAv4hEDeW+Dz/KtbBibgNfo03w/c2B0wIsy51D
- 7fget7QLZi6ktSRlA25+B/BvHH8vQ8A=
-X-Proofpoint-GUID: -zT-pXTh445ggxAL3Ujw_K2-WSqPugil
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 suspectscore=0 bulkscore=0 impostorscore=0
- lowpriorityscore=0 phishscore=0 adultscore=0 spamscore=0 clxscore=1015
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090041
+From: Huang Junkun <hjk31415926@gmail.com>
+Date: Wed, 9 Dec 2026 13:09:31 +0100
+X-Gm-Features: Aa3M54p74xWWjK3gzbhFBO8rSDr96hF6ZOvpIFd9k6nH6xv8lnvHS3pRJdDeBA8
+Message-ID: <CAFvUAssMMewrAWq+bGdAJwd_soUTPNe7N=D4fzx+1dZRPC3MPw@mail.gmail.com>
+Subject: [BUG] ACPI: VFAN._DSM fails on Lenovo Yoga Pro 7 14IMH9 (83E2)
+To: linux-acpi@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+Hi Linux ACPI maintainers,
 
-On Mon, 30 Nov 2026 15:47:58 +0100, Bartosz Golaszewski wrote:
-> The index field in struct gpio_shared_entry is an unused leftover.
-> Remove it.
-> 
-> 
+I can reproduce an ACPI AML type error at boot on a Lenovo Yoga Pro 7
+14IMH9 (DMI product 83E2, board LNVNB161216). The system boots normally.
 
-I'm queuing this stand-alone patch as the rest of the series likely won't
-make v7.5 anyway.
+On the same machine with BIOS N9CN35WW (2026-06-25), the Arch Linux
+7.3.7-arch1-1 kernel logs the following sequence twice at startup:
 
-[09/10] gpio: shared: remove unused field from struct gpio_shared_entry
-        https://git.kernel.org/brgl/c/4e35a458f32e59e22c5a0b3e13f418e3e5122852
+  ACPI Error: AE_AML_OPERAND_TYPE, While resolving operands for
+[ToHexString] (20260408/dswexec-433)
+  ACPI Error: Aborting method \_SB.VFAN._DSM due to previous error
+(AE_AML_OPERAND_TYPE) (20260408/psparse-543)
+  ACPI: \_SB_.VFAN: failed to evaluate _DSM
+401861a7-fe99-ae41-a488-35c75926c8eb rev:0 func:2 (0x3003)
 
-Best regards,
--- 
-Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+The preceding error says "Needed [Integer/String/Buffer], found
+[Package]". To reproduce, boot the standard Arch kernel and inspect
+the kernel journal with journalctl -b -k.
+
+The VFAN error was also present with 7.3.7-arch1-1 on the previous BIOS
+(N9CN34WW). It was absent from the captured boot log for Arch's
+6.18.67-1-lts on N9CN35WW. A same-model Arch forum post records the
+same VFAN error on 6.19.6:
+https://bbs.archlinux.org/viewtopic.php?id=312592
+
+The logs from both tested kernels contain a separate CHRG.PPSS /
+DPTF.FCHG AE_NOT_FOUND error. The generic acpi_fan sensor has reported
+0 RPM even with noticeable airflow. I have not established a link
+between that reading and the VFAN error, or confirmed an effect on
+fan control.
+
+Could you advise whether the VFAN _DSM call needs a kernel workaround
+for this model, and what additional diagnostics would help?
+
+Thanks.
