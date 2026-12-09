@@ -1,89 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796766752;
-	b=0lp1DtigEDBCU9CcTAvMQF8T7wDo3i73t0lsK2DmNVLnNDCzcGhsI6kowWa/N3cjZ9pN
-	 d3HYStsw85obgDn+VWYBcBLdjOxZp+T4VniTRn8782+D3ThohCQHfGVTfoSfk4Di62RfK
-	 elnCEHRq4pO3veTpXU0yl51neN7gw/10Od5PRUQTwUi4sTZ2liMoVQXWEWpeUI92d19b/
-	 qLJ1jhVd/ioE1gD2Wwo+NyyvZcMQMHLTH0hZ12d7ySv7hNf4lDfF3y3wPF/0lquxfDS5N
-	 i691ojpaEu/zxGvgw5+Yk0+80W1ytBWXwxlM8WHv/DSkEP+tAsrrfzY2c4XbrY9A9ug==
+	t=1796791269;
+	b=HhASx5xQeNL5QqphgZsdt2n5h38Pw2uRff6akrBBcF8c3PAEyI5mUnRrGwwmDyZHGcwh
+	 9m3xo3IxeRjeGtK1UT33t51aUVXNBYr1IbTmwMxQqmY1iHqKKY8TSLZctN4l/2XYcYzdj
+	 5gVGsbVARieIUbkQhxOTmi4Z+pcAHxLkpYvQAz6RfOfXF9rROG/kJofcd6UitWq3qhkQ8
+	 +Xgt2NHgrf3Byh0Aa6Vtot/zsmyceFdbEZ1CKGPezAAb7DU4jgxhAyo9fyrf4po9q59hz
+	 ktRY+wPih6VCWRe9fxQyxvGLBqowZOuvLhNY/OOLVwm9J8ah9sKEgIzFCmeokcwCGtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796766752;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796791269;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Sender:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=gqoslAL2nwUE2Ye2uRS742nzXgXoKgRddqZoqHzHNAI=;
-	b=Ehpt7yjLYCVQfeXvW9OKxhhQ1IS8mt20Z4X4ou3ss9wfQmfMUW4cbQ5LI7gPOiqoD62W
-	 1avFQBZsDp4IDU8wflZiJ1jtpdnoYB2EZgO5judf3V+g6PJQipTlbeC+0fUVNHnY76hW7
-	 BoZIXpMtBckMUnT06Y0FopW17qFStskBpTbv8JsRn/hYG85DxVRT7bqpp8SJM+dvO0LTq
-	 CMuLNqhKO0X1cmHLhpAJ1p9GHJ40hKulXATi/15fIjPaTX4DAuM5/RBetaPmAqeFBS43T
-	 pAgXkgDJKnvU+ljG5yKsMsAf1fbR/X7Nv+tSRKyzeoDOnkzz5UdzRzNjklTU/woz/PQ==
+	bh=C8ZL+5NAY4A0KOfopRFd5agye/9W5GY/Hz4rbGUdTyU=;
+	b=eVG9a4Q6oeVXtniZbEAiNly/DzUi0C9KwOeqiHFTTy4aZ7DLVwADLH3KM5WTy1Q6OJmM
+	 TJHfEWOJBQHChaK2szirW6f3NfeHP0OOPLaeqS9XqSyCby+kbKeVj+zlbJFW4m7GkbDui
+	 7T5qoFXlFmyx93tkepLZzRbojEga7W1dFYFgjbO0DgPMV4rRY0O+5nSmslC8njkZFiBHs
+	 aiaml2e6GYJRR8JVf3CSLqbZSTWdXg5j+BgQ7ao8uEFoPHkS4EytWzeVsCcWWRIGqHcau
+	 d+En/iTR89lVvqcESmF8rmugVUIKqR2l/+MnTuRkghkRQVaF8tBrn1Z2jdfPcDhajOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=Lqpakpd2;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=debian.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kagIZNia;
+	arc=none smtp.remote-ip=209.85.208.173
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A64B3606A31D;
-	Tue,  8 Dec 2026 21:52:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A64B3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E30E606A334
+	for <linux-acpi@vger.kernel.org>; Wed,  9 Dec 2026 04:41:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E30E606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=debian.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=Lqpakpd2
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id D1BD140E020D;
-	Tue,  8 Dec 2026 21:52:23 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id Xq4PsVFcT33f; Tue,  8 Dec 2026 21:52:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796766740; bh=gqoslAL2nwUE2Ye2uRS742nzXgXoKgRddqZoqHzHNAI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Lqpakpd2jGDjxlsnbc525w0UHu39T9FOt7CBz3XLP9/5ZTuwx1Hn7SHDfnvBoMg7r
-	 Vu8XVze2dAg0gMLGdoyOe5It+W0jrdSe/xYPDKXZcinIKLkpXlf/VKKOLlM0D+Ie7F
-	 s7vPKmgTEDpBCdiIda/I3EWV1L5HrPoZx/PjRbzv0xk2/Ilh1huM/gIsn3PtGpV03/
-	 OFWF6Tc8sbjnHG8061RyUPuB+YAJYJ7Ir3IzH01NLetH0sg/SMsFo5Reo11y/8SIaR
-	 PPBvBhbc5fbf25BCeooX+Uuqr70jPMH3IiFcaKXaAVPLMThxln7fKs18/XOMLI9Bbl
-	 Ha3QutZSpOIel/n9ChmxxXxZWtlXiGpt0m7IgHN/i26PPXnsUE5dMsb97tbcUK5LPx
-	 0/a/bUtV9R4W851p5WpBli+ulx8gNosYIskxkQtFYZlhh1/b78Zz2qfOvMF3/ppbCS
-	 1UwmpmzQuUbobNpYYfKtlMt2andtXTQwMFnqDGgwMP4QBcnLaYFdHyH7cDS/4Lar0E
-	 cmi1/6Dr3a1tyaZDSzdyRjfy7ruY7fUGmcSHegFsjebwk80G2Mnu6vACUYNSUYsjxY
-	 7tKpZwdRvgFYtzQ8o+p5jN2Fl25Bghn3l7L0mvu9xG/Z6ijOlKpScM+vWA8nEMea7v
-	 SuzVDMhEHNc6euuq1cl+Z0to=
-Received: by mail.alien8.de (SuperMail on ZX Spectrum 128k, from userid 1005)
-	id 786B540E0268; Tue,  8 Dec 2026 21:52:20 +0000 (UTC)
-Date: Tue, 8 Dec 2026 21:52:20 +0000
-From: Borislav Petkov <bp@alien8.de>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, "Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Dave Jiang <djiang@mvista.com>, Dave Peterson <dsp@llnl.gov>,
-	dave_peterson@pobox.com, Dinh Nguyen <dinguyen@kernel.org>,
-	Doug Thompson <norsk5@xmission.com>,
-	Hanjun Guo <guohanjun@huawei.com>, linux-acpi@vger.kernel.org,
-	linux-edac@vger.kernel.org,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Qiuxu Zhuo <qiuxu.zhuo@intel.com>,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	Sergey Temerkhanov <s.temerkhanov@gmail.com>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
-	Thor Thayer <tthayer@opensource.altera.com>,
-	Tony Luck <tony.luck@intel.com>,
-	Yazen Ghannam <yazen.ghannam@amd.com>,
-	Ying Huang <huang.ying.caritas@gmail.com>
-Subject: Re: [PATCH 00/14] EDAC: Fix 14 critical and high bugs across EDAC
- core and drivers
-Message-ID: <20261208215220.GAaxh8FGTQZpAQVcC4@fat_crate.local>
-References: <20261207191843.1919506-1-lee@kernel.org>
- <20261207211648.GAaxciQLL8GrIjIwok@fat_crate.local>
- <20261208080345.GI12361@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kagIZNia
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b03082c3d9so4085761fa.0
+        for <linux-acpi@vger.kernel.org>; Tue, 08 Dec 2026 20:41:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796791267; x=1797396067; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:sender:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=C8ZL+5NAY4A0KOfopRFd5agye/9W5GY/Hz4rbGUdTyU=;
+        b=kagIZNiaqslF6e3SF5AiBtyNuBdq8Dl3vfSLfLh5IEI64PFO+moEcrvBgDfFUMaydd
+         8un+2oqCY1pa6okaebXTFqXNAYmJmaaFyOvoLvT2OIOXhA8EW+BcUb6G66yJyn9sq38s
+         1zQvUfl22eTmG3pxUQuKUjopdCm4QS8jpSSzq+M7EDnFcX3GvbNXKE7DsVgitnZYty//
+         v6naRkspkUTkULrdrloT4Az/14B+G3OvgEnIkocJMQrDU4WdFnZOpSNMP6zJgeEgB+r1
+         ohjlfXqirLfPwfNo/Ia9vjdEsq6N11k80XCP+DZVlDfkYDIggt15B3b9++FhemTET01Q
+         Sz/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796791267; x=1797396067;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:sender:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=C8ZL+5NAY4A0KOfopRFd5agye/9W5GY/Hz4rbGUdTyU=;
+        b=h2lHF3/fj+7nUPBDw83N9Y1VcK+h2hSmad+r82qbG0K/jC6lC94NoSJsh+2GvFNaal
+         THcrA9SpyHH+fwq7FuVmVRrKFn2wN97Bk4YQsUkmr///xXHAH9vSGVpQoy8oiBBMTLvN
+         NyPrgqVkCp6wneLvZ9LaBfTtsu4Cuw+V00k7cuGg86UHHKHt2+qZEWxOkFvemgneiGc9
+         2BCxXKa9tsuh7kfhqvFDnoi7rqG0njH/LVp+67hJ4W+tNfv4cRrtJGxrG/2tfNML/wnb
+         UZ31LaUdXU/DtVLAa+uBXuTFGE+58Zu7H5tjz5aMhRYAYbPe8RwplP1pkVs0e8D20diz
+         ThYw==
+X-Forwarded-Encrypted: i=1; AL+hErH93lPc7Qd7XvLBcEZ+zZk6sCQJMuoQRO52KDWrtaKqVPRb+gnp3qimN2e62ywWkd7xt3f8CEp+D6NU@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwt9T5GLhYzJy60PjmTS0IVoN3p88PEZlrWZ0wFExjugvEymKs
+	smjk98KSCQVFJvpmeq+1MPOMCqX397g1HYToGYXESvH5Xq1CRsytw2Ov
+X-Gm-Gg: AZFdTZd1dBgHZ4E888ZAzf2YAL0StTcmFKdRsH65IxeUVqBboj/9N6ITfw0dGqIduGl
+	B++OIK+lw4QrbCpBu2QJjXNbPI8YxT7ahl0/BXuTqdQDCVfGCDSRGghLVgEJfCVq6JOHpPA5Jqj
+	8x5OGHzwGOKhWQDS1I8U29tiBT2CWCys0095tr0yNJTcYy+SogyM97fQnrFE1tl2f4XZ26cH4Yf
+	XpJtxdX9kJMEsgRmdBKqPtOtK+IpowHDpDBPQ5P5z4exuESLp/ct44TPaMb5G2k2T+kjUwWTr74
+	2IPHh8L1qri8Dctt4Ehoyi/5+P/qIMZvYPGQC6Filo2efBz/FiXzm17CRfnlnBHpRiNAvXdyj3Z
+	W4+Ijt/dB1XC2WWIeSYz8A8QCM1kL0c5AvYi8ZKuMWoVPhLfS/vW81k+8dQYSOw+m1wRJuONTQP
+	GIqvt9IIlc30KyK5axgC9obIVp8muReYzY18IcDKU/09nzJ9jA6EbYgBplL5V/3r+49uChdE61W
+	r3cXv2Z77SrHLGminE+GqrhEbtGQdO/ixFJ2Xvga4o9aR28grdA05CeZdccfFawds7QewdKl0F1
+	CZnM3cVSmze9fbmnuA+P29Y=
+X-Received: by 2002:a05:6512:3e08:b0:5c3:9fa1:f6c8 with SMTP id 2adb3069b0e04-5c3b4b346fcmr360193e87.22.1796791266440;
+        Tue, 08 Dec 2026 20:41:06 -0800 (PST)
+Received: from elende (elende.valinor.li. [2a01:4f9:6a:1c47::2])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c3b45dfb53sm305751e87.47.2026.12.08.20.41.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 20:41:04 -0800 (PST)
+Sender: Salvatore Bonaccorso <salvatore.bonaccorso@gmail.com>
+Date: Wed, 9 Dec 2026 05:41:03 +0100
+From: Salvatore Bonaccorso <carnil@debian.org>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: Christian P??tzsch <christian.poetzsch@kernkonzept.com>,
+	sashal@kernel.org, Augusto Caringi <acaringi@redhat.com>,
+	linux-acpi@vger.kernel.org, linux-usb@vger.kernel.org,
+	mika.westerberg@linux.intel.com, regressions@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+Message-ID: <axjb3ye0OdVKV1MQ@lorien.valinor.li>
+References: <20261207204041.9687-1-christian.poetzsch@kernkonzept.com>
+ <20261207221953.212882-1-acaringi@redhat.com>
+ <fba8404d-d967-41b3-8b11-36a6daa0b40b@kernkonzept.com>
+ <CAJZ5v0gNZKoACHVHn2C-48fW-iHaSCY7brecgA=m4Z-AoahJdQ@mail.gmail.com>
+ <88a0962f-de01-4531-ba1a-859abe13f7eb@kernkonzept.com>
+ <CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCaRw7ptF=e1zyFQ@mail.gmail.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -93,11 +106,70 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208080345.GI12361@kernel.org>
+In-Reply-To: <CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCaRw7ptF=e1zyFQ@mail.gmail.com>
 
-On Tue, Dec 08, 2026 at 08:03:45AM +0000, Lee Jones wrote:
-> Sorry which Sashiko issues are being fixed by Versalnet?
+HI Rafael,
 
-https://lore.kernel.org/all/20261208124624.460000-1-shubhrajyoti.datta@amd.com
+On Tue, Dec 08, 2026 at 08:19:43PM +0100, Rafael J. Wysocki (Intel) wrote:
+> Hi,
+> 
+> On Tue, Dec 8, 2026 at 6:11???PM Christian P??tzsch
+> <christian.poetzsch@kernkonzept.com> wrote:
+> >
+> > Hi Rafael,
+> >
+> > I did all 3 tests. I always booted on battery and connected the dock with power after I logged into gnome.
+> > For mainline I used 7.4-rc6. With this kernel I also don't see any problem anymore. Attaching an usb stick
+> > on any of the two usb ports worked just fine.
+> 
+> Thanks for the info and the logs.
+> 
+> The reason why 6.12.118 works and 6.12.121 fails on this machine is
+> related to the sharing of a power resource between power states (_PR0,
+> _PR1, _PR2) and wakeup (_PRW) because acpi_power_wakeup_list_init()
+> causes the power resources in the wakeup list to be turned off if they
+> are not otherwise reference-counted.
+> 
+> Namely, in 6.12.118 the initial power state of \_SB_.PCI0.XHC_ is
+> determined before initializing wakeup and it is D0 because the power
+> resource is "on" to start with.  The power resource is then
+> reference-counted and when acpi_power_wakeup_list_init() runs, it sees
+> that reference and does not turn off the power resource.
+> 
+> In 6.12.121, the initial power state of \_SB_.PCI0.XHC_ is determined
+> after initializing wakeup, so when acpi_power_wakeup_list_init() runs,
+> it sees that the power resource is not used (no references to it are
+> held) and turns it off.
+> 
+> In 7.4-rc6 (and the latest 6.18.y AFAICS), the power resource will be
+> turned back on when pci_pm_init() runs which doesn't happen in 6.12.y.
+> 
+> So my recommendation would be to drop
+> 
+> 5b9a6f177d60 ACPI: PM: Avoid initializing power management for
+>                absent devices
+>                (upstream b91ad39f29ce, 6.12.121, fixes the one below)
+>   4c20b872f666 ACPI: scan: Stop calling acpi_bus_init_power() early
+>                (upstream 2f4ddf2bd1ba, 6.12.119)
+> 
+> from 6.12.y because they in fact depend on the mainline behavior not
+> present there.
+> 
+> Of course, the on -> off -> on changes of the power resource related
+> to acpi_power_wakeup_list_init() can be avoided in general, but that
+> would require some work which is kind of too late for the end of the
+> 7.4 cycle, so I'd rather defer it to the next cycle.
+> 
+> When this is done, it should be possible to add the wakeup power
+> resource list handling adjustment to 6.12.y and restore the two
+> commits above to it on top of that.
+
+FWIW, if it is helpful, in Debian there was as well one report for the
+6.1.y series: https://bugs.debian.org/1156818 which probably make
+sense as the 2f4ddf2bd1ba ("ACPI: scan: Stop calling acpi_bus_init_power()
+early") backport landed as well in 6.1.193.
+
+Regards,
+Salvatore
