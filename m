@@ -1,74 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796873320;
-	b=AA4CrSgJ/WWb+bIdyWH2DyGoSm6w9SUaYWc7ffJN8HaLdRULfxqvRVz4doYuUZDK0mSS
-	 UXeiMbiG3o144xqJkLPUe8jNkJR6qXWWggbJgBnUZ6XxyriynqDN3iflK2zrFkGbC4trh
-	 LEhLQvvbxjRt1UIl5d4QLfW8Q5h7eByfOFOYeNqIkD4eE3x/+6nCk1jcl2lh1GSxEsFFN
-	 dQ/XavD09cGut435CW6RuGByKXZCLYTwYm5q/iMlkDk8LYiwqu6XQCKZ3Y09K9EeyXJcP
-	 n3IrSBUwgVncznin36Hnm1TYIwgWfc+2xSnPPqcs7IaejBypRwg16JXnwnTGSoiqzRw==
+	t=1796873686;
+	b=IaLYOSXun0QP4fAV3mqV4dk2/sxE40SUtwhUyFUFMWZ9pNB9/KSyHOVUd1YeiPPG6m6u
+	 otkRjNKd1u4FW7jf7iWZEc+nvQXRsxCYB7mCoJ1uYub/1dRn4ruhBW2lrHfMEyR/1oJ+S
+	 QO+5ksaO3GBnlYNIWL15If1XNkpUnrS5zQVJWrIIkcXPZdJaJBRbBuryppHDfTjzpfmOU
+	 Idw0dJvplYuj7kA0Z52VXjl0LjIuX7HYWj2p80xNNC60u0KuLkuQ85OtChXgYEVO0NFIP
+	 5DCkgQYkmSf3JkxSb6dSX2+ojyxB8jVgZKba21ENV8tXsRt77i3dAL5bhEjpq0Meu/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796873320;
-	h=DMARC-Filter:DKIM-Signature:Date:Content-Language:Subject:
-	 X-Original-From:From:Content-Type:X-Lms-Return-Path:References:
-	 In-Reply-To:User-Agent:To:Cc:Message-Id:Mime-Version:Received:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796873686;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XY8mUzlUIkGp907P4yX3nNzVS2YC9zZVdEez9eVKhpE=;
-	b=hk7vcqNCFd0eW21jZa5KKcT9grZwxHrV4Vqe5LA18xR9ObPYL9xQJLDUZJ4lBpaDjF+C
-	 nGzVt5u7jIg6xq9K60VhdsJ4NIBw/JN+YXVDSqPbrDmdzvtJe1/y1/kYsC5Z/if3zdQv2
-	 OpGo31bs5s7GMCLCdWterjXjuIk63BgZU2Aho+ceSWWsnwyxASpPwrVi5ktvdVPPTzCa1
-	 XdeXi3PVIwHtWarNH3IFfJvNFD8HHkD1UiPc0c8wygZf7GStNX+hud51wc7D6YtrvAk1d
-	 fHZc33yR0fumTtUB+Pw5DfVn7oEphDRs6CAa76kBgFSSr1/hI+chlQMnu1kKUHQmNOw==
+	bh=TWnCkS32wCZXUbrU0BEo1IivgmytPqgLJEiqzxQdtSM=;
+	b=OfngWAOC5yWF+CNf0s7M8uZSYcDmhtEBJOAfqfoVM+Bq0SXDIHFC6+XELwXbygW4MwKa
+	 NvMdm2lceE5Wg0o40eTQVfx+5j3IYbYWbSw96pzeis6M/4YBIoK/x5NAdhJppxW/6x+46
+	 1QYGJZ2fM11DLr+1VtXVopaEnW0h40icNTfPVq7X1kmSm+zJuUwqHO6G3xyVAyCbsMp/9
+	 Z8owI6nHOxz1WqxmOTvJdnN68PZa/5MzBVjdkdL7dad5bFDAe9RC384+0f8LimguIJxAi
+	 aAJ+AlSWX6cvH0Ea5ORFsuntojuhhJr9U8SCXp5B7hCTj9WLUEsIDVUi/HZFmrVyv4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=picoheart.com;
-	spf=pass smtp.mailfrom=picoheart.com;
-	dkim=pass header.d=picoheart.com header.i=@picoheart.com header.a=rsa-sha256 header.s=feishu2604151535 header.b=llbtUpKg;
-	arc=none smtp.remote-ip=209.127.231.51
-Received: from va-2-51.ptr.blmpb.com (va-2-51.ptr.blmpb.com [209.127.231.51])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aTICcXoL;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D7DB606A31A
-	for <linux-acpi@vger.kernel.org>; Thu, 10 Dec 2026 03:28:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D7DB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=picoheart.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=picoheart.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFAD8606A31A
+	for <linux-acpi@vger.kernel.org>; Thu, 10 Dec 2026 03:34:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFAD8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=picoheart.com header.i=@picoheart.com header.a=rsa-sha256 header.s=feishu2604151535 header.b=llbtUpKg
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2604151535; d=picoheart.com; t=1796873310; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=XY8mUzlUIkGp907P4yX3nNzVS2YC9zZVdEez9eVKhpE=;
- b=llbtUpKgQ9FfTtrrYDjO+18anLJmuhh85JO3gIcylUlsi1Gz5FrsR//4gMiuSFR8ywJf9o
- JdoNGRJn5Mc/N6aWh9tWrXxLx/u0Hj3Q+6ts6dt/70pQSUrJRh3lJ9s+afNCbagDkAUwif
- tSSDlRLplcv9UCZGkHnxbA7rr5OxXywBFCUFzXxz2/T8kNzCZ8NrmmJQGJWu9/bQR+pscz
- QQJUxwaFunJEzwLmxsiSjw0P2LcSPD34/BHdcI7oEtMR8f89VpvUrFz3rCPhpD0dJiwNa7
- e+rEAJSFflLCcib/hvzd8DdyRCyZ6ChbyPa/EeZKnRqb9LXYD4EO+Fw+NWEbFg==
-Date: Thu, 10 Dec 2026 11:28:23 +0800
-Content-Language: en-US
-Subject: Re: [PATCH v8 1/1] RISC-V: Add common csr_read_num() and csr_write_num() functions
-X-Original-From: Huisong Li <lihuisong@picoheart.com>
-From: "Huisong Li" <lihuisong@picoheart.com>
-Content-Type: text/plain; charset=UTF-8
-X-Lms-Return-Path: <lba+26b1a1c5c+ee2db1+vger.kernel.org+lihuisong@picoheart.com>
-References: <20261115084218.951411-1-anup.patel@oss.qualcomm.com> <20261115084218.951411-2-anup.patel@oss.qualcomm.com>
-In-Reply-To: <20261115084218.951411-2-anup.patel@oss.qualcomm.com>
-User-Agent: Mozilla Thunderbird
-To: "Anup Patel" <anup.patel@oss.qualcomm.com>, 
-	"Sunil V L" <sunilvl@oss.qualcomm.com>, 
-	"Rafael J . Wysocki" <rafael@kernel.org>, 
-	"Atish Patra" <atish.patra@linux.dev>
-Cc: "Palmer Dabbelt" <palmer@dabbelt.com>, 
-	"Paul Walmsley" <paul.walmsley@sifive.com>, 
-	"Alexandre Ghiti" <alex@ghiti.fr>, "Len Brown" <lenb@kernel.org>, 
-	"Anup Patel" <anup@brainfault.org>, "Will Deacon" <will@kernel.org>, 
-	"Mark Rutland" <mark.rutland@arm.com>, <linux-acpi@vger.kernel.org>, 
-	<linux-riscv@lists.infradead.org>, <linux-kernel@vger.kernel.org>, 
-	"Anup Patel" <apatel@ventanamicro.com>, 
-	"Sunil V L" <sunilvl@ventanamicro.com>, 
-	"Andrew Jones" <ajones@ventanamicro.com>, 
-	"Atish Patra" <atishp@rivosinc.com>, "Nutty Liu" <nutty.liu@hotmail.com>
-Message-Id: <7e356202-a39d-4e12-b275-6969fe7afcb6@picoheart.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aTICcXoL
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-15ea896ddc8so257976c88.0
+        for <linux-acpi@vger.kernel.org>; Wed, 09 Dec 2026 19:34:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796873685; x=1797478485; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TWnCkS32wCZXUbrU0BEo1IivgmytPqgLJEiqzxQdtSM=;
+        b=aTICcXoLCahdJuQCPfWfQgLQi8LSOb44JlpUjvEqq/jM1VkaKCacBfFdUG9usXgAfL
+         TEvIp+44Qpb70Fe2bkmpK3shehJ79VFRYKc/RxDmmi5z9M1nDN4aRC/b6pHwZJk+JyX6
+         RQbHGNxW6hymTBAJilpdMDYssbNsNZLsyGWDE7udc2RTXqJITRYvlKxGRipnF9ZX6H7r
+         5UWDOpDqABehHIPaoFMWxiwqPQXQjxDoLg3zllc8g9x3Oo/+uV+gV2wBNuyCDb7qJf+g
+         iKdELgdFBoV/zfhv/aHnRXRqn8NKXuaKt92StS3dTabYus76iutL9/obsn5G4mqvsnsC
+         zfHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796873685; x=1797478485;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TWnCkS32wCZXUbrU0BEo1IivgmytPqgLJEiqzxQdtSM=;
+        b=fMglf0BfpsZU9sgpoxXQHFp6mDmVXwJSI9msNOk0lkIS6NLimpcDzw6/DwuEhWW2cP
+         XjL72Nxapzz9hseLFfa8lMfxYUc8YnyCRqHrQ9lPj2zn8VDOJ/2huwjPe48OvFSNciwJ
+         cez4fuOqLbxehIBsLiuQjO/vAWGTax5X31145TDE2v91TmPcmbNnYtbI6ZdktMSW76Fa
+         3zfSwWgTRc6KXE2lhezoIbX5OAvxEum9WwH2WLq/ip04s4h/fJg4ZBHAPGZyomB4l2gY
+         U0UCB4oBG5jP5+6bXXZREGrPbdiPekrpfCU6ccI03ck3E/wjFwfP3aZkXqzxT9W6DbeE
+         EB8A==
+X-Forwarded-Encrypted: i=1; AL+hErELffUxsAC9wxFLy2K4wzKO/PbMVNna4XF59Wxv9zu3ol7hFtGwsquOiw+a/vhSLYK57dBFjeWa+EFz@vger.kernel.org
+X-Gm-Message-State: APuU4Z9B981N9eDMJHnX0UB9Ov2H4/u4BkvN41FM7d5ODuVHtZz44Nd7
+	KMu377QiBp218lCE2Cqvf7lFG6Y9eoijtO0zJO5tNDDIXmf/NZH1mSWi
+X-Gm-Gg: AZFdTZf59MNtqYEDnLb65HympieyXu9+03NIcFHxbpPn+Wa0WvYl5VxNGfO3isC3HHm
+	LZO/Qjet0CB/RusB0T8vGMQ+gHiGpHpycQXMnQa7hYQ9qQPJNfkbRsTg2XZwLYXKgOYSyjTlCNH
+	s0AXioRETdTRxWdgujCHXK43qh5xWbI5CVlHhsd6ocFrvD7HBT85K/ykXgHiIOEzjJXtjWF4UK/
+	KVy2q9wc0XmyUqq08v9hoBpyOnigXXdj3A4YAG8Vkb0lHaWEUtTObJo0tAzWKLZogNlrirYgsVA
+	l/h+APC+3ryGPyVHZGIO5mjqSQn/JFk1jTgrJkmXluNLy9YiOC5WdPODbYc2KuzGPhSgkMFvK0y
+	GQDkvuF/xtsjL/4t4Am7uAPAlO8WjIDXcEbnw2nG6shE66HbVtdJEybDrqslwXu+G45B8g422zz
+	RRCk5edN961p+jo4hQQJBN2xxe4VPpZjuH8PYA1dRExxurYqnDcCIprm9xmUcfYsXQna8wjdMJD
+	35fnjnZodtcagYSfhCHYgHVPO8knFH33HntVPeB2dpBJfs6IL9NhKnB3rjENaqQMaSqgpRvj1US
+	XqZwOXxJEkPY7HFMP2pK81ZUFM5yEIn0sIY=
+X-Received: by 2002:a05:701b:2815:b0:1b5:5fe5:78d1 with SMTP id a92af1059eb24-1b5fe8139f3mr3917800c88.11.1796873684829;
+        Wed, 09 Dec 2026 19:34:44 -0800 (PST)
+Received: from embed-PC.. ([2406:b400:d4:1831:8236:b6e3:a47b:e3ea])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe657a6fsm12829249c88.5.2026.12.09.19.34.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 19:34:44 -0800 (PST)
+From: Abhishek Tamboli <abhishektamboli9@gmail.com>
+To: rafael@kernel.org
+Cc: lenb@kernel.org,
+	linux-acpi@vger.kernel.org,
+	ing.martingaldeano@gmail.com
+Subject: [PATCH] ACPI: EC: Add quirk for the Lenovo 82C5
+Date: Thu, 10 Dec 2026 09:04:26 +0530
+Message-Id: <20261210033426.45484-1-abhishektamboli9@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -77,33 +94,44 @@ List-Subscribe: <mailto:linux-acpi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Received: from [100.86.208.25] ([58.250.106.103]) by smtp.feishu.cn with ESMTPS; Thu, 10 Dec 2026 11:28:27 +0800
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-=E5=9C=A8 2026/11/15 16:42, Anup Patel =E5=86=99=E9=81=93:
-> From: Anup Patel <apatel@ventanamicro.com>
->
-> In RISC-V, there is no CSR read/write instruction which takes CSR
-> number via register so add common csr_read_num() and csr_write_num()
-> functions which allow accessing certain CSRs by passing CSR number
-> as parameter. These common functions will be first used by the
-> ACPI CPPC driver and RISC-V PMU driver.
->
-> Also, the RISC-V ACPI FFH specification allows arbitrary CSR number
-> as CPPC register and the RISC-V SBI specification allows arbitrary
-> CSR number as PMU hardware counter. This means ACPI CPPC driver and
-> RISC-V PMU driver no longer need to do sanity checks on CSR number
-> which are now done by the common csr_read_num() and csr_write_num()
-> functions.
->
-> Signed-off-by: Anup Patel <apatel@ventanamicro.com>
-> Reviewed-by: Sunil V L <sunilvl@ventanamicro.com>
-> Reviewed-by: Andrew Jones <ajones@ventanamicro.com>
-> Reviewed-by: Atish Patra <atishp@rivosinc.com>
-> Reviewed-by: Nutty Liu <nutty.liu@hotmail.com>
-> ---
+Add a GPE quirk entry for the Lenovo 82C5 (V15-IIL) laptop.
 
-LGTM,
+This fixes the SCI interrupt storm, lid events, brightness
+and mic mute hotkeys.
 
-Acked-by: Huisong Li <lihuisong@picoheart.com>
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=222331
+
+Tested-by: Martin Galdeano <ing.martingaldeano@gmail.com>
+Signed-off-by: Abhishek Tamboli <abhishektamboli9@gmail.com>
+---
+ drivers/acpi/ec.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/drivers/acpi/ec.c b/drivers/acpi/ec.c
+index db24a9a252a8..04003e438414 100644
+--- a/drivers/acpi/ec.c
++++ b/drivers/acpi/ec.c
+@@ -2007,6 +2007,17 @@ static const struct dmi_system_id ec_dmi_table[] __initconst = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "HP 250 G7 Notebook PC"),
+ 		},
+ 	},
++	{
++		/*
++		 * Lenovo V15-IIL (82C5)
++		 * https://bugzilla.kernel.org/show_bug.cgi?id=222331
++		 */
++		.callback = ec_honor_dsdt_gpe,
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "82C5"),
++		},
++	},
+ 	{
+ 		/*
+ 		 * Samsung hardware
+--
+2.34.1
+
