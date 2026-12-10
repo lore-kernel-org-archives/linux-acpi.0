@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861825;
-	b=Id1i8gNNo9AYz0zhvIt/7Wf1cUeWGu4lBTT61wlytIPX4u8/4iGwN2JYNspS68SlDefy
-	 asnhySdrqs10XDoLgwGpTJXuq7YCIyq0WJp+wCOU3zZYzYINQ4jmDOYtXhgPZkoGipykY
-	 YePqyKAy+dalqKncryhSErkGxqkS5DP9OAjlE/pfaV1yJoUESOtJ1cBcyAMDgLgJJ8/V0
-	 KtyL4BYcJK3Sk0VxBr1jkaG3ymPe7UQaQNz0CML8jRbgFM0l/fXSIbqnWZSImcQQxl13Y
-	 JfSrPW38GEZq9gEIduR82B7YXyrgtGnTV8Zfhv1Y5IWq7jMRHQuGtIM77ES4FZEbp+g==
+	t=1796861832;
+	b=xEpoKiGT/mvuoEdIlsNVOibcCua3cuepVJ83uV8PLBpeNzFUX8Xx0g1FWWJh4dcjubca
+	 +e2Szkecqhs6itaahUUk5hbrqN0Ns6115DDyLazpGU7dnzGKqsh5FVatT7PXH3lrDh9/h
+	 fn0B5jJUjQpXNH34jySlgcwfC8UUDXV99IccBziNaZS+bbQTQ3HJat8T+24pRShnoEXES
+	 GABo6vJ9rq3DLZp/0AsorK88qEshWkqTA9yXjJJFQsmtBaW2wSBV3Xc59ozEUEyt0rz+O
+	 pC3sSxpkzRzyNv1J6C94SPKrZ3JToIc3QxLIwYtwTOLpLFGIjfopWzdgSbFFX1SRxSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861825;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861832;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Debian-User;
-	bh=iHIISn7gqT+/fqnxZsOSK9y2lNZEVOcEg2sGz0fMIaw=;
-	b=CgzPKNgKeTmdEvUshzzOosdJzKXrdnj/RFmsQcGFuRw7V2I4Ri+0SbSQIET2QRq7oOc1
-	 unICgGMYza885YMiIDvOo9db0CWPiJxaBCBw+NP9qevfCT3r0Af25DjbgMHkRL0zQxgjN
-	 s2cuku9+oVRzmIOkcDVw2pE4GKhsq09yADAi4D/72jrB7/keSR7wNeKHHUuaosdNGGytO
-	 +Lr/87C9E/0dRFbSDeo2UE/G/Q1NeVmTo1rhE2OeVgDjaXvEFG3WW27GY2oiORELye8b6
-	 PMQOS6RfPDWxnytT7AUuL56DkpYnCpK5unVbKts+KlbHmz/74jIajiZYb2hFKgpg5UA==
+	bh=+AMYsHO/0m1CJkzTCtzE0CWEQVGX9q8JJwFYM4Gkpc4=;
+	b=Ef4LjIhbtxGzD36EKlEBzgVl1BkQOmxCX1jzw4Xxafs2GxMTUc49JApFDpv8LKW3OR4J
+	 RzP07dAaC0IKXFiPbTMeYfiJtJ5qRnBaj7HzLtHTUmqd1r2GyZ7nWKr+/4Xx971UShLBY
+	 B1+ttqKxasiOVDOAMDCxbRerJfimjcdmkQgVuVxoOrpbQVmZkkVulIQfn22juVzGGfmn5
+	 eRLtpTx0AeLNJ+plqYtUQBQzof35xRUBKGVGgOkK8qasjX05Wloqbg8uNlGGqqkq2fnan
+	 eSyttWkhOTzazB/DmGGjwQD+fqoUfTBubhcQi0B1REiyxZsUzzG6KeIKissVX/sr+/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=debian.org;
 	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b="e4/4iCt8";
+	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=jEOg6fBM;
 	arc=none smtp.remote-ip=82.195.75.108
 Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77500606A325;
-	Thu, 10 Dec 2026 00:17:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77500606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90091606A33C;
+	Thu, 10 Dec 2026 00:17:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90091606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=e4/4iCt8
+	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=jEOg6fBM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
 	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
 	:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Reply-To:
 	Content-Type:Content-ID:Content-Description;
-	bh=iHIISn7gqT+/fqnxZsOSK9y2lNZEVOcEg2sGz0fMIaw=; b=e4/4iCt8CHkup3jMALHcMlwURZ
-	Q2BtPOK2HFeqKGy29K+A8moXFK4TKVxCavr5DMCVI9gz5e+MmeedfKiWLgM9D+2sDadESv3YwJauG
-	/osRC4BvCxwohsnqCwKPxOZA/AUqHn71nifqYsnE0bnH3qaDrYcS0FzpWFPoP5M8TGxtK/vghOtYY
-	aOhzW20fmSgZ58HB935cZRxHyuY71rjRd1mZrKbO/sAaIi0k1WeQ7zx8YgrW4OzOevhLURrlVYEiS
-	5H/eFp6fDqi7Z70fHtfYX8zPXVurtiG9znupBgmT5ME4uY9s5jGG7tUm2jGWxTgihyQN+YPVvOULc
-	xTTxi7Cg==;
+	bh=+AMYsHO/0m1CJkzTCtzE0CWEQVGX9q8JJwFYM4Gkpc4=; b=jEOg6fBMOLzVQF6i0zqPr5GlX9
+	sbpUnW6r0wazX7ad2wQltJkfafgWAWBKd1Y+MuLoHR4k7rA8FDqcHHMJopwgo7gMi94x/blJje6NV
+	iSsj7mFgbc0idE1RQr2On1WipyyvkiumwL2FyVF5HvHvjSRUrI/LWXLDC9lNyHrg1IjRfo+XHuqJg
+	Xmh6sTa2jncZVrILz62sI+8ZysVeIcOb4/IGfRV+Y9GgUwf84XNA98ma91GrFdvNktBI9aRiCNna6
+	P/BHZEUdEAo1QPwPDEz6V0/4cc/BdtEwRDUPefRPnAVyreAOOffMu0EctIRvYD5TZAvXmhC/0c9nP
+	QbzlL9dw==;
 Received: from authenticated-user
 	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
 	(Exim 4.96)
 	(envelope-from <fourdollars@debian.org>)
-	id 1xbRqB-0008OS-2t;
-	Thu, 10 Dec 2026 00:16:56 +0000
+	id 1xbRqL-0008OS-0B;
+	Thu, 10 Dec 2026 00:17:05 +0000
 From: Shih-Yuan Lee <fourdollars@debian.org>
 To: Mark Brown <broonie@kernel.org>,
 	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
@@ -67,9 +67,9 @@ Cc: Len Brown <lenb@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Shih-Yuan Lee <fourdollars@debian.org>
-Subject: [PATCH v18 1/6] spi: pxa2xx: rename local status variable to ret
-Date: Thu, 10 Dec 2026 08:11:50 +0800
-Message-Id: <20261210001155.12001-2-fourdollars@debian.org>
+Subject: [PATCH v18 3/6] spi: pxa2xx: overhaul teardown and suspend sequence to synchronize IRQ before clock gating
+Date: Thu, 10 Dec 2026 08:11:52 +0800
+Message-Id: <20261210001155.12001-4-fourdollars@debian.org>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261210001155.12001-1-fourdollars@debian.org>
 References: <20261210001155.12001-1-fourdollars@debian.org>
@@ -85,133 +85,126 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Debian-User: fourdollars
 
-Rename the return value variable from 'status' to 'ret' in
-pxa2xx_spi_probe(), pxa2xx_spi_suspend(), and pxa2xx_spi_resume() to
-conform to standard Linux kernel coding conventions. While touching
-those lines, join the wrapped request_irq() call onto a single line and
-simplify the gpiod_ready error check with PTR_ERR_OR_ZERO().
+When removing the driver or suspending the device, the SoC clock must
+not be gated while shared interrupt handlers may still be running.
+Disabling the clock before draining in-flight handlers results in race
+conditions where ssp_int() performs unclocked MMIO reads, causing PCIe
+Completion Timeouts.
+
+Overhaul the remove, suspend, resume, and .runtime_suspend() paths to
+use a synchronized teardown order relying on the runtime PM core rather
+than custom state flags:
+1. In pxa2xx_spi_remove(), callers (pxa2xx_spi_platform_remove() and
+   PCI core pci_device_remove()) already resume the device via
+   pm_runtime_get_sync() so the clock is active. Disable the SSP
+   peripheral, call free_irq() (which synchronizes any in-flight
+   handlers) while the clock is still enabled, and then disable the
+   clock before releasing DMA.
+2. In pxa2xx_spi_runtime_suspend(), disable the SSP peripheral via
+   pxa_ssp_disable(), drain any in-flight handlers via synchronize_irq()
+   while the clock is still active, and then gate the clock with
+   clk_disable_unprepare(). Because the PM core has already transitioned
+   the device out of RPM_ACTIVE (or disabled runtime PM in
+   pm_runtime_force_suspend()), any new ssp_int() invocation returns
+   IRQ_NONE immediately via pm_runtime_get_if_active().
+3. In pxa2xx_spi_suspend(), suspend the controller queue and call
+   pm_runtime_force_suspend() so in-flight interrupts are drained before
+   clock gating. Resume the controller queue if
+   pm_runtime_force_suspend() fails.
+4. In pxa2xx_spi_resume(), call pm_runtime_force_resume() before
+   restarting the controller queue. If pm_runtime_force_resume() fails,
+   return immediately without calling spi_controller_resume(), keeping
+   the queue stopped rather than issuing transfers to unclocked
+   hardware.
 
 Signed-off-by: Shih-Yuan Lee <fourdollars@debian.org>
 ---
- drivers/spi/spi-pxa2xx.c | 48 +++++++++++++++++++---------------------
- 1 file changed, 23 insertions(+), 25 deletions(-)
+ drivers/spi/spi-pxa2xx.c | 37 +++++++++++++++++++------------------
+ 1 file changed, 19 insertions(+), 18 deletions(-)
 
 diff --git a/drivers/spi/spi-pxa2xx.c b/drivers/spi/spi-pxa2xx.c
-index 6291d7c2e06f..a7c16587f112 100644
+index 4c8e39055e02..eb8c726232bb 100644
 --- a/drivers/spi/spi-pxa2xx.c
 +++ b/drivers/spi/spi-pxa2xx.c
-@@ -1274,7 +1274,7 @@ int pxa2xx_spi_probe(struct device *dev, struct ssp_device *ssp,
- 	struct spi_controller *controller;
- 	struct driver_data *drv_data;
- 	const struct lpss_config *config;
--	int status;
-+	int ret;
- 	u32 tmp;
+@@ -1488,33 +1488,35 @@ void pxa2xx_spi_remove(struct device *dev)
  
- 	if (platform_info->is_target)
-@@ -1330,15 +1330,14 @@ int pxa2xx_spi_probe(struct device *dev, struct ssp_device *ssp,
- 						| SSSR_ROR | SSSR_TUR;
- 	}
+ 	spi_unregister_controller(drv_data->controller);
  
--	status = request_irq(ssp->irq, ssp_int, IRQF_SHARED, dev_name(dev),
--			drv_data);
--	if (status < 0)
--		return dev_err_probe(dev, status, "cannot get IRQ %d\n", ssp->irq);
-+	ret = request_irq(ssp->irq, ssp_int, IRQF_SHARED, dev_name(dev), drv_data);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "cannot get IRQ %d\n", ssp->irq);
- 
- 	/* Setup DMA if requested */
- 	if (platform_info->enable_dma) {
--		status = pxa2xx_spi_dma_setup(drv_data);
--		if (status) {
-+		ret = pxa2xx_spi_dma_setup(drv_data);
-+		if (ret) {
- 			dev_warn(dev, "no DMA channels available, using PIO\n");
- 			platform_info->enable_dma = false;
- 		} else {
-@@ -1352,8 +1351,8 @@ int pxa2xx_spi_probe(struct device *dev, struct ssp_device *ssp,
- 	}
- 
- 	/* Enable SOC clock */
--	status = clk_prepare_enable(ssp->clk);
--	if (status)
-+	ret = clk_prepare_enable(ssp->clk);
-+	if (ret)
- 		goto out_error_dma_irq_alloc;
- 
- 	controller->max_speed_hz = clk_get_rate(ssp->clk);
-@@ -1432,21 +1431,20 @@ int pxa2xx_spi_probe(struct device *dev, struct ssp_device *ssp,
- 	if (platform_info->is_target) {
- 		drv_data->gpiod_ready = devm_gpiod_get_optional(dev,
- 						"ready", GPIOD_OUT_LOW);
--		if (IS_ERR(drv_data->gpiod_ready)) {
--			status = PTR_ERR(drv_data->gpiod_ready);
-+		ret = PTR_ERR_OR_ZERO(drv_data->gpiod_ready);
-+		if (ret)
- 			goto out_error_clock_enabled;
--		}
- 	}
- 
- 	/* Register with the SPI framework */
- 	dev_set_drvdata(dev, drv_data);
--	status = spi_register_controller(controller);
--	if (status) {
--		dev_err_probe(dev, status, "problem registering SPI controller\n");
-+	ret = spi_register_controller(controller);
-+	if (ret) {
-+		dev_err_probe(dev, ret, "problem registering SPI controller\n");
- 		goto out_error_clock_enabled;
- 	}
- 
--	return status;
-+	return ret;
- 
- out_error_clock_enabled:
+-	/* Disable the SSP at the peripheral and SOC level */
++	/* Disable the SSP at the peripheral level */
+ 	pxa_ssp_disable(ssp);
++
++	/* Release IRQ before gating the SoC clock */
++	free_irq(ssp->irq, drv_data);
++
++	/* Disable the SSP at the SoC level */
  	clk_disable_unprepare(ssp->clk);
-@@ -1455,7 +1453,7 @@ int pxa2xx_spi_probe(struct device *dev, struct ssp_device *ssp,
- 	pxa2xx_spi_dma_release(drv_data);
- 	free_irq(ssp->irq, drv_data);
  
--	return status;
-+	return ret;
+ 	/* Release DMA */
+ 	if (drv_data->controller_info->enable_dma)
+ 		pxa2xx_spi_dma_release(drv_data);
+-
+-	/* Release IRQ */
+-	free_irq(ssp->irq, drv_data);
  }
- EXPORT_SYMBOL_NS_GPL(pxa2xx_spi_probe, "SPI_PXA2xx");
+ EXPORT_SYMBOL_NS_GPL(pxa2xx_spi_remove, "SPI_PXA2xx");
  
-@@ -1483,11 +1481,11 @@ static int pxa2xx_spi_suspend(struct device *dev)
+ static int pxa2xx_spi_suspend(struct device *dev)
  {
  	struct driver_data *drv_data = dev_get_drvdata(dev);
- 	struct ssp_device *ssp = drv_data->ssp;
--	int status;
-+	int ret;
+-	struct ssp_device *ssp = drv_data->ssp;
+ 	int ret;
  
--	status = spi_controller_suspend(drv_data->controller);
--	if (status)
--		return status;
-+	ret = spi_controller_suspend(drv_data->controller);
+ 	ret = spi_controller_suspend(drv_data->controller);
+ 	if (ret)
+ 		return ret;
+ 
+-	pxa_ssp_disable(ssp);
+-
+-	if (!pm_runtime_suspended(dev))
+-		clk_disable_unprepare(ssp->clk);
++	ret = pm_runtime_force_suspend(dev);
++	if (ret) {
++		spi_controller_resume(drv_data->controller);
++		return ret;
++	}
+ 
+ 	return 0;
+ }
+@@ -1522,25 +1524,24 @@ static int pxa2xx_spi_suspend(struct device *dev)
+ static int pxa2xx_spi_resume(struct device *dev)
+ {
+ 	struct driver_data *drv_data = dev_get_drvdata(dev);
+-	struct ssp_device *ssp = drv_data->ssp;
+ 	int ret;
+ 
+-	/* Enable the SSP clock */
+-	if (!pm_runtime_suspended(dev)) {
+-		ret = clk_prepare_enable(ssp->clk);
+-		if (ret)
+-			return ret;
+-	}
++	ret = pm_runtime_force_resume(dev);
 +	if (ret)
 +		return ret;
  
- 	pxa_ssp_disable(ssp);
+-	/* Start the queue running */
+ 	return spi_controller_resume(drv_data->controller);
+ }
  
-@@ -1501,13 +1499,13 @@ static int pxa2xx_spi_resume(struct device *dev)
+ static int pxa2xx_spi_runtime_suspend(struct device *dev)
  {
  	struct driver_data *drv_data = dev_get_drvdata(dev);
- 	struct ssp_device *ssp = drv_data->ssp;
--	int status;
-+	int ret;
++	struct ssp_device *ssp = drv_data->ssp;
++
++	pxa_ssp_disable(ssp);
++	synchronize_irq(ssp->irq);
++	clk_disable_unprepare(ssp->clk);
  
- 	/* Enable the SSP clock */
- 	if (!pm_runtime_suspended(dev)) {
--		status = clk_prepare_enable(ssp->clk);
--		if (status)
--			return status;
-+		ret = clk_prepare_enable(ssp->clk);
-+		if (ret)
-+			return ret;
- 	}
+-	clk_disable_unprepare(drv_data->ssp->clk);
+ 	return 0;
+ }
  
- 	/* Start the queue running */
 -- 
 2.39.5
 
