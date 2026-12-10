@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796873686;
-	b=IaLYOSXun0QP4fAV3mqV4dk2/sxE40SUtwhUyFUFMWZ9pNB9/KSyHOVUd1YeiPPG6m6u
-	 otkRjNKd1u4FW7jf7iWZEc+nvQXRsxCYB7mCoJ1uYub/1dRn4ruhBW2lrHfMEyR/1oJ+S
-	 QO+5ksaO3GBnlYNIWL15If1XNkpUnrS5zQVJWrIIkcXPZdJaJBRbBuryppHDfTjzpfmOU
-	 Idw0dJvplYuj7kA0Z52VXjl0LjIuX7HYWj2p80xNNC60u0KuLkuQ85OtChXgYEVO0NFIP
-	 5DCkgQYkmSf3JkxSb6dSX2+ojyxB8jVgZKba21ENV8tXsRt77i3dAL5bhEjpq0Meu/A==
+	t=1796875399;
+	b=h1qFT9oRZIGG5CDAJLsYWeayxdEC/Yj9PMvmKfFJxHThGH1j4i4Mc5L3PVmzhXX9I3F+
+	 aIk+a5clnWNymUU+oLsV61Pl0qzpIvv5BWyDpGXRtL8YsHWlKOwXHnNJDcxJIrMssSSUT
+	 /PAL/jRyZhfNcUpL1V26c+aXt8icBHnsAU0i85sf4Gl8KhIomNtAmtlmoJTNw2DdeOXjU
+	 KM8OMYANszHTGRxTzOTAgDPGw32Gd3LgVpnrVkziY0H/8xLtlxXnoH1vjKzYac3G7vNUX
+	 NPTRvM1NQlYc8PXNAV7t5p5O5fzR3muFhIw3sV8pi7xnkD45R+Ypi0L1hXuCTf/P8Ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796873686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796875399;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=TWnCkS32wCZXUbrU0BEo1IivgmytPqgLJEiqzxQdtSM=;
-	b=OfngWAOC5yWF+CNf0s7M8uZSYcDmhtEBJOAfqfoVM+Bq0SXDIHFC6+XELwXbygW4MwKa
-	 NvMdm2lceE5Wg0o40eTQVfx+5j3IYbYWbSw96pzeis6M/4YBIoK/x5NAdhJppxW/6x+46
-	 1QYGJZ2fM11DLr+1VtXVopaEnW0h40icNTfPVq7X1kmSm+zJuUwqHO6G3xyVAyCbsMp/9
-	 Z8owI6nHOxz1WqxmOTvJdnN68PZa/5MzBVjdkdL7dad5bFDAe9RC384+0f8LimguIJxAi
-	 aAJ+AlSWX6cvH0Ea5ORFsuntojuhhJr9U8SCXp5B7hCTj9WLUEsIDVUi/HZFmrVyv4w==
+	bh=lxbQ+MwxZhkUMJfAPfBj+B0hNa7L+JjmUflDVx8Bh7s=;
+	b=5KW5E28cZ/weE9LYxd6TN6lwlyBIzxDG6yyT0s4/oOKwQw7leiTMQiqw+jmJmEubauCO
+	 /FNFDu2PsYwyBaa5k2scOg9xy9YgP8+ptfQUBX5VNe8bnP2DWok86BPp0BD6sToQWdtJE
+	 iY6EmzxLP6TUpm8nRA168N3HmcwxrPgr31aN6lIgbHiX6Tjv/ug+1JEKT5VbV/HUey5Qb
+	 TnAa5NPldqn3pyWv2R3xuTUGW4yB9Sz4Bb+btngn1iKJt8YZjbnbh/XebBfyTbvGYaLjK
+	 DtqFyUY9sQyogvaGNJsiAh6eE6mRU6h1ZpNu/9wCI+VnAJa9bFkuetW3fbUu/1S3dxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aTICcXoL;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=exp2Z4+D;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFAD8606A31A
-	for <linux-acpi@vger.kernel.org>; Thu, 10 Dec 2026 03:34:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFAD8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29E4D606A31A
+	for <linux-acpi@vger.kernel.org>; Thu, 10 Dec 2026 04:03:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29E4D606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aTICcXoL
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-15ea896ddc8so257976c88.0
-        for <linux-acpi@vger.kernel.org>; Wed, 09 Dec 2026 19:34:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=exp2Z4+D
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3874cf36e63so337401eec.0
+        for <linux-acpi@vger.kernel.org>; Wed, 09 Dec 2026 20:03:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796873685; x=1797478485; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796875398; x=1797480198; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TWnCkS32wCZXUbrU0BEo1IivgmytPqgLJEiqzxQdtSM=;
-        b=aTICcXoLCahdJuQCPfWfQgLQi8LSOb44JlpUjvEqq/jM1VkaKCacBfFdUG9usXgAfL
-         TEvIp+44Qpb70Fe2bkmpK3shehJ79VFRYKc/RxDmmi5z9M1nDN4aRC/b6pHwZJk+JyX6
-         RQbHGNxW6hymTBAJilpdMDYssbNsNZLsyGWDE7udc2RTXqJITRYvlKxGRipnF9ZX6H7r
-         5UWDOpDqABehHIPaoFMWxiwqPQXQjxDoLg3zllc8g9x3Oo/+uV+gV2wBNuyCDb7qJf+g
-         iKdELgdFBoV/zfhv/aHnRXRqn8NKXuaKt92StS3dTabYus76iutL9/obsn5G4mqvsnsC
-         zfHA==
+        bh=lxbQ+MwxZhkUMJfAPfBj+B0hNa7L+JjmUflDVx8Bh7s=;
+        b=exp2Z4+D/OmMJDuy5ZGxnOI7imXkkDbgghT9oh0YB9q6eSNXHlogKPqpDCIH8zVh+1
+         MI3zFBjh9CkLXuVCNTz79QuDeZbGRM8g2LsoYTlwb2KXJSjwz95BBdVk+32nQdrADCqz
+         Pvm4nIqAxsOA4+cx0FeOSNsFbDOQhSVBRVeR1CGi2IASo32znYH9qeC+iZgTYcAS+Fr3
+         51TwxNSjxSVgs2Yph6dq6pj9VKeouqNgvgd7hkGq7K7Uo/avoxDmQTagq4D48h9MOobH
+         uncP0tZPwiu69tR54iIwWnlkNvBGJRiGqwMqOA8XaFiG6zwtGXn5YNhCqLrkuCpHBZ8G
+         7olg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796873685; x=1797478485;
+        d=1e100.net; s=20260707; t=1796875398; x=1797480198;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=TWnCkS32wCZXUbrU0BEo1IivgmytPqgLJEiqzxQdtSM=;
-        b=fMglf0BfpsZU9sgpoxXQHFp6mDmVXwJSI9msNOk0lkIS6NLimpcDzw6/DwuEhWW2cP
-         XjL72Nxapzz9hseLFfa8lMfxYUc8YnyCRqHrQ9lPj2zn8VDOJ/2huwjPe48OvFSNciwJ
-         cez4fuOqLbxehIBsLiuQjO/vAWGTax5X31145TDE2v91TmPcmbNnYtbI6ZdktMSW76Fa
-         3zfSwWgTRc6KXE2lhezoIbX5OAvxEum9WwH2WLq/ip04s4h/fJg4ZBHAPGZyomB4l2gY
-         U0UCB4oBG5jP5+6bXXZREGrPbdiPekrpfCU6ccI03ck3E/wjFwfP3aZkXqzxT9W6DbeE
-         EB8A==
-X-Forwarded-Encrypted: i=1; AL+hErELffUxsAC9wxFLy2K4wzKO/PbMVNna4XF59Wxv9zu3ol7hFtGwsquOiw+a/vhSLYK57dBFjeWa+EFz@vger.kernel.org
-X-Gm-Message-State: APuU4Z9B981N9eDMJHnX0UB9Ov2H4/u4BkvN41FM7d5ODuVHtZz44Nd7
-	KMu377QiBp218lCE2Cqvf7lFG6Y9eoijtO0zJO5tNDDIXmf/NZH1mSWi
-X-Gm-Gg: AZFdTZf59MNtqYEDnLb65HympieyXu9+03NIcFHxbpPn+Wa0WvYl5VxNGfO3isC3HHm
-	LZO/Qjet0CB/RusB0T8vGMQ+gHiGpHpycQXMnQa7hYQ9qQPJNfkbRsTg2XZwLYXKgOYSyjTlCNH
-	s0AXioRETdTRxWdgujCHXK43qh5xWbI5CVlHhsd6ocFrvD7HBT85K/ykXgHiIOEzjJXtjWF4UK/
-	KVy2q9wc0XmyUqq08v9hoBpyOnigXXdj3A4YAG8Vkb0lHaWEUtTObJo0tAzWKLZogNlrirYgsVA
-	l/h+APC+3ryGPyVHZGIO5mjqSQn/JFk1jTgrJkmXluNLy9YiOC5WdPODbYc2KuzGPhSgkMFvK0y
-	GQDkvuF/xtsjL/4t4Am7uAPAlO8WjIDXcEbnw2nG6shE66HbVtdJEybDrqslwXu+G45B8g422zz
-	RRCk5edN961p+jo4hQQJBN2xxe4VPpZjuH8PYA1dRExxurYqnDcCIprm9xmUcfYsXQna8wjdMJD
-	35fnjnZodtcagYSfhCHYgHVPO8knFH33HntVPeB2dpBJfs6IL9NhKnB3rjENaqQMaSqgpRvj1US
-	XqZwOXxJEkPY7HFMP2pK81ZUFM5yEIn0sIY=
-X-Received: by 2002:a05:701b:2815:b0:1b5:5fe5:78d1 with SMTP id a92af1059eb24-1b5fe8139f3mr3917800c88.11.1796873684829;
-        Wed, 09 Dec 2026 19:34:44 -0800 (PST)
+        bh=lxbQ+MwxZhkUMJfAPfBj+B0hNa7L+JjmUflDVx8Bh7s=;
+        b=n4Gg6/BnhP8/7H4GWgQZeVsrCVZf8HdilgROjXVCwF/62fHWU6YTLG+xOuaXj113j6
+         anKOR1HwriHgIA+QfrMfY464591kZVkRZFoDVMUO3JywFV0j/aU/web7ZPdHG4wQWPC/
+         Do5GCn0Qf+0w2T19CPMyWyXLLzxwSxuQ6AKXG96a6fC4KvSHJcvfkiKIVKy0NezFOo0o
+         4vw36S7D4WwUScVYvlLNsWL9XzV+D597lc8qr44EGEC1UGftyVzubD9Wx/tlp6DdB/0p
+         12vzMIqd8cUjtFCXPGLF/Bb7HzDXZEcZged3Xg1w0Qjy/PApyYnCly9P6JDmmEoMZ9Ai
+         TVSw==
+X-Forwarded-Encrypted: i=1; AL+hErFkq/6+Gn5PW8Wws9sdKu9eFDAScY62oDkBdedIXlvPdWU8FurUhCO6zaydhJzVpQiyZ9/ZKj0ryZfG@vger.kernel.org
+X-Gm-Message-State: AB4q+uHAuVorG+01raJuaXXU2hz2f3tppqT8Imj+OY/nW3P2bC1xxwfY
+	duRuu6K6qIrDyG8UbLajqR77uMWjotga+ZAUJTOPyS0pkE2HMycrI3ur
+X-Gm-Gg: AZFdTZfzvjKrFhvzj+Gb/tiPJXG16jihuoge8ZeQadJp2brcHEZDVgdESnH9GVv8in1
+	xN1Ue3sDZdHwbZpd7eqlAJYlRoT+MZi556/0UCgVFfC3LZQcru0XGanf5mxCoENm7x8ivN8tOwJ
+	6HD8AHddErEqCHjKkQhPSj7N+QMU/4kJfXAFp1x6hXkLwrVbln9rsTF6OdpNrSYPIkdJj8Oyx+n
+	xxI/2pK5ZgsARNT1ypkVeIbaprN9p6oqa6/04PDHT416ERTu+1X+VaQbvaUeql89Z+xKdEP3ggD
+	k907DK/IUVh8KSayx71yRYawS39A0MZrukz31N9L/Hd2hpk9vt+ae3IfJqK0IPrC9lwk0kdr8W9
+	h5EDdrFJkZwsRaetmNuuVAFQKwAoSdfn5ZO87opQrebL5mMGM91bn9zBilLgL6TrHRft4EtpfM7
+	tmflIPgFohm8V8dmoyYQWckIewoITmwIhJa4O2Pe8h+rRI2moWbweM/Jyx5Xb3ZDl4pn0uglBF9
+	hSzJQiJ/1rB0Rd7GdeXDou7vfWjUe2F1cngka9v5yNH/MS8DzyMLJj2Bq69J8Q5+qlGLUG6tc8G
+	1zQt4vMhAiNX870i1ND0Q83moWJB1VTwHCY=
+X-Received: by 2002:a05:7301:2926:b0:387:435c:c223 with SMTP id 5a478bee46e88-389bc3df88cmr6245938eec.32.1796875398097;
+        Wed, 09 Dec 2026 20:03:18 -0800 (PST)
 Received: from embed-PC.. ([2406:b400:d4:1831:8236:b6e3:a47b:e3ea])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe657a6fsm12829249c88.5.2026.12.09.19.34.42
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389befc42f3sm12900090eec.24.2026.12.09.20.03.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 19:34:44 -0800 (PST)
+        Wed, 09 Dec 2026 20:03:17 -0800 (PST)
 From: Abhishek Tamboli <abhishektamboli9@gmail.com>
 To: rafael@kernel.org
 Cc: lenb@kernel.org,
-	linux-acpi@vger.kernel.org,
-	ing.martingaldeano@gmail.com
-Subject: [PATCH] ACPI: EC: Add quirk for the Lenovo 82C5
-Date: Thu, 10 Dec 2026 09:04:26 +0530
-Message-Id: <20261210033426.45484-1-abhishektamboli9@gmail.com>
+	linux-acpi@vger.kernel.org
+Subject: [PATCH] ACPI: EC: Add quirk for the HP Pavilion Gaming 15-dk0xxx
+Date: Thu, 10 Dec 2026 09:33:11 +0530
+Message-Id: <20261210040311.46742-1-abhishektamboli9@gmail.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
@@ -97,41 +96,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a GPE quirk entry for the Lenovo 82C5 (V15-IIL) laptop.
+Add a GPE quirk entry for the HP Pavilion Gaming Laptop
+15-dk0xxx.
 
-This fixes the SCI interrupt storm, lid events, brightness
-and mic mute hotkeys.
+This fixes the brightness keys, lid and AC adapter events.
 
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=222331
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=222408
 
-Tested-by: Martin Galdeano <ing.martingaldeano@gmail.com>
 Signed-off-by: Abhishek Tamboli <abhishektamboli9@gmail.com>
 ---
  drivers/acpi/ec.c | 11 +++++++++++
  1 file changed, 11 insertions(+)
 
 diff --git a/drivers/acpi/ec.c b/drivers/acpi/ec.c
-index db24a9a252a8..04003e438414 100644
+index db24a9a252a8..4a296b037d36 100644
 --- a/drivers/acpi/ec.c
 +++ b/drivers/acpi/ec.c
-@@ -2007,6 +2007,17 @@ static const struct dmi_system_id ec_dmi_table[] __initconst = {
- 			DMI_MATCH(DMI_PRODUCT_NAME, "HP 250 G7 Notebook PC"),
+@@ -1997,6 +1997,17 @@ static const struct dmi_system_id ec_dmi_table[] __initconst = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "HP Pavilion Gaming Laptop 15-dk1xxx"),
  		},
  	},
 +	{
 +		/*
-+		 * Lenovo V15-IIL (82C5)
-+		 * https://bugzilla.kernel.org/show_bug.cgi?id=222331
++		 * HP Pavilion Gaming Laptop 15-dk0xxx
++		 * https://bugzilla.kernel.org/show_bug.cgi?id=222408
 +		 */
 +		.callback = ec_honor_dsdt_gpe,
 +		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
-+			DMI_MATCH(DMI_PRODUCT_NAME, "82C5"),
++			DMI_MATCH(DMI_SYS_VENDOR, "HP"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "HP Pavilion Gaming Laptop 15-dk0xxx"),
 +		},
 +	},
  	{
  		/*
- 		 * Samsung hardware
+ 		 * HP 250 G7 Notebook PC
 --
 2.34.1
 
