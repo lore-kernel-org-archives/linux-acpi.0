@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797016919;
-	b=JuKSWRyMB0qL+vYZ3xQvz85BBVGK4luwR+x2gWoEQfA1O2YMxRwqI794EEMw/F9Tsub9
-	 CIUmoYTxArXHkxLjK51mQLSIcv+UGXc7WVVx/Q2/m8/81irp/i1a8wBVWQ/4K1g/R8UyY
-	 y/I1+9nlmQqnxHGJ/yzH9dlrEQBdbkpSkyeTB1+54Za/N606k2j7gtex9D2X431S/Z9i1
-	 x3mbmjTd9bjMq+HxBgte666ZYWFqfMWX1HTIRR1FUjByMjzgX0baQqfnpeeW4NmaVtbyB
-	 m0OaZ4rgKZOD3nQKZHlVs3boaipPlqve7FLWo+mqvT4XHXr7kzgHdVQFMMbqcOhjskQ==
+	t=1797017105;
+	b=Va9fsy6pGlsUA2oTDElovML8z1OVb6vICP0rt0rAXVhprSLw4iBFOHFRKhM6SZDcJuZa
+	 6355cFQkDseovwmsdEpPsuJLLUCrp2CbZ968KT8ecDEqC0UDnNq01hikWlffJY9uEl9Ah
+	 4Axc3Fe6IT86oYxfFalnM3zCLtQfTcbkpH+yGQOWlL9XQmF3iSNEwEaMRulqJOoYJwb8+
+	 brfqse0hFPRAiZC7WlmGcT/ESPB/4CYVaRxq8cTQWFCh/Fza9sW7knNua3pb3mPGZ5+1n
+	 /rVvF1MUUyTq/gpI+IIoDyx7ai77vFPmDKm6KQP4aRwWVtEd07TDjHSFZ65UToO+YKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797016919;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017105;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=B0dUBrEeZI0LT5AkRHAmcLiYjftuZyOjsevRIvW534Y=;
-	b=FgbZmCyttNrObqFt1kehP/BtapYN68p9wi6cizjfjFYXatexwKWyzKDIMDPWTcEgiPrp
-	 jZnEXDMdsIU9qrO6nvZfT/odAz0kNv47n4KTpY2MmBle1z/Fc92dmDAAl5jncGsyy166Q
-	 wSPgbe67S1S87D6sTywQAb57bh3rL0AYIHZzZrYqMoO+AejrUNGZnvRphzZV4zMc6wQKe
-	 aKpRWkV2e6/8+zcepVCy7PpSJxPeuzloljG2fee1YHzF5tCDNxidSeAzMDwhUdi8kQgfT
-	 xiLYuN3YyQwGppR//MdoEtNaZ3g2VcofGUZILWGPFiXoIALxzvI5XQo0X0kO8cW4vkg==
+	bh=Epw9kvR6JSQJe8uYyPKux8IP9ZFcvQWxcv6pq0z9/xM=;
+	b=2Mfyt6ejUApOTvNJtGLPQZ2eRCP2XAxOb50EX8CounE+Numrh2mI+pGRpTA3ltwH9mbm
+	 R1QqM1D6EVfDr2jFOtdqN9clOQGnXOCvokDeZ99qVfExnTxQO+sVtScNMrabDivnLfjxK
+	 96ko607PzDePacDQ+e+1rGUqxztxjYhQ9t8JuBuQEu4FMldGzCfsxpcfdICfVlUa2i/ff
+	 wsE6LBc1vi6sU935+YlwE/i/7STfRaX/lv4btHthoU9O3q7CvtPcmjoEMfB1eisnLVRE3
+	 rRjgumKyvpVWDRGVq5nfrq9VfYMZHyNvjkcwKw/Dyg8os7VIrYBbbgGt0KReeFmBaTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXpR8jPM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSdoJ3c1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CEAC606A31D
-	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 19:21:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 594F0606A31D
+	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 19:25:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EXpR8jPM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEDA61F01565
-	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 19:21:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSdoJ3c1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E34781F01568
+	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 19:25:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797016918;
-	bh=B0dUBrEeZI0LT5AkRHAmcLiYjftuZyOjsevRIvW534Y=;
+	s=k20260515; t=1797017104;
+	bh=Epw9kvR6JSQJe8uYyPKux8IP9ZFcvQWxcv6pq0z9/xM=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=EXpR8jPMMQXyyG6WY6jsQKB6MtYAQk5T3UcqL+QdJmRp7hmApfInAzuFqef4tfD7p
-	 tTTefrFh3JZTnfGyqXV0R7Y6/JmR3Vqa63kPazEkY5g+cYact/pB6YpMgpLuWvbFxK
-	 N1k4KXE0Cce/1tq9yloDJmi8zDQ/X/Hs2AFZX93rMBP9oOGfVdtQjhym+Gp/y3YrwR
-	 iN43kTaeS58+rDp5FGd7aQjUeaS09Rj3zq3wnxmBPA5GOcxS0xBYGCdL0wzadjwJcB
-	 sAHFjhW6Y8EkSyD6/97K7HE+MGGIDwf1oOifmaDxn0VOPouVlPriLQJ6sUjMShjk3G
-	 JyDCOapnqn6qw==
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c39d5028deso917454e87.1
-        for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 11:21:58 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEzRjbYxlU6fV3L2vldy+sVUnGybvRCNoNcTNCK6SB16pnO6xA32jSCtdmyVbqKIDC5ESkZhB0g5MhS@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGeWHoC8CDnVikvsTNd++pEJzgQ4T4PX1w/5oo/8iHIn+rqBPX
-	1VDr4YulX2TCMyqfuPQhHHNoQYV6LfMzT4UCULcgfF9Whkmz7/AWROuZhy8e3d9bb6NLUCx1YZD
-	N7iWzaquuYR2cGYj8iSuRdZS03O71V34=
-X-Received: by 2002:a05:6512:3b8c:b0:5c1:5cee:632d with SMTP id
- 2adb3069b0e04-5c50552c663mr895666e87.32.1797016917314; Fri, 11 Dec 2026
- 11:21:57 -0800 (PST)
+	b=NSdoJ3c1rYhbNgtBlv1GpP6y3pzHXZjHas8GRP7cgETjIy29SlC/QmbhuWPt4bgeM
+	 BeWnOGYNSZzUOdOh+YN9kx6APBKzknEIWn5xvLrAWEiVNDD9M5fjazebtiWy5c0+vc
+	 zyBdxk3RbJjH7EZBFynHXzr3/obvdlJ4hXeBFxw8c+gISXa2cTvPaPsW6G4RD+yN0P
+	 ym0OQ9F0sGkBkqf2iYQleVtJUpd3+d8ADeQr0+fM2QXJeR1Ypn28FS3rbA+PNS0j01
+	 dHh2BTh9Zcty7lO5Rz/q+OabV+Tuq94Pu3EdHqGbTyKk+lo60xQnOc67pkF85y/Rz8
+	 x9ULb3FDZOwOQ==
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b03b687cbcso11327461fa.2
+        for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 11:25:04 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFHD97KJAfbnfC89ItvOHaU2NdHqOzOvBw/U2dGerOTak47AnhmV91wc6N5y5RZanquZd3mmnq/FLwh@vger.kernel.org
+X-Gm-Message-State: AB4q+uHfO0aJVzWTTv+8/wnJQANvTOZJauEveMzVbtOgFvc7nJuvtpoZ
+	vuyBUBKV/LWYnn/okzsnGkgt/YWjngNDzulTAZAfYj6+GhlhEDAyUARee7K2s0dKmIlM2c59jlH
+	ODFlg/Yg/N/g0pE5cINSo1D40FVTTvco=
+X-Received: by 2002:a05:6512:2520:b0:5c3:185a:89cb with SMTP id
+ 2adb3069b0e04-5c5051c8d9bmr966153e87.0.1797017103318; Fri, 11 Dec 2026
+ 11:25:03 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -59,295 +59,186 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208025951.15685-1-elijah@elijahmock.com>
-In-Reply-To: <20261208025951.15685-1-elijah@elijahmock.com>
+References: <CAMnz_-D1tuK1th52nOUDX0FCF6dpzuXAbaacmVAtviMf5-NhiA@mail.gmail.com>
+ <20261208055336.462758-1-ddadap@nvidia.com>
+In-Reply-To: <20261208055336.462758-1-ddadap@nvidia.com>
 From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 11 Dec 2026 20:21:44 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gNuARmNAcRuwd7WTAmQOTWOeVDVEYqwEt7KDmCVkOUVA@mail.gmail.com>
-X-Gm-Features: Aa3M54rxv7V-T55uFy6YC5Ei9sseJ9tKH1-XlCoAlu39QY-Hidh1n3ss2BZOYE0
-Message-ID: <CAJZ5v0gNuARmNAcRuwd7WTAmQOTWOeVDVEYqwEt7KDmCVkOUVA@mail.gmail.com>
-Subject: Re: [PATCH v3] ACPI: button: Disable ACPI lid wakeup on MSI MS-15FK
-To: Elijah Mock <elijah@elijahmock.com>
-Cc: "Rafael J . Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, linux-acpi@vger.kernel.org
+Date: Fri, 11 Dec 2026 20:24:51 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0gCh7Du7EHzCgJ2Nf3PwF68V4zKnvGp7uForqDnJhZ5eA@mail.gmail.com>
+X-Gm-Features: Aa3M54p1ruJ1_x_DTFiVTwgh0zIMvkX7rNzdlEqF38CZgXTrFTEyj3SQwtSrt8s
+Message-ID: <CAJZ5v0gCh7Du7EHzCgJ2Nf3PwF68V4zKnvGp7uForqDnJhZ5eA@mail.gmail.com>
+Subject: Re: [PATCH] ACPI: video: Add quirk for improper dynamic backlight
+ source reporting
+To: Daniel Dadap <ddadap@nvidia.com>
+Cc: "Rafael J . Wysocki" <rafael@kernel.org>, Hans de Goede <hansg@kernel.org>, 
+	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	"linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>, 
+	"platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>, Denis Benato <denis.benato@linux.dev>, 
+	Armin Wolf <W_Armin@gmx.de>, "Luke D . Jones" <luke@ljones.dev>, 
+	=?UTF-8?Q?Riccardo_Zangh=C3=AD?= <riccardo.z.dev@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 8, 2026 at 4:00=E2=80=AFAM Elijah Mock <elijah@elijahmock.com> =
-wrote:
+On Tue, Dec 8, 2026 at 6:55=E2=80=AFAM Daniel Dadap <ddadap@nvidia.com> wro=
+te:
 >
-> On the MSI Creator A16 AI+ A3HVFG (board MS-15FK), the system fails to
-> enter s2idle hardware sleep due to a firmware quirk exposed in v7.0.
+> Some notebooks, such as the ASUS TUF Gaming A16, require a different
+> backlight source depending on GPU mode (e.g. iGPU/Hybrid vs dGPU-only),
+> but incorrectly request the same backlight source regardless of the
+> current GPU mode. As a result, the backlight control only works when
+> the GPU mode happens to align with the reported backlight handler.
 >
-> ACPI behavior of the device: LID0 (PNP0C0D) defines a _PRW package
-> referencing GPE 0x03 with wake state S0 and no AML handler (_L03/_E03);
-> the status bit for GPE 0x03 remains 1 regardless of the physical lid
-> state. Lid open/close detection via the Embedded Controller (GPE 0x0A)
-> functions correctly.
+> Inspection of the ACPI tables for an affected system revealed that the
+> implementation of the WMI-wrapped ACPI method for reporting the active
+> backlight handler had a conditional which tested the value of an EC
+> register mapped to a named ACPI field, but returned the same backlight
+> handler ID regardless of the outcome of that conditional. Experiments on
+> the same system revealed that the value stored at that field correlated
+> with the GPU mode, strongly supporting a hypothesis that the field was
+> meant to reflect the current GPU mode, to help select the correct GPU
+> mode dependent backlight handler.
 >
-> Following commit 52d864019636 ("ACPI: button: Convert the driver to a
-> platform one") and commit 57c31e6d620f ("ACPI: scan: Use
-> acpi_setup_gpe_for_wake() for buttons"), GPE 0x03 is armed for wakeup
-> during suspend, which immediately causes a spurious wakeup (regardless
-> of whether the lid is open or closed) [1].
+> Add a new quirk handler callback that can evaluate a named ACPI field,
+> and then select a different backlight handler based on the truthiness of
+> the field's evaluated value, and plumb this quirk handler up in the DMI
+> quirks table for the affected notebook model. This allows the correct
+> backlight handler to be selected regardless of GPU operation mode.
 >
-> To prevent this issue, add a new DMI quirk for board MS-15FK that clears
-> wakeup.flags.valid on the LID0 ACPI companion device in
-> devm_acpi_button_init_wakeup(). This prevents acpi_dev_suspend() from
-> arming the broken _PRW GPE (0x03) while preserving the device's
-> wakeup_source so EC lid-open notifications can still wake the system
-> from s2idle and normal lid state reporting continues to function.
+> The issue has been observed on at least the two following notebook SKUs
+> identified with these DMI product_name strings (both with the sys_vendor
+> string of "ASUSTeK COMPUTER INC."):
 >
-> Fixes: 52d864019636 ("ACPI: button: Convert the driver to a platform one"=
-)
-> Fixes: 57c31e6d620f ("ACPI: scan: Use acpi_setup_gpe_for_wake() for butto=
-ns")
-> Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/5283 [1]
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Elijah Mock <elijah@elijahmock.com>
+> "ASUS TUF Gaming A16 FA608UM_FA608UM"
+> "ASUS TUF Gaming A16 FA608WI_FA608WI"
+>
+> There appear to be six different models of "ASUS TUF Gaming A16 FA608*"
+> notebooks, including the two listed above. All are hybrid systems with
+> AMD iGPU and NVIDIA dGPU, and the NVIDIA Advanced Optimus feature which
+> is associated with the EC backlight interface that is controlled by the
+> nvidia-wmi-ec-backlight driver: It seems likely that these models are
+> sufficiently related to each other that they would exhibit the same bug.
+> It also seems likely that other TUF Gaming models besides the A16 might
+> have the bug as well, but I haven't seen reports of that, yet.
+>
+> SKU      | Year | CPU               | GPU      | Tested?
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D|=3D=3D=3D=3D=3D=3D|=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D|=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D|=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D
+> FA608WV  | 2024 | Ryzen AI 9 HX 370 | RTX 4060 | No
+> FA608WI  | 2024 | Ryzen AI 9 HX 370 | RTX 4070 | Partially
+> FA608UMI | 2025 | Ryzen 7 260       | RTX 5060 | No
+> FA608UM  | 2025 | Ryzen 7 260       | RTX 5060 | Yes
+> FA608PM  | 2025 | Ryzen 9 8940HX    | RTX 5060 | No
+> FA608UP  | 2025 | Ryzen 9 270       | RTX 5070 | No
+>
+> Information collected from the ASUS spec sheets published at:
+>
+> https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16=
+-2024-fa608/techspec/
+> https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16=
+-2025/techspec/
+>
+> Add the partial product_id string "ASUS TUF Gaming A16 FA608" for now;
+> this can be tightened to individual model entries later if it is found
+> that other TUF Gaming A16 FA608 SKUs besides FA608WI and FA608UM do not
+> exhibit the same bug, and additional quirk entries can be added if it is
+> later discovered that more ASUS TUF Gaming notebooks are affected also.
+>
+> Reported-by: Riccardo Zangh=C3=AD <riccardo.z.dev@gmail.com>
+> Closes: https://lore.kernel.org/linux-acpi/CAMnz_-Dgg2eCgZxcCaGuKPV=3D3-k=
+Cfg7ajd9w=3Dvs2fGL-Cb6hvw@mail.gmail.com/
+> Tested-by: Riccardo Zangh=C3=AD <riccardo.z.dev@gmail.com>
+> Signed-off-by: Daniel Dadap <ddadap@nvidia.com>
 
-Sashiko still has feedback on this one:
+Sashiko found a small nit in this one, see
 
-https://sashiko.dev/#/patchset/20261208025951.15685-1-elijah%40elijahmock.c=
-om
+https://sashiko.dev/#/patchset/20261208055336.462758-1-ddadap%40nvidia.com
 
-please see if you can make it not complain.
+Can you please address it?
 
 > ---
-> v2 -> v3: Clear adev->wakeup.flags.valid on the LID0 ACPI companion
-> device and keep call to device_init_wakeup(dev, true).
-> v1 -> v2: Added new quirk into existing quirk array, using a struct to
-> specify lid init state and wakeup overrides. Only one DMI check via a
-> static var to track lid_no_wakeup. (Per review feedback.)
+>  drivers/acpi/video_detect.c | 52 +++++++++++++++++++++++++++++++++++++
+>  1 file changed, 52 insertions(+)
 >
-> v2: https://lore.kernel.org/linux-acpi/20261127171801.5814-1-elijah@elija=
-hmock.com/
-> v1: https://lore.kernel.org/linux-acpi/20261124182046.33252-1-elijah@elij=
-ahmock.com/
->
-> Testing:
-> - Tested on MSI Creator A16 AI+ A3HVFG (BIOS E15FKAMS.321, 09/17/2026)
->   on top of mainline (v7.4-rc4+)
-> - Verified hardware sleep with lid open and lid closed via amd-s2idle
-> - Verified awake lid state reporting (/proc/acpi/button/lid/LID0/state)
-> - Verified waking from s2idle by opening the lid
->
->  drivers/acpi/button.c | 81 +++++++++++++++++++++++++++++++++----------
->  1 file changed, 63 insertions(+), 18 deletions(-)
->
-> diff --git a/drivers/acpi/button.c b/drivers/acpi/button.c
-> index 91a4e9698f7..8465241cb26 100644
-> --- a/drivers/acpi/button.c
-> +++ b/drivers/acpi/button.c
-> @@ -48,6 +48,24 @@ enum {
->         ACPI_BUTTON_LID_INIT_DISABLED,
->  };
->
-> +struct acpi_lid_quirk {
-> +       long init_state;
-> +       bool no_wakeup;
-> +};
-> +
-> +static const struct acpi_lid_quirk lid_quirk_disabled =3D {
-> +       .init_state =3D ACPI_BUTTON_LID_INIT_DISABLED,
-> +};
-> +
-> +static const struct acpi_lid_quirk lid_quirk_open =3D {
-> +       .init_state =3D ACPI_BUTTON_LID_INIT_OPEN,
-> +};
-> +
-> +static const struct acpi_lid_quirk lid_quirk_no_wakeup =3D {
-> +       .init_state =3D ACPI_BUTTON_LID_INIT_METHOD,
-> +       .no_wakeup =3D true,
-> +};
-> +
->  static const char * const lid_init_state_str[] =3D {
->         [ACPI_BUTTON_LID_INIT_IGNORE]           =3D "ignore",
->         [ACPI_BUTTON_LID_INIT_OPEN]             =3D "open",
-> @@ -78,7 +96,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =3D =
-{
->                         DMI_MATCH(DMI_PRODUCT_NAME, "T701"),
->                         DMI_MATCH(DMI_BIOS_VERSION, "BYT70A.YNCHENG.WIN.0=
-07"),
->                 },
-> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_DISAB=
-LED,
-> +               .driver_data =3D (void *)&lid_quirk_disabled,
->         },
->         {
->                 /* Nextbook Ares 8A tablet, _LID device always reports li=
-d closed */
-> @@ -87,7 +105,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =3D=
- {
->                         DMI_MATCH(DMI_PRODUCT_NAME, "CherryTrail"),
->                         DMI_MATCH(DMI_BIOS_VERSION, "M882"),
->                 },
-> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_DISAB=
-LED,
-> +               .driver_data =3D (void *)&lid_quirk_disabled,
->         },
->         {
->                 /*
-> @@ -98,7 +116,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =3D=
- {
->                         DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
->                         DMI_MATCH(DMI_PRODUCT_NAME, "82BG"),
->                 },
-> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
-> +               .driver_data =3D (void *)&lid_quirk_open,
->         },
->         {
->                 /*
-> @@ -109,7 +127,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =
-=3D {
->                         DMI_MATCH(DMI_SYS_VENDOR, "MEDION"),
->                         DMI_MATCH(DMI_PRODUCT_NAME, "E2215T"),
->                 },
-> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
-> +               .driver_data =3D (void *)&lid_quirk_open,
->         },
->         {
->                 /*
-> @@ -120,7 +138,21 @@ static const struct dmi_system_id dmi_lid_quirks[] =
-=3D {
->                         DMI_MATCH(DMI_SYS_VENDOR, "MEDION"),
->                         DMI_MATCH(DMI_PRODUCT_NAME, "E2228T"),
->                 },
-> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
-> +               .driver_data =3D (void *)&lid_quirk_open,
-> +       },
-> +       {
-> +               /*
-> +                * MSI Creator A16 AI+ A3HVFG (MS-15FK): LID0 declares a
-> +                * handlerless _PRW GPE (0x03) with S0 wake state whose s=
-tatus
-> +                * bit stays asserted regardless of lid state, aborting s=
-2idle
-> +                * immediately when armed for wakeup.
-> +                */
-> +               .matches =3D {
-> +                       DMI_MATCH(DMI_BOARD_VENDOR,
-> +                                 "Micro-Star International Co., Ltd."),
-> +                       DMI_MATCH(DMI_BOARD_NAME, "MS-15FK"),
-> +               },
-> +               .driver_data =3D (void *)&lid_quirk_no_wakeup,
->         },
->         {
->                 /*
-> @@ -131,7 +163,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =
-=3D {
->                         DMI_MATCH(DMI_SYS_VENDOR, "Razer"),
->                         DMI_MATCH(DMI_PRODUCT_NAME, "Razer Blade Stealth =
-13 Late 2019"),
->                 },
-> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
-> +               .driver_data =3D (void *)&lid_quirk_open,
->         },
->         {
->                 /*
-> @@ -142,7 +174,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =
-=3D {
->                         DMI_MATCH(DMI_SYS_VENDOR, "Razer"),
->                         DMI_MATCH(DMI_PRODUCT_NAME, "Blade Pro 17 (Early =
-2020) - RZ09-0329"),
->                 },
-> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
-> +               .driver_data =3D (void *)&lid_quirk_open,
->         },
->         {
->                 /*
-> @@ -154,7 +186,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =
-=3D {
->                         DMI_MATCH(DMI_SYS_VENDOR, "Razer"),
->                         DMI_MATCH(DMI_PRODUCT_NAME, "Blade Stealth 13 (Ea=
-rly 2020) - RZ09-0310"),
->                 },
-> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
-> +               .driver_data =3D (void *)&lid_quirk_open,
->         },
->         {
->                 /*
-> @@ -165,7 +197,7 @@ static const struct dmi_system_id dmi_lid_quirks[] =
-=3D {
->                         DMI_MATCH(DMI_SYS_VENDOR, "SAMSUNG ELECTRONICS CO=
-., LTD."),
->                         DMI_MATCH(DMI_PRODUCT_NAME, "750XED"),
->                 },
-> -               .driver_data =3D (void *)(long)ACPI_BUTTON_LID_INIT_OPEN,
-> +               .driver_data =3D (void *)&lid_quirk_open,
->         },
->         {}
->  };
-> @@ -209,6 +241,8 @@ struct acpi_button {
->
->  static long lid_init_state =3D -1;
->
-> +static bool lid_no_wakeup;
-> +
->  static unsigned long lid_report_interval __read_mostly =3D 500;
->  module_param(lid_report_interval, ulong, 0644);
->  MODULE_PARM_DESC(lid_report_interval, "Interval (ms) between lid key eve=
-nts");
-> @@ -570,8 +604,15 @@ static void acpi_button_wakeup_cleanup(void *data)
->         device_init_wakeup(data, false);
+> diff --git a/drivers/acpi/video_detect.c b/drivers/acpi/video_detect.c
+> index 2050b8ff5384..2c4f94bfae62 100644
+> --- a/drivers/acpi/video_detect.c
+> +++ b/drivers/acpi/video_detect.c
+> @@ -131,6 +131,44 @@ static int video_detect_portege_r100(const struct dm=
+i_system_id *d)
+>         return 0;
 >  }
 >
-> -static int devm_acpi_button_init_wakeup(struct device *dev)
-> +static int devm_acpi_button_init_wakeup(struct device *dev, u8 button_ty=
-pe)
->  {
-> +       if (lid_no_wakeup && button_type =3D=3D ACPI_BUTTON_TYPE_LID) {
-> +               struct acpi_device *adev =3D ACPI_COMPANION(dev);
 > +
-> +               dev_info(dev, "Disabling ACPI wakeup due to DMI quirk\n")=
-;
-> +               if (adev)
-> +                       adev->wakeup.flags.valid =3D 0;
+> +/*
+> + * Handle cases where the correct driver depends on runtime state that c=
+an be
+> + * looked up via a named ACPI field
+> + */
+> +struct video_detect_runtime_dependent_data {
+> +       acpi_string acpi_path;
+> +       enum acpi_backlight_type backlight_type_if_true;
+> +       enum acpi_backlight_type backlight_type_if_false;
+> +};
+> +
+> +static struct video_detect_runtime_dependent_data asus_fa608_dmi_drvdata=
+ =3D {
+> +       .acpi_path =3D "\\_SB.PCI0.SBRG.EC0.G40C",
+> +       .backlight_type_if_true =3D acpi_backlight_native,
+> +       .backlight_type_if_false =3D acpi_backlight_nvidia_wmi_ec,
+> +};
+> +
+> +static int video_detect_runtime_dependent(const struct dmi_system_id *d)
+> +{
+> +       const struct video_detect_runtime_dependent_data *data =3D d->dri=
+ver_data;
+> +       unsigned long long val;
+> +       acpi_status status;
+> +
+> +       status =3D acpi_evaluate_integer(NULL, data->acpi_path, NULL, &va=
+l);
+> +       if (ACPI_FAILURE(status)) {
+> +               pr_warn("Unable to read %s (%s); skipping video detect qu=
+irk\n",
+> +                       data->acpi_path, acpi_format_exception(status));
+> +               return 0;
 > +       }
->         device_init_wakeup(dev, true);
->         return devm_add_action_or_reset(dev, acpi_button_wakeup_cleanup, =
-dev);
->  }
-> @@ -747,7 +788,7 @@ static int acpi_button_probe(struct platform_device *=
-pdev)
->         if (error)
->                 return error;
->
-> -       error =3D devm_acpi_button_init_wakeup(dev);
-> +       error =3D devm_acpi_button_init_wakeup(dev, button_type);
->         if (error)
->                 return error;
->
-> @@ -812,14 +853,18 @@ MODULE_PARM_DESC(lid_init_state, "Behavior for repo=
-rting LID initial state");
->
->  static int __init acpi_button_init(void)
->  {
-> -       const struct dmi_system_id *dmi_id;
-> +       const struct dmi_system_id *dmi_id =3D dmi_first_match(dmi_lid_qu=
-irks);
->
-> -       if (lid_init_state =3D=3D -1) {
-> -               dmi_id =3D dmi_first_match(dmi_lid_quirks);
-> -               if (dmi_id)
-> -                       lid_init_state =3D (long)dmi_id->driver_data;
-> -               else
-> -                       lid_init_state =3D ACPI_BUTTON_LID_INIT_METHOD;
-> +       if (dmi_id) {
-> +               const struct acpi_lid_quirk *quirk =3D dmi_id->driver_dat=
-a;
 > +
-> +               if (quirk->no_wakeup)
-> +                       lid_no_wakeup =3D true;
+> +       if (val)
+> +               acpi_backlight_dmi =3D data->backlight_type_if_true;
+> +       else
+> +               acpi_backlight_dmi =3D data->backlight_type_if_false;
 > +
-> +               if (lid_init_state =3D=3D -1)
-> +                       lid_init_state =3D quirk->init_state;
-> +       } else if (lid_init_state =3D=3D -1) {
-> +               lid_init_state =3D ACPI_BUTTON_LID_INIT_METHOD;
->         }
->
+> +       return 0;
+> +}
+> +
+>  static const struct dmi_system_id video_detect_dmi_table[] =3D {
 >         /*
+>          * Models which should use the vendor backlight interface,
+> @@ -986,6 +1024,20 @@ static const struct dmi_system_id video_detect_dmi_=
+table[] =3D {
+>                 DMI_MATCH(DMI_PRODUCT_NAME, "Mipad2"),
+>                 },
+>         },
+> +
+> +       /*
+> +        * ASUS TUF Gaming A16 FA608 models have been observed to require=
+ different
+> +        * backlight control devices based on the GPU mode, but request t=
+he WMI EC
+> +        * driver regardless of which GPU mode is selected.
+> +        */
+> +       {
+> +        .callback =3D video_detect_runtime_dependent,
+> +        .matches =3D {
+> +               DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
+> +               DMI_MATCH(DMI_PRODUCT_NAME, "ASUS TUF Gaming A16 FA608"),
+> +               },
+> +        .driver_data =3D &asus_fa608_dmi_drvdata,
+> +       },
+>         { },
+>  };
 >
-> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
 > --
-> 2.56.1
+> 2.55.0
 >
