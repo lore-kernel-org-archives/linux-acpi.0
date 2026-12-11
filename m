@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992021;
-	b=2uWgEwXdpZ+DayBkRgGeN0nAyV0UTD9yWJaP/9VMkb7z/MnMqpLlKGCQrSvT+spIXyn3
-	 O3rmltKm4b8yvy7T/O9YXqqgQ+PrOy648JPE7EsyB6nMsmmyX6q6CHKstmCHqGJvGAw98
-	 FNbd1IgqmLvE9XAjljUT1SeVtfdyVLllJewpuOHk4Q2pOIyfatnqQhWWcnUJSGKmq76n8
-	 GQ6GhekdGOg7jq/DsU8S08LJ9GEuNIoe2a2V/hoK9bBNwJcBu8t8T/AObs9D4Btdl9ZFA
-	 aoUJJzzeh0Vc/Ty5fDSnRww4BaMRjYiBHY6MTA7puCILGuaYhVnV7POvQ3VrduNHKpw==
+	t=1796992027;
+	b=iC+/KjVhZAehb1/GaJqA1gIAA21GldKyDIzdmVR19su9EsEdCm2yjRg5astCSRDH0eqQ
+	 nbkTFxLqIeNZVshWvb4ewNPQkdrIHNWHJGOOrQZp7Q/A94r+Fdmc29hZrpW5ZNtON7+Hk
+	 1DFxjWMrMJoYfNyX2rKZWepcBR1SRxGp2dEFooimVS9z8YKrdXPJ3aylDajX77F0qz6Na
+	 J6xR1XM8BAQ96aMSM2C6AdguTKPOOEdXKfrjK7EdYYYGquJpzDWX2gazs9ZEBkePHSE2x
+	 toLQqt6sO5jzVym2T6MwE6Ucsc4tBAfYItUFe2g/Oy5PEBXJypUxX7sv7eZ1HYdtnyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992021;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992027;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=PQBOaa0Rtwz0iG/kCna2+oygGEHn9Q/Wk45tZ+pxtDw=;
-	b=xAb6WJYQ975ZJ/QxQDtuhuC0T7L8zng4vy5pxmGDnSnK8zN5IzBYjjvxG3eW07Uspt7J
-	 2eGtdQud/VwuAR6th/9F5vo0rhK9A3TcXCV8zsWu0lWjRUs2/zwc8zGh0t5tZ/3mqRM4t
-	 R+uuytCPTwqW1gc1lL/TeAUVlJ3ZdMH+LgGxa2SJViMeZDQh0rk+kJ5VkPTwyodjJs/A2
-	 /KZbp7e56E2CdKYhTCipD59NuumPRYNJ1V7BOkKRteedaSe8ncF0cuw8HQ1mlZ6jQJtl1
-	 IofWm5oFJrRCR1J/3fggZVb6hZzunViuP6fHPjwMyi9gfUGgWDKPm7QG+qvZO3DGWEg==
+	bh=85kdKacGur1GC522Ta6e6CbLpOEnjT1ucFM0WWW0bhI=;
+	b=OLd/VrUgTiR8TVs0ZIOYqogahnAoIz4nm3YrIHmLvXRmvc1Lxl3sTsSTzpmKR2RB79D/
+	 Wv5sitX1d9e4n4hC6d83/ZIThm52jomIntkA2/fJFHhI65qmlLHyk7wIRF61g8htzoFwP
+	 HhdFb0DjybvOAVhsvenoA56gqQlu6GRuByfo6x+POtSPfkMJbzhWno0njca3nkGcP7amF
+	 B0wcHaxqNyQ9tUpnf2C8sa0yKuIH3lq6MGR3ufqkSoOQlw6yxh8BmGsux6GTwihKQQD+1
+	 eyVs/Ue09IJf5tySeXWl85x1vm8dJFz7ZxqADUgT5QtqfO1Pa2t2xKNIXWEXopLIvfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TUv0D302;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GrVWmtuk;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FA7A606A31D;
-	Fri, 11 Dec 2026 12:27:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FA7A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C96F5606A31D;
+	Fri, 11 Dec 2026 12:27:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C96F5606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=TUv0D302
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GrVWmtuk
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id D40BD1A1A4E;
-	Fri, 11 Dec 2026 12:26:58 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id B72A2C000A4;
+	Fri, 11 Dec 2026 12:27:19 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 95C8760223;
-	Fri, 11 Dec 2026 12:26:58 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DBDF211ED0066;
-	Fri, 11 Dec 2026 13:26:54 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id C400860223;
+	Fri, 11 Dec 2026 12:27:04 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C096D11ED00CD;
+	Fri, 11 Dec 2026 13:26:57 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796992017; h=from:subject:date:message-id:to:cc:mime-version:
+	t=1796992019; h=from:subject:date:message-id:to:cc:mime-version:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=PQBOaa0Rtwz0iG/kCna2+oygGEHn9Q/Wk45tZ+pxtDw=;
-	b=TUv0D302cPA5DXUOnTuZM5ztVQLdDDxSyu+2DdrxMrv0imiuIk3yWJcaKJjaz1mxEGDfbd
-	j1V7rYmAgC2beoid3IuHFev0aNCaJF8/5MPvN+m/j43Rzic+08rJkIDYZ0HgDW/DJiUMEh
-	9p3m/mc4s+KeLfrGVyojxeg+8N5z8XTVuserKdklPHovBvfSkE3OKQf4XJpf+w9XpErXWW
-	utSstEQ6e29cAmDKXEAuGZL5sWsDbEZQRYlpUBOx6jxvqPwyKyPO1KOMNP5V76IXWtzo+0
-	QuUdv87/S3PNjMqxDnmKiYqTnsHK1hHp1AlghSc2z7TnrkACkIUDHhRkhppPAQ==
+	bh=85kdKacGur1GC522Ta6e6CbLpOEnjT1ucFM0WWW0bhI=;
+	b=GrVWmtukIqhMPQ8Mdc+bxT47E50i77NMWkHq6HNZdesGOBrxvZrauDvjbq/KVZWQfrosYQ
+	CEFeu/JYk5Qml9WfBD2BsF5yOD7G47sp5oN3+7Hcxb/lYpZqXkoeMPcGg00mdJolZc/BD0
+	HHjtt9ediHjJh3Fj5JXa5HmkMfsuV0W4DpS9ufjlN+1I3ic/peODUPCFbNQLMQpOFMq6jv
+	kkKPmSG/RRkslKD66zNdS9P2OYHyWgovqOkMOzhXBxcR40qyRqn/QQKk/7J43e44yinfMe
+	XT05R+rTfbvcFvnmRCOEQrFSOAkw3gTz0VmGP4zPpAGJRQnAqLyXfVVnAN2y2w==
 From: Paul Cercueil <paul.cercueil@bootlin.com>
 To: "Rafael J. Wysocki" <rafael@kernel.org>,
 	Len Brown <lenb@kernel.org>,
@@ -68,9 +68,9 @@ Cc: linux-acpi@vger.kernel.org,
 	maxime.chevallier@bootlin.com,
 	thomas.richard@bootlin.com,
 	Paul Cercueil <paul.cercueil@bootlin.com>
-Subject: [PATCH v11 2/4] clk: Pass struct device to clk_find_hw()
-Date: Fri, 11 Dec 2026 13:26:18 +0100
-Message-ID: <20261211122620.106367-3-paul.cercueil@bootlin.com>
+Subject: [PATCH v11 3/4] clk: Update clk_find() to support an alt device name
+Date: Fri, 11 Dec 2026 13:26:19 +0100
+Message-ID: <20261211122620.106367-4-paul.cercueil@bootlin.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261211122620.106367-1-paul.cercueil@bootlin.com>
 References: <20261211122620.106367-1-paul.cercueil@bootlin.com>
@@ -86,71 +86,89 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-This new parameter is unused for now, but this helper function will be
-extended later to support ACPI clocks.
+Prepare the introduction of ACPI clocks by updating clk_find() to
+support an alternative device name.
+
+If an entry has a device ID, it must match either the dev_id parameter,
+or the alt_dev_id parameter (if non-NULL). The order of precedence is
+now:
+
+dev+con > alt+con > dev only > alt only > con only.
 
 Signed-off-by: Paul Cercueil <paul.cercueil@bootlin.com>
 ---
 
-v11: Instead of adding a new helper clk_find_hw_dev(), reuse
-     clk_find_hw() and pass it a new parameter.
+v11: No change
 
 v10: New patch
 ---
- drivers/clk/clk.c    | 2 +-
- drivers/clk/clk.h    | 3 ++-
- drivers/clk/clkdev.c | 4 ++--
- 3 files changed, 5 insertions(+), 4 deletions(-)
+ drivers/clk/clkdev.c | 27 +++++++++++++++++----------
+ 1 file changed, 17 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index 4d2cc86bfbeb..e2388210c47a 100644
---- a/drivers/clk/clk.c
-+++ b/drivers/clk/clk.c
-@@ -547,7 +547,7 @@ static struct clk_core *clk_core_get(struct clk_core *core, u8 p_index)
- 		 * If the DT search above couldn't find the provider fallback to
- 		 * looking up via clkdev based clk_lookups.
- 		 */
--		hw = clk_find_hw(dev_id, name);
-+		hw = clk_find_hw(dev, dev_id, name);
- 	}
- 
- 	if (IS_ERR(hw))
-diff --git a/drivers/clk/clk.h b/drivers/clk/clk.h
-index 5009380863a9..a021bb7e862c 100644
---- a/drivers/clk/clk.h
-+++ b/drivers/clk/clk.h
-@@ -19,7 +19,8 @@ static inline struct clk_hw *of_clk_get_hw(struct device_node *np,
- }
- #endif
- 
--struct clk_hw *clk_find_hw(const char *dev_id, const char *con_id);
-+struct clk_hw *clk_find_hw(struct device *dev, const char *dev_id,
-+			   const char *con_id);
- 
- #ifdef CONFIG_COMMON_CLK
- struct clk *clk_hw_create_clk(struct device *dev, struct clk_hw *hw,
 diff --git a/drivers/clk/clkdev.c b/drivers/clk/clkdev.c
-index 919fc680ae4d..9f1cae139828 100644
+index 9f1cae139828..8e0afe03f7be 100644
 --- a/drivers/clk/clkdev.c
 +++ b/drivers/clk/clkdev.c
-@@ -69,7 +69,7 @@ static struct clk_lookup *clk_find(const char *dev_id, const char *con_id)
- 	return cl;
- }
- 
--struct clk_hw *clk_find_hw(const char *dev_id, const char *con_id)
-+struct clk_hw *clk_find_hw(struct device *dev, const char *dev_id, const char *con_id)
+@@ -28,34 +28,41 @@ static DEFINE_MUTEX(clocks_mutex);
+  * Find the correct struct clk for the device and connection ID.
+  * We do slightly fuzzy matching here:
+  *  An entry with a NULL ID is assumed to be a wildcard.
+- *  If an entry has a device ID, it must match
++ *  If an entry has a device ID, it must match either @dev_id or
++ *  @alt_dev_id (when non-NULL).
+  *  If an entry has a connection ID, it must match
+- * Then we take the most specific entry - with the following
+- * order of precedence: dev+con > dev only > con only.
++ * Then we take the most specific entry - with the following order of
++ * precedence: dev+con > alt+con > dev only > alt only > con only.
+  */
+-static struct clk_lookup *clk_find(const char *dev_id, const char *con_id)
++static struct clk_lookup *clk_find(const char *dev_id, const char *alt_dev_id,
++				   const char *con_id)
  {
- 	struct clk_lookup *cl;
+ 	struct clk_lookup *p, *cl = NULL;
+ 	int match, best_found = 0, best_possible = 0;
+ 
+ 	if (dev_id)
+-		best_possible += 2;
++		best_possible += 4;
++	else if (alt_dev_id)
++		best_possible += 3;
+ 	if (con_id)
+-		best_possible += 1;
++		best_possible += 2;
+ 
+ 	lockdep_assert_held(&clocks_mutex);
+ 
+ 	list_for_each_entry(p, &clocks, node) {
+ 		match = 0;
+ 		if (p->dev_id) {
+-			if (!dev_id || strcmp(p->dev_id, dev_id))
++			if (dev_id && !strcmp(p->dev_id, dev_id))
++				match += 4;
++			else if (alt_dev_id && !strcmp(p->dev_id, alt_dev_id))
++				match += 3;
++			else
+ 				continue;
+-			match += 2;
+ 		}
+ 		if (p->con_id) {
+ 			if (!con_id || strcmp(p->con_id, con_id))
+ 				continue;
+-			match += 1;
++			match += 2;
+ 		}
+ 
+ 		if (match > best_found) {
+@@ -75,7 +82,7 @@ struct clk_hw *clk_find_hw(struct device *dev, const char *dev_id, const char *c
  	struct clk_hw *hw = ERR_PTR(-ENOENT);
-@@ -86,7 +86,7 @@ struct clk_hw *clk_find_hw(const char *dev_id, const char *con_id)
- static struct clk *__clk_get_sys(struct device *dev, const char *dev_id,
- 				 const char *con_id)
- {
--	struct clk_hw *hw = clk_find_hw(dev_id, con_id);
-+	struct clk_hw *hw = clk_find_hw(dev, dev_id, con_id);
  
- 	return clk_hw_create_clk(dev, hw, dev_id, con_id, NULL);
- }
+ 	mutex_lock(&clocks_mutex);
+-	cl = clk_find(dev_id, con_id);
++	cl = clk_find(dev_id, NULL, con_id);
+ 	if (cl)
+ 		hw = cl->clk_hw;
+ 	mutex_unlock(&clocks_mutex);
 -- 
 2.47.3
 
