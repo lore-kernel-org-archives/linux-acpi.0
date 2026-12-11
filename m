@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797015978;
-	b=FOADNnZlpxGOGTfZsRI4eI9pNYmYM+LpYlWZU1QU7+xUd2S+UlTVgS/YkGZFPJLSB8d+
-	 vZsNa2xF0YRaDzd8GzdRoSwjs0P6uAOpKTs4ZJD0Qo7A0AVStqtsqUxzTq2O2QDmzst12
-	 tNOJdE+EHggxNc8lSDMI0rgKMx+H5Tbi5yNelohJx6tEAz5PGktxqIPwI/9P4LNpxMZBB
-	 B/wBB6BF1VwNgtSatj9zlFkibsMnYFBqU2+6NzY4IhsSMrJVL5XWpL7CjnP2gdevXpIl9
-	 wboYTQN9+n5uw7mNvYoW5vTP3YbA4I9IMIiKKwVFVcXdto40z9kZ0ACZ+s5HdbEc2WQ==
+	t=1797016711;
+	b=Onxfe71HNhkbT4XSpB2/VSKwfnVhRTBwvN/N8pJdwjdRQXE1k8JBVfrP2jZ2Xwas8mnq
+	 AXHlNcqGe5+PI0Eb5sX3OG3Bw8g2NfoUUd1XZIfr4JH2uH45clx2JGz3MPmAAPCxRKLDr
+	 GYuXLFl0SnFrLWPMYsiBdg0iZ59rkc+M5yftxb3W+ZqvwKah1BmS2AMSrfJyrprFO6Zr8
+	 m/C9z4fjxRORZlMN51J5e6cXrJIL/89A859+ABusFXG28hfakCOkF8sUfSX4q9xCPrNO+
+	 x3Bvfs1bCRAlRo6pG5hHSOtTWmIUcUcW9wP9DEGPSCaEMB5C/2AQqBrKvYi6iy6R5zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797015978;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797016711;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=O0HBc2gUlSG0sBT3q5egIPgUKzG4s9nvFtit6dJH6wg=;
-	b=y01/QgcRyc4eoxbfFMSV3VpiJdM5QvWbKOt2evvmoJJVcO0cWsKR9HKA5gHuA+/LorJk
-	 Z4I3OS4vxHSl/uyECXQQuW1xE9MyKsgxLSoc3qPHzFSkbdIQGEFjA7HUa00shmKMyW7RB
-	 v6wiakhabpXIOrIpInI/RrPZ3/8u9PFGE9uyBjzFpiLVgf2zyu2njXFQvXyq7Ba6fpjYO
-	 h6Q6AQZ9z8YAhr193atjxNY1Lk4rqYi5VbOjZxTNMnggA8Sd4buvLh6YHXRdYC/snesmW
-	 kxS3OOvkLdmljhsxsMTcR1KAgpaTszoRSRVNPx4WO7NcTeftnkhh4/GtICwOPYMdEtQ==
+	bh=JUpvJvg/SLwfE4IsYzCPPkAakHqcI3JAtrhbzIj2chM=;
+	b=pBY60PF1iTx798OehnjGHOZRmLSWZNLwTV2zM2aeYkF1R62MJWxV+TlLsfy9sdXzRQek
+	 p7S6LkszZmpIeYIpHkf5g+M5BVXjCIlmlu2mCWzT0DYXX4jQ4D50t/z2hVclrxPX7R1fz
+	 2wX2DI3Zktne5MxWag1o+r5yqHGsMrMCrBPGIebnfeWRDn+h8zxOPAId4fAjMoFmiqPAr
+	 c0XUmbO7+NlBNkzpVfwCVGIks/SetMAkK2JcnlaVPcJTEWDac66qoo+tt714kWsbF7ylO
+	 gyLwYIWypP9Q7yP+VoqFEkjGppVZTmhgIJCsVddPjLQoTTtpTKWGD0FqiaTQhXFd2iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEk6gfZ7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=irEGignS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73027606A325
-	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 19:06:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3FC7606A31D
+	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 19:18:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEk6gfZ7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28C0F1F01569
-	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 19:06:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=irEGignS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DCC41F01566
+	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 19:18:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797015978;
-	bh=O0HBc2gUlSG0sBT3q5egIPgUKzG4s9nvFtit6dJH6wg=;
+	s=k20260515; t=1797016710;
+	bh=JUpvJvg/SLwfE4IsYzCPPkAakHqcI3JAtrhbzIj2chM=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=aEk6gfZ78BI/JMF85KeICeaT88MvUBojRPSMzoiDzoeFKHEWMsA+ukEsgs+VFV5O9
-	 SlJy8eon1TVq7reubFAVZon/vV1QiOhdp3eVfv8GjMkmjBe6xqdDoPGOmi3oxYwVxg
-	 sDGa2ailVPiu/W7bF+4USwawIfnvDI3ZxaXVMuBaU8pSjTYS9DAl/6PNJT0jloagn1
-	 H8zVFwBh9JMBfBYQRoQXy2R0bGWDGy6HFONnaf3CVEnoD8hRmTGNxVr1MFubcdSKZz
-	 nBu2HEfhdm+bHY6LR1SH6jZV8cqsAxZdBx6BQtekF+oDvByHPw830B8XjzoFmdiusn
-	 /D0PGz8248iZw==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so1546168e87.1
-        for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 11:06:18 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF4WX/IcCp14Jgef2WqjWcDeRpGwZhFKZeet3cs2gvkckAx4d1qBXYVRZJj5cknKXFlmM5BLyH2Qvrm@vger.kernel.org
-X-Gm-Message-State: AB4q+uEswlaXuEILqzQu3qQfzpd1IZsly286tWOMmPQqL9crYSi03Ru+
-	zn/ffM0N3xlImQhwk8ElZIX783BJSujn/Dx2TdRRbLaZ9BWgJuK8rOEiZBrH8xtCbq07P5oZqbW
-	IyQeMovihlhuAhMtfS7u8H82fLFhuBbo=
-X-Received: by 2002:a05:6512:6d3:b0:5c1:5c55:2d2d with SMTP id
- 2adb3069b0e04-5c5055342acmr877281e87.26.1797015976530; Fri, 11 Dec 2026
- 11:06:16 -0800 (PST)
+	b=irEGignSyG8EA20F/ea/XwpwOw7toqPxhX3zEYUDD59qvTNOMraPI0GLyDknuS4Xe
+	 4a37Iu1ZmtC+dCEyKxXQh/kb5V3UD/PYxhRZfho+fHrs91D49UFBOLfCYh5dq2PZl0
+	 90Pky1njUzeJriM1UCerePnaZjTTY1l94Cei7ttA4prjMZqrJjfJLBu8yK2Bcjubdz
+	 OpS/4jFhFONUrpiR3I9URI0svdKoy3YiR15kVK7uAXR7GMpCDVxtyMWQGZdw+JivIi
+	 Dsj2T1eXZkViih4rhYwH81MK10uhONKzcWzsXLQq4qURHDEq5P55z3sCYdGqj/DdIA
+	 lwsUt8tzEwwZA==
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a4128725so947302e87.3
+        for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 11:18:30 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH2pEjAA+PpVP0xT5Sq8Pik2RJ5au6YTrLHfUHVzE3bn391qXfCQj97x1CdQQ3oifh3M5VNH3/Gzube@vger.kernel.org
+X-Gm-Message-State: AB4q+uFY80rNkRY+gJJVeuNqKFD1kH3PWhh//W6MnYRWNf47U4kDSOLo
+	clW2CVF/Qchi3xtJzaqES+aF8R0w9pmCWVwvMWZMygecI871Y7lmsw6x3wYgmwI9uxEcpFQbxk4
+	aQQgDzsvh1/YwVAWw0ZxHDm7tk35JfdI=
+X-Received: by 2002:a05:6512:a8a:b0:5b7:f75a:ea68 with SMTP id
+ 2adb3069b0e04-5c505533d95mr857623e87.35.1797016708900; Fri, 11 Dec 2026
+ 11:18:28 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -59,86 +59,178 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211122620.106367-1-paul.cercueil@bootlin.com>
-In-Reply-To: <20261211122620.106367-1-paul.cercueil@bootlin.com>
+References: <20261210-ssd-fix-v3-1-3cf8d2ec9ff8@beagleboard.org>
+In-Reply-To: <20261210-ssd-fix-v3-1-3cf8d2ec9ff8@beagleboard.org>
 From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 11 Dec 2026 20:06:03 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gEVN3=0vuub+26c-eA30XkDwjdE8moC7uxGkCBr6urjg@mail.gmail.com>
-X-Gm-Features: Aa3M54o2-K-Kpnw90tkabR_K-BP0Ae_e-55UKoQvTcX9bYeW81gwAC_CW12Y5iI
-Message-ID: <CAJZ5v0gEVN3=0vuub+26c-eA30XkDwjdE8moC7uxGkCBr6urjg@mail.gmail.com>
-Subject: Re: [PATCH v11 0/4] ACPI: Add ACPI 6.5 fixed clock support
-To: Paul Cercueil <paul.cercueil@bootlin.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Russell King <linux@armlinux.org.uk>, 
-	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>, 
-	Pawel Chmielewski <pawel.chmielewski@intel.com>, linux-acpi@vger.kernel.org, 
-	linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	acpica-devel@lists.linux.dev, Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
-	gregory.clement@bootlin.com, maxime.chevallier@bootlin.com, 
-	thomas.richard@bootlin.com
+Date: Fri, 11 Dec 2026 20:18:15 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0gTXqaXkeB45zsjVpsFobf5+ue9Lnp=5c=x-RP-MeGh+Q@mail.gmail.com>
+X-Gm-Features: Aa3M54r2CHCc8d7KDF1EqhAuv0f6BF7UdPfwOyeVnIuPxb13CBeOyUkizclvNjY
+Message-ID: <CAJZ5v0gTXqaXkeB45zsjVpsFobf5+ue9Lnp=5c=x-RP-MeGh+Q@mail.gmail.com>
+Subject: Re: [PATCH v3] ACPI: power: Serialize power resource _ON and _OFF methods
+To: Ayush Singh <ayush@beagleboard.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, linux-acpi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 1:26=E2=80=AFPM Paul Cercueil <paul.cercueil@bootli=
-n.com> wrote:
+On Thu, Dec 10, 2026 at 6:10=E2=80=AFAM Ayush Singh <ayush@beagleboard.org>=
+ wrote:
 >
-> Hi,
+> On the Lenovo Yoga Pro 7 14AKP10 (83KG, AMD Krackan), the NVMe drive in
+> the second M.2 slot is frequently lost after resuming from s2idle:
 >
-> Here's the v11 of my patchset that adds partial support for ACPI 6.5
-> clock resources.
+>   pcieport 0000:00:02.1: broken device, retraining non-functional downstr=
+eam link at 2.5GT/s
+>   pcieport 0000:00:02.1: retraining failed
+>   pcieport 0000:00:02.1: Data Link Layer Link Active not set in 100 msec
+>   nvme nvme1: Disabling device after reset failure: -19
 >
-> It addresses comments from the never-happy Sashiko.
+> The _ON methods of the two M.2 slots' power resources update a clock
+> control register shared by both slots without any locking, and sleep in
+> the middle of the update. Since the root ports are resumed
+> asynchronously, the two methods can run concurrently, and one of them
+> can undo the other's change, leaving that slot's reference clock
+> disabled. Its link then never trains.
+>
+> The same symptom has been reported on the closely related IdeaPad Pro 5
+> 14AKP10 (83JL) [0], which likely has the same problem and should be
+> fixed by this as well.
+>
+> Evaluate power resource _ON and _OFF methods under a dedicated mutex,
+> so that they cannot interleave with each other. A separate lock is used
+> rather than acpi_evaluate_object_exclusive(), because the latter is
+> shared with unrelated methods and held across OperationRegion handlers,
+> which may runtime-resume devices and so evaluate _ON themselves.
+>
+> With this, 20/20 s2idle cycles succeeded, versus failure within 1-2
+> cycles before.
+>
+> [0]: https://ratatoskr.run/linux-pci/2026/04/6586201/t
+>
+> Suggested-by: Rafael J. Wysocki <rafael@kernel.org>
+> Assisted-by: claude-opus-5-5
+> Signed-off-by: Ayush Singh <ayush@beagleboard.org>
+> ---
+> On the Lenovo Yoga Pro 7 14AKP10 (83KG, AMD Krackan, BIOS QFCN29WW),
+> the NVMe drive behind root port 00:02.1 (ACPI GPP3) is lost on nearly
+> every s2idle resume, while the drive in the other M.2 slot (GP10) always
+> comes back. Updating to the latest BIOS did not help, and neither did
+> disabling SSD power management via kernel parameters or recovering the
+> device from userspace.
+>
+> The "broken device, retraining non-functional downstream link at
+> 2.5GT/s" / "retraining failed" messages come from the Target Speed quirk
+> reacting to a link that cannot train at all. The actual cause is a race
+> between the two slots' power resource _ON methods in firmware, which
+> can leave one slot's reference clock disabled, as described in the
+> patch. I can share the relevant AML and debug logs if useful.
+>
+> Testing: 20/20 s2idle cycles with real S0i3 residency, versus failure
+> within 1-2 cycles without the patch. Earlier versions of this fix were
+> also used normally for a few days.
+>
+> The IdeaPad Pro 5 14AKP10 (83JL) appears to have the same problem on
+> the same root port [0].
+>
+> As suggested, v3 serializes both _ON and _OFF with a dedicated mutex in
+> drivers/acpi/power.c, unconditionally. Since the lock is only shared by
+> power resource methods, the deadlocks through battery/thermal methods and
+> I2C bus locks pointed out for v2 no longer apply. The lock is still not
+> recursive, so firmware whose _ON or _OFF accesses an OperationRegion that
+> requires turning on another power resource would deadlock. I am not aware
+> of any such firmware, but if that is a concern this can be limited to the
+> affected machines with a DMI quirk again.
+>
+> [0]: https://ratatoskr.run/linux-pci/2026/04/6586201/t
+> ---
+> Changes in v3:
+> - Use a dedicated mutex around both _ON and _OFF instead of
+>   acpi_evaluate_object_exclusive(), which could deadlock through
+>   OperationRegion handlers and left _OFF unserialized (Sashiko review)
+> - Link to v2: https://lore.kernel.org/r/20261126-ssd-fix-v2-1-32c91f6532e=
+3@beagleboard.org
 
-That still complains about a possible NULL pointer deref in patch 3:
+Sashiko still complains and appears to have a point though:
 
-https://sashiko.dev/#/patchset/20261211122620.106367-1-paul.cercueil%40boot=
-lin.com
+https://sashiko.dev/#/patchset/20261210-ssd-fix-v3-1-3cf8d2ec9ff8%40beagleb=
+oard.org
 
-Is this real?
+I guess we'll just need to do a quirk as you originally proposed
+because those serializing locks cannot be used in all cases.
 
-> The two parts (clk and ACPI) are needed for client code to just
-> clk_get() the ACPI clocks, but there is no dependency between the two,
-> which means that they can go through different trees if you think it's
-> better this way.
+I'll look for your original patch.
 
-Well, I guess it's better to route them together, but then I'd like to
-get a tag on the clk part from someone.
-
-Anyway, I think that this has just missed the mark for 7.5 because
-I'll be sending pull requests for it next week and I want stuff to get
-some linux-next coverage before I request it to be pulled.  Sorry
-about that.
-
-So please take your time, make Sashiko happy and target 7.6.
-
-> Changelog in v11:
+> Changes in v2:
+> - Switch to using acpi_evaluate_object_exclusive() unconditionally
+> - Link to v1: https://lore.kernel.org/r/20261124-ssd-fix-v1-1-ee8ef43190b=
+1@beagleboard.org
+> ---
+>  drivers/acpi/power.c | 18 ++++++++++++++++--
+>  1 file changed, 16 insertions(+), 2 deletions(-)
 >
-> [2/4]:
->   Instead of adding a new helper clk_find_hw_dev(), reuse
->   clk_find_hw() and pass it a new parameter.
+> diff --git a/drivers/acpi/power.c b/drivers/acpi/power.c
+> index 23a4e207a01e..ee6bed1a9bed 100644
+> --- a/drivers/acpi/power.c
+> +++ b/drivers/acpi/power.c
+> @@ -68,6 +68,13 @@ static bool unused_power_resources_quirk;
+>  static LIST_HEAD(acpi_power_resource_list);
+>  static DEFINE_MUTEX(power_resource_list_lock);
 >
-> [4/4]:
->   Reword commit message
+> +/*
+> + * Power resource _ON/_OFF methods may update hardware registers shared =
+with
+> + * other power resources without any locking in AML, and sleep in the mi=
+ddle
+> + * of the update, so do not let them interleave with each other.
+> + */
+> +static DEFINE_MUTEX(power_method_lock);
+> +
+>  /* ---------------------------------------------------------------------=
+-----
+>                               Power Resource Management
+>     ---------------------------------------------------------------------=
+----- */
+> @@ -362,13 +369,20 @@ void acpi_device_power_remove_dependent(struct acpi=
+_device *adev,
+>                 acpi_power_resource_remove_dependent(entry->resource, dev=
+);
+>  }
 >
-> Cheers,
-> -Paul
+> +static acpi_status acpi_power_evaluate(acpi_handle handle, char *method)
+> +{
+> +       guard(mutex)(&power_method_lock);
+> +
+> +       return acpi_evaluate_object(handle, method, NULL, NULL);
+> +}
+> +
+>  static int __acpi_power_on(struct acpi_power_resource *resource)
+>  {
+>         acpi_handle handle =3D resource->device.handle;
+>         struct acpi_power_dependent_device *dep;
+>         acpi_status status =3D AE_OK;
 >
-> Paul Cercueil (4):
->   ACPI: Add basic support for ACPI 6.5 fixed clock resources
->   clk: Pass struct device to clk_find_hw()
->   clk: Update clk_find() to support an alt device name
->   clk: Search clocks of ACPI device with its companion device
+> -       status =3D acpi_evaluate_object(handle, "_ON", NULL, NULL);
+> +       status =3D acpi_power_evaluate(handle, "_ON");
+>         if (ACPI_FAILURE(status)) {
+>                 resource->state =3D ACPI_POWER_RESOURCE_STATE_UNKNOWN;
+>                 return -ENODEV;
+> @@ -426,7 +440,7 @@ static int __acpi_power_off(struct acpi_power_resourc=
+e *resource)
+>         acpi_handle handle =3D resource->device.handle;
+>         acpi_status status;
 >
->  drivers/acpi/internal.h |   3 +
->  drivers/acpi/resource.c | 157 ++++++++++++++++++++++++++++++++++++++++
->  drivers/acpi/scan.c     |   6 ++
->  drivers/clk/clk.c       |   2 +-
->  drivers/clk/clk.h       |   3 +-
->  drivers/clk/clkdev.c    |  48 ++++++++----
->  include/acpi/acpi_bus.h |   1 +
->  7 files changed, 205 insertions(+), 15 deletions(-)
+> -       status =3D acpi_evaluate_object(handle, "_OFF", NULL, NULL);
+> +       status =3D acpi_power_evaluate(handle, "_OFF");
+>         if (ACPI_FAILURE(status)) {
+>                 resource->state =3D ACPI_POWER_RESOURCE_STATE_UNKNOWN;
+>                 return -ENODEV;
 >
+> ---
+> base-commit: 988117cc1bb17338c586a4e21ade88b5397eac33
+> change-id: 20261122-ssd-fix-6b7ab639796d
+>
+> Best regards,
 > --
-> 2.47.3
+> Ayush Singh <ayush@beagleboard.org>
+>
 >
