@@ -1,58 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980099;
-	b=m6lMwPhQVtXQ4XcYSk7d8Kf1K9Mq5ZvyA8XaoYo5mz5rIfh6pJqfafDrjFqM4XCkxUko
-	 VbtretuK1T3ywX4o4C28CNKgcd4d7g4mSBo57n+9nXGtUe6tVT4qYckasvXM6IEwD7oRG
-	 n/ktJl8DzDw7gyHyEQ+/xxqYp+wjSEC8AfhHJLsJw5/lLWKSrg9Lo/nzJswh+pcsmXFnm
-	 ZKlXMbIjPTrebiTieAFJIUi+iOAO+G8VYBy49jtCNzdUZ0+uQeOE8o5VXu2t9TkYPjGsY
-	 K+3FYIZa+SWO8fdhNOybQDWcIQKwZeDyCOIGY6zn9n8pfwXn6suApIOvOQOuPITsegw==
+	t=1796981566;
+	b=igSArUTx+7oxyQtyMiNYWKwoikYxzLyyJA5ERVAnC2cyQvibif/kdzGtDiDiXOYPDfRj
+	 U1+TQjgBAxSmVSVOsnWjxqnoSMKJseTCBR0lZcPW5EV1zbBSjIkHDi+wwwQw6zQgLrqvW
+	 w0i7b1ggslImHLbBByJwBFy6E95hKlGwlIPxUohI0UNztOduDUj3rumTzqh+oe1Oo14hS
+	 sPHmHpiRfBrvNwJFop1Qx4X8TiJ/9HExjBOAjxX0F7DiWSlcPow/p1Zcam4FmPOiCKz05
+	 N7aSRuVMFZplmkBEsLQxIAZoxcR6JJTHFFNUgyf88QjDVIzxaJe3/fA7wzfVY/BTDmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980099;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=VCKflTVl4enqerfmpQ7HiE36OI4aQ2cx4fpOUgLX8M4=;
-	b=AWh/OYwcOqw/s4ryac4l7XN1qGdKeNdVRp8lEJOp/oiz57tujHOLFZVE52Iktl6TEbF/
-	 4pg6kiAjE+ej53Z6ayI1tpN9iK6g0qacvurMmEscyANKJAa3Ud4NsJ4lL1vWBug0+nV14
-	 aIT62kTmqFFc5dVZ0LB5CmsqemKWfdurnoy1IQXKY4yT2DpxJCDezccBDzxvhkv/463K/
-	 3em5O6bVpZ9e8Ata7HawNtu+SQe/QJUCZXkSxRmUt9H3Oztv7MBakwYSDmck5F4TDWPjq
-	 YpIPzxHKVZ/yjOq9bPJ4XsivOogrC3QJMQZ63SAIoj34ubRwf8YAU0ihszTUR/Lz0oQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981566;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=dmn3dDSO6k+6D6CbmrRPmbplFISWeBlunm4HRr2lFTg=;
+	b=BhF0M2DR4DidFob3iT07+Pq7z+2nbuMiOnzWrxfUS+SQZ0cgpOBPtoPFNhpnKNNarMQV
+	 8riw0j0CYX8rbrm4r86maEbeG1L3uC7Xo62oHW1bykx1JtnO5LP5pRheF27vUpU662ZLX
+	 rJ0bYMfbcrEOqGwe47N6XzyXllwQDZ1DX5gQoKY333tyKEYHMQopxcusJXr37YvfVfCPd
+	 pgTNzWTSbbytbcgDUIIFJgU+x5aIu4FiQGZScTs3z03bcWBRJfBbr6ThvfqHx7LU0fuVN
+	 LVjuiJP+nxNPQhVVAOo7Wkx/piy+qDyD1SYgfMDp1oiY1IRd3MsV63zjqJGT0yLBrEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=S6nCNtml;
-	arc=none smtp.remote-ip=113.46.200.221
-Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=A1v4qdZv;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE56606A31A;
-	Fri, 11 Dec 2026 09:08:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AE56606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 605EF606A329;
+	Fri, 11 Dec 2026 09:32:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 605EF606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=S6nCNtml
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=VCKflTVl4enqerfmpQ7HiE36OI4aQ2cx4fpOUgLX8M4=;
-	b=S6nCNtmlGPfS7jGpbFhZafmMy56Cpt+o+oB60mlHu8/YD+NGLGXWNVg/5EsoPBDtlcpnogrBS
-	qBlBwW+vtOQL8HRB3dSrLwE4T+e0IiNJKRcTH0IcVA4HHL+/nXd8+s93mGzW5AZRPL1d+xAd0JO
-	nTs9pGoxryW9k9P58F/ohDc=
-Received: from mail.maildlp.com (unknown [172.19.162.144])
-	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jm3bg2CZ8zRhR7;
-	Fri, 11 Dec 2026 17:06:39 +0800 (CST)
-Received: from kwepemr200004.china.huawei.com (unknown [7.202.195.241])
-	by mail.maildlp.com (Postfix) with ESMTPS id 6BD444056E;
-	Fri, 11 Dec 2026 17:08:09 +0800 (CST)
-Received: from [10.67.121.62] (10.67.121.62) by kwepemr200004.china.huawei.com
- (7.202.195.241) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Fri, 11 Dec
- 2026 17:08:08 +0800
-Message-ID: <f4f29549-3da8-4e67-8147-5c044b441c72@huawei.com>
-Date: Fri, 11 Dec 2026 17:08:07 +0800
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=A1v4qdZv
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7096e9b76;
+	Fri, 11 Dec 2026 17:32:42 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: "Rafael J . Wysocki" <rafael@kernel.org>,
+	linux-acpi@vger.kernel.org
+Cc: Tony Luck <tony.luck@intel.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Shuai Xue <xueshuai@linux.alibaba.com>,
+	Len Brown <lenb@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] ACPI: APEI: EINJ: create error injection files after resource setup
+Date: Fri, 11 Dec 2026 17:32:40 +0800
+Message-ID: <20261211093240.596219-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -62,174 +59,91 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ACPI: processor: Add acpi_processor_start() back to parse
- _CPC tables before CPU online
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-CC: Lifeng Zheng <zhenglifeng1@huawei.com>, <catalin.marinas@arm.com>,
-	<Jonathan.Cameron@huawei.com>, <lenb@kernel.org>,
-	<linux-acpi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linuxarm@huawei.com>, <gshan@redhat.com>, <miguel.luis@oracle.com>,
-	<guohanjun@huawei.com>, <zhanjie9@hisilicon.com>, <lihuisong@huawei.com>,
-	<yubowen8@huawei.com>, <wangzhi12@huawei.com>, <linhongye@h-partners.com>
-References: <20260120113242.3843463-1-zhenglifeng1@huawei.com>
- <e83096fc-d6f8-46bf-91e6-2922ac35b751@huawei.com>
- <CAJZ5v0gyQvmyS4gXS-b6HT7arkO0sqt8EgjWBTrWDJ8L-Tp=rA@mail.gmail.com>
-From: Pengjie Zhang <zhangpengjie2@huawei.com>
-In-Reply-To: <CAJZ5v0gyQvmyS4gXS-b6HT7arkO0sqt8EgjWBTrWDJ8L-Tp=rA@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- kwepemr200004.china.huawei.com (7.202.195.241)
+X-HM-Tid: 0aa264729b2503a1kunmd9b09fe5d0f59
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSkoaVhhKGExCTxlPHUwfGVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
+	++
+DKIM-Signature: a=rsa-sha256;
+	b=A1v4qdZv3eE6vjv3/ggj9Z7iX7VFi/ombiLSs04zhddCVjtGGTAgS9kPgoyQy9+v5yTo8Mlq/DFHJCWZPPo3Hz878N3/9HiXCWeMpOkhQrrW8KFkM89VP644t4oikzj600VuR1R8O4DT0A+863sugVpwg+0y48Fh5HruKJ2WNMQ=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=dmn3dDSO6k+6D6CbmrRPmbplFISWeBlunm4HRr2lFTg=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Rafael,
+einj_probe() publishes the error_type and error_inject debugfs files
+before einj_resources is initialized and before the EINJ parameter
+block is mapped. The files are usable immediately, so a task that
+writes error_inject while probe() is still running reaches
+__einj_error_trigger(), which calls apei_resources_sub() with the
+zeroed einj_resources lists. apei_res_sub() treats the NULL list head
+as a list entry and dereferences it, oopsing the writing task.
 
-On 8/26/2026 6:31 PM, Rafael J. Wysocki (Intel) wrote:
-> On Wed, Aug 26, 2026 at 10:00 AM Pengjie Zhang <zhangpengjie2@huawei.com> wrote:
->> Hi Lifeng,
->>
->> On 1/20/2026 7:32 PM, Lifeng Zheng wrote:
->>> Currently, if boot with maxcpus less than NR_CPUS, the cppc_cpufreq driver
->>> will fail to register. Because it requires the domain information of all
->>> possible CPUs to construct shared_cpu_map, which shows the CPUs that share
->>> the same domain.
->>>
->>> Commit c1385c1f0ba3 ("ACPI: processor: Simplify initial onlining to use
->>> same path for cold and hotplug") removes probe() of acpi_processor_driver
->>> and makes acpi_cppc_processor_probe() only being called the first time CPU
->>> goes online. This means that CPUs that haven't yet gone online will not
->>> have pre-parsed _CPC objects and causes cppc_cpufreq driver register fail.
->>>
->>> Add acpi_processor_start() back as the probe() callback of
->>> acpi_processor_driver and call acpi_cppc_processor_probe() in it to make
->>> sure all _CPC tables will be parsed when acpi_processor_driver registered.
->>>
->>> Fixes: c1385c1f0ba3 ("ACPI: processor: Simplify initial onlining to use same path for cold and hotplug")
->>> Signed-off-by: Lifeng Zheng <zhenglifeng1@huawei.com>
->>> ---
->>>    drivers/acpi/processor_driver.c | 30 ++++++++++++++++++++++++++----
->>>    1 file changed, 26 insertions(+), 4 deletions(-)
->>>
->>> diff --git a/drivers/acpi/processor_driver.c b/drivers/acpi/processor_driver.c
->>> index 65e779be64ff..c8b4daf580b0 100644
->>> --- a/drivers/acpi/processor_driver.c
->>> +++ b/drivers/acpi/processor_driver.c
->>> @@ -33,6 +33,7 @@ MODULE_AUTHOR("Paul Diefenbaugh");
->>>    MODULE_DESCRIPTION("ACPI Processor Driver");
->>>    MODULE_LICENSE("GPL");
->>>
->>> +static int acpi_processor_start(struct device *dev);
->>>    static int acpi_processor_stop(struct device *dev);
->>>
->>>    static const struct acpi_device_id processor_device_ids[] = {
->>> @@ -46,6 +47,7 @@ static struct device_driver acpi_processor_driver = {
->>>        .name = "processor",
->>>        .bus = &cpu_subsys,
->>>        .acpi_match_table = processor_device_ids,
->>> +     .probe = acpi_processor_start,
->>>        .remove = acpi_processor_stop,
->>>    };
->>>
->>> @@ -162,10 +164,6 @@ static int __acpi_processor_start(struct acpi_device *device)
->>>        if (!pr)
->>>                return -ENODEV;
->>>
->>> -     result = acpi_cppc_processor_probe(pr);
->>> -     if (result && !IS_ENABLED(CONFIG_ACPI_CPU_FREQ_PSS))
->>> -             dev_dbg(&device->dev, "CPPC data invalid or not present\n");
->>> -
->>>        if (!cpuidle_get_driver() || cpuidle_get_driver() == &acpi_idle_driver)
->>>                acpi_processor_power_init(pr);
->>>
->>> @@ -192,6 +190,30 @@ static int __acpi_processor_start(struct acpi_device *device)
->>>        return result;
->>>    }
->>>
->>> +static int acpi_processor_start(struct device *dev)
->>> +{
->>> +     struct acpi_device *device = ACPI_COMPANION(dev);
->>> +     struct acpi_processor *pr;
->>> +     int result;
->>> +
->>> +     if (!device)
->>> +             return -ENODEV;
->>> +
->>> +     pr = acpi_driver_data(device);
->>> +     if (!pr)
->>> +             return -ENODEV;
->>> +
->>> +     /* Protect against concurrent CPU hotplug operations */
->>> +     cpu_hotplug_disable();
->>> +     result = acpi_cppc_processor_probe(pr);
->>> +     cpu_hotplug_enable();
->>> +
->>> +     if (result && !IS_ENABLED(CONFIG_ACPI_CPU_FREQ_PSS))
->>> +             dev_dbg(&device->dev, "CPPC data invalid or not present\n");
->>> +
->>> +     return 0;
->>> +}
->>> +
->>>    static int acpi_processor_stop(struct device *dev)
->>>    {
->>>        struct acpi_device *device = ACPI_COMPANION(dev);
->> I reproduced the issue described by this patch on the latest kernel at
->> commit 45c13f3f9e3bb15f.
->>
->> On my system, CPU0 and CPU1 belong to the same software-coordinated
->> frequency domain. After booting with maxcpus=1, CPU1 is present but
->> offline, and its CPC descriptor is not parsed.
->>
->> Consequently, acpi_get_psd_map() skips CPU1 and constructs an
->> incomplete shared_cpu_map containing only CPU0.
->>
->> When CPU1 is subsequently brought online:
->>
->> echo 1 > /sys/devices/system/cpu/cpu1/online
->>
->> the cpufreq core creates an overlapping policy and attempts to create
->> the existing cpu0/cpufreq symbolic link again, resulting in the
->> following warnings:
->> ...
->> sysfs_warn_dup
->> sysfs_do_create_link_sd
->> sysfs_create_link
->> add_cpu_dev_symlink
->> cpufreq_policy_online
->> cpufreq_online
->> cpuhp_cpufreq_online
->> ...
->> processor cpu0: cpufreq symlink creation failed
->>
->> freq_qos_add_request() called for active request
->> WARNING: kernel/power/qos.c:658 at freq_qos_add_request
->>
->> The affected CPU masks are also inconsistent:
->>
->> $ cat /sys/devices/system/cpu/cpu0/cpufreq/affected_cpus
->> 0
->>
->> $ cat /sys/devices/system/cpu/cpu1/cpufreq/affected_cpus
->> 0 1
->>
->> After applying this patch on top of commit 45c13f3f9e3bb15f, the CPC
->> descriptors are parsed before the CPUs are brought online. The
->> shared_cpu_map is constructed correctly, and CPU1 can be brought
->> online without triggering the duplicate sysfs link or active QoS
->> request warnings.
->>
->> This patch fixes the issue in my testing. so，
->>
->> Tested-by: Pengjie Zhang <zhangpengjie2@huawei.com>
->> Reviewed-by: Pengjie Zhang <zhangpengjie2@huawei.com>
-> Thanks for this information!
->
-> I'll consider queuing up the patch as a fix for 7.3-rc next week.
-I noticed that this patch has not made it into mainline or your
-linux-next branch yet.
+Create the two callback files together with the remaining debugfs
+entries, after apei_resources_init() and einj_get_parameter_address().
+available_error_type only exposes a read-only bitmap that is already
+valid at that point, so it stays where it is.
 
-The issue I reported in August still appears to be present in
-the current code. CPUs that have never been online are skipped
-by acpi_get_psd_map(), which can lead to overlapping cpufreq
-policies when they are brought online later.
+The crash seen when error injection is triggered during the window:
 
-Is there anything still blocking this patch?
+ BUG: KASAN: null-ptr-deref in apei_res_sub+0xb1/0x2b0 [apei_einj]
+ Read of size 8 at addr 0000000000000018 by task sh/80
+ Call Trace:
+  <TASK>
+  apei_res_sub+0xb1/0x2b0 [apei_einj]
+  __einj_error_trigger+0x2dc/0x5d0 [apei_einj]
+  __einj_error_inject+0x5c8/0x6a0 [apei_einj]
+  einj_error_inject+0xb9/0x1b0 [apei_einj]
+  debugfs_attr_write+0x55/0x80
+  vfs_write+0x1b1/0x7d0
+  ksys_write+0xc9/0x160
+  </TASK>
+
+Fixes: e40213450b53 ("ACPI, APEI, EINJ support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+
+The window was reproduced on v7.3 with KASAN and lockdep: an emulated
+EINJ table was loaded through QEMU, a kretprobe delay was placed after
+debugfs_create_file_unsafe(), and a writer on the other CPU stored "1"
+into error_inject while probe() was still running. The unmodified
+driver produced "BUG: KASAN: null-ptr-deref in apei_res_sub" (Read of
+size 8 at addr 0x18) in 3 of 3 runs. With this patch on the same setup
+the write returns 0 and no splat is logged. The same ordering is on
+v7.4-rc6 (292ac9b693fa) and master (b3b75d4f18c4); this patch applies
+to both. Builds with W=1 and default options add no warnings;
+checkpatch.pl --strict is clean. The reproducer can be provided
+privately.
+
+ drivers/acpi/apei/einj-core.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/acpi/apei/einj-core.c b/drivers/acpi/apei/einj-core.c
+index 1f3fa2278584..19d989108001 100644
+--- a/drivers/acpi/apei/einj-core.c
++++ b/drivers/acpi/apei/einj-core.c
+@@ -1074,10 +1074,6 @@ static int __init einj_probe(struct faux_device *fdev)
+ 
+ 	debugfs_create_file("available_error_type", S_IRUSR, einj_debug_dir,
+ 			    NULL, &available_error_type_fops);
+-	debugfs_create_file_unsafe("error_type", 0600, einj_debug_dir,
+-				   NULL, &error_type_fops);
+-	debugfs_create_file_unsafe("error_inject", 0200, einj_debug_dir,
+-				   NULL, &error_inject_fops);
+ 
+ 	apei_resources_init(&einj_resources);
+ 	einj_exec_ctx_init(&ctx);
+@@ -1100,6 +1096,12 @@ static int __init einj_probe(struct faux_device *fdev)
+ 	}
+ 
+ 	einj_param = einj_get_parameter_address();
++
++	debugfs_create_file_unsafe("error_type", 0600, einj_debug_dir,
++				   NULL, &error_type_fops);
++	debugfs_create_file_unsafe("error_inject", 0200, einj_debug_dir,
++				   NULL, &error_inject_fops);
++
+ 	if ((param_extension || acpi5) && einj_param) {
+ 		debugfs_create_x32("flags", S_IRUSR | S_IWUSR, einj_debug_dir,
+ 				   &error_flags);
