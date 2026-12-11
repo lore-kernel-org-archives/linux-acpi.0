@@ -1,64 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997057;
-	b=ElVQCiHE+/NiPpFg1JXE4L+47ZaEEwDtlFBOL9+3uDmy7xUqJAdexvxd1DH2uktVeOpn
-	 M9Xa4H/FGBTPlln+Tv/W1/zzmpa0KsWknfEs5APUp+zHW9uEF4/bn/DmsFESOslSCs3JB
-	 eYxnmKcSZGZJKNSlRU84cln1AyZGOfz7jAJHPl/wtpH6wfa9I7qBjJLYpaXKluXcmRyFR
-	 ExcF7tgKQbByJHmwqc4jjjZkIGttqqV4bUGUAakLZ7DIGD2//+IbrmD77q/N2ep88Zr6A
-	 WWRj7Dpu6C4mi3Hn9Pa/Fe9TYjorFBJjKDhxejTpwlMBgazfcxUFF0x4WHqwun8sVcQ==
+	t=1797002006;
+	b=thMKlHVGUziZi7/Kb1/ymnzGivsF/OG4Z3lfmEdb/jIrvYmnVc8eHSidaU0o1cWvIyPK
+	 cMHIHqePlSqvjSFzCVEfzgXGTdODEmxTh78w8MaDmKz379RPkIVO6+k0q9TiuJVaPgrvc
+	 zGS3C7LkRKpDDNDnNid+Y144wb1ttmvxRdcD7UDMqaWWLu7vzO84upKcofozeCzbktsbj
+	 Muu9Mo5YqvNXnZgWsWVFvgNP4fQ1b63FUruV+Mhe2nS7O7XCVabMRKPqPbtTzO0pCnmbc
+	 +MBTSOq+mVh3muqltNRn7bEs8s4+elEt3SzLYDObDo3elwB57Niy5vm1WfRKjDcs/Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997057;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=w4oo8tiTJFV1xQ53n9f/BstR/OCY/TGaEqmReyeW4rM=;
-	b=rexE+6gVzhsPeY44ur5EezSx5Pw52q48VP0EtgRcPWoypV+JJjPhVgdOZYdN63GFgjoz
-	 h1ZM6g5ERkx3h/jRcF4ErUT9DPs6s6fzCUQodZRHpMguL0YspeyqAW/X+8ZZIV8jmniBh
-	 rqxSmULegiHQ+Awwqh7fiwlYxPu/UhbHi2aPkLF3kkZooutaT165p+toVIjNCAZV5DVUV
-	 dOCn8cJdyv+M7HbmdKe1qkgYGm/hxGmLxuD7jB9jIdTPkhvPpZa9+Rgls+H0rMsAv4N/n
-	 IN7xZCWPCsytoRgeLG/wgZapjQyoSIGQagekZX2/fRTOAjqL3Q+kT3PQL/Oz3Jh4rLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002006;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=HZ4aEM2ko9C0juWQ5PLqhE/a9u5QOIyemdaJGg7sr9Q=;
+	b=iEZTnEUP6/J1S4vAE6CPpW2hJ9fmSaUZ11tCJV7twbxXINXXsGT+CCbmVItE7K1HXL1d
+	 jZyV/ccJKtDYC7jC8bH2VrmMVXJ/mns5+YM+x8iClh2JOC6lLjHhvxIf6AvDrlmBYVsD6
+	 zbpNk/AEvwS3aHrzFzgdTHg+OzPa0zUdfwRsotozk8a8foLESkYtZddLYpGQmkkXuqx6R
+	 nxZ/CBmjsydN9guRDqtijJWQqBHvPklchcreilWNFpZ4hK5jCm0IfK4nTPHcFZTBG3RsE
+	 uuKg+/ALjfwV1E5o25DxAvYCk932qvvFDmsYA+U1c9F559kd1T4XkwcD6qiF4uMKJPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=CxtgTed1;
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJU8FPJ5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8693D606A31D
-	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 13:50:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8693D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C392E606A329
+	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 15:13:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=CxtgTed1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=w4oo
-	8tiTJFV1xQ53n9f/BstR/OCY/TGaEqmReyeW4rM=; b=CxtgTed1ionRg7BkwCvQ
-	ja+CLg/EWEZIZ+awkZiOEkpIr0U5N6qpazd03AbVIDb89s20QbLd9AqAw3Ajaqze
-	j3l3VmVOaYzj7qvCD8PstEVOzROEIgMrIS/VWGFOAmA/xlV5X8CWtkL5kVSVr3+y
-	nr7IUtJwYFPgk9vZ5uE3GOaNTuvEymPJzS53d7u2zxwLBxRGkpY3NSahtuBbMeEd
-	yPLikYFWbZtY09J0FG1sARLwB6j/Rso2l1znvHapEGx26Lj6OdVxtUBRRUktxWbc
-	1wL2+R9dlJxO2Y89rGVONN4qU7FcpEzuwEe6+kxFJnsx2zESWZ9Tlap/GXKbqBPc
-	CQ==
-Received: (qmail 1420122 invoked from network); 11 Dec 2026 14:50:44 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 11 Dec 2026 14:50:44 +0100
-X-UD-Smtp-Session: l3s3148p1@XpSA+ltipJYujnvP
-Date: Fri, 11 Dec 2026 14:50:44 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Paul Menzel <pmenzel@molgen.mpg.de>
-Cc: Mika Westerberg <westeri@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	"fangzhong.zhou" <myth5@myth5.com>,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	Dell.Client.Kernel@dell.com, linux-i2c@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] i2c: acpi: Limit DLL0945 100 kHz quirk to Dell Precision
- 5560 and XPS 15 9510
-Message-ID: <axv_sJMZ0W0P_q9N@shikoro>
-References: <20261119143218.586632-2-pmenzel@molgen.mpg.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJU8FPJ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59F611F0156A
+	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 15:13:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797002006;
+	bh=HZ4aEM2ko9C0juWQ5PLqhE/a9u5QOIyemdaJGg7sr9Q=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=QJU8FPJ5+KqzeZYzD6mD1lKQaaWKtr8cZfpgqGXwNXXeijVkFnJUrxUzu/Go8MbS3
+	 W+KZjWNBmBPY6wXmcIyzA4Q/Ye6c0IyGKtXVe13bffZGLy01rkovDGarLSxtMeubKh
+	 PkVf4iM4et4X3exP4z4KsiU7iWeW8novMGVxw7+NGS9cnfwoG+xgcccURuCar36EDD
+	 x+QSjLjAvDsBk2A/ilYBn0sdzzJ8AWyd1qeoTxEAYvHUNnmxzkjfqAAUhlbzhY153S
+	 HstCn9RBx4mLTkopgoXZIfGowfwC27oRz3yLzcgLCcN/fzSR0VXdo0NBvwwMqnd/Jy
+	 5etoX04knyGTQ==
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b0082525edso9721541fa.1
+        for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 07:13:26 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEuvsAparwuuWTQ19/Md5fQdcd51k3VSxKiQTXM/oi4DKeV6QL3P39tvpWZXi0rTGrYuCQTOCf1Xihq@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0bQ/RwqqUWCG70apQ2wWCxuIGdbK1kUyxqDknwNC4tU2QHzaj
+	YDD3WtkU4tIvZRGJSHSu9zUZh3CMk1DqX2ht1vCZizHrwwW6BLUcfEgWeTxv+Winm3o7akJm9Oe
+	hjIa50yf2m36xQw4OSl36pG25wESuFQ8=
+X-Received: by 2002:a05:6512:3b07:b0:5c1:ad16:20fe with SMTP id
+ 2adb3069b0e04-5c50555daa3mr788564e87.46.1797002004690; Fri, 11 Dec 2026
+ 07:13:24 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -68,90 +59,201 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ssoq0aCfLA/BWz5k"
-Content-Disposition: inline
-In-Reply-To: <20261119143218.586632-2-pmenzel@molgen.mpg.de>
-
---ssoq0aCfLA/BWz5k
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+References: <20260120113242.3843463-1-zhenglifeng1@huawei.com>
+ <e83096fc-d6f8-46bf-91e6-2922ac35b751@huawei.com> <CAJZ5v0gyQvmyS4gXS-b6HT7arkO0sqt8EgjWBTrWDJ8L-Tp=rA@mail.gmail.com>
+ <f4f29549-3da8-4e67-8147-5c044b441c72@huawei.com>
+In-Reply-To: <f4f29549-3da8-4e67-8147-5c044b441c72@huawei.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 11 Dec 2026 16:13:11 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0iNX3+dU6ovgJOdMZeUxqCenKsNxOk7YLRC=tX7-J+9Zg@mail.gmail.com>
+X-Gm-Features: Aa3M54oKK0uPfkfY2DsqSFZkLjniBQzM9EYdHFsEiCJBNZJGcbZbis26myLwyRA
+Message-ID: <CAJZ5v0iNX3+dU6ovgJOdMZeUxqCenKsNxOk7YLRC=tX7-J+9Zg@mail.gmail.com>
+Subject: Re: [PATCH] ACPI: processor: Add acpi_processor_start() back to parse
+ _CPC tables before CPU online
+To: Pengjie Zhang <zhangpengjie2@huawei.com>, Lifeng Zheng <zhenglifeng1@huawei.com>
+Cc: catalin.marinas@arm.com, Jonathan.Cameron@huawei.com, 
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, linuxarm@huawei.com, 
+	gshan@redhat.com, miguel.luis@oracle.com, guohanjun@huawei.com, 
+	zhanjie9@hisilicon.com, lihuisong@huawei.com, yubowen8@huawei.com, 
+	wangzhi12@huawei.com, linhongye@h-partners.com
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 19, 2026 at 03:32:16PM +0100, Paul Menzel wrote:
-> Commit 0b7c9528facd ("i2c: Force DLL0945 touchpad i2c freq to 100khz")
-> forces the I2C bus to 100 kHz for all devices with the ACPI ID DLL0945 to
-> work around a sluggish cursor on the Dell Precision 5560. But DLL0945 does
-> not identify a touchpad model. Dell uses it for touchpads from different
-> vendors:
->=20
->     System                Touchpad
->     Dell Precision 5560   ELAN 04F3:311C
->     Dell XPS 15 9510      ELAN 04F3:311C (bugzilla #214597)
->     Dell XPS 13 9310      Synaptics 06CB:CDE6
->=20
-> The ELAN touchpads are the ones known to need 100 kHz, but the Synaptics
-> touchpad of the Dell XPS 13 9310 is slowed down without need. Its DSDT
-> specifies 400 kHz, and Linux logs:
->=20
->     i2c_designware i2c_designware.0: [Firmware Bug]: DSDT uses known not-=
-working I2C bus speed 400000, forcing it to 100000
->=20
-> The touchpad scans every 7.1 ms (scan time field in the input report), and
-> i2c-hid reads wMaxInputLength (64 bytes) for each report. Tracing the I2C
-> transfers for 30 seconds of moving a finger on the touchpad shows:
->=20
->                              100 kHz   400 kHz
->     read time (median)        7.3 ms    2.5 ms
->     bus busy                   87 %      36 %
->     reports per second          111       140
->     frames lost                18.6 %     0 %
->=20
-> At 100 kHz the host cannot keep up with the touchpad, and every fifth fra=
-me
-> is lost. At 400 kHz all frames arrive, and no sluggish cursor was noticed.
->=20
-> So, only apply the DLL0945 entry on the Dell Precision 5560 and XPS 15 95=
-10
-> by pointing the entry's driver_data to a DMI table, which can be used to
-> restrict other entries in the same way.
->=20
-> Tested on the Dell XPS 13 9310.
->=20
-> - The `[Firmware Bug] =E2=80=A6 forcing it to 100000` line is gone from d=
-mesg.
-> - Re-probed the touchpad=E2=80=99s I=C2=B2C controller with debug output =
-on, and it
->   reports `Bus speed: Fast Mode (400 kHz)`. The touchpad came back up
->   under hid-multitouch.
->=20
-> Fixes: 0b7c9528facd ("i2c: Force DLL0945 touchpad i2c freq to 100khz")
-> Link: https://bugzilla.kernel.org/show_bug.cgi?id=3D214597
-> Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>
-> Cc: Dell.Client.Kernel@dell.com
-> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+On Fri, Dec 11, 2026 at 10:08=E2=80=AFAM Pengjie Zhang <zhangpengjie2@huawe=
+i.com> wrote:
+>
+> Hi Rafael,
+>
+> On 8/26/2026 6:31 PM, Rafael J. Wysocki (Intel) wrote:
+> > On Wed, Aug 26, 2026 at 10:00=E2=80=AFAM Pengjie Zhang <zhangpengjie2@h=
+uawei.com> wrote:
+> >> Hi Lifeng,
+> >>
+> >> On 1/20/2026 7:32 PM, Lifeng Zheng wrote:
+> >>> Currently, if boot with maxcpus less than NR_CPUS, the cppc_cpufreq d=
+river
+> >>> will fail to register. Because it requires the domain information of =
+all
+> >>> possible CPUs to construct shared_cpu_map, which shows the CPUs that =
+share
+> >>> the same domain.
+> >>>
+> >>> Commit c1385c1f0ba3 ("ACPI: processor: Simplify initial onlining to u=
+se
+> >>> same path for cold and hotplug") removes probe() of acpi_processor_dr=
+iver
+> >>> and makes acpi_cppc_processor_probe() only being called the first tim=
+e CPU
+> >>> goes online. This means that CPUs that haven't yet gone online will n=
+ot
+> >>> have pre-parsed _CPC objects and causes cppc_cpufreq driver register =
+fail.
+> >>>
+> >>> Add acpi_processor_start() back as the probe() callback of
+> >>> acpi_processor_driver and call acpi_cppc_processor_probe() in it to m=
+ake
+> >>> sure all _CPC tables will be parsed when acpi_processor_driver regist=
+ered.
+> >>>
+> >>> Fixes: c1385c1f0ba3 ("ACPI: processor: Simplify initial onlining to u=
+se same path for cold and hotplug")
+> >>> Signed-off-by: Lifeng Zheng <zhenglifeng1@huawei.com>
+> >>> ---
+> >>>    drivers/acpi/processor_driver.c | 30 ++++++++++++++++++++++++++---=
+-
+> >>>    1 file changed, 26 insertions(+), 4 deletions(-)
+> >>>
+> >>> diff --git a/drivers/acpi/processor_driver.c b/drivers/acpi/processor=
+_driver.c
+> >>> index 65e779be64ff..c8b4daf580b0 100644
+> >>> --- a/drivers/acpi/processor_driver.c
+> >>> +++ b/drivers/acpi/processor_driver.c
+> >>> @@ -33,6 +33,7 @@ MODULE_AUTHOR("Paul Diefenbaugh");
+> >>>    MODULE_DESCRIPTION("ACPI Processor Driver");
+> >>>    MODULE_LICENSE("GPL");
+> >>>
+> >>> +static int acpi_processor_start(struct device *dev);
+> >>>    static int acpi_processor_stop(struct device *dev);
+> >>>
+> >>>    static const struct acpi_device_id processor_device_ids[] =3D {
+> >>> @@ -46,6 +47,7 @@ static struct device_driver acpi_processor_driver =
+=3D {
+> >>>        .name =3D "processor",
+> >>>        .bus =3D &cpu_subsys,
+> >>>        .acpi_match_table =3D processor_device_ids,
+> >>> +     .probe =3D acpi_processor_start,
+> >>>        .remove =3D acpi_processor_stop,
+> >>>    };
+> >>>
+> >>> @@ -162,10 +164,6 @@ static int __acpi_processor_start(struct acpi_de=
+vice *device)
+> >>>        if (!pr)
+> >>>                return -ENODEV;
+> >>>
+> >>> -     result =3D acpi_cppc_processor_probe(pr);
+> >>> -     if (result && !IS_ENABLED(CONFIG_ACPI_CPU_FREQ_PSS))
+> >>> -             dev_dbg(&device->dev, "CPPC data invalid or not present=
+\n");
+> >>> -
+> >>>        if (!cpuidle_get_driver() || cpuidle_get_driver() =3D=3D &acpi=
+_idle_driver)
+> >>>                acpi_processor_power_init(pr);
+> >>>
+> >>> @@ -192,6 +190,30 @@ static int __acpi_processor_start(struct acpi_de=
+vice *device)
+> >>>        return result;
+> >>>    }
+> >>>
+> >>> +static int acpi_processor_start(struct device *dev)
+> >>> +{
+> >>> +     struct acpi_device *device =3D ACPI_COMPANION(dev);
+> >>> +     struct acpi_processor *pr;
+> >>> +     int result;
+> >>> +
+> >>> +     if (!device)
+> >>> +             return -ENODEV;
+> >>> +
+> >>> +     pr =3D acpi_driver_data(device);
+> >>> +     if (!pr)
+> >>> +             return -ENODEV;
+> >>> +
+> >>> +     /* Protect against concurrent CPU hotplug operations */
+> >>> +     cpu_hotplug_disable();
+> >>> +     result =3D acpi_cppc_processor_probe(pr);
+> >>> +     cpu_hotplug_enable();
+> >>> +
+> >>> +     if (result && !IS_ENABLED(CONFIG_ACPI_CPU_FREQ_PSS))
+> >>> +             dev_dbg(&device->dev, "CPPC data invalid or not present=
+\n");
+> >>> +
+> >>> +     return 0;
+> >>> +}
+> >>> +
+> >>>    static int acpi_processor_stop(struct device *dev)
+> >>>    {
+> >>>        struct acpi_device *device =3D ACPI_COMPANION(dev);
+> >> I reproduced the issue described by this patch on the latest kernel at
+> >> commit 45c13f3f9e3bb15f.
+> >>
+> >> On my system, CPU0 and CPU1 belong to the same software-coordinated
+> >> frequency domain. After booting with maxcpus=3D1, CPU1 is present but
+> >> offline, and its CPC descriptor is not parsed.
+> >>
+> >> Consequently, acpi_get_psd_map() skips CPU1 and constructs an
+> >> incomplete shared_cpu_map containing only CPU0.
+> >>
+> >> When CPU1 is subsequently brought online:
+> >>
+> >> echo 1 > /sys/devices/system/cpu/cpu1/online
+> >>
+> >> the cpufreq core creates an overlapping policy and attempts to create
+> >> the existing cpu0/cpufreq symbolic link again, resulting in the
+> >> following warnings:
+> >> ...
+> >> sysfs_warn_dup
+> >> sysfs_do_create_link_sd
+> >> sysfs_create_link
+> >> add_cpu_dev_symlink
+> >> cpufreq_policy_online
+> >> cpufreq_online
+> >> cpuhp_cpufreq_online
+> >> ...
+> >> processor cpu0: cpufreq symlink creation failed
+> >>
+> >> freq_qos_add_request() called for active request
+> >> WARNING: kernel/power/qos.c:658 at freq_qos_add_request
+> >>
+> >> The affected CPU masks are also inconsistent:
+> >>
+> >> $ cat /sys/devices/system/cpu/cpu0/cpufreq/affected_cpus
+> >> 0
+> >>
+> >> $ cat /sys/devices/system/cpu/cpu1/cpufreq/affected_cpus
+> >> 0 1
+> >>
+> >> After applying this patch on top of commit 45c13f3f9e3bb15f, the CPC
+> >> descriptors are parsed before the CPUs are brought online. The
+> >> shared_cpu_map is constructed correctly, and CPU1 can be brought
+> >> online without triggering the duplicate sysfs link or active QoS
+> >> request warnings.
+> >>
+> >> This patch fixes the issue in my testing. so=EF=BC=8C
+> >>
+> >> Tested-by: Pengjie Zhang <zhangpengjie2@huawei.com>
+> >> Reviewed-by: Pengjie Zhang <zhangpengjie2@huawei.com>
+> > Thanks for this information!
+> >
+> > I'll consider queuing up the patch as a fix for 7.3-rc next week.
+> I noticed that this patch has not made it into mainline or your
+> linux-next branch yet.
+>
+> The issue I reported in August still appears to be present in
+> the current code. CPUs that have never been online are skipped
+> by acpi_get_psd_map(), which can lead to overlapping cpufreq
+> policies when they are brought online later.
+>
+> Is there anything still blocking this patch?
 
-Applied to my for-andi branch, thanks!
+Apparently, Sashiko cannot find it.
 
-
---ssoq0aCfLA/BWz5k
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsb/7AACgkQFA3kzBSg
-Kbb3CRAAmEysBmH0IXOxK6lVsa5NmhzOhrXb957+q696tBZT8rMcpr8KXm4xJI1y
-lRuwyDDtjsV4lEqG7sFZ9zu42rF1hARo7rKyvci0+hgpG/CLF7FcGTsIOgXuA41q
-w/eji7uZj/4QBnSwbDHUF11qEp8sCGorKPj5/gz4FMzGraL6hivDmaznTSqGfANZ
-3JdObYe8pspj1ga3bCM65LhcJ+4Bf2gVM3DWNU8ay9h7oPADsIgOHhaCAKjHFkdO
-EnfZmmLKai/t+LTnYtzSitSDJDVthThq122flTtyL04DnzA4pMNR9kUvNwwdN3Go
-ZpyvkrcTFj2a8sIoV0q+Xv/q9wgRWn8Ubb+EhKE16WV+hh2Baqjx62A5eDLLYuX+
-90f8ZZTr9zxcHE4LYvH4RDIkFdMpUUgdADeSjqj/GNoDmXx5TyPBNi6C1Uxu0/3Y
-VGDmpbI9ZbVAWTXVgpgd6QKmu/tlyWpAT2Z0MyoQRedUHazQt4udCkWeZrSkJ+rP
-mMTI0F8/B4XZV7ZwyRyGchkF6sZoDhmaT231oh6ILFf/WOOSGYvd7O5qMCvxoyFe
-0tft7umHxdGWb+nempKyHJE7d85VNlCQ7ptaciRjAc7MsFZgLzWpdPVq3LSW0H2o
-bCyFY75kq+1O3eE8tTdimPMpe5xhG5dxgxhJGgWUpCRewE74+Dw=
-=ATC7
------END PGP SIGNATURE-----
-
---ssoq0aCfLA/BWz5k--
+Could it be resent, please?
