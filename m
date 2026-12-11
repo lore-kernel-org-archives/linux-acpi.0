@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797033419;
-	b=Nq8bgee9E+6/mv1XdrhQGXYHrYqi4xGdXcZ7VZNxQ0agCk+XDMg2suEzLh/RzXyreQ2J
-	 ob2oeTxI4tAycVRBcROQtdlUWbiyTNDTJlMFeRYs0kHoipcE+0u783Ckai5HbLV+fCZp6
-	 /cDHXa/Yyh4P42mNOUpqIgDfniq16M3nvZaZORe/RQiH1JAqpoT7YQ0DLzyMYbgrZIVUK
-	 vkybmpEiL3OSr6E8lOn18amC2McQN5Fd8V3kUIqXelECiARF8M5vAS+K2iS2QG0y29wR7
-	 QkDVCCCA/Z3htNvL5v8vwdZZFvrg+NRvcqnnhONVKumtlQsbHUaJU0GpWOagMYGU7qw==
+	t=1797033522;
+	b=3d4r5dLp8zVqmX5ysi8XCnCVLqPd1LTr/fEJWBhvID+qt2sB3Tk1pUSOB1PMZPwq1UbS
+	 HuoAvdxMc3WQoGHbdI4Bx1tedqA+FWk+1xhsGBmZqfJm5VayG862c92UnqcsQoDaJoXFs
+	 aCgsDmNpvYv3T3JgdxSQadJKTPD+lUkEs8JN1YfuF8UM5/9ztUfmcD2efrsiADXt4wsGP
+	 QVTH+RwaN0+YjRYh/yqNm9h0eaq3jHxP0zZ86zmKELH74tuk+GUeciLG8JXI2A03EWM1E
+	 4vMD1Olt0yupW8UHIjArYuUmfW2YaI9yMEE/7/ywHX/3/YGnBPbbW4f+R0y4oo2WM1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797033419;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797033522;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=Mzl5L1589unc/HGrG4cLMwwHjQl5WXDWM/f/nX+ZO2I=;
-	b=Cv0k5+MTYgybjx6aSu2DFP9FngNqC3WLBfN3Oe7/CvHAPc/rmEi1976EVywJZye2/e6A
-	 OCADyyieeoIlIZbJ3OiS6O8SMR+0KTunjzWnzu4V4H5Rc9gW3IZ+bowELIme9PxdhfpnZ
-	 AEphUYA/IxnshTpfOCdl2Dj8xTVwVWuc3b5qDy/CfQkFiSHhefYHhqc8EL9tncvEWxTYY
-	 VRn5L49/PNCAMrZJHp7GH0OL02ntMiyqf8HPkKDfbfBz7Ti2hqu7sZ+zyN1pm2D0oBv3z
-	 Ro2U3XsbOw/yCYw4XoM4wb0ya47LYCnwxyrSSqkjfg/fE3xxLt8tuZyE0XWylzrNVcg==
+	bh=q9iD3RzPs6biy/oGlpzfrXmLTxPg0tA5ghzTPV7bFvE=;
+	b=i2gX2zxPIahi2Mo1lg7vA0PJIAKUA25kFBndyAiiXNS+51ImnTdpSOGPb1LlyOiHQrSe
+	 amOgTY5Q0+VXQ1IwwRtQgcuW6y1iNZlCXiTlIQEG5DRoZLIamaUs5RV4/QHusRxO+wiS/
+	 M9+QbXxl3UsBgbLQBLgI7zO4corYyVPilzOAwE0mm5eg4Z/5X8yQ30tXpG7Ewz8xIXm7Z
+	 4ljKY+2VHQJ/GNQrlgAMbVQl6QmbPqks+t/YAn8clJnNpYTTGhky3SnrosB3Iv0oAS9Ee
+	 GtPiK3n8jX/n9yXcqfiIM0Seo/Z/p+QfZmMzfVEqwltszNRwyC4oekgo+iLTxw7YHcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MS8HoGtW;
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hahUKXuj;
+	arc=none smtp.remote-ip=209.85.215.199
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1311E606A31A
-	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 23:56:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1311E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F9DD606A31D
+	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 23:58:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F9DD606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MS8HoGtW
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b8dd476c78so115181a91.1
-        for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 15:56:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hahUKXuj
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce1655b89d2so898218a12.0
+        for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 15:58:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797033418; x=1797638218; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797033522; x=1797638322; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Mzl5L1589unc/HGrG4cLMwwHjQl5WXDWM/f/nX+ZO2I=;
-        b=MS8HoGtW5gxE383y7TWH18uTSQvsNbDf/PK9mHOY8VCXSw95qukbQQUxICf/t1gl5f
-         RTkX4XuCKO56v8EetyvnWl/LxCGy8qeNRaWvG/D4QkQYP0CgJ7xQoL5u5bXpFB96cgnk
-         HNcMIJEVLWP5cUI2CuOjv5l5KdL8aOpWSUfyzNY8c/0BrSMQ+V77laJ0UyJUKoJ48GDe
-         py/LPzLxRMwMtyvNajuF8fI/kcCKzaeB3vSa1Nw3xsTMptNytI3uGzSWMnLFFePlRTRx
-         hRnlWALWrGFfUziMRs4V7on84zs8I0i5b21A7H9YPoc86Gfm6ZhlNs6XV6TI8U5T/V0r
-         QvMg==
+        bh=q9iD3RzPs6biy/oGlpzfrXmLTxPg0tA5ghzTPV7bFvE=;
+        b=hahUKXujHEkkIFq1Ux99XLpL+U4uEgIMiV4kr1oYLWZtHIjvg3/9kUEvlnH7CK41Ge
+         LjR3EcpV2DLsEbwXEi9GqZ9yMCvYWYx2Ocdm9NyD1N8FLdnBseBiexPMAUyrAyyRRKbr
+         1lo6BOPprbqi9xbsuUY2uN+ZcWkHmyylJwJ/GZNnLaK2krL2O29OkCGLsfZU/DpkNpjM
+         0QPRl1I4nSBn77UcgauFXTl8yC0mQfJU/fuySPCzTs1c7httnxs3U4rYfsp3zUvCLRDS
+         LqEDoIlRSz9Zq3yMndMsSuKG049+JQCn8+xJ1qLf7E3ZRhtpTi64xRlDWT0BP8GgM0z4
+         0WCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797033418; x=1797638218;
+        d=1e100.net; s=20260707; t=1797033522; x=1797638322;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Mzl5L1589unc/HGrG4cLMwwHjQl5WXDWM/f/nX+ZO2I=;
-        b=0YuUr5M2/ffiBw+YHM18sQHy9/kEyUHJrItjqlYDmOtXz6gJpQg9cXKznQHN90Sbbk
-         eyI2OXyZWsr7nWBXBe+UCDNuwLYw5hIFQvf1uwlVSSUsz+Tgial4Fko6H+xpWX2LML2n
-         yyGfIjL3xbmJKAXxRcyKfXYqHiNldvPQsC1kvb0/szViyDE4MPEvVpUSGgZAFOdqbuPU
-         SxM6st0OeiwB4WrLDAP45gaKeW582xbQH/1gUE/H2PORnWcuC+Qvr3NrJmLDSyHHJgqc
-         HTJtyF81F00Zd5wfFR7JWxwUZ0gubAB/m8g+lusr8mJYUXDmMk8p5LtsI0uKorYL1RjI
-         Mjvw==
-X-Forwarded-Encrypted: i=1; AL+hErGCj8migDDSmRKQB0Th/btdg4LiVyoUHLXmpAlCvvbUNJNUAqInPTa8OLVGWgAco8sEpamyO/xKfwX/@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWHIf2MAcAmaldE5PF62YYRbA1rnC+52oj04oTob9pPpwRDa2D
-	HpiSkKnxWGHmhvsDHLSrdj7UdwHAodjavaI9wmyiOzIsiM588JApZsMulGzZKZ4UzAEO434qI/P
-	WmctAXu8qzr6juN/DV1Zu+HMVhHi0xGMJ0w==
-X-Received: from pjbim13.prod.google.com ([2002:a17:90b:442d:b0:3b4:51c7:396f])
+        bh=q9iD3RzPs6biy/oGlpzfrXmLTxPg0tA5ghzTPV7bFvE=;
+        b=o2h8ANd3JFOPxArJqBzI6EY+JISeryF9Wa0EXNEDgzj8IsSLlqNWkbIJz2aBl/Zveu
+         HSHcQETcKny16xUdq4CI6dX1Tzs8FU3bb8wsM0yE0xjL93lpZQUh47pqM6F5nSmg7VWF
+         3UTe3JvNfsRiNs/NNRie0Fb4AbaNBaXHwhIwUZk7S8HZ5lpReJ7AmdIa+UhePddgRU3h
+         rRtu/60FaduGsA79Naa8VeMQ+SYCnT4VS+IAZZalckTFMXVAlXXsZccV8JP+oj1yT435
+         U2GO4X6OXg8teGpmPoE7HbRl/EY2pmtLskqnqwVKLnlfIuxad5DY/ceh6McqhK7R4LBS
+         4fmA==
+X-Forwarded-Encrypted: i=1; AL+hErEOjcFy7ebkniqfFCNI6l5g2jfSEuugSr83RpLwJKEYqpQxNeGcV4hV37uGe1M15s/I9HZPaagUgM7i@vger.kernel.org
+X-Gm-Message-State: APuU4Z/IUtVAZlGlFaHG3dbldSCUM5ezqb6pFweAIyJ3ikXv6WeLm/ky
+	mSE6WksN71TLYYieykU6itJhAWT5cHDq0TswdN5vmLKnrezJ/meLWn8Lq2qUFTsb2oZFy7LVCBc
+	YZOIBo9YG+A36kfO9MjqDm+M9EpTyny2Qaw==
+X-Received: from pggo29-n1.prod.google.com ([2002:a05:6a02:829d:10b0:ce1:50cd:1de2])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:2f84:b0:3b0:ae41:2711 with SMTP id 98e67ed59e1d1-3b8e063afc3mr169324a91.24.1797033418267;
- Fri, 11 Dec 2026 15:56:58 -0800 (PST)
-Date: Fri, 11 Dec 2026 23:56:57 +0000
-In-Reply-To: <20261020153449.419646-1-tiwai@suse.de>
+ 2002:a05:6a20:c883:b0:41c:2370:1961 with SMTP id adf61e73a8af0-41f32a93de3mr3940424637.75.1797033521383;
+ Fri, 11 Dec 2026 15:58:41 -0800 (PST)
+Date: Fri, 11 Dec 2026 23:58:40 +0000
+In-Reply-To: <20261128095546.1364-1-luob87709@gmail.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -79,28 +79,34 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261020153449.419646-1-tiwai@suse.de>
+References: <20261128095546.1364-1-luob87709@gmail.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261211235657.983689-1-rathodpriyank@google.com>
-Subject: Re: [PATCH] efi/cper: Fix forgotten type check in cper_print_arm_err_info()
+Message-ID: <20261211235840.991346-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v2] ACPI: APEI: GHES: drain per-CPU estatus irq_work
+ before freeing ghes
 From: Priyank Rathod <rathodpriyank@google.com>
-To: Takashi Iwai <tiwai@suse.de>, linux-acpi@vger.kernel.org
+To: Bin Luo <luob87709@gmail.com>
 Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck <tony.luck@intel.com>, 
 	Borislav Petkov <bp@alien8.de>, Hanjun Guo <guohanjun@huawei.com>, 
 	Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai Xue <xueshuai@linux.alibaba.com>, 
-	linux-kernel@vger.kernel.org
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Hey Takashi,
+Hey Bin,
 
-On Tue, 20 Oct 2026 17:34:29 +0200, Takashi Iwai wrote:
-> In the previous conversion of CPER type to bitmap in the commit
-> 96b010536ee0 ("efi/cper: align ARM CPER type with UEFI 2.9A/2.10
+On Sat, 28 Nov 2026 17:55:46 +0800, Bin Luo wrote:
+> Convert the estatus llist and irq_work to a paired per-CPU
+> ghes_estatus_work structure (all callers hold a raw_spinlock, keeping
 
-Nice catch -- with UEFI 2.9A/2.10 allowing multiple error-type bits to
-be set together, this stray `!=` would silently drop all the bus-error
-details whenever another bit is present. Everything else in cper-arm.c
-and ghes.c already uses `&`, so this wraps up the conversion cleanly.
+Solid fix -- draining queued NMI/SEA/SDEI work before kfree(ghes)
+closes a real teardown UAF, and scoping it per-CPU covers both x86 NMI
+and arm64 SEA/SDEI cleanly (confirmed x86_64 W=1 C=2 build and arm64
+initialization by inspection).
+
+If you spin a v3, it'd be nice to refresh the stale `ghes_estatus_llist`
+comment above ghes_estatus_work and maybe note the PREEMPT_RT cost of
+syncing every possible CPU in `ghes_remove()`, though the lifetime fix
+itself looks good to go.
 
 Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
 
