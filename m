@@ -1,97 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.210.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797023163;
-	b=221GcWlLDr5gfQqAGV8BiJMrO6Ne+/WuK6WR0mt2kWTQJa0cJCTaJVuhwm02qUbfhE+g
-	 JpA8CxkByh9JC97GgZ09auICDZQDx9+QCPfQAQPXllesw/RBNBAQN1N3z54CQ5t+y3COo
-	 sxCpUOloqo979dCmoHQI2vQMLj/mcGLwF2ryjr8dQflaIu9/C2CTSclSf7WNqnVeMA2id
-	 LRsRu43oVv/sL/KoJzrQcglpmripFe61YCbJVFzs6qk0UAJX9UpucOpu18ZYrwWQAxfLf
-	 5JqaFWlLgO4EAnfaZyYgK6cZ6cGCrj+uKGb7K276MYbYhYR0QsJcHAlmJW1gfebmFaQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797023163;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797027593;
+	b=z9iXy2KTz/k2i4P8z7Q/yECQ4HazX/3L8nIr4UO43noQg6dKfm2VKcjzfDDtR8AM7JB2
+	 IO1vPjJTD7UymPyErOEixcyHs9MlhwAbZZzE/u5ECNAuqmZzip6CDGJcmr1z33UKlY2a8
+	 aoKMR3uyWHHC47dD8svRf+44KzLuKBIO3py5LFZ59xkwmC2fIU/VcckrSsF+fEZEjcm5Q
+	 bMWym+0vhuwTOUKFka0ylMuFKCNVRrzvwWuFB+URnFwqpjX5vHBxYpp52pC2aRhnfUdqO
+	 3ww95VXrBu2wj0Q2271e13iHQPko7JUftSR4jgj4/kvEaO65Px5OleRYsvuQGa7LpLQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027593;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=nTR063OD1ARWGg1sDm5QCmnVU1NAUkluwE1BD2ZwNCE=;
-	b=HoF3lgKBQBluf1BdDY0yTgIdRB/Hl4bc1JzcP5L1rct9OIuR2LwnTJp2BZAz+DZoo6AJ
-	 txIrBZnZbZlldCRfnyE5DiCGHjmZMq3FxwrE8j+T32UcsuqVM55zfop3lwxUllEndG3OE
-	 KMwWBzeVdh4KfCqG0DIQOzPouHKBbqcQfeQBoJuiVBLJ24y5wC7ZVEXcWsL5jjqE7k27x
-	 uiZ2AHYuHCy3+0MM8i0/M13cys+ukReomfuqEOHtFP4r4DlXVWk+/aNXld+zss5pOo9dU
-	 E+2LC2YhhK6q3Pfr5LNg5MEdkNoZ0m0FlQYQs+pdvGQGym2Haup42DCXvOaVw5zljiQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vsscaKNI;
-	arc=fail smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	bh=ImBPkR1KCk1PF37673a3dZF9VGCc9fTuORqObuF6JOY=;
+	b=swSyLDVkI6AwDF9o/IaLI8UXkN+N+BTcsa7iwT+cs8SFxLEDmGdFP4fTlWesvjAZVRzg
+	 x/H3LBaruYN1nr+gsimcvSh7slPvzGbiBgBJ2+S6hY94n5wIGZq7ubpVkJDxV1ZUMzHZM
+	 O1nKys18HzzfiMna85GKmkTXwX5KcnkNeDfk9pC1/EiM+CPO0OLmB0c/KjK/Vjg1PR3dV
+	 qh4KcPUn1/gWFdeakC1Ay4qs5a0tua4FWS7YCp7FCrGLTfu7sLi2nugHSdMeuSXlIQe1c
+	 mmGvB1qsVzYgmh/u3uRXOAPPA7GXxzsqPkX8jsFKZsUfkyYEO/Z4R9eF4qntSPd7bxQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=j9j+bgd3;
+	arc=none smtp.remote-ip=209.85.210.200
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E947606A31A
-	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 21:06:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E947606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61E05606A325
+	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 22:19:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61E05606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vsscaKNI
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8c700d6cc0bso679031b3a.1
-        for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 13:06:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797023162; cv=none;
-        d=google.com; s=arc-20260327;
-        b=G790Q2B+49zV8+hFnKFBVMQ5AdwnWBtPI+zZ0AoNvZY/YmuGsM7rlSvCDlAlSzBs5p
-         SaVgzzp0PgC++GSFyyrR4nbvTjuqnRiVt0JjFs3jvn/NEyZV0X0R92WOXsiAe3oyU0+k
-         GvB/fPz35LigxBxDKbR1xrb0YbCfZQ99vq/voNUyW4K3LbKmmgP7QoVO6VGp4eyyXfnV
-         AXicf5umCZ+m8Xdx6gHpzWRDXJAEGzFzEQ/fVcRMmZa2Dq4zrE4YCBCWEQ2Lro7Fdh5c
-         l6WiUklnquZU0QLOUitSTFxeKQljWEcccVIHV8RTQ3I/X9brMvW1IUhhrTvS5KCgwTWO
-         YSxw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=nTR063OD1ARWGg1sDm5QCmnVU1NAUkluwE1BD2ZwNCE=;
-        fh=yWdJVTR+vKIYG7+NrVDRi/Xe5hLISuxuP5Oy/LlCSLI=;
-        b=N6lr6uQqbNvLPdCZ1SSd6m8ldqNk6Vy4yGUG1n0K5mb4r+PzJXo7UFfeQQm2cJ4TAy
-         xR8MxM8ymSyMZuzEwACMc5eqYDxdbgtPdgIXaVAnHs9TlkbvhIi1tHl2zDiGQFi6FPlA
-         UU5eUllhjDCquqgT7u7wEl68gS2uVBCY7ttz6rG7tn/w64erURjMgfeIIhFKJpaoHbID
-         i7R1tYSDp/BcadYQh/bnkT8i440NT/zvSKx4i/ZvuM27e+AM25taeZwC+w8Ey++KW5cF
-         zUcPeFgYQxj68SrpJ+4rBPz2oBUmLakmOgNEkf2d0UshfG5VfwlB36k76/kPFl8L4I16
-         4/ZQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=j9j+bgd3
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e0bd3dbdd1so846770b3a.3
+        for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 14:19:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797023162; x=1797627962; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nTR063OD1ARWGg1sDm5QCmnVU1NAUkluwE1BD2ZwNCE=;
-        b=vsscaKNIhH9+Wki40mzsNHxsbzotIqh5Ec3+0T9LiwYQy+H3vidojxA+wS2a+y3lL7
-         3AB2FnR7Sr/Px8DPfynmQ/PN67xyZ8pp5lHLTkPMR+hB6M8rif4Nb5p8oIk401WTtdeR
-         qRsoCp0Rjk/Ti9PjLnydHDCY1XMr0P8rprZHgn5ydJiTlvCWqrYrLPS9tBNv9vo+iXs9
-         3G/n2MnuyEGffu5SHO2odivSz8kTi5k1VCmg2MIpP+Qpc0rSpxU9oeNGId1qsgReLhqa
-         ZK0ffCB+1XPrBKo5aAAZXBT6nKg92YjAcJg0OduvzX9NryxXFLPhcyuAbbzYIuIH6qEx
-         wg2Q==
+        d=google.com; s=20260707; t=1797027593; x=1797632393; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ImBPkR1KCk1PF37673a3dZF9VGCc9fTuORqObuF6JOY=;
+        b=j9j+bgd3QO13jFh0l7fOf0d22Wu7a0nLydy8AuEIsRVAQVUHhbMt79H314iS0s7Kwf
+         pmXxpuWFXMkK0UNbcI93gu2tU6Vj7pzma1UGiZBw1r250LTw9z7XY4Vg29ze7TBrwcTc
+         UBWXNVZsJaHrqcsvYR8kR0j3eQ3AFDy252kuJaN/sqzD819J7t9nVwntpzOKCY8LWHtW
+         ygKoLG4rwLycEStTa1ZpX6yG0x4wKrUeKZsBASQIAvxJb6ami4TRMtn0SBBNQC9rwrJb
+         TuiiSmmqsY3QFAaZFqDFiVQ7Gj3+TaSbrZVJICmMz1rlPFXC6LSW3P38HNhml0bK2RyK
+         zLFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797023162; x=1797627962;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=nTR063OD1ARWGg1sDm5QCmnVU1NAUkluwE1BD2ZwNCE=;
-        b=T49e6om8Cg6c0dsR/qsBEh4BnrFuqyf6F+gDg7e60rss60g2pXh5P/9k+4OqiHXiCe
-         cBqneRexgvGboZyP7FxTf+OJoPKUyuIiUvXYq72V3ziXoX/XbF0apWsSPhUbwuG9YumD
-         jiHXtMqRIWmAoSl/4MlixWCBbMGjoOCEr4LxDcxDeZWg/DQJHA1oKBnad5f8PxbKw2EF
-         v4wE79D/5ma8AhfWDhLaN3OwFo1Y8t2yxSYi4RI108h5bmlVGqy98tcJ1/I4+WgDvrrw
-         nT3+3eDy7SK59gfdjZx/DqgbUWSgBqLGGEUHXO0QgAvRuIexW1VUlCr/oS6LNcgDE576
-         rWcA==
-X-Forwarded-Encrypted: i=1; AL+hErGnZdn7XCiruDSbXIAwlGJEaEA5pSjszipOVnFLFO5Ze5qral6tKt9J+bqnegtd5cta3iLGL+5xixE+@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKstF67uq7tmteR/nrqoT3shA6HYMCqRJpazoV0ct/5+WyIEbK
-	dbAzwLR+EZ1mLx4KPreaqWKbzbMi9baKklKenFOYNZhE65b//H5nMCYTAfBBnPcHEuf5JwpjLbR
-	OgPtXN0meH0+Bwtv2UtlXiJXucuxv1LU=
-X-Gm-Gg: AZFdTZfMD1GP69LAB7qnK56BgEoHcGsLhCf5JJupOFkPJYr7LcI5aij8FN4ivF85x+F
-	dL/DqyevewiddKbY4io+ZTjOqbo12T7yEgfjdHDpDy9/Z2QI1d02xr9sG2huhDMUaf8S5PP9zFr
-	H1Ajt7tS8C2J5EXO5VYGuO5RcdzKJWVDEYZCqhW7wMSTXFwZXmNGt5/eh66zexM1QTfsD79Gpqa
-	6N/CVzkW12GEXYSiBzdwu4TktiohCvwtTmu5IzM+HcTyvGcH6KJSb6ibjh/j2woOb6/x8VebuaG
-	Foo2HZXEXJWPuazEnO7n00So1hxZxyzcvi4t8joQY+Ks26n2RyGWdaOQTwgSG6FEnzr0mnY3H5C
-	Dlu2sY97qgW9i5Spb+KMdSKo4FJFzMriFPZNn
-X-Received: by 2002:a17:90b:4c8d:b0:3b4:3d75:3acc with SMTP id
- 98e67ed59e1d1-3b8dd49a74amr100644a91.52.1797023161679; Fri, 11 Dec 2026
- 13:06:01 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797027593; x=1797632393;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ImBPkR1KCk1PF37673a3dZF9VGCc9fTuORqObuF6JOY=;
+        b=zoetZsG8wAWUtxu0vWbakC9AOIPCojFwCSY7Ib9Lft41LgxUxGcwI4EfvP/Xzq841M
+         eSop0B/bhzgWRpkvgU4kTtOVO3dWoavCzzFvv3EDCghh+A6OQt2HwF9Hp9oo4JedmKMe
+         GXVtU5D/ldjAc9hPkO6ZJdtlZ99IE2S5v3uF1Pgmf8lwpAKGFrWATdfEvyb8tQ5AQVBK
+         onkGIUBZB+2WUmS9SW6o4jhm6uVb/TqFEs3tiksZ/aGjb7MsjZXL7urDgF2iSw+V5iBv
+         U0t0fLIUaV63QI7WuUcX7sxUBhW3a5GefBvpfRwCIb9gypfXOL7csopfZaZEolH7RYTY
+         IAOA==
+X-Forwarded-Encrypted: i=1; AL+hErE0f4kpBBcsuueMX6xlNwR1q/SDDarLX2j9/Ioo+6YrnCCOGaYnBDwPYDDAbt0QX89m0yqr+/9jlygv@vger.kernel.org
+X-Gm-Message-State: AB4q+uH3Ri1gYz1Q2Yg8PDYdaMEiyB9m4R9RbY8WZe/r0zs6j70aL5m8
+	NiH4geYXBR7cL4axLR7+Opr3OQx/rABMhHDGCibhJB08mf/cn6w9kTbarRlAvy4bQ8ZWlHtfUGw
+	YcUtzBVo+mMUHoITIoIpLf4i4SGYp1QO1Qw==
+X-Received: from pfbhh12.prod.google.com ([2002:a05:6a00:868c:b0:8e0:d2ac:6ed6])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a00:4307:b0:8e1:8f12:314f with SMTP id d2e1a72fcca58-8e7c69f5c43mr3943155b3a.19.1797027592518;
+ Fri, 11 Dec 2026 14:19:52 -0800 (PST)
+Date: Fri, 11 Dec 2026 22:19:51 +0000
+In-Reply-To: <20261209064657.2127-1-lirongqing@baidu.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -100,47 +78,40 @@ List-Subscribe: <mailto:linux-acpi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-From: =?UTF-8?Q?Johan_Dufb=C3=A4ck_Fornander?= <fornander.johan@gmail.com>
-Date: Fri, 11 Dec 2026 22:05:50 +0100
-X-Gm-Features: Aa3M54ogTNjOJs63tX_RAP_-eskWl5yNGbCtY-dNBsZ2-giJRnd0Q3AnnLuO_qk
-Message-ID: <CAPHPS6DXkn5_KVzQv1BbpFRTO=yG7T_CURQnpM6fL6iY1XFiLg@mail.gmail.com>
-Subject: Re: [PATCH v3] ACPI: power: Serialize power resource _ON and _OFF methods
-To: ayush@beagleboard.org
-Cc: rafael@kernel.org, lenb@kernel.org, linux-acpi@vger.kernel.org, 
+Mime-Version: 1.0
+References: <20261209064657.2127-1-lirongqing@baidu.com>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261211221951.435834-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v4] PCI/ACPI: Initialize the handle in acpi_get_rc_resources()
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Li RongQing <lirongqing@baidu.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Bjorn Helgaas <bhelgaas@google.com>, linux-acpi@vger.kernel.org, linux-pci@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
 
-Hi Ayush,
+On Wed, 9 Dec 2026 14:46:57 +0800, Li RongQing wrote:
+> Initialize handle to NULL so a missing match is rejected by
+> acpi_get_data_full() and cleanly turns into -ENODEV.
+>
+> Found by inspection; a zero handle is rejected by acpi_get_data_full(),
+> so builds with CONFIG_INIT_STACK_ALL_ZERO never hit this.  With the
+> default CONFIG_INIT_STACK_NONE the slot keeps its old value, and with
+> CONFIG_INIT_STACK_ALL_PATTERN the oops is deterministic on affected
+> machines.
+>
+> Fixes: 169de969c018 ("PCI/ACPI: Provide acpi_get_rc_resources() for ARM64 platform")
 
-Replying to: https://lore.kernel.org/r/20261210-ssd-fix-v3-1-3cf8d2ec9ff8@beagleboard.org
+Hi RongQing,
 
-I reproduced the same PCIe/NVMe failure signature after s2idle on a
-Lenovo Yoga Pro 7 14ASP10 (83LX000MMX), with a Ryzen AI 9 365 (Strix
-Point). It reports BIOS QFCN29WW, the same version as the affected
-14AKP10.
+Nice catch.  I walked through acpi_ns_walk_namespace() and
+acpi_get_data_full() to double-check both sides: acpi_get_devices()
+leaves *return_value untouched when no matching _HID/_UID is found, and
+acpi_fetch_acpi_dev(NULL) returns NULL right away on AE_BAD_PARAMETER
+before acpi_ns_validate_handle(), so all callers cleanly see -ENODEV
+without any reference imbalance.
 
-Exact model: https://psref.lenovo.com/Detail/Yoga_Pro_7_14ASP10?M=83LX000MMX
+Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
 
-The failure occurred on Ubuntu with kernel 7.4.0-070400rc6-generic.
-The affected drive is a 1 TB WD PC SN7100S at 0000:bf:00.0, behind
-root port 0000:00:02.1. It holds the ext4 root filesystem. A 4 TB WD
-Black SN850X is also installed.
-
-On resume, root port 0000:00:02.1 tried to retrain the downstream link
-at 2.5 GT/s. Retraining failed, followed by:
-
-pcieport 0000:00:02.1: Data Link Layer Link Active not set in 100 msec
-nvme nvme1: Disabling device after reset failure: -19
-
-The kernel printed "PM: suspend exit", but ext4 reported EIO on the
-root filesystem and journald could no longer write. I captured the
-errors with dmesg --follow-new on a text console; the persistent
-journal stops at suspend entry.
-
-I haven't tested the patch or compared the ACPI tables, so I don't
-know whether both models have the same M.2 power-resource race. I can
-provide an ACPI table dump if that would help.
-
-Thanks,
-Johan
+Best regards,
+Priyank
