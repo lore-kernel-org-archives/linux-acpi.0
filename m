@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017105;
-	b=Va9fsy6pGlsUA2oTDElovML8z1OVb6vICP0rt0rAXVhprSLw4iBFOHFRKhM6SZDcJuZa
-	 6355cFQkDseovwmsdEpPsuJLLUCrp2CbZ968KT8ecDEqC0UDnNq01hikWlffJY9uEl9Ah
-	 4Axc3Fe6IT86oYxfFalnM3zCLtQfTcbkpH+yGQOWlL9XQmF3iSNEwEaMRulqJOoYJwb8+
-	 brfqse0hFPRAiZC7WlmGcT/ESPB/4CYVaRxq8cTQWFCh/Fza9sW7knNua3pb3mPGZ5+1n
-	 /rVvF1MUUyTq/gpI+IIoDyx7ai77vFPmDKm6KQP4aRwWVtEd07TDjHSFZ65UToO+YKA==
+	t=1797017382;
+	b=uAAGxTIrNaGxiPYwWrWT2I1avDKx36eeWKd43QOpPUyZwijFJWv0l1zFQ51f8047H5ss
+	 3FYohV+sUa4U6S/lMiG6HhOuJVUX23QpoB758CgOW1LOVuw6LOj1xyDY+hckZjmnkkbKb
+	 WIFnlfiuBnMjarchDw9sfnChuJV5LCqzM93i6DNygCLh9e6D3T/XAiHFP3EU32YiJU72Z
+	 q4V+5dbqsmmE9fUvHcP27LDzta5vjsvauaxd56A+IlHCxY8Vdbe1WtPIUGGrAWHLW4rFV
+	 l0korLoG1pBStvGuYxoqtA+WnO6rQAhYL4jOQriUfuAmhY+8RWV2jPoagNxE03hPegw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017382;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Epw9kvR6JSQJe8uYyPKux8IP9ZFcvQWxcv6pq0z9/xM=;
-	b=2Mfyt6ejUApOTvNJtGLPQZ2eRCP2XAxOb50EX8CounE+Numrh2mI+pGRpTA3ltwH9mbm
-	 R1QqM1D6EVfDr2jFOtdqN9clOQGnXOCvokDeZ99qVfExnTxQO+sVtScNMrabDivnLfjxK
-	 96ko607PzDePacDQ+e+1rGUqxztxjYhQ9t8JuBuQEu4FMldGzCfsxpcfdICfVlUa2i/ff
-	 wsE6LBc1vi6sU935+YlwE/i/7STfRaX/lv4btHthoU9O3q7CvtPcmjoEMfB1eisnLVRE3
-	 rRjgumKyvpVWDRGVq5nfrq9VfYMZHyNvjkcwKw/Dyg8os7VIrYBbbgGt0KReeFmBaTQ==
+	bh=P+E/Rr+D3kQ0KLafoq2M8gNaWQrLvQzf5OKuex1sfg0=;
+	b=HPn+5WLw3joAGfWcVafxCeqHCb/HCV/mx1sI6rPPMhDc3VWROVGAESoubp2RgyQhT+eC
+	 cC0Y3A4UHOHnPsdjgkS7gloVynbAc+ZCH7JW204Xs7vFnsos7DnwuEX0mJKTk6AZMCmNu
+	 EW9v4HBZUViuTR+29zZCq0tV/olyvrQduLqIfJfK9UMzn7WmWk01lCX+YcMlW9Z1F1Vlp
+	 dLaoTDMr30AXmARh6L7f7U09eUfdEptSrwTzbH6Jmqs8Jq2KHGshaUmPaZ5M9MMLNPaH/
+	 gjaP/di8W9rd3gNDjzrs0mX8ebq99bIWmQ5paJ5wICxZDP0e+gFDE20xYSXl7Oul3gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSdoJ3c1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMoNhsRN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 594F0606A31D
-	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 19:25:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39FCE606A31A
+	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 19:29:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSdoJ3c1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E34781F01568
-	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 19:25:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMoNhsRN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D583C1F01567
+	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 19:29:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797017104;
-	bh=Epw9kvR6JSQJe8uYyPKux8IP9ZFcvQWxcv6pq0z9/xM=;
+	s=k20260515; t=1797017381;
+	bh=P+E/Rr+D3kQ0KLafoq2M8gNaWQrLvQzf5OKuex1sfg0=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=NSdoJ3c1rYhbNgtBlv1GpP6y3pzHXZjHas8GRP7cgETjIy29SlC/QmbhuWPt4bgeM
-	 BeWnOGYNSZzUOdOh+YN9kx6APBKzknEIWn5xvLrAWEiVNDD9M5fjazebtiWy5c0+vc
-	 zyBdxk3RbJjH7EZBFynHXzr3/obvdlJ4hXeBFxw8c+gISXa2cTvPaPsW6G4RD+yN0P
-	 ym0OQ9F0sGkBkqf2iYQleVtJUpd3+d8ADeQr0+fM2QXJeR1Ypn28FS3rbA+PNS0j01
-	 dHh2BTh9Zcty7lO5Rz/q+OabV+Tuq94Pu3EdHqGbTyKk+lo60xQnOc67pkF85y/Rz8
-	 x9ULb3FDZOwOQ==
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b03b687cbcso11327461fa.2
-        for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 11:25:04 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFHD97KJAfbnfC89ItvOHaU2NdHqOzOvBw/U2dGerOTak47AnhmV91wc6N5y5RZanquZd3mmnq/FLwh@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfO0aJVzWTTv+8/wnJQANvTOZJauEveMzVbtOgFvc7nJuvtpoZ
-	vuyBUBKV/LWYnn/okzsnGkgt/YWjngNDzulTAZAfYj6+GhlhEDAyUARee7K2s0dKmIlM2c59jlH
-	ODFlg/Yg/N/g0pE5cINSo1D40FVTTvco=
-X-Received: by 2002:a05:6512:2520:b0:5c3:185a:89cb with SMTP id
- 2adb3069b0e04-5c5051c8d9bmr966153e87.0.1797017103318; Fri, 11 Dec 2026
- 11:25:03 -0800 (PST)
+	b=TMoNhsRN0zGkNaU7Sc2ZuD1XDCd90+uTjcyADAFAlME15PCpsfc8z8Pa/0bbAsSP9
+	 gU8qH9N6cK3JJelVfLBy4wMjae0lHdzWXojKnDkBF92nGmGZi7QRY601E2thgNm11d
+	 Ftm08P4WS9GITiJ23iPRHkqBTN3f29pViRFN5iwkMp43lDYKIT3PA+eoMhaxJDVERe
+	 wMmbGHxQeM31IvRGXAl/jwlmfhroW7odIMpEiRxefu07OfUdX+XqX8CG745bBIuBFz
+	 NdLAPK+fzf1qh53OX8tD2xAZROFqNWJYw2RvV/uoHGlhOjNKi3Y9Eg3q1EOuf+l137
+	 B0UhQXHYgbMFQ==
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c3a8c2268eso910467e87.0
+        for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 11:29:41 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHQOuRlhTBmhhHJPTRosfxSh3K4rpxRGGEU8L1GBh5Kpr+lZDxTNrc04yrp0Gfr2UOUS2wKwhpc6OZX@vger.kernel.org
+X-Gm-Message-State: AB4q+uEvEphUqILmIQePYlC3yeOE+qn8PRzTAXvUcP/Kwm4DYN4Rxk1p
+	gSjzROpPZvynKTvC6ywpftCsDRTbSBMoWIY7gGsO1NzaDm5kbDyUTZpNwgSxIclomsnCmQ2Go9K
+	bPbdjFRhYuQzIGrxSFNR2vPVEY3/JTPs=
+X-Received: by 2002:a05:6512:a8d:b0:5c3:282d:4ee7 with SMTP id
+ 2adb3069b0e04-5c50551ee30mr843478e87.25.1797017380279; Fri, 11 Dec 2026
+ 11:29:40 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -59,186 +59,142 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAMnz_-D1tuK1th52nOUDX0FCF6dpzuXAbaacmVAtviMf5-NhiA@mail.gmail.com>
- <20261208055336.462758-1-ddadap@nvidia.com>
-In-Reply-To: <20261208055336.462758-1-ddadap@nvidia.com>
+References: <20261208133802.3423627-2-u.kleine-koenig@baylibre.com>
+In-Reply-To: <20261208133802.3423627-2-u.kleine-koenig@baylibre.com>
 From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 11 Dec 2026 20:24:51 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gCh7Du7EHzCgJ2Nf3PwF68V4zKnvGp7uForqDnJhZ5eA@mail.gmail.com>
-X-Gm-Features: Aa3M54p1ruJ1_x_DTFiVTwgh0zIMvkX7rNzdlEqF38CZgXTrFTEyj3SQwtSrt8s
-Message-ID: <CAJZ5v0gCh7Du7EHzCgJ2Nf3PwF68V4zKnvGp7uForqDnJhZ5eA@mail.gmail.com>
-Subject: Re: [PATCH] ACPI: video: Add quirk for improper dynamic backlight
- source reporting
-To: Daniel Dadap <ddadap@nvidia.com>
-Cc: "Rafael J . Wysocki" <rafael@kernel.org>, Hans de Goede <hansg@kernel.org>, 
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	"linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>, 
-	"platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>, Denis Benato <denis.benato@linux.dev>, 
-	Armin Wolf <W_Armin@gmx.de>, "Luke D . Jones" <luke@ljones.dev>, 
-	=?UTF-8?Q?Riccardo_Zangh=C3=AD?= <riccardo.z.dev@gmail.com>
+Date: Fri, 11 Dec 2026 20:29:26 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0htXitqecUeHwayudzy_Ub_hNjUeb6YcSsY5d4kCOWVHQ@mail.gmail.com>
+X-Gm-Features: Aa3M54oOSX5GEeP43Bv9rqTJhrCNoqhsY0dpasmF_fzGnjIbaa2LoLOvo11aC4Y
+Message-ID: <CAJZ5v0htXitqecUeHwayudzy_Ub_hNjUeb6YcSsY5d4kCOWVHQ@mail.gmail.com>
+Subject: Re: [PATCH v2] pnp: Documentation improvements
+To: =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	linux-doc@vger.kernel.org, linux-acpi@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 8, 2026 at 6:55=E2=80=AFAM Daniel Dadap <ddadap@nvidia.com> wro=
-te:
+On Tue, Dec 8, 2026 at 2:38=E2=80=AFPM Uwe Kleine-K=C3=B6nig
+<u.kleine-koenig@baylibre.com> wrote:
 >
-> Some notebooks, such as the ASUS TUF Gaming A16, require a different
-> backlight source depending on GPU mode (e.g. iGPU/Hybrid vs dGPU-only),
-> but incorrectly request the same backlight source regardless of the
-> current GPU mode. As a result, the backlight control only works when
-> the GPU mode happens to align with the reported backlight handler.
+> From: Uwe Kleine-K=C3=B6nig (The Capable Hub) <u.kleine-koenig@baylibre.c=
+om>
 >
-> Inspection of the ACPI tables for an affected system revealed that the
-> implementation of the WMI-wrapped ACPI method for reporting the active
-> backlight handler had a conditional which tested the value of an EC
-> register mapped to a named ACPI field, but returned the same backlight
-> handler ID regardless of the outcome of that conditional. Experiments on
-> the same system revealed that the value stored at that field correlated
-> with the GPU mode, strongly supporting a hypothesis that the field was
-> meant to reflect the current GPU mode, to help select the correct GPU
-> mode dependent backlight handler.
+>  - Consistently use named initializers and simplify sentinel
+>  - Skip assignment to .driver_data if all are 0
+>  - Use consistent spacing to match Linux coding style
+>  - Fix prototype of probe function
+>  - s/pnp_id/pnp_device_id/
+>  - Drop non-existing .card_id_table and the respective pnp_card_table[]
 >
-> Add a new quirk handler callback that can evaluate a named ACPI field,
-> and then select a different backlight handler based on the truthiness of
-> the field's evaluated value, and plumb this quirk handler up in the DMI
-> quirks table for the affected notebook model. This allows the correct
-> backlight handler to be selected regardless of GPU operation mode.
->
-> The issue has been observed on at least the two following notebook SKUs
-> identified with these DMI product_name strings (both with the sys_vendor
-> string of "ASUSTeK COMPUTER INC."):
->
-> "ASUS TUF Gaming A16 FA608UM_FA608UM"
-> "ASUS TUF Gaming A16 FA608WI_FA608WI"
->
-> There appear to be six different models of "ASUS TUF Gaming A16 FA608*"
-> notebooks, including the two listed above. All are hybrid systems with
-> AMD iGPU and NVIDIA dGPU, and the NVIDIA Advanced Optimus feature which
-> is associated with the EC backlight interface that is controlled by the
-> nvidia-wmi-ec-backlight driver: It seems likely that these models are
-> sufficiently related to each other that they would exhibit the same bug.
-> It also seems likely that other TUF Gaming models besides the A16 might
-> have the bug as well, but I haven't seen reports of that, yet.
->
-> SKU      | Year | CPU               | GPU      | Tested?
-> =3D=3D=3D=3D=3D=3D=3D=3D=3D|=3D=3D=3D=3D=3D=3D|=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D|=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D|=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D
-> FA608WV  | 2024 | Ryzen AI 9 HX 370 | RTX 4060 | No
-> FA608WI  | 2024 | Ryzen AI 9 HX 370 | RTX 4070 | Partially
-> FA608UMI | 2025 | Ryzen 7 260       | RTX 5060 | No
-> FA608UM  | 2025 | Ryzen 7 260       | RTX 5060 | Yes
-> FA608PM  | 2025 | Ryzen 9 8940HX    | RTX 5060 | No
-> FA608UP  | 2025 | Ryzen 9 270       | RTX 5070 | No
->
-> Information collected from the ASUS spec sheets published at:
->
-> https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16=
--2024-fa608/techspec/
-> https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16=
--2025/techspec/
->
-> Add the partial product_id string "ASUS TUF Gaming A16 FA608" for now;
-> this can be tightened to individual model entries later if it is found
-> that other TUF Gaming A16 FA608 SKUs besides FA608WI and FA608UM do not
-> exhibit the same bug, and additional quirk entries can be added if it is
-> later discovered that more ASUS TUF Gaming notebooks are affected also.
->
-> Reported-by: Riccardo Zangh=C3=AD <riccardo.z.dev@gmail.com>
-> Closes: https://lore.kernel.org/linux-acpi/CAMnz_-Dgg2eCgZxcCaGuKPV=3D3-k=
-Cfg7ajd9w=3Dvs2fGL-Cb6hvw@mail.gmail.com/
-> Tested-by: Riccardo Zangh=C3=AD <riccardo.z.dev@gmail.com>
-> Signed-off-by: Daniel Dadap <ddadap@nvidia.com>
-
-Sashiko found a small nit in this one, see
-
-https://sashiko.dev/#/patchset/20261208055336.462758-1-ddadap%40nvidia.com
-
-Can you please address it?
-
+> Reviewed-by: Randy Dunlap <rdunlap@infradead.org>
+> Signed-off-by: Uwe Kleine-K=C3=B6nig <u.kleine-koenig@baylibre.com>
 > ---
->  drivers/acpi/video_detect.c | 52 +++++++++++++++++++++++++++++++++++++
->  1 file changed, 52 insertions(+)
+> Hello,
 >
-> diff --git a/drivers/acpi/video_detect.c b/drivers/acpi/video_detect.c
-> index 2050b8ff5384..2c4f94bfae62 100644
-> --- a/drivers/acpi/video_detect.c
-> +++ b/drivers/acpi/video_detect.c
-> @@ -131,6 +131,44 @@ static int video_detect_portege_r100(const struct dm=
-i_system_id *d)
->         return 0;
->  }
+> there was feedback by Sashiko[1] on v1[2]. I understood the part
 >
-> +
-> +/*
-> + * Handle cases where the correct driver depends on runtime state that c=
-an be
-> + * looked up via a named ACPI field
-> + */
-> +struct video_detect_runtime_dependent_data {
-> +       acpi_string acpi_path;
-> +       enum acpi_backlight_type backlight_type_if_true;
-> +       enum acpi_backlight_type backlight_type_if_false;
-> +};
-> +
-> +static struct video_detect_runtime_dependent_data asus_fa608_dmi_drvdata=
- =3D {
-> +       .acpi_path =3D "\\_SB.PCI0.SBRG.EC0.G40C",
-> +       .backlight_type_if_true =3D acpi_backlight_native,
-> +       .backlight_type_if_false =3D acpi_backlight_nvidia_wmi_ec,
-> +};
-> +
-> +static int video_detect_runtime_dependent(const struct dmi_system_id *d)
-> +{
-> +       const struct video_detect_runtime_dependent_data *data =3D d->dri=
-ver_data;
-> +       unsigned long long val;
-> +       acpi_status status;
-> +
-> +       status =3D acpi_evaluate_integer(NULL, data->acpi_path, NULL, &va=
-l);
-> +       if (ACPI_FAILURE(status)) {
-> +               pr_warn("Unable to read %s (%s); skipping video detect qu=
-irk\n",
-> +                       data->acpi_path, acpi_format_exception(status));
-> +               return 0;
-> +       }
-> +
-> +       if (val)
-> +               acpi_backlight_dmi =3D data->backlight_type_if_true;
-> +       else
-> +               acpi_backlight_dmi =3D data->backlight_type_if_false;
-> +
-> +       return 0;
-> +}
-> +
->  static const struct dmi_system_id video_detect_dmi_table[] =3D {
->         /*
->          * Models which should use the vendor backlight interface,
-> @@ -986,6 +1024,20 @@ static const struct dmi_system_id video_detect_dmi_=
-table[] =3D {
->                 DMI_MATCH(DMI_PRODUCT_NAME, "Mipad2"),
->                 },
->         },
-> +
-> +       /*
-> +        * ASUS TUF Gaming A16 FA608 models have been observed to require=
- different
-> +        * backlight control devices based on the GPU mode, but request t=
-he WMI EC
-> +        * driver regardless of which GPU mode is selected.
-> +        */
-> +       {
-> +        .callback =3D video_detect_runtime_dependent,
-> +        .matches =3D {
-> +               DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
-> +               DMI_MATCH(DMI_PRODUCT_NAME, "ASUS TUF Gaming A16 FA608"),
-> +               },
-> +        .driver_data =3D &asus_fa608_dmi_drvdata,
-> +       },
->         { },
->  };
+> > Should the pnp_card_table[] example in step 1 also be dropped now that
+> > card_id and .card_id_table are removed from steps 2 and 3?
 >
+> mostly (not sure what the steps refer to), and that's what changed since
+> v1 (i.e. pnp_card_table[] was dropped) but I fail to understand
+
+No worries.
+
+Applied as 7.5 material, thanks!
+
+> > PnP card matching in include/linux/pnp.h uses struct pnp_card_driver
+> > and struct pnp_card_device_id rather than struct pnp_driver and struct
+> > pnp_device_id.
+>
+> . There are still drivers using pnp_driver, so I guess keeping that is
+> fine?! And if not I'd let the improvement do someone else who has
+> expertise on PNP.
+>
+> Best regards
+> Uwe
+>
+> [1] https://sashiko.dev/#/patchset/20261123120920.2569882-2-u.kleine-koen=
+ig%40baylibre.com
+> [2] https://lore.kernel.org/all/20261123120920.2569882-2-u.kleine-koenig@=
+baylibre.com
+>
+>  Documentation/admin-guide/pnp.rst | 24 +++++++-----------------
+>  1 file changed, 7 insertions(+), 17 deletions(-)
+>
+> diff --git a/Documentation/admin-guide/pnp.rst b/Documentation/admin-guid=
+e/pnp.rst
+> index 24d80e3eb309..476306ee7369 100644
+> --- a/Documentation/admin-guide/pnp.rst
+> +++ b/Documentation/admin-guide/pnp.rst
+> @@ -203,12 +203,12 @@ The New Way
+>
+>     ex::
+>
+> -       static const struct pnp_id pnp_dev_table[] =3D {
+> +       static const struct pnp_device_id pnp_dev_table[] =3D {
+>                 /* Standard LPT Printer Port */
+> -               {.id =3D "PNP0400", .driver_data =3D 0},
+> +               { .id =3D "PNP0400" },
+>                 /* ECP Printer Port */
+> -               {.id =3D "PNP0401", .driver_data =3D 0},
+> -               {.id =3D ""}
+> +               { .id =3D "PNP0401" },
+> +               { }
+>         };
+>
+>     Please note that the character 'X' can be used as a wild card in the =
+function
+> @@ -217,15 +217,7 @@ The New Way
+>     ex::
+>
+>         /* Unknown PnP modems */
+> -       {       "PNPCXXX",              UNKNOWN_DEV     },
+> -
+> -   Supported PnP card IDs can optionally be defined.
+> -   ex::
+> -
+> -       static const struct pnp_id pnp_card_table[] =3D {
+> -               {       "ANYDEVS",              0       },
+> -               {       "",                     0       }
+> -       };
+> +       { .id =3D "PNPCXXX", .driver_data =3D UNKNOWN_DEV },
+>
+>  2. Optionally define probe and remove functions.  It may make sense not =
+to
+>     define these functions if the driver already has a reliable method of=
+ detecting
+> @@ -234,14 +226,13 @@ The New Way
+>     ex::
+>
+>         static int
+> -       serial_pnp_probe(struct pnp_dev * dev, const struct pnp_id *card_=
+id, const
+> -                       struct pnp_id *dev_id)
+> +       serial_pnp_probe(struct pnp_dev *dev, const struct pnp_device_id =
+*dev_id)
+>         {
+>         . . .
+>
+>     ex::
+>
+> -       static void serial_pnp_remove(struct pnp_dev * dev)
+> +       static void serial_pnp_remove(struct pnp_dev *dev)
+>         {
+>         . . .
+>
+> @@ -253,7 +244,6 @@ The New Way
+>
+>         static struct pnp_driver serial_pnp_driver =3D {
+>                 .name           =3D "serial",
+> -               .card_id_table  =3D pnp_card_table,
+>                 .id_table       =3D pnp_dev_table,
+>                 .probe          =3D serial_pnp_probe,
+>                 .remove         =3D serial_pnp_remove,
+>
+> base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
 > --
-> 2.55.0
+> 2.56.0.rc1
+>
 >
