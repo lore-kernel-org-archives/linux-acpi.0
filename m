@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002006;
-	b=thMKlHVGUziZi7/Kb1/ymnzGivsF/OG4Z3lfmEdb/jIrvYmnVc8eHSidaU0o1cWvIyPK
-	 cMHIHqePlSqvjSFzCVEfzgXGTdODEmxTh78w8MaDmKz379RPkIVO6+k0q9TiuJVaPgrvc
-	 zGS3C7LkRKpDDNDnNid+Y144wb1ttmvxRdcD7UDMqaWWLu7vzO84upKcofozeCzbktsbj
-	 Muu9Mo5YqvNXnZgWsWVFvgNP4fQ1b63FUruV+Mhe2nS7O7XCVabMRKPqPbtTzO0pCnmbc
-	 +MBTSOq+mVh3muqltNRn7bEs8s4+elEt3SzLYDObDo3elwB57Niy5vm1WfRKjDcs/Pg==
+	t=1797015978;
+	b=FOADNnZlpxGOGTfZsRI4eI9pNYmYM+LpYlWZU1QU7+xUd2S+UlTVgS/YkGZFPJLSB8d+
+	 vZsNa2xF0YRaDzd8GzdRoSwjs0P6uAOpKTs4ZJD0Qo7A0AVStqtsqUxzTq2O2QDmzst12
+	 tNOJdE+EHggxNc8lSDMI0rgKMx+H5Tbi5yNelohJx6tEAz5PGktxqIPwI/9P4LNpxMZBB
+	 B/wBB6BF1VwNgtSatj9zlFkibsMnYFBqU2+6NzY4IhsSMrJVL5XWpL7CjnP2gdevXpIl9
+	 wboYTQN9+n5uw7mNvYoW5vTP3YbA4I9IMIiKKwVFVcXdto40z9kZ0ACZ+s5HdbEc2WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797015978;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=HZ4aEM2ko9C0juWQ5PLqhE/a9u5QOIyemdaJGg7sr9Q=;
-	b=iEZTnEUP6/J1S4vAE6CPpW2hJ9fmSaUZ11tCJV7twbxXINXXsGT+CCbmVItE7K1HXL1d
-	 jZyV/ccJKtDYC7jC8bH2VrmMVXJ/mns5+YM+x8iClh2JOC6lLjHhvxIf6AvDrlmBYVsD6
-	 zbpNk/AEvwS3aHrzFzgdTHg+OzPa0zUdfwRsotozk8a8foLESkYtZddLYpGQmkkXuqx6R
-	 nxZ/CBmjsydN9guRDqtijJWQqBHvPklchcreilWNFpZ4hK5jCm0IfK4nTPHcFZTBG3RsE
-	 uuKg+/ALjfwV1E5o25DxAvYCk932qvvFDmsYA+U1c9F559kd1T4XkwcD6qiF4uMKJPQ==
+	bh=O0HBc2gUlSG0sBT3q5egIPgUKzG4s9nvFtit6dJH6wg=;
+	b=y01/QgcRyc4eoxbfFMSV3VpiJdM5QvWbKOt2evvmoJJVcO0cWsKR9HKA5gHuA+/LorJk
+	 Z4I3OS4vxHSl/uyECXQQuW1xE9MyKsgxLSoc3qPHzFSkbdIQGEFjA7HUa00shmKMyW7RB
+	 v6wiakhabpXIOrIpInI/RrPZ3/8u9PFGE9uyBjzFpiLVgf2zyu2njXFQvXyq7Ba6fpjYO
+	 h6Q6AQZ9z8YAhr193atjxNY1Lk4rqYi5VbOjZxTNMnggA8Sd4buvLh6YHXRdYC/snesmW
+	 kxS3OOvkLdmljhsxsMTcR1KAgpaTszoRSRVNPx4WO7NcTeftnkhh4/GtICwOPYMdEtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJU8FPJ5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEk6gfZ7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C392E606A329
-	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 15:13:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73027606A325
+	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 19:06:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QJU8FPJ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59F611F0156A
-	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 15:13:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEk6gfZ7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28C0F1F01569
+	for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 19:06:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797002006;
-	bh=HZ4aEM2ko9C0juWQ5PLqhE/a9u5QOIyemdaJGg7sr9Q=;
+	s=k20260515; t=1797015978;
+	bh=O0HBc2gUlSG0sBT3q5egIPgUKzG4s9nvFtit6dJH6wg=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=QJU8FPJ5+KqzeZYzD6mD1lKQaaWKtr8cZfpgqGXwNXXeijVkFnJUrxUzu/Go8MbS3
-	 W+KZjWNBmBPY6wXmcIyzA4Q/Ye6c0IyGKtXVe13bffZGLy01rkovDGarLSxtMeubKh
-	 PkVf4iM4et4X3exP4z4KsiU7iWeW8novMGVxw7+NGS9cnfwoG+xgcccURuCar36EDD
-	 x+QSjLjAvDsBk2A/ilYBn0sdzzJ8AWyd1qeoTxEAYvHUNnmxzkjfqAAUhlbzhY153S
-	 HstCn9RBx4mLTkopgoXZIfGowfwC27oRz3yLzcgLCcN/fzSR0VXdo0NBvwwMqnd/Jy
-	 5etoX04knyGTQ==
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3b0082525edso9721541fa.1
-        for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 07:13:26 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEuvsAparwuuWTQ19/Md5fQdcd51k3VSxKiQTXM/oi4DKeV6QL3P39tvpWZXi0rTGrYuCQTOCf1Xihq@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0bQ/RwqqUWCG70apQ2wWCxuIGdbK1kUyxqDknwNC4tU2QHzaj
-	YDD3WtkU4tIvZRGJSHSu9zUZh3CMk1DqX2ht1vCZizHrwwW6BLUcfEgWeTxv+Winm3o7akJm9Oe
-	hjIa50yf2m36xQw4OSl36pG25wESuFQ8=
-X-Received: by 2002:a05:6512:3b07:b0:5c1:ad16:20fe with SMTP id
- 2adb3069b0e04-5c50555daa3mr788564e87.46.1797002004690; Fri, 11 Dec 2026
- 07:13:24 -0800 (PST)
+	b=aEk6gfZ78BI/JMF85KeICeaT88MvUBojRPSMzoiDzoeFKHEWMsA+ukEsgs+VFV5O9
+	 SlJy8eon1TVq7reubFAVZon/vV1QiOhdp3eVfv8GjMkmjBe6xqdDoPGOmi3oxYwVxg
+	 sDGa2ailVPiu/W7bF+4USwawIfnvDI3ZxaXVMuBaU8pSjTYS9DAl/6PNJT0jloagn1
+	 H8zVFwBh9JMBfBYQRoQXy2R0bGWDGy6HFONnaf3CVEnoD8hRmTGNxVr1MFubcdSKZz
+	 nBu2HEfhdm+bHY6LR1SH6jZV8cqsAxZdBx6BQtekF+oDvByHPw830B8XjzoFmdiusn
+	 /D0PGz8248iZw==
+Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so1546168e87.1
+        for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 11:06:18 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF4WX/IcCp14Jgef2WqjWcDeRpGwZhFKZeet3cs2gvkckAx4d1qBXYVRZJj5cknKXFlmM5BLyH2Qvrm@vger.kernel.org
+X-Gm-Message-State: AB4q+uEswlaXuEILqzQu3qQfzpd1IZsly286tWOMmPQqL9crYSi03Ru+
+	zn/ffM0N3xlImQhwk8ElZIX783BJSujn/Dx2TdRRbLaZ9BWgJuK8rOEiZBrH8xtCbq07P5oZqbW
+	IyQeMovihlhuAhMtfS7u8H82fLFhuBbo=
+X-Received: by 2002:a05:6512:6d3:b0:5c1:5c55:2d2d with SMTP id
+ 2adb3069b0e04-5c5055342acmr877281e87.26.1797015976530; Fri, 11 Dec 2026
+ 11:06:16 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -59,201 +59,86 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260120113242.3843463-1-zhenglifeng1@huawei.com>
- <e83096fc-d6f8-46bf-91e6-2922ac35b751@huawei.com> <CAJZ5v0gyQvmyS4gXS-b6HT7arkO0sqt8EgjWBTrWDJ8L-Tp=rA@mail.gmail.com>
- <f4f29549-3da8-4e67-8147-5c044b441c72@huawei.com>
-In-Reply-To: <f4f29549-3da8-4e67-8147-5c044b441c72@huawei.com>
+References: <20261211122620.106367-1-paul.cercueil@bootlin.com>
+In-Reply-To: <20261211122620.106367-1-paul.cercueil@bootlin.com>
 From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Fri, 11 Dec 2026 16:13:11 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0iNX3+dU6ovgJOdMZeUxqCenKsNxOk7YLRC=tX7-J+9Zg@mail.gmail.com>
-X-Gm-Features: Aa3M54oKK0uPfkfY2DsqSFZkLjniBQzM9EYdHFsEiCJBNZJGcbZbis26myLwyRA
-Message-ID: <CAJZ5v0iNX3+dU6ovgJOdMZeUxqCenKsNxOk7YLRC=tX7-J+9Zg@mail.gmail.com>
-Subject: Re: [PATCH] ACPI: processor: Add acpi_processor_start() back to parse
- _CPC tables before CPU online
-To: Pengjie Zhang <zhangpengjie2@huawei.com>, Lifeng Zheng <zhenglifeng1@huawei.com>
-Cc: catalin.marinas@arm.com, Jonathan.Cameron@huawei.com, 
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, linuxarm@huawei.com, 
-	gshan@redhat.com, miguel.luis@oracle.com, guohanjun@huawei.com, 
-	zhanjie9@hisilicon.com, lihuisong@huawei.com, yubowen8@huawei.com, 
-	wangzhi12@huawei.com, linhongye@h-partners.com
+Date: Fri, 11 Dec 2026 20:06:03 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0gEVN3=0vuub+26c-eA30XkDwjdE8moC7uxGkCBr6urjg@mail.gmail.com>
+X-Gm-Features: Aa3M54o2-K-Kpnw90tkabR_K-BP0Ae_e-55UKoQvTcX9bYeW81gwAC_CW12Y5iI
+Message-ID: <CAJZ5v0gEVN3=0vuub+26c-eA30XkDwjdE8moC7uxGkCBr6urjg@mail.gmail.com>
+Subject: Re: [PATCH v11 0/4] ACPI: Add ACPI 6.5 fixed clock support
+To: Paul Cercueil <paul.cercueil@bootlin.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Russell King <linux@armlinux.org.uk>, 
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>, 
+	Pawel Chmielewski <pawel.chmielewski@intel.com>, linux-acpi@vger.kernel.org, 
+	linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	acpica-devel@lists.linux.dev, Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+	gregory.clement@bootlin.com, maxime.chevallier@bootlin.com, 
+	thomas.richard@bootlin.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 10:08=E2=80=AFAM Pengjie Zhang <zhangpengjie2@huawe=
-i.com> wrote:
+On Fri, Dec 11, 2026 at 1:26=E2=80=AFPM Paul Cercueil <paul.cercueil@bootli=
+n.com> wrote:
 >
-> Hi Rafael,
+> Hi,
 >
-> On 8/26/2026 6:31 PM, Rafael J. Wysocki (Intel) wrote:
-> > On Wed, Aug 26, 2026 at 10:00=E2=80=AFAM Pengjie Zhang <zhangpengjie2@h=
-uawei.com> wrote:
-> >> Hi Lifeng,
-> >>
-> >> On 1/20/2026 7:32 PM, Lifeng Zheng wrote:
-> >>> Currently, if boot with maxcpus less than NR_CPUS, the cppc_cpufreq d=
-river
-> >>> will fail to register. Because it requires the domain information of =
-all
-> >>> possible CPUs to construct shared_cpu_map, which shows the CPUs that =
-share
-> >>> the same domain.
-> >>>
-> >>> Commit c1385c1f0ba3 ("ACPI: processor: Simplify initial onlining to u=
-se
-> >>> same path for cold and hotplug") removes probe() of acpi_processor_dr=
-iver
-> >>> and makes acpi_cppc_processor_probe() only being called the first tim=
-e CPU
-> >>> goes online. This means that CPUs that haven't yet gone online will n=
-ot
-> >>> have pre-parsed _CPC objects and causes cppc_cpufreq driver register =
-fail.
-> >>>
-> >>> Add acpi_processor_start() back as the probe() callback of
-> >>> acpi_processor_driver and call acpi_cppc_processor_probe() in it to m=
-ake
-> >>> sure all _CPC tables will be parsed when acpi_processor_driver regist=
-ered.
-> >>>
-> >>> Fixes: c1385c1f0ba3 ("ACPI: processor: Simplify initial onlining to u=
-se same path for cold and hotplug")
-> >>> Signed-off-by: Lifeng Zheng <zhenglifeng1@huawei.com>
-> >>> ---
-> >>>    drivers/acpi/processor_driver.c | 30 ++++++++++++++++++++++++++---=
--
-> >>>    1 file changed, 26 insertions(+), 4 deletions(-)
-> >>>
-> >>> diff --git a/drivers/acpi/processor_driver.c b/drivers/acpi/processor=
-_driver.c
-> >>> index 65e779be64ff..c8b4daf580b0 100644
-> >>> --- a/drivers/acpi/processor_driver.c
-> >>> +++ b/drivers/acpi/processor_driver.c
-> >>> @@ -33,6 +33,7 @@ MODULE_AUTHOR("Paul Diefenbaugh");
-> >>>    MODULE_DESCRIPTION("ACPI Processor Driver");
-> >>>    MODULE_LICENSE("GPL");
-> >>>
-> >>> +static int acpi_processor_start(struct device *dev);
-> >>>    static int acpi_processor_stop(struct device *dev);
-> >>>
-> >>>    static const struct acpi_device_id processor_device_ids[] =3D {
-> >>> @@ -46,6 +47,7 @@ static struct device_driver acpi_processor_driver =
-=3D {
-> >>>        .name =3D "processor",
-> >>>        .bus =3D &cpu_subsys,
-> >>>        .acpi_match_table =3D processor_device_ids,
-> >>> +     .probe =3D acpi_processor_start,
-> >>>        .remove =3D acpi_processor_stop,
-> >>>    };
-> >>>
-> >>> @@ -162,10 +164,6 @@ static int __acpi_processor_start(struct acpi_de=
-vice *device)
-> >>>        if (!pr)
-> >>>                return -ENODEV;
-> >>>
-> >>> -     result =3D acpi_cppc_processor_probe(pr);
-> >>> -     if (result && !IS_ENABLED(CONFIG_ACPI_CPU_FREQ_PSS))
-> >>> -             dev_dbg(&device->dev, "CPPC data invalid or not present=
-\n");
-> >>> -
-> >>>        if (!cpuidle_get_driver() || cpuidle_get_driver() =3D=3D &acpi=
-_idle_driver)
-> >>>                acpi_processor_power_init(pr);
-> >>>
-> >>> @@ -192,6 +190,30 @@ static int __acpi_processor_start(struct acpi_de=
-vice *device)
-> >>>        return result;
-> >>>    }
-> >>>
-> >>> +static int acpi_processor_start(struct device *dev)
-> >>> +{
-> >>> +     struct acpi_device *device =3D ACPI_COMPANION(dev);
-> >>> +     struct acpi_processor *pr;
-> >>> +     int result;
-> >>> +
-> >>> +     if (!device)
-> >>> +             return -ENODEV;
-> >>> +
-> >>> +     pr =3D acpi_driver_data(device);
-> >>> +     if (!pr)
-> >>> +             return -ENODEV;
-> >>> +
-> >>> +     /* Protect against concurrent CPU hotplug operations */
-> >>> +     cpu_hotplug_disable();
-> >>> +     result =3D acpi_cppc_processor_probe(pr);
-> >>> +     cpu_hotplug_enable();
-> >>> +
-> >>> +     if (result && !IS_ENABLED(CONFIG_ACPI_CPU_FREQ_PSS))
-> >>> +             dev_dbg(&device->dev, "CPPC data invalid or not present=
-\n");
-> >>> +
-> >>> +     return 0;
-> >>> +}
-> >>> +
-> >>>    static int acpi_processor_stop(struct device *dev)
-> >>>    {
-> >>>        struct acpi_device *device =3D ACPI_COMPANION(dev);
-> >> I reproduced the issue described by this patch on the latest kernel at
-> >> commit 45c13f3f9e3bb15f.
-> >>
-> >> On my system, CPU0 and CPU1 belong to the same software-coordinated
-> >> frequency domain. After booting with maxcpus=3D1, CPU1 is present but
-> >> offline, and its CPC descriptor is not parsed.
-> >>
-> >> Consequently, acpi_get_psd_map() skips CPU1 and constructs an
-> >> incomplete shared_cpu_map containing only CPU0.
-> >>
-> >> When CPU1 is subsequently brought online:
-> >>
-> >> echo 1 > /sys/devices/system/cpu/cpu1/online
-> >>
-> >> the cpufreq core creates an overlapping policy and attempts to create
-> >> the existing cpu0/cpufreq symbolic link again, resulting in the
-> >> following warnings:
-> >> ...
-> >> sysfs_warn_dup
-> >> sysfs_do_create_link_sd
-> >> sysfs_create_link
-> >> add_cpu_dev_symlink
-> >> cpufreq_policy_online
-> >> cpufreq_online
-> >> cpuhp_cpufreq_online
-> >> ...
-> >> processor cpu0: cpufreq symlink creation failed
-> >>
-> >> freq_qos_add_request() called for active request
-> >> WARNING: kernel/power/qos.c:658 at freq_qos_add_request
-> >>
-> >> The affected CPU masks are also inconsistent:
-> >>
-> >> $ cat /sys/devices/system/cpu/cpu0/cpufreq/affected_cpus
-> >> 0
-> >>
-> >> $ cat /sys/devices/system/cpu/cpu1/cpufreq/affected_cpus
-> >> 0 1
-> >>
-> >> After applying this patch on top of commit 45c13f3f9e3bb15f, the CPC
-> >> descriptors are parsed before the CPUs are brought online. The
-> >> shared_cpu_map is constructed correctly, and CPU1 can be brought
-> >> online without triggering the duplicate sysfs link or active QoS
-> >> request warnings.
-> >>
-> >> This patch fixes the issue in my testing. so=EF=BC=8C
-> >>
-> >> Tested-by: Pengjie Zhang <zhangpengjie2@huawei.com>
-> >> Reviewed-by: Pengjie Zhang <zhangpengjie2@huawei.com>
-> > Thanks for this information!
-> >
-> > I'll consider queuing up the patch as a fix for 7.3-rc next week.
-> I noticed that this patch has not made it into mainline or your
-> linux-next branch yet.
+> Here's the v11 of my patchset that adds partial support for ACPI 6.5
+> clock resources.
 >
-> The issue I reported in August still appears to be present in
-> the current code. CPUs that have never been online are skipped
-> by acpi_get_psd_map(), which can lead to overlapping cpufreq
-> policies when they are brought online later.
->
-> Is there anything still blocking this patch?
+> It addresses comments from the never-happy Sashiko.
 
-Apparently, Sashiko cannot find it.
+That still complains about a possible NULL pointer deref in patch 3:
 
-Could it be resent, please?
+https://sashiko.dev/#/patchset/20261211122620.106367-1-paul.cercueil%40boot=
+lin.com
+
+Is this real?
+
+> The two parts (clk and ACPI) are needed for client code to just
+> clk_get() the ACPI clocks, but there is no dependency between the two,
+> which means that they can go through different trees if you think it's
+> better this way.
+
+Well, I guess it's better to route them together, but then I'd like to
+get a tag on the clk part from someone.
+
+Anyway, I think that this has just missed the mark for 7.5 because
+I'll be sending pull requests for it next week and I want stuff to get
+some linux-next coverage before I request it to be pulled.  Sorry
+about that.
+
+So please take your time, make Sashiko happy and target 7.6.
+
+> Changelog in v11:
+>
+> [2/4]:
+>   Instead of adding a new helper clk_find_hw_dev(), reuse
+>   clk_find_hw() and pass it a new parameter.
+>
+> [4/4]:
+>   Reword commit message
+>
+> Cheers,
+> -Paul
+>
+> Paul Cercueil (4):
+>   ACPI: Add basic support for ACPI 6.5 fixed clock resources
+>   clk: Pass struct device to clk_find_hw()
+>   clk: Update clk_find() to support an alt device name
+>   clk: Search clocks of ACPI device with its companion device
+>
+>  drivers/acpi/internal.h |   3 +
+>  drivers/acpi/resource.c | 157 ++++++++++++++++++++++++++++++++++++++++
+>  drivers/acpi/scan.c     |   6 ++
+>  drivers/clk/clk.c       |   2 +-
+>  drivers/clk/clk.h       |   3 +-
+>  drivers/clk/clkdev.c    |  48 ++++++++----
+>  include/acpi/acpi_bus.h |   1 +
+>  7 files changed, 205 insertions(+), 15 deletions(-)
+>
+> --
+> 2.47.3
+>
