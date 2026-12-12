@@ -1,75 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797033966;
-	b=PYbzk+dEc1S1wEbFxkTlKxmSjUpgE/kKa/2iQYtxvcm77NZEnF8Lut+uJSS7/gJyXodt
-	 xe2mMBVUVJmW08SqZiJ4fkI/VN02kBbZb3xxy8Bc6cSHxQFXyfnT2sDjc2jcF8uv2O0om
-	 c5V48NoLDmt+w4s15fca+HoDUnm+Vc+Fk7ufWqot5VOuEZ94khg872LFUUk9WT62Nblsr
-	 4NKbemmhX+5vPSogTTq1PkALueI5OyZ9i2WaR70Np5KSqWZGrX3L4PosaqpUjruDb1WMn
-	 XK+65MFMBuQxAijE5Mbs44UuwcYDyenZqB9I/5j7UGLMdK99/btJD7WIGfYOc/dYYFg==
+	t=1797034683;
+	b=SjtHhRh7rrotnhROcsJm+vjrLJpPD910pSTONsnfgcYa5b+JW0AndXb1QuRs1xg33zl5
+	 yI0VLuHE2pVM706B+iLWSwK6deazyU3qD/d7LmZsiOVyM/wZAXY0nvF9DyBbcV4fM9jgx
+	 ukoS3apDfruxaQQeanbBpkOhYfaOtanRoCEzmk/eYEANlp6pN5CvXAPTCltF+rOVk03Dt
+	 LJaAC0RELiGl1pM/5Cn2h8U0uv1SrImNl5zxiQFY57Ur/wqTS6tDwJ+RFa1cGssV3VlBe
+	 bkbiMrMojtRfdoNLAmjQbvJx3OEk3ujPhlIse/ORA900yTHtjYkTiU4GPv5WmbSQZog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797033966;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=cdCRumTW5akqkV6bxCkQwa5z6BAACEIC6KOtePXIPOk=;
-	b=fjxswkVsRl7OXUwxF0mhuAkBkl2BFzI1rZSIxfnZF9DObVZ4qPbuhGzlCMB0NH/pR+v3
-	 wAT4GbIdTIg8Pm1qhAdaQ67XauKdVESgzAbT5BKeqaCRcimsTtbY5yUughKW1/myd4U9F
-	 ECNoVDjNrk/DREfsapne5XkUkRIprtdkSlmr8OcceIr3j4DIkNLTeYbFryVi6Qy/4Fo9D
-	 UsauAIGi2i89K4IeEvr1Skr7WKkHnEx3CfyL8/u361oe9W/pWbs+ZRqo7O7b2A9t6ANFH
-	 +8tiOrvZ+ktvLWyQXBFHx24Qw+2eM456NUzx0EA1H6TXbAUDbjXgY0ePS3rSX+SFLIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797034683;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=WQh6u4jpSkHik0bUpYwyT9Hm/rU3/zRdbkSRirLR5ds=;
+	b=LaVKbQtBQRo1kGcvbmHy8OizClH4LZxvpMaSLcenjlGL+G5qDEPXK92aaKOhSoRPIciu
+	 jo37s+/5wkrbkzOdXRIc/x8cKWtm0GKffqxBXr+1MqiZB4hmvq8NO1p4qkqjHQqCDwBSU
+	 D6qurwNH5ccl3slChUIJyHX5kTUyO2srlhvXl6V7oRet1BoHDefXUDUtLn2uvqrUDI5Nh
+	 x+bS2NXwQtzfqCH9Ksvk2VwFHmF2JzjY7pN7L8u7utBMnyWcP7Q1vtUkcRLBl7axIEpJj
+	 UChG+Jw0wA2haCxTdeKkwrx6fDT3Tt9hLvSz1xfaAblWF+XH/RrjGY5+9iaoGfYvSkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="H/sCdlAJ";
-	arc=none smtp.remote-ip=209.85.210.198
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Svpa/h8s";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A563C606A31A
-	for <linux-acpi@vger.kernel.org>; Sat, 12 Dec 2026 00:06:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A563C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C399B606A31A;
+	Sat, 12 Dec 2026 00:18:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=H/sCdlAJ
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e1a621de0aso923150b3a.1
-        for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 16:06:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797033965; x=1797638765; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cdCRumTW5akqkV6bxCkQwa5z6BAACEIC6KOtePXIPOk=;
-        b=H/sCdlAJWO0yDTxu1iULsNoa+Lzdo8oOFhLgRIjKnyvZqfMzCdIuVAIEbvxWuqB7Lb
-         HxT6ZdKjg2Rz63P38RidjFTe+lCvg794Rvp6kCKPrGMCf0iwu+KC17uGxQqR2qKnYamV
-         VSc9Cc193VqK8lYQJvI+O0x5XK3QaMY0UkvQ/irPNwbBvGgnImUlX5lE0jsGSP6XD3aZ
-         Y013qad5kSvc/xmhKw6GM1n6dzcZ3UJMqMuHGthI7mB4XQPygPe0DpTj9nyE2aoDKfE/
-         Fc/vmwddWpIZSONb6xiYkPL+rMi6b6gjt9js21vm2I3ihm17YS7QfB8TolxUpZSJSPVj
-         YJVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797033965; x=1797638765;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cdCRumTW5akqkV6bxCkQwa5z6BAACEIC6KOtePXIPOk=;
-        b=X95MTztsWy+atCAn00/zbNwNtJ5df/qLWunKGWdKeXqEfa4uip7R93fhDtHrkR1nzV
-         gChgZJ7Hn4VKvGOJEOgKqAFZcqcntOWeC8/HoUoN2ccdVS9mtB7mDnqwL1jGL4T+sRJr
-         GdZRpZrXjHHQLBzUhYtOzZGRbHu8hfaIKjvaBVQi117/eFqKElQnv8wcxNT9UIFOY0S3
-         R0LygDCsQ3cRni4Hj7fps0+1jxpsYR/zS9iijkZBm1Wxj9jppGRuoNo4fdo64sYWp58z
-         I4vrq2OQIISdpSpGz47NC2coLMVFM9wc4x4bQRf7QfxnmR/rJFnNBz8/XLzE67Zl06Bf
-         Qx+w==
-X-Forwarded-Encrypted: i=1; AL+hErFZIdOFU5DmsfJ0FEyUJs3Ws1HqVEuSnbcblm02UEBWiaRaPWbhCoX5Nj3Ilq6LKqAsoyr391vUZF2j@vger.kernel.org
-X-Gm-Message-State: AB4q+uHuxkLOePH+Gd/95CgdBX+DhoQzyZTlMyBrFUPwLQfsC+4rMXWC
-	ERMF/wQHHeaThkIAi2HOVxS9lCXSpgOfyTKBCNV42w5pXKVNIkMzBi1N9Yc+WKgD99Djy3K9G6M
-	PB6Cl2cV0hpEJXW7ycx2wi5DEpkDyfjzNeg==
-X-Received: from pfbhw21.prod.google.com ([2002:a05:6a00:8915:b0:8e0:5884:671d])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:1ad1:b0:8e1:bab1:bc2 with SMTP id d2e1a72fcca58-8e985b7507emr209902b3a.47.1797033964734;
- Fri, 11 Dec 2026 16:06:04 -0800 (PST)
-Date: Sat, 12 Dec 2026 00:06:04 +0000
-In-Reply-To: <20261022115218.1937861-1-qirui.001@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Svpa/h8s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F34C1F00936;
+	Sat, 12 Dec 2026 00:18:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797034683;
+	bh=WQh6u4jpSkHik0bUpYwyT9Hm/rU3/zRdbkSRirLR5ds=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=Svpa/h8sQfVmCERD27Ie7/DqikRLlFYKbZPKTdNwHkZ/MITIMIG2Hl0y2+LZUoY1g
+	 c+fklbO/NCpGGqGk17FEmwVslUdbnQdyAvDN/lzJFk5wH41SRLOdGNd5llpT8uvTau
+	 sCjhwHNqV5V1X5qtUgOsiLbWMwGSUcSac3hm29Vm/dlMLpFmy37zfTW+O+9PbpQQLJ
+	 u9nE776mwnAMnCaExgvkyAax3wlf+bYdXVGaxYAGa8rK94N6FL/C7gE0cF3vdYwgBk
+	 NCQuJJJkCj5pTgpu/LMVMcvfLfLCrXm6t3ioZfrfbFrBC0rnamt2qayg5i0n8UnrvW
+	 38DuNy6knvoWg==
+Date: Fri, 11 Dec 2026 18:18:02 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: lirongqing <lirongqing@baidu.com>
+Cc: "Rafael J . Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, linux-acpi@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Henrique de Moraes Holschuh <hmh@hmh.eng.br>,
+	ibm-acpi-devel@lists.sourceforge.net
+Subject: Re: [PATCH v4] PCI/ACPI: Initialize the handle in
+ acpi_get_rc_resources()
+Message-ID: <20261212001802.GA2299406@bhelgaas>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -78,45 +58,73 @@ List-Subscribe: <mailto:linux-acpi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261022115218.1937861-1-qirui.001@bytedance.com>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261212000604.1124127-1-rathodpriyank@google.com>
-Subject: Re: [PATCH] ACPI: APEI: GHES: Cache EFI memory attributes
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Rui Qi <qirui.001@bytedance.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	"H . Peter Anvin" <hpa@zytor.com>, Tony Luck <tony.luck@intel.com>, Hanjun Guo <guohanjun@huawei.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai Xue <xueshuai@linux.alibaba.com>, 
-	Len Brown <lenb@kernel.org>, Chengwen Feng <fengchengwen@huawei.com>, 
-	Jonathan Cameron <jic23@kernel.org>, Punit Agrawal <punit.agrawal@oss.qualcomm.com>, 
-	Osama Abdelkader <osama.abdelkader@gmail.com>, mrigendrachaubey <mrigendra.chaubey@gmail.com>, 
-	Peixin Xie <peixin.xie@linux.spacemit.com>, Vivian Wang <wangruikang@iscas.ac.cn>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Ricardo Neri <ricardo.neri-calderon@linux.intel.com>, Dexuan Cui <dexuan@kernel.org>, 
-	Dave Jiang <dave.jiang@intel.com>, 
-	"Fabio M . De Francesco" <fabio.m.de.francesco@linux.intel.com>, Breno Leitao <leitao@debian.org>, 
-	Terry Bowman <terry.bowman@amd.com>, Dan Williams <djbw@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, linux-acpi@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209064657.2127-1-lirongqing@baidu.com>
 
-Hey Rui,
+[+cc Henrique, ibm-acpi-devel]
 
-On Thu, 22 Oct 2026 19:52:06 +0800, Rui Qi wrote:
-> Return the end of the matching EFI descriptor through the APEI memory
-> attribute hook and let GHES reuse the computed page protection while
+On Wed, Dec 09, 2026 at 02:46:57PM +0800, lirongqing wrote:
+> From: Li RongQing <lirongqing@baidu.com>
+> 
+> The ARM64 host bridge drivers for Cavium PEM, HiSilicon and Annapurna
+> Labs use acpi_get_rc_resources() to find the ACPI device describing the
+> host bridge registers that MCFG does not cover.  It matches by vendor
+> _HID and by _UID == the segment from the host bridge _SEG.
+> 
+> If firmware provides no such device, or one without a matching _UID,
+> acpi_get_devices() completes the walk without a match, returns AE_OK and
+> leaves handle untouched.  acpi_fetch_acpi_dev() then passes the
+> uninitialized handle to acpi_get_data_full(), and it is dereferenced in
+> acpi_ns_validate_handle() while the host bridge is enumerated.
+> 
+> This is an expected failure path, not just a firmware defect: Cavium
+> falls back to computing the PEM resources on old firmware, and the
+> HiSilicon and Annapurna drivers should just fail probe.  With the stale
+> handle all three crash instead.
+> 
+> Initialize handle to NULL so a missing match is rejected by
+> acpi_get_data_full() and cleanly turns into -ENODEV.
+> 
+> Found by inspection; a zero handle is rejected by acpi_get_data_full(),
+> so builds with CONFIG_INIT_STACK_ALL_ZERO never hit this.  With the
+> default CONFIG_INIT_STACK_NONE the slot keeps its old value, and with
+> CONFIG_INIT_STACK_ALL_PATTERN the oops is deterministic on affected
+> machines.
 
-Nice optimization for fragmented EFI maps on arm64 during error storms.
-Heads-up that the `arch/riscv/include/asm/acpi.h` hunk doesn't apply on
-mainline yet since `arch_apei_get_mem_attribute()` isn't upstream there,
-so it'll need a rebase if you're aiming to land it standalone (and
-initializing `*end = 0` on lookup failure would keep the helper contract
-clean for callers).
+tpacpi_acpi_handle_locate() also passes a pointer to an uninitialized
+handle as the "void **return_value" to acpi_get_devices().  Maybe this
+path never dereferences uninitialized data, but it would take some
+analysis to prove it, so it might be smarter to just initialize it.
 
-Thanks,
-Priyank
+Or maybe acpi_get_devices() should initialize the return_value itself,
+but I haven't investigated that to see if it's feasible either.
+
+> Fixes: 169de969c018 ("PCI/ACPI: Provide acpi_get_rc_resources() for ARM64 platform")
+> Signed-off-by: Li RongQing <lirongqing@baidu.com>
+> Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
+> ---
+> Diff with v3: Refine the commit message;
+> Diff with v2: Drop the explicit "if (!handle)";
+> Diff with v1: Add the Fixes tag.
+> 
+>  drivers/pci/pci-acpi.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/pci/pci-acpi.c b/drivers/pci/pci-acpi.c
+> index 1150f2f..31e2096 100644
+> --- a/drivers/pci/pci-acpi.c
+> +++ b/drivers/pci/pci-acpi.c
+> @@ -82,7 +82,7 @@ int acpi_get_rc_resources(struct device *dev, const char *hid, u16 segment,
+>  {
+>  	struct acpi_device *adev;
+>  	acpi_status status;
+> -	acpi_handle handle;
+> +	acpi_handle handle = NULL;
+>  	int ret;
+>  
+>  	status = acpi_get_devices(hid, acpi_match_rc, &segment, &handle);
+> -- 
+> 2.9.4
+> 
