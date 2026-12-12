@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797033669;
-	b=Nu+PrI+BzJ/zr0xNBeLWl9b/gPcEi6mBEdpGzzhdmj+xXvmUPWrUGYOdqlgTzbLNjMk0
-	 QXQwrl6c/vBd8HqRozKzHFxZ/BZaV1kHZ/eTaEZXV6zXdBrvtd28qdbRzT0hTCsAcY83T
-	 DxJZ04DWP1WDaLjxFYg9L9F1g0wCRkJA236vEf3V6/9mxg7LGmYbiARMgKGGx50Wq21D9
-	 n6KfGn53vLxpB/5BYZ4uIB3t31EpeAqDn4WMD/SVH89r88PxLTHDWl+iwQrLfj9Omx9e1
-	 G7lGtXCnZzQaO3XObLjCoNDKnztHczx5X3ehNLvBkFn35mSA7acd6kLCykLFDrQJp0A==
+	t=1797033802;
+	b=asx5jGJdDAfXfjvW3ZzMyiDlTNuspca6VT99exbP1ob0JpIjEE0ehod7jKcAbQM8WL63
+	 R0DD1uBISEPIRveSx3h8jDrIKlKXomyckv4Wx+Sces1CYYaP9hsD0hJs3apIZmShxLF5u
+	 uLiIyGGcg4doTd4AirPfa4erwQm/Gpu6DyFaxMjqbJGXEeZbSUVYt6eHfmRQCzawnOJtN
+	 9UbFn6Am7HoBwrXLBGv09maIHDIWzfGDO8/Al5QYswWpp4LsdWa6mRU4Kc0QH3fXwA04w
+	 1Dj72bthIyjyE2BkAz7TPxKapDiE5wOdplUUcQhD+ztteW7ICFzj6jLzzuk2EqJMkQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797033669;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797033802;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=lmAr/qOA5k7lPev2x4XGcOBuuYvy3WKN71C23e0xemA=;
-	b=GNqbe0mpByThAtT6wo/wfURzB30+T0i30fHNtP3D2asOpo9aEUwB34XjyrVrfwpA+vbx
-	 B1x0Aju4dV416wkQCezI8tbA4umq6ffFT9ed+/6QcxxQ7yiQpXpp/OLAArSj3NogSA98c
-	 9TsIvXdQttMLamfN2jdGlcq4x5YAOm/qcjI0ys3SDvOdewCOzDbMGrrk+R+UK7aitXDql
-	 iZJ1LDr8yZk5a+ztdHs8OLgoiDd+7ceSCcAXfT8nIZ7wZ4r8qVDDdjZTQHlLMmi0W7yYh
-	 l11/LV+yesFGoImodMZ3p++MTJdmFA2vwPKRpqvAfoSDclKkg0sIqgotJcxPcfuPYtA==
+	bh=lgyPh5/hYPH4AoGy/BVP8hs0UC0PLAjzlB0HJz3rKzU=;
+	b=Zcz40Xah1OumpmoCk1fZIe9cnjThG9DGDYpmVLintd9uLOmYy/aH30CsTjDyvTSX6Y4T
+	 /sHWhpS1OHT2L4UaswufX6GHiS/o8nldS954pl3pdKmb/jUwa43F/qJOn8FedU9XBOYw2
+	 VUeqaNd0jTTKZjLKkBrGn0srGto5tauWWQu+h3OSDt03IFKkk77nL2Jng0nXSy3HcsotU
+	 0DkDh56DECUI4kvT1Kisjov2TxUZpXgmvkpkaG7i9CFGMNHu95lbk/7Q6X7ljXEsx64bf
+	 bkU9HThHQ+bZj/vc8gDAPu33e67U7wOh/lywAWuK5rZcXgcUNKgp+9O8S+N1aprFJwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IVv4uNCi;
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Cob+J6y3;
+	arc=none smtp.remote-ip=209.85.216.69
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA70B606A31A
-	for <linux-acpi@vger.kernel.org>; Sat, 12 Dec 2026 00:01:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA70B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CA89606A31D
+	for <linux-acpi@vger.kernel.org>; Sat, 12 Dec 2026 00:03:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CA89606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IVv4uNCi
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b44bcdb096so1480181a91.2
-        for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 16:01:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Cob+J6y3
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b44bcdb096so1482477a91.2
+        for <linux-acpi@vger.kernel.org>; Fri, 11 Dec 2026 16:03:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797033668; x=1797638468; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797033801; x=1797638601; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lmAr/qOA5k7lPev2x4XGcOBuuYvy3WKN71C23e0xemA=;
-        b=IVv4uNCiSw5asYLisUhY8Uk3sbO3SaHeHPXPoU0oZORLc73LXjDa0D0z9nqcPCjDbA
-         8HmqoE3vU+T7ayFnlMQmoIruW0AvD+IkLuCrOJWucaIGmNhj0EMy8nbn0tAt40GegkJp
-         QTyrU4cNrb2DJqkb4FHYh4NxXuSVDsu/9PCu9EHSLXWkdI/oJxH73Vqv1Y3XhFUkoFw+
-         35Vy0SoNShJzhCAHZ+sGVCmsaTSB+Pn9fUjW9Ctwa7XbWVjW0MrjMgws/ugaojjASbsE
-         KCgmJGIdKhrJqx2SxMtfxZxm217wsJJA7NBMX0+49AdTC+WYyoZT0qnagV3Hj/o+rQSa
-         riTQ==
+        bh=lgyPh5/hYPH4AoGy/BVP8hs0UC0PLAjzlB0HJz3rKzU=;
+        b=Cob+J6y3U13CNiW+uSPIdHGsoTi0YowWgHx4IG1wLgDcR8qBAOHtPCBIaeQoDMV9YY
+         MMCh9vcN2p/vlkY/xzcuxNzQGqTzkxxt1KFLBNp0zhUHheNn2IDi4bWhZK9yeVIg8ZMt
+         Tzz5ARV2PugAWGSelpUHBOe60svNmdu5+CiO1FG2nXcw35bjXSXjms2ytVw8Fqm4bHgE
+         WuI8qB3MY1Y6dwBCvNRfXOVG+5KZh84mosfzn+4XSx1O/uOSpXXvtmWAcmRfYCeJm0PO
+         n+epB54dP82aXRWXGaNf3ddhDQ5UjpLqBJTbeKuVxRmm5GMnzfYnC3Taq8j3/whDdLAt
+         HYhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797033668; x=1797638468;
+        d=1e100.net; s=20260707; t=1797033801; x=1797638601;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lmAr/qOA5k7lPev2x4XGcOBuuYvy3WKN71C23e0xemA=;
-        b=21lE7NPfzuKvSg2mdSW1DuOlP8r8ZlUBG7wIPBpSqzmGkdO8wuo3U6ZAg6Osl4ZcGp
-         YTBxCfDZNpgtqgFGoCzm6sXpJYeiWAjCQ7Xetr07yVmwuZkUVEaPjiBlPrTRGySnpF+S
-         gyZlvtDOxUvArrnGpz2UNdI7PmNmVo5ngn2T+C7JhvQecOO/Bjt9Zu/Fe6j5MnByg0z1
-         EIOEKa+mEm6V1LgOb6qGoZX6JK0gegJ2F/oAsXCRUyPCNBJgcfmUWC4XPmnRytUXnj9j
-         2Z3bfL34Pl1iMI0zWRMXrb8zjivU07L5HQeeF/M+KvmMxN65H+bVAI8yjzPLb3ZY7gkT
-         r+0A==
-X-Forwarded-Encrypted: i=1; AL+hErHNEgHwKbNj2rYIfSec86OrkOyCzPEcJDz6fuySO4mPAfUiSmE77tlfP+Xpgt0/Rry4Kx3yIlhskEju@vger.kernel.org
-X-Gm-Message-State: AB4q+uFsbpqTsImciBiMll3Ceny/AUwrOpF82BJ3NT2Jd1A2skuW9f8D
-	3t0szCraBNT0JSp6QhHKi/GQhb1IvobyA+RgtRC9ZOTcaUkDv+IUzSX90smFdXmLLbyK5tg9Dp8
-	Cs+L2ye2eDfVOYxjf6iG7AbDdJY/VaPwDjQ==
-X-Received: from pjbog5.prod.google.com ([2002:a17:90b:3985:b0:3b3:ec38:c78e])
+        bh=lgyPh5/hYPH4AoGy/BVP8hs0UC0PLAjzlB0HJz3rKzU=;
+        b=mTlIKx8RI/366rDufEx+offd6GdBGiHjVxVmjwOOmSO4AEGDd8ueu8LnYHUEvFi6Rw
+         AD1OlWMg44Whu404cDU+jsiMgbV9f3vY+ZxlzxB3EzrqD0j7TNAQH0tEDCvuGm7/VIKe
+         Jacv1ledUK/n8JM56HPMufxbKDkDm5ws8d4QyOiaIdu5Msohk1+2kPnZUN2c8JLKGJsC
+         qLcrSAWxD52aCd5cvEL4XBRjuFQVY5HPhsdGmpEg22SAYWo5HAK5OW8pAgyYHQDnOXJ2
+         3nYlZmdtmXCAtW3UqQVSe8ULX1RFrJxVQkomdt+Kju9G0J3FAsf3gi+raZcDYJRq+osR
+         qOAw==
+X-Forwarded-Encrypted: i=1; AL+hErGb8OCZg1gqh+cGdR2OMgPN3+Xa/aCZoqDqJ7PDKJ3UhwRthI1hTE6EkAc78J/E/71gJ2N7jBnnGQdU@vger.kernel.org
+X-Gm-Message-State: AB4q+uFsJgeKMmD6YgQCWrH/a82YaOHKOSc5QMhnZmZZDMss9EPu2C7u
+	eFIc3rP8lDL/rxjsp7TJRjJuxXAiaSFp1Qip/l58B/CIjcrtYCNYn9502gDuRgWjxTmb7MwDSYk
+	BqyS7A83LNB1z8LIJj80ZswXPbWdbVmBNqQ==
+X-Received: from pjhu34.prod.google.com ([2002:a17:90a:51a5:b0:3b8:6470:87fa])
  (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:258d:b0:3a8:59d3:530f with SMTP id 98e67ed59e1d1-3b8ba87434cmr3788762a91.57.1797033667845;
- Fri, 11 Dec 2026 16:01:07 -0800 (PST)
-Date: Sat, 12 Dec 2026 00:01:06 +0000
-In-Reply-To: <20261211093240.596219-1-yuanfuxie@stu.pku.edu.cn>
+ 2002:a17:90b:35c5:b0:3ab:e588:c275 with SMTP id 98e67ed59e1d1-3b8ba7e88d6mr3571661a91.20.1797033801197;
+ Fri, 11 Dec 2026 16:03:21 -0800 (PST)
+Date: Sat, 12 Dec 2026 00:03:20 +0000
+In-Reply-To: <20261111-erst_missing_id-v1-1-ac12ba315d3e@debian.org>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -79,33 +79,36 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261211093240.596219-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261111-erst_missing_id-v1-1-ac12ba315d3e@debian.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261212000106.1030840-1-rathodpriyank@google.com>
-Subject: Re: [PATCH] ACPI: APEI: EINJ: create error injection files after
- resource setup
+Message-ID: <20261212000320.1071426-1-rathodpriyank@google.com>
+Subject: Re: [PATCH] ACPI: APEI: Fix ERST record walk looping on a missing record
 From: Priyank Rathod <rathodpriyank@google.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Tony Luck <tony.luck@intel.com>, 
-	Borislav Petkov <bp@alien8.de>, Hanjun Guo <guohanjun@huawei.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Shuai Xue <xueshuai@linux.alibaba.com>, 
-	Len Brown <lenb@kernel.org>, linux-acpi@vger.kernel.org
+To: Breno Leitao <leitao@debian.org>
+Cc: Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, Borislav Petkov <bp@alien8.de>, 
+	Hanjun Guo <guohanjun@huawei.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Shuai Xue <xueshuai@linux.alibaba.com>, Len Brown <lenb@kernel.org>, 
+	Liu Xinpeng <liuxp11@chinatelecom.cn>, linux-acpi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, kernel-team@meta.com
 Content-Type: text/plain; charset="UTF-8"
 
-Hey Yuanfu,
+Hey Breno,
 
-On Fri, 11 Dec 2026 17:32:40 +0800, Yuanfu Xie wrote:
-> Create the two callback files together with the remaining debugfs
-> entries, after apei_resources_init() and einj_get_parameter_address().
+On Wed, 11 Nov 2026 07:50:01 -0800, Breno Leitao wrote:
+> Remember the last missing record ID in erst_record_id_cache.missing_id
+> when erst_clear_cache() is called on a failed read, and skip it in
 
-Definitely a useful fix against early debugfs access during probe,
-though on ACPI 6.5 EINJv2 systems there's still a small crash window if
-someone triggers `error_inject` before `setup_einjv2_component_files()`
-allocates `syndrome_data` (and `available_error_type` will omit V2_*
-entries in that window too).
+Nice catch -- breaking that infinite walk against buggy firmware is
+super useful. One catch with keeping only a single `missing_id` is that
+if firmware exposes two bad/missing IDs, `erst_clear_cache()` overwrites
+the first one so they ping-pong until the cache hits 1024 entries; it
+also stays sticky while `/dev/erst_dbg` holds refcount > 0 or across
+standalone `erst_read_record()` calls, which could hide a reused ID.
 
-Moving `error_type` and `error_inject` all the way to the end of
-einj_probe() would close out all remaining EINJv2 probe races in one go.
+Tracking cleared IDs in the cache (or keeping them marked until
+refcount drops to 0) would cover multi-record firmware bugs cleanly too.
 
 Thanks,
 Priyank
