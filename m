@@ -1,76 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797238011;
-	b=Jd+vZzZ8bbKIeXjqxkMk3UXQu0SueB1o7NWgCLMEQPTm5fR+88tjNUExF7NrsL4ZQEDl
-	 vgoa9E0sQrwckq1iC6Nt6AAg63gtrG1qC4mHa+ZNdxBS+VG9LHwdPWIl4vKJD1E/D9yMZ
-	 egFy8LFNWulg2GicPL15WEh/MHsvsAeNErCXdZyLbxHOroSac5nQN2sAbsY7vuaTZRHmL
-	 2G9kwqJePTGCP/UY/9Jz/dRkLsFTjL36fDa9NswdYMzKM2rjtMKvVsd3KAPCS6YMkt3wi
-	 P4Zs3AJC3haSL3VQHIrB4sMl7b6zwY05cR/8sRp5v8DmfaSXQNjv/YXfPsF2L04Q3fQ==
+	t=1797238056;
+	b=4POiS7VM9JbnzendpBStnjLpg/sEMhwNyGfDl0sEy7Zh4Yd8Tmom8vDExGkBbjVhRqot
+	 JIjCSpNoT9QtaD4zySy72UMaL6S5eOlg3PG5YklKy1NYjpbEuKAVNlf3fqlvSi0oVBlRf
+	 PJnSrySiAx3jkae7h1VPrx6xAF3e92DtdosBBku4dHctM8fNuNW4yZtTlagIP/sW6++5Y
+	 kc2toR90LLirwe+yGEVlG2g7qtVymtFv81IEd3W/4LmtgR4sJT1xPBQaKqrH3VQO1HMtE
+	 13ixPYJLARfY8qNDvXKTopsG3sCI2+ahHgZFZ3sUdfe/hUyqS9n6DhqMzM6ah/NqPzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797238011;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:
-	 X-Last-TLS-Session-Version;
-	bh=IxAWqpki34N26bTkqXdvEzz/PC1cKXRUfKrHZBCjWTQ=;
-	b=Fy59l12Cja5yZ0az5q3Rm0OeVPnjrDtiDmKMsmJdKDXqEFnReKdT3Gx4nmBzwaYI/9xM
-	 GEVFPHRe2bawF2MqzYNyOzEUZXJprS6P0ev7E0/cIyXASOj5vlz0bkULWu8bOEyNmx0dh
-	 VGe7gjZJxevi19tkwPGcZZv7n3SmXY/KhF8xo/gB9xVSwWU73e2IgcKPYewWed4cTpo3z
-	 wo40zh+Rr/Sqc+Yrp4ScLSFK/hfn4PmsMnFvY1rPIMfWFHSk0BFrQVAD9J++W2LnkDNsp
-	 E8VuZ8NGQoxRnyjunYNOEMrcsPA6Q0Gb27WOEv9KpgL+GSd4jpSp3PW9cOgk4P1bT+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797238056;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZyaIcebSBJfoFkdi8FGZI3KqjXPAeHcpguH7DZdtudY=;
+	b=othZLTaijPlDhPmlnrUSuM6aAhqvKAF6AlnBQfu10afPee0a5vL2gycbe/dplDUsfr6y
+	 DpAl9QMsmi3FC3e9xUAB5woHGpSfnIe51iIXEJrF8C8rqaG9wASwkQl1C1yjncvI2W243
+	 zz2LKLmzsaLStxIWoFof5DIZ46GW1EmXgu9Pa8DWDzuYAhjKBNImaHpfBWSSxbnRRqwmz
+	 KbHyWvL7jMnS4FbUFZu4Bkd5vH0BYhD6qVEOZh/iZ00GhuC7O0w3eNVJ/4NqQOzMZLPV+
+	 BCdcrk/gS+yT+fl3gCeKAL4TrD3BQfKgc0G0EKfZwEnCdNj5DbP3RLCZPCN7+MOUA6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HpRxQX5R;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nimvqR1p;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6AD0606A327;
-	Mon, 14 Dec 2026 08:46:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6AD0606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E01CD606A31D;
+	Mon, 14 Dec 2026 08:47:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HpRxQX5R
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id C208D4E419B3;
-	Mon, 14 Dec 2026 08:46:46 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 74BA960223;
-	Mon, 14 Dec 2026 08:46:46 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3EC9B11ED2B26;
-	Mon, 14 Dec 2026 09:46:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797238005; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=IxAWqpki34N26bTkqXdvEzz/PC1cKXRUfKrHZBCjWTQ=;
-	b=HpRxQX5RXirwg3xy9cdi7JsUHoiduzphS5aJLk77DjTTpSLz8esic2A0HfRJkEWJjbQk2O
-	j+7Rj2ZzESanLvwPDrlC27R0mdKt8cK/lAzX/ffZSimhBAhxIRgvoN2LNJ9Ty8CA3bC7M4
-	kdUIRiVPJNwjbiFqUXhJsAS42qLRCQ9XCAar1LxFiRHfb77tqxIHKN4AgfA1uuZTgXBLG5
-	9z1Kw9oE9WZpiYeR57cXisi9yerETZ1wy8F/ABFffociaJ1WeBUEnqByqHBXZ0CUvlEH08
-	MDDPg3SirWEmT7STXAD816qbwPTWObMxVM9SgL0yG43v4kZ0rxvlTIUFSHGi7w==
-Message-ID: <3ccf3e38ce760c678319a5fe381a6879a6c82a10.camel@bootlin.com>
-Subject: Re: [PATCH v11 0/4] ACPI: Add ACPI 6.5 fixed clock support
-From: Paul Cercueil <paul.cercueil@bootlin.com>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Len Brown <lenb@kernel.org>, Stephen Boyd <sboyd@kernel.org>, Brian
- Masney	 <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>,
- Russell King <linux@armlinux.org.uk>, Maciej Wieczor-Retman
- <maciej.wieczor-retman@intel.com>,  Pawel Chmielewski
- <pawel.chmielewski@intel.com>, linux-acpi@vger.kernel.org,
- linux-clk@vger.kernel.org, 	linux-arm-kernel@lists.infradead.org,
- acpica-devel@lists.linux.dev, Thomas Petazzoni
- <thomas.petazzoni@bootlin.com>, gregory.clement@bootlin.com,
- maxime.chevallier@bootlin.com, 	thomas.richard@bootlin.com
-Date: Mon, 14 Dec 2026 09:46:37 +0100
-In-Reply-To: <CAJZ5v0gEVN3=0vuub+26c-eA30XkDwjdE8moC7uxGkCBr6urjg@mail.gmail.com>
-References: <20261211122620.106367-1-paul.cercueil@bootlin.com>
-	 <CAJZ5v0gEVN3=0vuub+26c-eA30XkDwjdE8moC7uxGkCBr6urjg@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nimvqR1p
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 94FAF1F00936;
+	Mon, 14 Dec 2026 08:47:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797238055;
+	bh=ZyaIcebSBJfoFkdi8FGZI3KqjXPAeHcpguH7DZdtudY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nimvqR1pzoPhGoRCCPY0nv7EjUIOCvBVNQOy3irGSknUz9fJssqTWOPz4MMtQOXY7
+	 s8atO3dG1uqh8F14Ba/RL1ed88MM2w4p7l/Dvk+pG/ZcVRdV2cOoYFYIjmroJWH+yV
+	 G33v7+Er3ZXoM1jwXXmOyQBjaKKQ038j6UJpVX3v5RyBjTP0MM7qQ3UPiC7JsyWWxn
+	 edTYMQGznOoKhSJJGh3idkwKrmI2WwYnNLOW4nK+YoaypQb9Vq6AAAdMqtQdV5JaZk
+	 CIJZNIirecKpQ9Xj2GPASs4LjqTVfvexJzurgZj8z4HGk/zhgONMBFNQhqyx8wMYWs
+	 j4Ow4t8kwI1tw==
+Date: Mon, 14 Dec 2026 09:47:32 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Alejandro Colomar <alx+linux-hardening@kernel.org>
+Cc: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Kees Cook <kees@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Andreas Schwab <schwab@linux-m68k.org>, Daniel Scally <djrscally@gmail.com>, 
+	Danilo Krummrich <dakr@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Hans Verkuil <hverkuil-cisco@xs4all.nl>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
+ <axKxwhUiNoSqZ4kt@devuan>
+ <ax1nWvlI-uZIE6DF@devuan>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -80,56 +72,25 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ax1nWvlI-uZIE6DF@devuan>
 
-Hi Rafael,
+On Sat, Dec 12, 2026 at 04:28:47PM +0100, Alejandro Colomar wrote:
+> Ping^2
+> 
+> Hi Kees, Andy, Steven,
+> 
+> Are there any issues with the patch set?  Or is it just lack of
+> maintainer/reviewer's time?
+> 
+> I wouldn't normally be concerned with my patch taking time to get
+> merged, but since Bartosz's patch set depends on mine, I'm a bit nervous
+> about it (I don't want to be blocking Bartosz's work).
+>
 
-Le vendredi 11 d=C3=A9cembre 2026 =C3=A0 20:06 +0100, Rafael J. Wysocki (In=
-tel) a =C3=A9crit=C2=A0:
-> On Fri, Dec 11, 2026 at 1:26=E2=80=AFPM Paul Cercueil <paul.cercueil@boot=
-lin.com>
-> wrote:
-> >=20
-> > Hi,
-> >=20
-> > Here's the v11 of my patchset that adds partial support for ACPI 6.5
-> > clock resources.
-> >=20
-> > It addresses comments from the never-happy Sashiko.
->=20
-> That still complains about a possible NULL pointer deref in patch 3:
->=20
-> https://sashiko.dev/#/patchset/20261211122620.106367-1-paul.cercueil%40bo=
-otlin.com
->=20
-> Is this real?
+I think it's not clear from the cover letter what the merging strategy
+is for this series. I'd suggest an Ack from Kees and have it go through
+the driver core tree but it's not explicitly said anywhere.
 
-It is "real" if you consider a world where it's possible to have a valid st=
-ruct
-device "dev" pointer where dev_name(dev) =3D=3D NULL. Sashiko seems to find=
- a case
-where it could happen but reading the report it does sound like it's blamin=
-g my
-patchset for preexisting bugs elsewhere.
-
-> > The two parts (clk and ACPI) are needed for client code to just
-> > clk_get() the ACPI clocks, but there is no dependency between the two,
-> > which means that they can go through different trees if you think it's
-> > better this way.
->=20
-> Well, I guess it's better to route them together, but then I'd like to
-> get a tag on the clk part from someone.
->=20
-> Anyway, I think that this has just missed the mark for 7.5 because
-> I'll be sending pull requests for it next week and I want stuff to get
-> some linux-next coverage before I request it to be pulled.=C2=A0 Sorry
-> about that.
->=20
-> So please take your time, make Sashiko happy and target 7.6.
-
-Making Sashiko happy is a task in itself, heh.
-
-Ok, I'll hibernate this until next -rc1 then.
-
-Cheers,
--Paul
+Bart
