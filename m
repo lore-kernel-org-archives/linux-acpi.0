@@ -1,49 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797257831;
-	b=OyieWbBUiKGUOCLvECy9XaC7f2X11rGKvI5sYTkldcGNbWfzZ5iaG2EDuh5YIiCcyfAl
-	 Lua20gcmrqq+917ZxgWzVST6VcKtC/rECRbMhYpn+kcXH6AN3W08bzFsw0UxTCUP8Gr1h
-	 pHvOY0pfdt1PnNzm4SYSwLPZUArg4t2ysMr0hG/eGRhyK8XAYy9AYEbMJPeS1N9LDaJxW
-	 C2LFFCXcO1c+nnFJsFF+ffhqrTbVbZN/GlTml33Sz4gSpGd+vRzyxOJkDOB3IUMLh6Jxy
-	 SNVkosjxbrp98YMvOJ18e1bdtdQ03sVzmVAR+ikfB7FjG8IaHAYp3I2Nltu59NaS/5A==
+	t=1797258678;
+	b=4ybjurcon2ECXpzuVxbUU3cRFJCcP5JC2t8q+HficDipLky4gxWVmlekhYNxt9KZE82g
+	 fYaXowvitRkPJH5tMFHGekBMqZCPmMeZiOdmy1RsrgJnHaY6FHxHhG5RFFhaWHZWHNb3N
+	 AKa0FjmulNm68xZ/gKOCbWklhlDb18NtJWyI2W40hksKU0bNapJrv5mZpv+iPyF6b/Mg3
+	 2sMvLRgwQ2UlJd6buCcZg0FIeyYCbcy56/1kfcTAmuBsbKIS7JxA5PGCbgJIFl51nQvAn
+	 G5SVnKNEN8tN+3aKSajGy4Tp2JOyD71053mAbEPBYonTiF/6GSR5CIijS7xi9+5R5vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797257831;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=R6BGlKTOU6ZpjdLTYOEEf7AvihjuuSsev6ieoU1A2FU=;
-	b=VuBFBPNBNY2zTTUjJ9Q73Rw2a1nFqKPkL6xN3L2Woo4sihTjGiir8f8R4fayNMdl+4PN
-	 WxUOe9+Vnww2AIBRLTB0Z5ZVXFOzBW2ayAhE9p/k2pqz+tFYLgTuJBkykEahlfTM70y6q
-	 A/oeB3lXdqRO4Om3SlnZ9eBpOnB+1tjPs+Oy6ZL42wJ38Q0lanwhEZy7lcndd3JRiVpeK
-	 wOjTZfiUPmlmOJVu70H39Vk0GF1hpzz+WtAva0IXMBvKffJFaQfjYCjEb/4gX7weSVqNs
-	 Wk0rXcG0DqWTHg2cqR3wldvB4XZqEP7VX2lP3ve/FuM4Jlqn/pIv1hZiFoEek6r2gYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797258678;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 Organization:MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=tmz4Xq0Zxe2ftQDwxivy8ElyOT5skWBI5UmVyftW/TM=;
+	b=eLK2Sy1llNXRrcXSZk1dAkwBLjk8S4GFxFEBbC66CVzoC7C+mJZ58C2qSuU9nrOQ+Z6M
+	 v5rRDZSWs6hi2WYHVNGn7IL4ba1ARAhbu2DNAn46KyknZBvqP5/84zD2hPoZ1+lHgw/xr
+	 keY89TTcGoMIpr+81XojVGH+d0oE3hiAzcxWYKnBmPo+lxfYLSJVQCefnCFzrkpQfbofT
+	 vGfY3k3svpUkAWBjtYXAQgs3Gk5PIlKIvONyLnBzwNAhMW4gU3TIS8b4Kwbw89oD0HA1z
+	 +6eleVvMTbQNru8JB+Qgf79OS1K8xzAkHCZkfk15agctWoh6tTXdS2ZCl5FqyBF1kaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jtW84X1L;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6D202606A31D;
-	Mon, 14 Dec 2026 14:17:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D202606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZM2fr5s;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39D5F606A31D;
+	Mon, 14 Dec 2026 14:31:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=jtW84X1L
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 9D55B143D;
-	Mon, 14 Dec 2026 06:17:07 -0800 (PST)
-Received: from [10.0.130.226] (e127648.arm.com [10.0.130.226])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A32DD3F628;
-	Mon, 14 Dec 2026 06:17:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797257825; bh=pej7Pq+6dLoy+vE53ichH/CRu00OT11YB9AdHV/NwSM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=jtW84X1LTutNXDzSBzbaOun2gomwdtbmo3YelqLtIBSyGdBP7mXwVaj5NFB/dKBKK
-	 6G+FzrmthZAkSyYaW33/BKCmKcQumODjMKisyfN/7gYSjpcwI980Sw7AcFG4JUBpB2
-	 xo5OFY9Vb5EST9dN1k5UWKvm/AbdwGfeSL0FQhlA=
-Message-ID: <c334dede-f70f-476b-b7ec-6fdf6398a2ac@arm.com>
-Date: Mon, 14 Dec 2026 14:17:00 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZM2fr5s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 186DC1F01563;
+	Mon, 14 Dec 2026 14:31:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797258678;
+	bh=tmz4Xq0Zxe2ftQDwxivy8ElyOT5skWBI5UmVyftW/TM=;
+	h=From:To:Cc:Subject:Date;
+	b=bZM2fr5spZmErUoYHJhVfubgRUf3nmHGh+mgVv+L3pn20eMrJbrgf/2N93zKq0SvO
+	 8HO5oGiuqN0kA0qTPHMPE/vmelbO3DT1g7PysHHWmtwjzmu+YuQp4EfraSjBAoh7gR
+	 cuzNLHLg6J1DEhG6RUcRjg74Sk3GXFmohMBZNaZ4THgSC4wMZhbwAGTw2qKOn+Gwl2
+	 1Bk38Sf7Iskvs3YrzXWkqTZLuxY2HatOsWmx1IOjVleS2Gb2Ca+WEFF4sJnQjFFBUH
+	 xgzwmcPPESJn17yt7W1+Q3NuSQPLS2+MlHcC3oqsrmFOr00ppTTlUTNisnDAji59zo
+	 XiS0fksmeKU7w==
+From: "Rafael J. Wysocki" <rafael@kernel.org>
+To: Linux ACPI <linux-acpi@vger.kernel.org>
+Cc: ACPICA develompment <acpica-devel@lists.linux.dev>,
+ Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+ "Chmielewski, Pawel" <pawel.chmielewski@intel.com>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Subject:
+ [PATCH v1] ACPICA: Make acpi_evaluate_object() free buffer on copy failure
+Date: Mon, 14 Dec 2026 15:31:15 +0100
+Message-ID: <5137545.GXAFRqVoOG@rafael.j.wysocki>
+Organization: Linux Kernel Development - Intel
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -53,61 +59,85 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ACPI: CPPC: Tolerate a zero Guaranteed Performance value
-To: Pengjie Zhang <zhangpengjie2@huawei.com>, rafael@kernel.org,
- lenb@kernel.org
-Cc: linux-acpi@vger.kernel.org, linux-pm@vger.kernel.org,
- linuxarm@huawei.com, zhanjie9@hisilicon.com, prime.zeng@hisilicon.com,
- wanghuiqiang@huawei.com, xuwei5@huawei.com, zhenglifeng1@huawei.com,
- yubowen8@huawei.com, wangzhi12@huawei.com, mojunjun4@huawei.com
-References: <20261214130401.2124360-1-zhangpengjie2@huawei.com>
-From: Christian Loehle <christian.loehle@arm.com>
-Content-Language: en-US
-In-Reply-To: <20261214130401.2124360-1-zhangpengjie2@huawei.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 
-On 12/14/26 13:04, Pengjie Zhang wrote:
-> Commit 32299b29a887 ("ACPI: CPPC: Validate _CPC entry and control
-> semantics") added a range check for Guaranteed Performance when the
-> corresponding register is present.
-> 
-> However, on some systems, _CPC provides a non-NULL descriptor for
-> the Guaranteed Performance register, but the register reads as zero.
-> This causes cppc_get_perf_caps() to return -EFAULT and prevents the
-> cppc_cpufreq driver from initializing.
+From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-It would be nice to know which platforms these are then for future
-reference.
+If an acpi_evaluate_object() caller requests return buffer allocation
+by passing a buffer with the length set to ACPI_ALLOCATE_BUFFER to it,
+and the buffer is allocated successfully, but the subsequent
+acpi_ut_copy_iobject_to_eobject() call fails, the buffer is not
+freed.
 
-> 
-> Since cppc_get_perf_caps() already reports zero for Guaranteed
-> Performance when the register is absent, treat a zero readback the
-> same way and only validate nonzero values.
-> 
-> Fixes: 32299b29a887 ("ACPI: CPPC: Validate _CPC entry and control semantics")
-> Signed-off-by: Pengjie Zhang <zhangpengjie2@huawei.com>
-> ---
->  drivers/acpi/cppc_acpi.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
-> 
-> diff --git a/drivers/acpi/cppc_acpi.c b/drivers/acpi/cppc_acpi.c
-> index f6b457c21b25..d2395023bbf9 100644
-> --- a/drivers/acpi/cppc_acpi.c
-> +++ b/drivers/acpi/cppc_acpi.c
-> @@ -2963,8 +2963,7 @@ int cppc_get_perf_caps(int cpunum, struct cppc_perf_caps *perf_caps)
->  	    high > U32_MAX || low > U32_MAX || guaranteed > U32_MAX ||
->  	    nom > U32_MAX || ref > U32_MAX || min_nonlinear > U32_MAX ||
->  	    high < min_nonlinear || min_nonlinear < low ||
-> -	    (CPC_SUPPORTED(guaranteed_reg) &&
-> -	     (guaranteed < low || guaranteed > high))) {
-> +	    (guaranteed && (guaranteed < low || guaranteed > high))) {
->  		ret = -EFAULT;
->  		goto out_err;
->  	}
+However, many callers assume that they need not free the return buffer
+when acpi_evaluate_object() returns an error and the buffer memory may
+be leaked.
+
+Even though the above scenario is quite unlikely to occur in practice,
+update acpi_evaluate_object() to free the buffer and clear its pointer
+in that situation.
+
+Note that acpi_evaluate_object_typed() frees the dynamically allocated
+buffer on failure, but only if the return object type does not match
+the requested one.  On other errors it returns without freeing the
+return buffer and the acpi_evaluate_object() change above makes it be
+more consistent in that respect.
+
+Also note that acpi_evaluate_object() callers need to check the
+return buffer pointer for dynamically allocated buffers even on
+success, so clearing its pointer on failure should not be problematic.
+
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+---
+
+Normally, this would first go to upstream ACPICA to follow the usual
+rules, but since many Linux callers of acpi_evaluate_object() assume
+that they need not free the output object allocated by it on errors,
+it is better to make this change in Linux first and backport it.
+
+This is "stable" material, but it is hard to a specific commit fixed
+by it, as the problem has been there forever.
+
+---
+ drivers/acpi/acpica/nsxfeval.c |   12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+--- a/drivers/acpi/acpica/nsxfeval.c
++++ b/drivers/acpi/acpica/nsxfeval.c
+@@ -166,6 +166,7 @@ acpi_evaluate_object(acpi_handle handle,
+ 		     struct acpi_buffer *return_buffer)
+ {
+ 	acpi_status status;
++	u8 free_buffer_on_error = FALSE;
+ 	struct acpi_evaluate_info *info;
+ 	acpi_size buffer_space_needed;
+ 	u32 i;
+@@ -395,6 +396,10 @@ acpi_evaluate_object(acpi_handle handle,
+ 					 &buffer_space_needed);
+ 	if (ACPI_SUCCESS(status)) {
+ 
++		if (return_buffer->length == ACPI_ALLOCATE_BUFFER) {
++			free_buffer_on_error = TRUE;
++		}
++
+ 		/* Validate/Allocate/Clear caller buffer */
+ 
+ 		status = acpi_ut_initialize_buffer(return_buffer,
+@@ -414,6 +419,13 @@ acpi_evaluate_object(acpi_handle handle,
+ 			status =
+ 			    acpi_ut_copy_iobject_to_eobject(info->return_object,
+ 							    return_buffer);
++			if (ACPI_FAILURE(status) && free_buffer_on_error) {
++				/*
++				 * Free a buffer created via ACPI_ALLOCATE_BUFFER.
++				 */
++				acpi_os_free(return_buffer->pointer);
++				return_buffer->pointer = NULL;
++			}
+ 		}
+ 	}
+ 
 
 
-FWIW I guess this is fine.
-Alternative would be to add a quirk never reading these registers on such
-platforms anyway, but I think I prefer tolerating a 0 value.
+
