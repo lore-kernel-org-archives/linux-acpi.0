@@ -1,96 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797214197;
-	b=BYm4PhcLqvTNleH3LcOLG3pCbehfROhbL1Dg8N64IrZ5tSEvYBFFlNY4T1UcMu+XOkXy
-	 hUKEpzjB7WvBMsMVBrxDoJ/SQXlX/uQiOeUEoUej/ajSAt8a2s9/2PvObSNULc4lo+GQ+
-	 I+mF6kfZmzeaOZgmjcKxgwytnb7+c3fomfm+Dt8YsiZQ4/gc8Vl5iEMOFGbEydc9bZtmK
-	 n5if6R/Y2eDlS1BQ3U3KAy9vX/sH1y87KAol5UW7uAv8VZoDBEphxl69lXzE/Gmw6YOr2
-	 3Xg3tcDWik0NlCOW2CdTNE8leG2tdSYCPBNBiWgWF9+JqSTyGdxRuS3/bV7AFEIXVlA==
+	t=1797220614;
+	b=HTy0xlfWod0ndj4UYGnA6ir3F7dHuIOX37PgksYzBGKkssVZzHGWdyz7yA2aesbKpYn7
+	 VcT4oY+oUICgSPW/EWvJxI6DSA+Vhi9jcfrsvjs1hUSOJdHfZPQ5IPgOFhc8nCgYk0pMi
+	 3OP0C+iooSH5esSCoaM06hcUmrUIqk8XzWpM2eYySnahjcteALsOJ6nLTRwHHI2eLMB43
+	 lpYWVM0XIAuDFoDI/i9/Oc2yVRw3bcwArQ6DomU+JEa4vtnwPK/3+OjwjUNzdMEF9Jgf6
+	 OFdOaygAy8f1pGgjRclKsDQEfUE/b+wu0YPhZ01xJMFecXbp+8lOC0KqdQRjTo26Xqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797214197;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=5yGwfnLvYdh0eoGSBR3P63QNaJ2axWbqrdmiR5lnwQk=;
-	b=iQjoVNIAbbX1aHnLPEOqnt8S5KYCD1bchdt3tE2o9N7g5Tx4cvnduUNVCzKGyMuZ7fne
-	 huDPMgK9Av++FfwnsEfa8SQWkvZy5A4XqIL4CpmBMjZoNJscvAPvTND+6RVlUKbsadMHH
-	 6fV4/pvul9Akr6XDxYS7sCoYvZzOY3QeGeW5uQiwq7EUIReQBXWH9KioGSXBxjIguFOL9
-	 cNYdGcqbUzcsedskTLg1u7DBK++Xa256mddJorcC+cNA3sPrS2ojLEQ/CPAv7t+lheqkU
-	 eIawIVsWLQM5zTkunSiNXU3Mus/UNy24IEanA5drROdieTlXT5SiT3O3z1836xDGKWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797220614;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=NYCAnlgCaMFwKHRE/CQUEnyRx8RiNCFW29vH5wrjgO4=;
+	b=A8W+65i+ifNjvrjeYG3w8YD/f+YdjJ2eVBLBk5IwhLXPDNLt+ReUjFgbe/qkafECW9SL
+	 Pc+CXTb+0WSjPZ5BA/3kJNRFkyX9yxZgU1vUkBK0hDJGiWADsVWP2O9LjaTTbrhDY2VFE
+	 N7oDAa5OlSilcST1J3UQLJP2BLXu0kqNZfRLlgma633DF+Z3ev4dUvKjhI5h1LrPGloyt
+	 JQatocdB7CgIXvmBphBmuv7o/u1QwGajKGtnVXGo1DN5pNj0d5LIj2324T3SA2N8twq0y
+	 3mT41ms9+s9JSFbtdNLoDNVR7xN2PXnT58YdVwS23gSLnMQbwQV0j+/phvOajnyLCsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QCrp4V76;
-	arc=none smtp.remote-ip=209.85.160.53
-Received: from mail-oa1-f53.google.com (mail-oa1-f53.google.com [209.85.160.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OuWLTHpm;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5912B606A327
-	for <linux-acpi@vger.kernel.org>; Mon, 14 Dec 2026 02:09:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5912B606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7AF0606A6BA
+	for <linux-acpi@vger.kernel.org>; Mon, 14 Dec 2026 03:56:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7AF0606A6BA
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QCrp4V76
-Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-4bd734cf350so1466983fac.1
-        for <linux-acpi@vger.kernel.org>; Sun, 13 Dec 2026 18:09:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797214196; x=1797818996; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5yGwfnLvYdh0eoGSBR3P63QNaJ2axWbqrdmiR5lnwQk=;
-        b=QCrp4V76tZ1EO09jN+Nz3V4+Bn8nVaxJHEx0WmCz0eIbsVO8UxscJ/bOCeaz0MEVNa
-         nkWRbfiaNp7w1ocitI7F63yMbMcGXw1pUhHYuft3UsDziNq9WBEUzHemI2MN3Btttqvj
-         Ho4Hu3LHSsRZDk0XwRjC7p//kDHulEmfuTPJCI4Ygx4eGunxzRciHnp8ftfaJSHsAqnC
-         bOPSfY0bOu+M8zbqfx5yvFvFsOw3Womufjy0fLlW6OYehgfAyS7/ohHUumBUvZk1i66x
-         2sVEIEgp8/OvCxC0+gyM90/5PZvivPXmmh2Ddzgr87j2b9uIY6LMhK6i7W8M+TywQKb3
-         dlvQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797214196; x=1797818996;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5yGwfnLvYdh0eoGSBR3P63QNaJ2axWbqrdmiR5lnwQk=;
-        b=uleUe75nLH+01CUgMkL/uqlrcBQjK1EqHbvmnBXJJxYqZK1nwjbzYkx2o7n7PmMEpq
-         gYrf3qcjqzcfmDXsKuqjzb1oZJj2BGYCcQIn1kah2AZGaYeYYyNrZ8ofrmUalrKyf9+s
-         sKFJNxVv0E0sqMT1zCFdVcHNw/BqNVvZ6Bfb62xxbiV5GMjP4NPfwlFa790aA9jQC5Hp
-         qySlsV9/Ya/n53wniryBrIdyeQOZsgsXKHhn8fS5Rcv5lDqI3Yo2O4rmmfJ7yBg6Frez
-         99C7QX91mb64yOWvVTFi0s9T/Fs0r3zVthO90/YiySG4WX+UUzg4jkRbv/Hr+I3gVZVk
-         WNzQ==
-X-Forwarded-Encrypted: i=1; AL+hErEHnJ4U7LKJA3jgWcfnnR4+BRprpL0JxD+fsQLdR8R80BoEC4HpLpSqBvj8hilMTWzfCOwk4kc7xqMc@vger.kernel.org
-X-Gm-Message-State: AB4q+uGRUxX+WJU8HJLlm/gfsuACdcQ1hB5IayTd6/+JqXlkxwVqKm0B
-	KFx6HjjwXElStqsGXQu2DVaTBf145XlB2SkibrjlJySB/YsEJwewHm05
-X-Gm-Gg: AZFdTZd564GOORShtyHav9EE21rAZBTmshiLaOoaEf5hyBuC8OWlbFSdMrqBhsTK+Jn
-	StJtY3xSgL31lvPl0b4AXcGoWyIUUcMOkLh15DZZzFFGhAw1dWATT89jy6sQsBgtzTcHnli8liU
-	oOE2gwVrCQUIL61Eb3+HYhdhgfREWOYlFwfN2wluK5B7exlCClRr234r9UBvKTf4XlLJleEcJuu
-	mobXmgZw7GzIeZD+MReU+b6JabU63oQv2LQ987auOGZqqg+E2cs5IuV+6ZmRg/BHkaKsMn05lHC
-	uitoP1Lv0pGr2/jb38VFCxtqMhOxTm99FDbnsRFqQYLt4L9ZpzDE+fHlgCFago4H3vlhjUtaNTd
-	2aFGjjaurXz7sI9YONkz3OEEZct1h780ExBft5dgtMYt2ACTHIxUQ5nHv/c+F2zEql6IHi4HTNb
-	BhbKZTremxF/8RNEnbjUyInzqcX8Ber+wW7udBlbVSLssJ+WbKIpbOXDGVQGgXw68n/VPWGxKkA
-	13Gkk6zzrIYjchfJnthrRnLJcIs4+0ssypWU85lVekvdRIKFkCLlr4DEHVY8B8IJdVHpcb8Gyrn
-	659jbY0dCae2/HPA03Rbhpw6C/N7fNcHru3rt4w+ACrAEgpnvmaU5l3Y+F1XUaMNsLVTBxsVi/z
-	NNXaadmXtfuHFlCvd8CR5A+vKmPSehA==
-X-Received: by 2002:a05:6870:4ccb:b0:493:186e:b51 with SMTP id 586e51a60fabf-4fe2aa201b6mr5386885fac.20.1797214196344;
-        Sun, 13 Dec 2026 18:09:56 -0800 (PST)
-Received: from desktop.. (S01063c2d9e67a48e.wp.shawcable.net. [50.70.126.132])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4ff561e3317sm4421369fac.2.2026.12.13.18.09.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 18:09:55 -0800 (PST)
-From: Jassi Brar <jassisinghbrar@gmail.com>
-To: Sudeep Holla <sudeep.holla@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH] mailbox: pcc: Release probe resources on failure
-Date: Sun, 13 Dec 2026 21:09:52 -0500
-Message-ID: <20261214020952.2367253-1-jassisinghbrar@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261028154841.3315321-1-sudeep.holla@kernel.org>
-References: <20261028154841.3315321-1-sudeep.holla@kernel.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OuWLTHpm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797220613;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NYCAnlgCaMFwKHRE/CQUEnyRx8RiNCFW29vH5wrjgO4=;
+	b=OuWLTHpm8NLwW35ZbRzGrsJX77Kk06biFi6a//gz4hMCkYpSgK5QF1y3LZgGGvH1ZxyO7y
+	RWwMOWyJTXFthrYeZXxHcI526vhibA+QWr+Sip3/foOkJoDXEiP8K2x/5Ua64SvL84wK/w
+	WTmmNEAEc4yCqrO0RE35XfbrJSYEzGQ=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS with 8BITMIME (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-302-sQUmss7OMIiho9r-rLyQjQ-1; Mon,
+ 14 Dec 2026 03:56:48 +0000
+X-MC-Unique: sQUmss7OMIiho9r-rLyQjQ-1
+X-Mimecast-MFC-AGG-ID: sQUmss7OMIiho9r-rLyQjQ_1797220606
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 11EE519560AA;
+	Mon, 14 Dec 2026 03:56:46 +0000 (UTC)
+Received: from acaringi-thinkpadx1carbongen12.rmtbr.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 755211800BFA;
+	Mon, 14 Dec 2026 03:56:42 +0000 (UTC)
+From: Augusto Caringi <acaringi@redhat.com>
+To: linux-acpi@vger.kernel.org
+Cc: rafael@kernel.org,
+	christian.poetzsch@kernkonzept.com,
+	mika.westerberg@linux.intel.com,
+	sashal@kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	stable@vger.kernel.org,
+	regressions@lists.linux.dev,
+	Augusto Caringi <acaringi@redhat.com>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power, EC.PUBS power resource left off
+Date: Mon, 14 Dec 2026 00:56:27 -0300
+Message-ID: <20261214035628.2306816-1-acaringi@redhat.com>
+In-Reply-To: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
+References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -102,11 +87,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-Applied to for-next branch, thanks.
+On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
+> Can you please ask the reporter to simply revert 29f3bb41bb31 and retest?
 
-[1/1] mailbox: pcc: Release probe resources on failure
-      commit: 8aff4512a72e
+Following up on the SYNA3602 touchpad regression (BZ#2592640):
 
-Best regards,
-Jassi
+The revert of 29f3bb41bb31 did not fix the issue as you expected.
+Further testing identified the actual culprit:
+
+  bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() for active devices
+               [ Upstream commit 55b2b8af704f ]
+
+A revert of this commit on 7.3.8 was tested by the reporter across
+4 consecutive boots, with the touchpad working correctly every time and
+no "irq 27: nobody cared" events in any of the logs.
+
+Our analysis suggests the i2c_designware controller (LPSS I2C0) goes
+through a D3cold transition during initialization after this commit,
+at a point where i2c_dw_isr is already registered. The D3cold→D0
+resume appears to generate a spurious interrupt that the driver cannot
+handle, resulting in IRQ 27 being permanently disabled and the
+subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
+autosuspend delay set by the driver and the ~1 second gap observed
+between LPSS initialization and the "nobody cared" event in the boot
+logs are consistent with this theory.
+
+We also noticed your patch series on linux-pm ("PM: runtime: Avoid
+suspends without respecting autosuspend delay" and related) which may
+address the root cause. Is the linux-pm series expected to land in
+stable, or would reverting bb77d679bdf6 from 7.3.y be the recommended
+short-term fix?
+
