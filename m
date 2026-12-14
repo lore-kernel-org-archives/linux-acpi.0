@@ -1,61 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271162;
-	b=WrJJV1rrC42fRbnRuRgS/VP15WL0jjTW58TNeJ3Ye1YYHq4BAKPAz0pvGcSeGfWzNUZD
-	 vKC3GI0KsKrXeURZ7UhYxj9ARw3Et0o1Cgb2AxPJMFaUOhIa/uFLGMBjLGjgXUyqW3Up9
-	 IiYxOX3Zl3yf4ZOAHfifMo6DJokMAZ+W9Rf6LaVVIr4SSld+CT/UTFXiuIafXBfna8Y31
-	 fWU98up1cTFTYQtep86VfHMROsUHVt1BcIeFoGLlYzYtq2unQgYZc6uJEM6JRcefx0pmR
-	 rZ7KtU2gwoKh5qpc3AHPMWjmqCx/XY/sEUfaZi1VmjXZtjjGkBmxQ8FpkUkyYhAkX6Q==
+	t=1797272553;
+	b=rZjJ2pOJUjSs0CVWOh356E43U5me3ZckiRxOybY9wQjT5DEIitDROeLEdDA4upistTSZ
+	 0pwF5LkO7x0//XTgoivcg4hTjRDnTOjgblqgUXWzXG+VRQ1WAJJmNSSNsqovd50BQc9mk
+	 Kmv8yKvuJG99jzrBuUIRCS3IhXR6SBOCcvpxqoZYEqfovBzXAl2H+qSQjsjFRLTX89KjP
+	 gV755juYWzeYH1Sv9hJvXsey0b3CazDs61+xid4B3v+77Sv41uhMEgNDL9Jjux0MIG8Uw
+	 RClUm3B8NSTeB7eeyTNULRHf6bKMqUh3iOOub8hAVXLGEyzEdDfmL98mZfgUHTPbWJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271162;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=K02vGvIePrSDrVY5avcH32VeA8fdit+Zc8Ce4BczLYc=;
-	b=auhdrOQY4RkrpUFw2yhU72vW4QX8XCK6YvWsIcU5TDmSe+L5bknoIfXfQi0/4gBE10bq
-	 puvhe1oiQUjBlSX8L0INoTQumm20WIHaVFljUnh+pbn1j63cqQkPwbMRsH/zakg9NFkJL
-	 QEtadEcVuduwJHHhrH5WHA1cler4FLZNYPIfq3FBFMfY54HWNltWHjwjXPMWGFJuP/beg
-	 hcjvjOl/w49XgBESsPstru52ixvu4JimGNGsDWlUTv96gEA0zB3vshEQw18KgQqILc80X
-	 SLE92WwKjbb4oh0UuL65jeYp6jOYdC/29D/C+r5M7BETSVl9mKrNmFXvDWNqHewK03g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272553;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=RAuOHD1+Dl1HmgIpxWdavNuOqPn5Gf0e9tfBAGDs0fs=;
+	b=0p56eB6T0U/hHbDSRHPq+KA7T3WmLl6QZM+C6agD5aBRlYI95YhCmRGJX8fE8PMRdXzs
+	 KXEL8m1J9oXQKIOGGSIjxRvLKdBJ3NNAWqx+4vIv2E7DCrZPTQljcAJ9tiXrmBz2bsUJ/
+	 LwyS8/m4H/hnpBrbCyfga2bS/3JFkOWG7rjdhYTBdqFuy1/AINyHJxs3pWior1nFLm1BE
+	 HRt3usGdj0TD2O+WAiBnWoK02U5g3gE1U5XWEHb2U7aFPRFIPrPCg6Zuwc+22dsPQdYdW
+	 c9UNbf8gO1wRtrL1H4ZnlXmNnItAOXMsn72LBTaFP1s5Ib9rhcOobHtaaxCSpujuEmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZmN46AQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UaT6r5wy;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35426606A31D;
-	Mon, 14 Dec 2026 17:59:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAB6C606A32C
+	for <linux-acpi@vger.kernel.org>; Mon, 14 Dec 2026 18:22:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAB6C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZmN46AQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2BDF1F01564;
-	Mon, 14 Dec 2026 17:59:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797271162;
-	bh=K02vGvIePrSDrVY5avcH32VeA8fdit+Zc8Ce4BczLYc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cZmN46AQSFLaVJLhIakZnl4xctwrWcVSKaCT+f+yuAcRooS4kp8Di6Qqavm7jBsLf
-	 ZDGMYWSGwfQefecteKzX7cVc8gT8wEUNk0zcZknZvOAj9B8QV3tFurU34X1++BGbAa
-	 j8Spvh1qMGWbIehIKG0GZNc9dqwR4l/lvVyD0oq1bhjwG1QoXHLsdzmUMyp10sf9vQ
-	 mQ3FPTj7Bd8eV2/vBlLt3SzoX0s8HYOBPqsMiJfrxgcWdYp7UZY9aWYs94e7jJq8BF
-	 6IpI7wgDmucJ8FUx+o69ebxJjrHqENUsDrnLK7DzZLl5HXQWKx88mKaEONetKF9lfR
-	 KBpPyq0kLPNug==
-Date: Mon, 14 Dec 2026 17:59:17 +0000
-From: Sudeep Holla <sudeep.holla@kernel.org>
-To: Adam Young <admiyo@os.amperecomputing.com>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, linux-kernel@vger.kernel.org,
-	linux-hwmon@vger.kernel.org, Sudeep Holla <sudeep.holla@kernel.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, linux-acpi@vger.kernel.org,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Huisong Li <lihuisong@huawei.com>,
-	MyungJoo Ham <myungjoo.ham@samsung.com>,
-	Kyungmin Park <kyungmin.park@samsung.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v3] mailbox/pcc.c: ignore errors on type 4 channels.
-Message-ID: <20261214-ingenious-sparrow-of-energy-ec57b2@sudeepholla>
-References: <20261214160709.1203742-1-admiyo@os.amperecomputing.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UaT6r5wy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797272553; x=1828808553;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=RAuOHD1+Dl1HmgIpxWdavNuOqPn5Gf0e9tfBAGDs0fs=;
+  b=UaT6r5wyfZbTyf1c8FtF3/C6QuO4QhTmRxOnr6oJ3E3Atppf9JxQiCro
+   BwU6X96r4tWE0bg8Eh5J8ZT3FSzhiLCtpVNO7HwPPUBK8w5l0Cxl8y98i
+   kt2fz9rVaa6ZeQMmLl4Lxo6V0bQ+mT1vklNhyA2QPt+4e4BsurDLPNGxP
+   LeuL7orAQQ0DbLheE4/u48u0tIi3ff2OFyg0/zyzQxf1hOI7sLnqoH004
+   VZ2nJkNuA0cpvl94bLKKKWN7tBxvk+SPqALX55k9u9LvP8vydo1bANKan
+   6U/2GZp7XtOzSTkdKUDSK4zx3/b8V/AwWpRXyEobYn+BLyEc+NlIT5knT
+   w==;
+X-CSE-ConnectionGUID: 9R8d1doLTVKinSIFTtFpcA==
+X-CSE-MsgGUID: tbOyXie9SXyaV3CZ/xBXWw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6244751"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6244751"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 10:22:32 -0800
+X-CSE-ConnectionGUID: 6JdfiOegQCi7zIArteAvyA==
+X-CSE-MsgGUID: GCKk0UVyQMigUTgRRCkJFQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="17175023"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 10:22:31 -0800
+Date: Mon, 14 Dec 2026 20:22:28 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Linux ACPI <linux-acpi@vger.kernel.org>,
+	ACPICA develompment <acpica-devel@lists.linux.dev>,
+	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
+	"Chmielewski, Pawel" <pawel.chmielewski@intel.com>
+Subject: Re: [PATCH v1] ACPICA: Make acpi_evaluate_object() free buffer on
+ copy failure
+Message-ID: <ayAz5HY7gNuRXCIM@ashevche-desk.local>
+References: <5137545.GXAFRqVoOG@rafael.j.wysocki>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -67,68 +83,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214160709.1203742-1-admiyo@os.amperecomputing.com>
+In-Reply-To: <5137545.GXAFRqVoOG@rafael.j.wysocki>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Adam,
-
-Please follow patch submission process.
-
-1. Where can I find v1 and v2 as this is marked v3 ? It is better to
-   point to last 3-4 versions atleast if vN becomes too big to list all
-   N-1 versions.
-
-2. Most of the submissions have followed "mailbox: pcc: ...."
-   Yours seem to change that pattern, not a must but good to have.
-
-You have been posting patches for a while now and you must take care of
-some of these basic things by default by now and not expect to be pointed
-out by the maintainers/reviewers.
-
-On Mon, Dec 14, 2026 at 11:07:09AM -0500, Adam Young wrote:
-> THE ACPI spec states:
+On Mon, Dec 14, 2026 at 03:31:15PM +0100, Rafael J. Wysocki wrote:
 > 
-> "[The Error status register] Contains the processor relative address,
-> represented in Generic Address Structure (GAS) format, of the Error status
-> register. This field is ignored by the OSPM on slave channels"
+> If an acpi_evaluate_object() caller requests return buffer allocation
+> by passing a buffer with the length set to ACPI_ALLOCATE_BUFFER to it,
+> and the buffer is allocated successfully, but the subsequent
+> acpi_ut_copy_iobject_to_eobject() call fails, the buffer is not
+> freed.
 > 
-> Referring to type 4 channels.
+> However, many callers assume that they need not free the return buffer
+> when acpi_evaluate_object() returns an error and the buffer memory may
+> be leaked.
 > 
-> https://uefi.org/htmlspecs/ACPI_Spec_6_4_html/14_Platform_Communications_Channel/Platform_Comm_Channel.html#hw-registers-based-communications-subspace-structure-type-5
+> Even though the above scenario is quite unlikely to occur in practice,
+> update acpi_evaluate_object() to free the buffer and clear its pointer
+> in that situation.
 > 
-
-Can you just refer the section by name as this seems too big and the link
-is truncated. It is wrong as well as it is pointing to type 5 which is not
-supported yet by the driver.
-
-You can add what change does, you just seem to state what specification is
-saying but not what this change does.
-
-> Signed-off-by: Adam Young <admiyo@os.amperecomputing.com>
-> ---
->  drivers/mailbox/pcc.c | 3 +++
->  1 file changed, 3 insertions(+)
+> Note that acpi_evaluate_object_typed() frees the dynamically allocated
+> buffer on failure, but only if the return object type does not match
+> the requested one.  On other errors it returns without freeing the
+> return buffer and the acpi_evaluate_object() change above makes it be
+> more consistent in that respect.
 > 
-> diff --git a/drivers/mailbox/pcc.c b/drivers/mailbox/pcc.c
-> index 14dc4a187bfc6..28e0918a17445 100644
-> --- a/drivers/mailbox/pcc.c
-> +++ b/drivers/mailbox/pcc.c
-> @@ -271,6 +271,9 @@ static int pcc_mbox_error_check_and_clear(struct pcc_chan_info *pchan)
->  	u64 val;
->  	int ret;
->  
-> +	if (pchan->type == ACPI_PCCT_TYPE_EXT_PCC_SLAVE_SUBSPACE)
-> +		return 0;
-> +
+> Also note that acpi_evaluate_object() callers need to check the
+> return buffer pointer for dynamically allocated buffers even on
+> success, so clearing its pointer on failure should not be problematic.
 
-The change itself looks ok.
+This makes a lot of sense!
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 
->  	ret = pcc_chan_reg_read(&pchan->error, &val);
->  	if (ret)
->  		return ret;
-> -- 
-> 2.53.0
-> 
+Especially I like the commit message as it's obviously written by a human :-)
 
 -- 
-Regards,
-Sudeep
+With Best Regards,
+Andy Shevchenko
+
+
