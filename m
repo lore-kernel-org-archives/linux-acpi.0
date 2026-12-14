@@ -1,54 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797253017;
-	b=X9Y38yn2f0ecKvFUdPYhS2UcamL4IYC+DGwMl2PJoZnB2o2UHdlMdb3OrgN8EySJdFUY
-	 /aZ+bx8W438EnkBk1ev8Nz5o7Qx35EG9HJiqakoVtPobkyJzP7R3MiPT4MIji1DbIjqtx
-	 wRW2Nl8KvUV+FpJnrUy7GTzn575TS3e6rXnwLeTMvxlNpaXhHBkF+jFqUIYa4Jsc+IFkT
-	 ce9K49FGWXxD1wHc8JHLQJcNnIJ9ceaPMWWzsUWz/9OUbLf7KyKWd2MgiQR6TLX7fU66n
-	 BoKHSVEHy5a6/ivrtoHs/YyAEC7ndMFPo+XLTmw2yVaJhAviQY6lTAEePvj4e0KasXw==
+	t=1797253446;
+	b=JoLfeEC0SI8kjGMgTMubi0hXsJxupQpEagc0MtL+vrmokztxjN4niDI7HjtU5G9paR66
+	 B2jnCVoyJ7i3dc5DfLpAW4QcjVUlKj/lVM3JZVT6BxwW0bAk8rfmqRo4EeDRlhcnAB+/S
+	 /WlvEVEKb53+IFENCdjlhsc5Lw0WMEMBZkgzqfjuwfsE9BucYUXCA+J4qhrSYBbfG1X78
+	 SScCubGs0IdCvrp5ocYWwkXW820xR94QtfogbLjx/VvWs+RC8jsFl43fUopPGAzC8kO6W
+	 fYBvtfUMTygpnWV76Rb5XT77SNV4pHP7aeUSzCdIeTB/9B736azDXcTT7PQKn5bOLbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797253017;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vFleMAJl3Y88xbZhRpXO/jKtxBtOLDaavTAdWzPsI+w=;
-	b=LxXuH0GLBuvAJHZ+ShABmlet1M016VSH/j7GghpUskv1sjn2TaJbgJGmEL/xt6XiBaCn
-	 GLN7FFS0LWzqrgXoyscpZzMhgYzI/f/BfK4UwsnbGGawOhNHkYnIf349+iyIAodFjFfKM
-	 Lize7waAS4eNqmyMLcJGGSyX6VBFgG2Zif1w4ONKbZQ8TM3U+wNxNZxFZZIC1O+LRNCTM
-	 S0YPwauF0yYsm8Sy1vSwBltcJg1fBFOy7zFoCkN89jHMMTWplGhTIfI0RWGZbnI7a9+Yb
-	 6z0ERWmEAFkq+XnKSBabRaNijhe/n3E0D/aqJiYDZvC67RA+Ab7zmViAY+a2R6PsoWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797253446;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=SbuS/singuwIxZiQ0d54R0K+jHLr74voKrJXoSAtT5o=;
+	b=0/yhPS3qgHdgNicXSYqHE0AYbFpNKjo3vyTaOaLKyOl877lt1oX66mSa/rsAduRO+TEX
+	 Rx08gVnwFcK9Z6vlY723E4APSG1csBKpwgdIObGuck+QjZlTRUK6VlVraPunifrQGtwpY
+	 hToRTgQcQCjusb66lu0UsjWD8FTA8aCixrIWB/DRpMs/M6BLjYbTCdlUQncFJ+otnCTg6
+	 Mtu+e+4XGdu9PHaW7RFa3yXyqIIiPKg6RGEbLbeCmORTuX/4XQbmK9iHMjtrYZKQhdZT1
+	 DQttMeSfvgVM157WtcJb8CRHBwmzAvYuy/AG4qLjwRYkXs801K4+4W+mruT85+5vzUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K57SHuaa;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=zcSmxgwM;
+	arc=none smtp.remote-ip=113.46.200.221
+Received: from canpmsgout06.his.huawei.com (canpmsgout06.his.huawei.com [113.46.200.221])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29351606A31D
-	for <linux-acpi@vger.kernel.org>; Mon, 14 Dec 2026 12:56:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA61C606A31D;
+	Mon, 14 Dec 2026 13:04:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA61C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K57SHuaa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4D7A1F01563
-	for <linux-acpi@vger.kernel.org>; Mon, 14 Dec 2026 12:56:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797253016;
-	bh=vFleMAJl3Y88xbZhRpXO/jKtxBtOLDaavTAdWzPsI+w=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=K57SHuaatMRAC8cfRJ9r4ZdEAcAmWCuJG+SCupIrnlMhf5TAPbx1CqA3a36eImqrY
-	 H95cjxTayiem53Qr20Qrt6ihNi9tfSo5P9VzDgGXer0iVhA1j4HZQfRiEbltNvWUzB
-	 7U5Tnal1OYq5/SCXw9zte8n+3AyrfDMY+lYUVtki1WryH0kdX/8CnR2Z66mbO4geE3
-	 Njwz4RMEg4YU29eX7jALqwIltT8LWe91lhaeWMKw95ddM8dxL2g3tEgRiyQt/w4OzU
-	 kIejYC1pJjBNWmmCiUODDjgfMSWQKc5LbVmBYLZsZ9kSIwzWrJCqp3XKv5u7VgB4As
-	 IKChqODEZ2uhA==
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c3974c774fso2520665e87.3
-        for <linux-acpi@vger.kernel.org>; Mon, 14 Dec 2026 04:56:56 -0800 (PST)
-X-Gm-Message-State: AB4q+uHnj45l+HNwjrXOhtg/6uyZqw+xl3BNW6QvJ2W2BH2ZllFdkBXX
-	r5yYBP2Ohc1vZU5ddqJmyOxIqF6NGJjMFXLTTtGO45MxVXTd6GEkWXkU3ZlzJD/LOhgIei22Uee
-	Y6//X5l+fJ2N69lZ3/REAwrsQ/G+7ALs=
-X-Received: by 2002:a05:6512:6c2:b0:5bf:d353:27ee with SMTP id
- 2adb3069b0e04-5c5189d8b54mr1479368e87.59.1797253015234; Mon, 14 Dec 2026
- 04:56:55 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=zcSmxgwM
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=SbuS/singuwIxZiQ0d54R0K+jHLr74voKrJXoSAtT5o=;
+	b=zcSmxgwMR1YsOSnOylrcg8KdEJv9WKmKDpbTGEL9pcPIx249n34w16qtRyQvABZzMCIvJP5hV
+	fijwmOTYsd0JUDPXlvqJUfYBOaU28clLC3+/rUc9LpV15k6W+bLSTVdc6EnytWTUj8ihAbUts0G
+	dcmZY5bQe+lXUG14P1MehO0=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jp0hQ53Z5zRhT3;
+	Mon, 14 Dec 2026 21:02:30 +0800 (CST)
+Received: from kwepemr200004.china.huawei.com (unknown [7.202.195.241])
+	by mail.maildlp.com (Postfix) with ESMTPS id A9B0F4057D;
+	Mon, 14 Dec 2026 21:04:02 +0800 (CST)
+Received: from huawei.com (10.50.163.32) by kwepemr200004.china.huawei.com
+ (7.202.195.241) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
+ 2026 21:04:01 +0800
+From: Pengjie Zhang <zhangpengjie2@huawei.com>
+To: <rafael@kernel.org>, <christian.loehle@arm.com>, <lenb@kernel.org>
+CC: <linux-acpi@vger.kernel.org>, <linux-pm@vger.kernel.org>,
+	<linuxarm@huawei.com>, <zhanjie9@hisilicon.com>, <prime.zeng@hisilicon.com>,
+	<wanghuiqiang@huawei.com>, <xuwei5@huawei.com>, <zhenglifeng1@huawei.com>,
+	<yubowen8@huawei.com>, <zhangpengjie2@huawei.com>, <wangzhi12@huawei.com>,
+	<mojunjun4@huawei.com>
+Subject: [PATCH] ACPI: CPPC: Tolerate a zero Guaranteed Performance value
+Date: Mon, 14 Dec 2026 21:04:01 +0800
+Message-ID: <20261214130401.2124360-1-zhangpengjie2@huawei.com>
+X-Mailer: git-send-email 2.33.0
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -58,79 +71,44 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
- <20261214035628.2306816-1-acaringi@redhat.com>
-In-Reply-To: <20261214035628.2306816-1-acaringi@redhat.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Mon, 14 Dec 2026 13:56:43 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
-X-Gm-Features: Aa3M54oBwJOypDpxniJT_rmZnlMo51c4kqtHqimN9621HSfk2Rxhuz0nPeKzrcY
-Message-ID: <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: Augusto Caringi <acaringi@redhat.com>
-Cc: linux-acpi@vger.kernel.org, rafael@kernel.org, 
-	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com, 
-	sashal@kernel.org, linux-pm@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	stable@vger.kernel.org, regressions@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ kwepemr200004.china.huawei.com (7.202.195.241)
 
-On Mon, Dec 14, 2026 at 4:56=E2=80=AFAM Augusto Caringi <acaringi@redhat.co=
-m> wrote:
->
-> On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
-> > Can you please ask the reporter to simply revert 29f3bb41bb31 and retes=
-t?
->
-> Following up on the SYNA3602 touchpad regression (BZ#2592640):
->
-> The revert of 29f3bb41bb31 did not fix the issue as you expected.
-> Further testing identified the actual culprit:
->
->   bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() for active d=
-evices
->                [ Upstream commit 55b2b8af704f ]
->
-> A revert of this commit on 7.3.8 was tested by the reporter across
-> 4 consecutive boots, with the touchpad working correctly every time and
-> no "irq 27: nobody cared" events in any of the logs.
->
-> Our analysis suggests the i2c_designware controller (LPSS I2C0) goes
-> through a D3cold transition during initialization after this commit,
-> at a point where i2c_dw_isr is already registered.
+Commit 32299b29a887 ("ACPI: CPPC: Validate _CPC entry and control
+semantics") added a range check for Guaranteed Performance when the
+corresponding register is present.
 
-So have you figured out why it did not happen before commit 55b2b8af704f?
+However, on some systems, _CPC provides a non-NULL descriptor for
+the Guaranteed Performance register, but the register reads as zero.
+This causes cppc_get_perf_caps() to return -EFAULT and prevents the
+cppc_cpufreq driver from initializing.
 
-It is unclear to me why updating last_busy would cause an unwanted
-suspend to occur.
+Since cppc_get_perf_caps() already reports zero for Guaranteed
+Performance when the register is absent, treat a zero readback the
+same way and only validate nonzero values.
 
-> The D3cold=E2=86=92D0 resume appears to generate a spurious interrupt tha=
-t the driver cannot
-> handle,
+Fixes: 32299b29a887 ("ACPI: CPPC: Validate _CPC entry and control semantics")
+Signed-off-by: Pengjie Zhang <zhangpengjie2@huawei.com>
+---
+ drivers/acpi/cppc_acpi.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Which indicates a driver problem.
+diff --git a/drivers/acpi/cppc_acpi.c b/drivers/acpi/cppc_acpi.c
+index f6b457c21b25..d2395023bbf9 100644
+--- a/drivers/acpi/cppc_acpi.c
++++ b/drivers/acpi/cppc_acpi.c
+@@ -2963,8 +2963,7 @@ int cppc_get_perf_caps(int cpunum, struct cppc_perf_caps *perf_caps)
+ 	    high > U32_MAX || low > U32_MAX || guaranteed > U32_MAX ||
+ 	    nom > U32_MAX || ref > U32_MAX || min_nonlinear > U32_MAX ||
+ 	    high < min_nonlinear || min_nonlinear < low ||
+-	    (CPC_SUPPORTED(guaranteed_reg) &&
+-	     (guaranteed < low || guaranteed > high))) {
++	    (guaranteed && (guaranteed < low || guaranteed > high))) {
+ 		ret = -EFAULT;
+ 		goto out_err;
+ 	}
+-- 
+2.33.0
 
-> resulting in IRQ 27 being permanently disabled and the
-> subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
-> autosuspend delay set by the driver and the ~1 second gap observed
-> between LPSS initialization and the "nobody cared" event in the boot
-> logs are consistent with this theory.
->
-> We also noticed your patch series on linux-pm ("PM: runtime: Avoid
-> suspends without respecting autosuspend delay" and related) which may
-> address the root cause. Is the linux-pm series expected to land in
-> stable, or would reverting bb77d679bdf6 from 7.3.y be the recommended
-> short-term fix?
-
-That series has been queued up for 7.5 and may be picked up by stable,
-but does it actually make the problem go away?
-
-Anyway, it looks like this change has exposed a driver problem which
-needs to be fixed regardless of the core fixes.
-
-I'll look at it, but probably not today.
-
-For now, you may check if extending the autosuspend delay for the
-device in question (for example, making it twice as long as it is now)
-makes any difference.
