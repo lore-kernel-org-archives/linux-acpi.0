@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239669;
-	b=D2XYbs4N8ptHIt2wwkSo73ghQALL/dg9K8CTn/k5ylOmqN8cPf2pC8tJM5QU/GJeWQO5
-	 8RAWRZhrCWpHS4zrug//RmcGYwfgXo+5sfZlCZPeOKQKA8c2054rnTT80Oxg5jouNwVhu
-	 6U1L9+LUHJ115WYmyF5u0HrnT5/kOxkfB/2HVP5EN6+xBWmfek7WzUhaEpo3q8bQyydL2
-	 pljhmicd6JHGi3yi3fi70RazyoMypb9PgQVc92odijFBS+n2RvSC3o3moguJIk6SQBW1D
-	 F5H9e4rLW0Ikz1xzaGyOJjn0d/8McFvZBJxDBnMT7dJSrqQL7aqx+Zarb2wZDr3+lmA==
+	t=1797240392;
+	b=RUSHly/2G4NB4gqQR6jzf15C5KitC87h7HhKBsHU6CvAAYMTvElo88/NGhpeXFuSuK8f
+	 02io9gVEw+dRwLObU3+/7kKznCa08Z2kjF7HvJQAnlVE9OMQtxGvuiwdr8f+7Qd8fBMPS
+	 CR8AognCYS8YTR9iGhuXIqpZnU7nhZBJwnW30MHwyLMByIxwk7JeXP76qPAM37tz1ubP/
+	 dxVgdrR3kAGKRcC4b376qEEx5k8GF+AycHv2rOhYO/vOdQGA30e/6a8b6Y9x6ddH2jYe8
+	 XhNiqzttebPzgzpM/GWfKnNhLiuUOCUboJlREQKwpRb0XqVpxH1UUAdGtQddQL84Wew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239669;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240392;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=q6dKgfjpuvDoRytGg8tkLZz/IqZ/HhKZcRdPHw6f6Hk=;
-	b=Hjk9/Lfwx9d2tLr1O6ETrA+Iz1PfGns0Gb9pgjAeft6NeX63TysgxPiJqY++GzW6WC5C
-	 kqAZUBdqLXT4xGpEV6n78VguOmwV1JFt9IBb2kx8eXjoav984DP3HWZ3WCFd0+YopQmwf
-	 qk6cx62nPdQTRrpR5wf2A+OgurFgv4iJRHFCArGRTqkDTP++Dw+4yqiwOE8d2n3kEiOWh
-	 G9/Jx6PoIshnNCE3C6VEp7tuIrd8ufnD3gKh30DOQnAGcxyU1eugV3u5E7ne6ykkQ01O+
-	 ONKHIhUaFFO+5dL3heEdvXB4MNjmuT264HzMr8TkGIOPu1KCNlf0j+NpEBhmbVtgR7Q==
+	bh=T3H2KWXrovUIUH45CoqpSGDSzzsGDzfFLskpueWB2Dc=;
+	b=vah6sVWpWTd8UUUCPxMEHtmMTCXOJv3Qc58JQajo5MxKhFqHgo+lGVDLjn8xyfHWT09B
+	 kLINVRz5zCAofW3BFvXfIPG/0eR3MZdH3vZ3r4XR3DLVkBXBb7mbp7Nsyqifsbi3Reyg/
+	 BK+fuba0aI1vOn3dIUKNxpb68j846n1+/DKujR92mjzDl4NCo36z+C2iRBFubVDoOknxP
+	 Df9ILL8eo3o7IgiVydzh4Ez3ENakt2ratDLLCJMQTlChh3sUtlULeg3uKGHfix8QTM78l
+	 MCFKWnPlrUF/DtOv0TG/gfaypFSiRxMtxf7ABAItItqr50L1MgiaOalLwUvPdIL5+6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INw2x9gj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKYDNSVh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC3A606AF0D;
-	Mon, 14 Dec 2026 09:14:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0ACF606A32D;
+	Mon, 14 Dec 2026 09:26:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INw2x9gj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12F2D1F0156D;
-	Mon, 14 Dec 2026 09:14:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKYDNSVh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C3481F00936;
+	Mon, 14 Dec 2026 09:26:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239669;
-	bh=q6dKgfjpuvDoRytGg8tkLZz/IqZ/HhKZcRdPHw6f6Hk=;
+	s=k20260515; t=1797240392;
+	bh=T3H2KWXrovUIUH45CoqpSGDSzzsGDzfFLskpueWB2Dc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=INw2x9gj/G4/I/e2nJEkXWncTxqHxmrN+bC2M932I4/aelnYZcHy5PKo3cr9YFGo6
-	 98Kv40keWzw0PO6Ad+KA9iOv7hiGAETFapxNplnI44xCV2OWrq6itbebb01olueDIn
-	 wV8/VNMKkssar4fILjIyQIld8LOOysM7bIC6HtDf7GjD02hWIKjms7KmKI9t+lZsQ3
-	 pIVAQdXSH4qIxYoYnXocumYxQb+blU1qCi5aZhzOIpzjRmylQ7rAJ3Bxz8bTyh99f7
-	 /OFADxJiW8tJ4DRPeJa8F0pOWEs2KefK/sNkemsk6geAJsZas3IatixL05QojPjGUh
-	 TYSPqB3pL0Hbw==
-Message-ID: <5a7cf04f-170c-4bd2-8597-f4dbd1b17bc5@kernel.org>
-Date: Mon, 14 Dec 2026 10:14:25 +0100
+	b=nKYDNSVhNnE3JoXudhbm8BNfhmybzE/241PokEN6LZ+PT0Jbsl4wFpyAUXzhcjNmx
+	 MmkS2cMs2m/j/o8AhzzDtcPy/iWHZ26hCP66XAoaqjlpWno3jIoeuBy76wNRlGUwSS
+	 jCS5wbVHzUQ26E0f9HOGXb86nsgZlHO1lk4UWBSqqPUdeSZOAG31n5AkDNki3SSZGz
+	 Awekw8/wLZ1G02hJ9QmrWuKyleAFxgOMrVgKMmRGZlKvC9EXhDGLXROKvi69ndhc6P
+	 LY2LCk3EylZdbkrC6F9fyaVnSV9ERATTmgMAQ26GEjG7YGlMhy+r97ZAQHSFMAOr6Q
+	 ioEZggJ4C72Mw==
+Message-ID: <352e7d7f-637f-48c0-8764-260d9da0c788@kernel.org>
+Date: Mon, 14 Dec 2026 10:26:29 +0100
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -52,72 +52,100 @@ List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH] ACPI: x86: Override I2CD status on VAIO
- VJFE69F11X-B0321H
-To: Davi <daviazevedopessanha@gmail.com>, rafael@kernel.org
-Cc: lenb@kernel.org, linux-acpi@vger.kernel.org,
- linux-kernel@vger.kernel.org, heikki.krogerus@linux.intel.com
-References: <CAFvbL31N71EaUp8GLj8YLUyHAEstQvm8m-YkNdQ2=80cwxAR0g@mail.gmail.com>
+Subject: Re: [PATCH] ACPI: video: Add quirk for improper dynamic backlight
+ source reporting
+To: Daniel Dadap <ddadap@nvidia.com>, "Rafael J . Wysocki"
+ <rafael@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>
+Cc: "linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>,
+ "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
+ Denis Benato <denis.benato@linux.dev>, Armin Wolf <W_Armin@gmx.de>,
+ "Luke D . Jones" <luke@ljones.dev>,
+ =?UTF-8?Q?Riccardo_Zangh=C3=AD?= <riccardo.z.dev@gmail.com>
+References: <CAMnz_-D1tuK1th52nOUDX0FCF6dpzuXAbaacmVAtviMf5-NhiA@mail.gmail.com>
+ <20261208055336.462758-1-ddadap@nvidia.com>
 From: Hans de Goede <hansg@kernel.org>
 Content-Language: en-US, nl
-In-Reply-To: <CAFvbL31N71EaUp8GLj8YLUyHAEstQvm8m-YkNdQ2=80cwxAR0g@mail.gmail.com>
+In-Reply-To: <20261208055336.462758-1-ddadap@nvidia.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Hi Daniel,
 
-On 13-Dec-26 03:33, Davi wrote:
-> The VAIO VJFE69F11X-B0321H with BIOS V1.24.X reports the I2CD
-> controller as absent while its TPDD touchpad child reports present.
-> Without a platform controller, the in-tree I2C HID drivers cannot
-> register the touchpad.
+On 8-Dec-26 06:54, Daniel Dadap wrote:
+> Some notebooks, such as the ASUS TUF Gaming A16, require a different
+> backlight source depending on GPU mode (e.g. iGPU/Hybrid vs dGPU-only),
+> but incorrectly request the same backlight source regardless of the
+> current GPU mode. As a result, the backlight control only works when
+> the GPU mode happens to align with the reported backlight handler.
 > 
-> Hardware is Positivo Bahia - VAIO VJFE69F11X-B0321H, board VJFE69B,
-> Ryzen 7 5825U (AMD family/model 0x19/0x50), AMI V1.24.X dated
-> 2025-06-19.
+> Inspection of the ACPI tables for an affected system revealed that the
+> implementation of the WMI-wrapped ACPI method for reporting the active
+> backlight handler had a conditional which tested the value of an EC
+> register mapped to a named ACPI field, but returned the same backlight
+> handler ID regardless of the outcome of that conditional. Experiments on
+> the same system revealed that the value stored at that field correlated
+> with the GPU mode, strongly supporting a hypothesis that the field was
+> meant to reflect the current GPU mode, to help select the correct GPU
+> mode dependent backlight handler.
 > 
-> Static ACPI analysis found that I2CD._STA requires TSOS >= 0x70 and
-> IC3E == 1. TPDD._STA separately requires TPOS >= 0x60 and THPD == 3.
-> In the control boot, firmware status was 0 for I2CD, with no platform
-> node, while TPDD reported 15. The initial TSOS and IC3E values were
-> not measured.
+> Add a new quirk handler callback that can evaluate a named ACPI field,
+> and then select a different backlight handler based on the truthiness of
+> the field's evaluated value, and plumb this quirk handler up in the DMI
+> quirks table for the affected notebook model. This allows the correct
+> backlight handler to be selected regardless of GPU operation mode.
 > 
-> The physical A/B used the same Fedora-prepared 7.3.8 source and
-> identical resolved configuration, with different release suffixes
-> and local signing keys. The prepared command lines had no explicit
-> acpi_osi argument. Secure Boot remained disabled. Neither
-> amd_i2c_enable nor v4l2loopback was loaded. These were not official
-> Fedora-signed kernels.
+> The issue has been observed on at least the two following notebook SKUs
+> identified with these DMI product_name strings (both with the sys_vendor
+> string of "ASUSTeK COMPUTER INC."):
 > 
-> The control had no I2CD platform device or touchpad event node. With
-> the override, the I2CD DesignWare adapter, TPDD i2c_hid_acpi client
-> and hid-multitouch Mouse/Touchpad devices registered. A repeated
-> five-second input test on the 0911:5289 Touchpad node counted 0 bytes
-> hands-off and 30480 bytes during finger movement. An earlier run
-> counted 13680/21696 bytes and was inconclusive. I2CE/F remained absent.
-> These are photograph transcriptions and physical observations, not
-> raw logs; cropped paths have not been reconstructed.
+> "ASUS TUF Gaming A16 FA608UM_FA608UM"
+> "ASUS TUF Gaming A16 FA608WI_FA608WI"
 > 
-> Override only I2CD on the tested CPU, product, board and BIOS
-> version/date. Retain the exact CPU, path and four DMI checks used in
-> the tested build. The candidate changes only the source comment
-> relative to that entry. It neither writes the firmware presence
-> fields nor explicitly invokes RSET, and leaves all children and
-> siblings to their existing methods. Successful enumeration does
-> allow the normal drivers and firmware power callbacks to operate.
+> There appear to be six different models of "ASUS TUF Gaming A16 FA608*"
+> notebooks, including the two listed above. All are hybrid systems with
+> AMD iGPU and NVIDIA dGPU, and the NVIDIA Advanced Optimus feature which
+> is associated with the EC backlight interface that is controlled by the
+> nvidia-wmi-ec-backlight driver: It seems likely that these models are
+> sufficiently related to each other that they would exhibit the same bug.
+> It also seems likely that other TUF Gaming models besides the A16 might
+> have the bug as well, but I haven't seen reports of that, yet.
 > 
-> The A/B supports enumeration and touchpad activity, not which parent
-> firmware condition caused absence. Clicks, gestures, suspend/resume
-> and long-term stability remain untested. Secure Boot and EAC
-> eligibility have not been established.
+> SKU      | Year | CPU               | GPU      | Tested?
+> =========|======|===================|==========|==========
+> FA608WV  | 2024 | Ryzen AI 9 HX 370 | RTX 4060 | No
+> FA608WI  | 2024 | Ryzen AI 9 HX 370 | RTX 4070 | Partially
+> FA608UMI | 2025 | Ryzen 7 260       | RTX 5060 | No
+> FA608UM  | 2025 | Ryzen 7 260       | RTX 5060 | Yes
+> FA608PM  | 2025 | Ryzen 9 8940HX    | RTX 5060 | No
+> FA608UP  | 2025 | Ryzen 9 270       | RTX 5070 | No
 > 
-> Link: https://bugzilla.redhat.com/show_bug.cgi?id=2597506
+> Information collected from the ASUS spec sheets published at:
+> 
+> https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2024-fa608/techspec/
+> https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2025/techspec/
+> 
+> Add the partial product_id string "ASUS TUF Gaming A16 FA608" for now;
+> this can be tightened to individual model entries later if it is found
+> that other TUF Gaming A16 FA608 SKUs besides FA608WI and FA608UM do not
+> exhibit the same bug, and additional quirk entries can be added if it is
+> later discovered that more ASUS TUF Gaming notebooks are affected also.
+> 
+> Reported-by: Riccardo Zanghí <riccardo.z.dev@gmail.com>
+> Closes: https://lore.kernel.org/linux-acpi/CAMnz_-Dgg2eCgZxcCaGuKPV=3-kCfg7ajd9w=vs2fGL-Cb6hvw@mail.gmail.com/
+> Tested-by: Riccardo Zanghí <riccardo.z.dev@gmail.com>
+> Signed-off-by: Daniel Dadap <ddadap@nvidia.com>
 
-Before we add a DMI quirk for this, can you attach an acpidump to
-the bugzilla please ?
 
-I wonder how TSOS gets set, note that is different for the TPOS
-TPDD._STA checks (according to your text).
+Although I'm fine with moving with forward with this as a temporary fix, I really
+think we should implement the solution where we call both native and nvidia-wmi-ec
+backlight handlers for every backlight update on these laptops, mimicking what
+Windows does I'm afraid that is the only way we can really fix all these issues,
+see our previous discussion:
+
+https://lore.kernel.org/all/b8b4fc94-6aae-4558-a4bb-13c26cae186f@oss.qualcomm.com/
+
+I see you replied there and I never got around to replying let me do that now...
 
 Regards,
 
@@ -126,41 +154,77 @@ Hans
 
 
 > ---
-> Hello,
+>  drivers/acpi/video_detect.c | 52 +++++++++++++++++++++++++++++++++++++
+>  1 file changed, 52 insertions(+)
 > 
-> Tool-use disclosure: AI coding assistants GPT-6.3 Astra and GPT-6.1 Sol
-> assisted with ACPI source analysis, the narrowly matched quirk, test
-> automation and this message. GPT-6.3 Astra played a fundamental role
-> in developing the fix and preparing and validating the experiments;
-> GPT-6.1 Sol assisted with subsequent review and submission preparation.
-> The requests were to diagnose native touchpad enumeration, minimize
-> the workaround to I2CD and check it against kernel source and A/B
-> evidence. I performed the physical tests reported above. Automated
-> checks covered patch application, style and laboratory boot.
-> 
-> This is an RFC for early guidance, not a request for stable inclusion.
-> No Signed-off-by or Tested-by tag is asserted in this review draft.
-> A genuine contributor DCO sign-off is still needed before a
-> merge-ready submission.
-> 
-> Are override_status_ids and this conservative match appropriate?
-> Would you require a different way to constrain the quirk or specific
-> PM tests before considering it? The four DMI slots are occupied by
-> product, board, BIOS version and date; there is no additional vendor
-> check. I have not generalized it to other BIOS revisions.
-> 
-> The Fedora bug also requests an early officially signed test build
-> while upstream review proceeds. VAIO has been asked for firmware
-> guidance; no firmware correction is confirmed.
-> 
-> Patch application was checked against mainline commit
-> 239844758791b9204d574c61f67b87e9a08c6b43. That mainline revision has
-> not been built or physically tested. The patch also applies to the
-> exact Fedora source used for the A/B.
-> 
-> The original patch is attached to preserve its whitespace and formatting
-> for this preliminary review.
-> 
-> Thank you,
-> Davi Azevedo Pessanha
+> diff --git a/drivers/acpi/video_detect.c b/drivers/acpi/video_detect.c
+> index 2050b8ff5384..2c4f94bfae62 100644
+> --- a/drivers/acpi/video_detect.c
+> +++ b/drivers/acpi/video_detect.c
+> @@ -131,6 +131,44 @@ static int video_detect_portege_r100(const struct dmi_system_id *d)
+>  	return 0;
+>  }
+>  
+> +
+> +/*
+> + * Handle cases where the correct driver depends on runtime state that can be
+> + * looked up via a named ACPI field
+> + */
+> +struct video_detect_runtime_dependent_data {
+> +	acpi_string acpi_path;
+> +	enum acpi_backlight_type backlight_type_if_true;
+> +	enum acpi_backlight_type backlight_type_if_false;
+> +};
+> +
+> +static struct video_detect_runtime_dependent_data asus_fa608_dmi_drvdata = {
+> +	.acpi_path = "\\_SB.PCI0.SBRG.EC0.G40C",
+> +	.backlight_type_if_true = acpi_backlight_native,
+> +	.backlight_type_if_false = acpi_backlight_nvidia_wmi_ec,
+> +};
+> +
+> +static int video_detect_runtime_dependent(const struct dmi_system_id *d)
+> +{
+> +	const struct video_detect_runtime_dependent_data *data = d->driver_data;
+> +	unsigned long long val;
+> +	acpi_status status;
+> +
+> +	status = acpi_evaluate_integer(NULL, data->acpi_path, NULL, &val);
+> +	if (ACPI_FAILURE(status)) {
+> +		pr_warn("Unable to read %s (%s); skipping video detect quirk\n",
+> +			data->acpi_path, acpi_format_exception(status));
+> +		return 0;
+> +	}
+> +
+> +	if (val)
+> +		acpi_backlight_dmi = data->backlight_type_if_true;
+> +	else
+> +		acpi_backlight_dmi = data->backlight_type_if_false;
+> +
+> +	return 0;
+> +}
+> +
+>  static const struct dmi_system_id video_detect_dmi_table[] = {
+>  	/*
+>  	 * Models which should use the vendor backlight interface,
+> @@ -986,6 +1024,20 @@ static const struct dmi_system_id video_detect_dmi_table[] = {
+>  		DMI_MATCH(DMI_PRODUCT_NAME, "Mipad2"),
+>  		},
+>  	},
+> +
+> +	/*
+> +	 * ASUS TUF Gaming A16 FA608 models have been observed to require different
+> +	 * backlight control devices based on the GPU mode, but request the WMI EC
+> +	 * driver regardless of which GPU mode is selected.
+> +	 */
+> +	{
+> +	 .callback = video_detect_runtime_dependent,
+> +	 .matches = {
+> +		DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
+> +		DMI_MATCH(DMI_PRODUCT_NAME, "ASUS TUF Gaming A16 FA608"),
+> +		},
+> +	 .driver_data = &asus_fa608_dmi_drvdata,
+> +	},
+>  	{ },
+>  };
+>  
 
