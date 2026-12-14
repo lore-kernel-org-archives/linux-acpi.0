@@ -1,69 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244721;
-	b=xCzhpcvpLHJfLNoEGVi8wvrGMjVkyhTofJq3rK7J90oKv1P3ll/ECKuZw/WbndMrLMQF
-	 vtth9JTtSQ77OLe20Gk5W0ykFkTztIlOktDvi20RDWAQXN39kIHubugNqBgQXIK2/9eTU
-	 syYEadohuCqesZbHTRyLqNjniFLgWC5dUvY+E2v+w7WI8ma0VhPrjaxMmZQdKEjzxdQFs
-	 6hYHezJyqCR0DB6V2jhR+Qnl91fj8tA8N25X/vzWzV1UN45F+j9W+MJjPqy8C6Eyh//27
-	 0esA2UlpqEayERcxQ91hISG4aTJrTBczRMJoGj0jUESsOnM1o9rUogUqXIDICkvcz+w==
+	t=1797245265;
+	b=VUYQp+wbPBmpgNNYLp6E8223ry6UvmB4lUme7kZt4kKjR8JMeCQhqy0SgBqYWuPfZ3FI
+	 zaFvuYCpX2UW16yKDLK9SFfYUawNofGNoC5V4nhwnWYWETqvv35AK3Y3hn53DVgf/dMaA
+	 rB68lXEcLnqvgHtR/QzsUCxAkX4fErtOS42v/tAdc4na3e9S3HN8nUHqm9TZXEf9HAJke
+	 j+Y+fbx0Ak6P6swYHaRDmK4aAY37KgFzrMQPTHkEjZRVltCKLkAPbltkxoKwXQcaixDdG
+	 awIQPsMb0t6d93ujUF9+MNNi5hOZrzLGbwejlunzzadO1e68ucTzheE0ct8C8hwwWeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244721;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=RwhwIcaBtSMhT5dk3C9RIJBur2ZVo+CsOYBuaC/OG/k=;
-	b=sSog00ga3ob8euZnLx/QIjFHAF7s3oZlWIv912CUyK76o41z6RAKnCvD+XuQQlUHHlnV
-	 xsuVkOwvyvHkMGqkczQnXmq9Dzoocs/K58T++83EjFAu8/oxneX7VemHMRY6ZARnQg3WX
-	 so7OQfmCFeDMhukvdZDUpRDCDgFlLWGji080ejw05ZzYYVGQ6lPBo8JxvBD8zp4lpMWxX
-	 FSedqKzeFWxVoOgR3JysJpaTfQQLOn1W2LUr+k3ZgH5oBGltVprUGq2EH8tRQ1AgPJLaR
-	 tvxBHoW8yuLCW+5b9lTs1StnMQRQbxrSUwbvhHAFOTMU1+eehiFNlhXth4Pdrk7NuzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245265;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Qvl6dqvcfxSst7qDM0xc3kZQvZ0cyw6r9XWlBUMvVcA=;
+	b=selMi7kcgBiz1IHpGiSOchZvRORFrlRjVj+u9eEO3bzJZny9ZQ6o+emalwQEdhlKa8fX
+	 j3G1Xv4oPHR2ld1GIskkmzgE14UN0bOQJ9XDUeOffGhY0nxYnyqkYasuHrximrwjCRZgY
+	 ggiLjISUhFhHbyIcyZfaDONkwpKE45QFbQ3973vNILWRJcJ4fTVZI+/IduePY66rSEv2R
+	 1xsE7HNpOsmCt6iM1Sot0P7WHLRg2+Hf6mki3oOvpVXgc4dOyVAN3p243htP1IHpo/lm5
+	 rniDwWRKZVLR/5VmvAJth50lMq8zC2q0nIbjkZbZRiEUfJP5zI/O+/4dgD6x7gsnEgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NWyqORRc;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6W0lkDo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02A93606A329;
-	Mon, 14 Dec 2026 10:38:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02A93606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55A9C606A6B1;
+	Mon, 14 Dec 2026 10:47:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NWyqORRc
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797244720; x=1828780720;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=RwhwIcaBtSMhT5dk3C9RIJBur2ZVo+CsOYBuaC/OG/k=;
-  b=NWyqORRcdxYlvkgEPvjI4tEKOyM73fMC6Koaefe3ODC8Qr7lDBsBQpye
-   IMjD62kM/emqVGCH7hpQtqfEjnSjvgCYT9tWuyt+pir1+r4GiRIDBZye1
-   sYCL2yv7xcV/Y9jan66DVjEi4UwLd2RXGYHIMD7itfjgGh2OUROdN0/Le
-   Fa3OTrcuXjPnvBczbNRuryUMSPFZfvPoDwAxxvFXmL0K42iMniQWID9mF
-   TL2jSRBrr9SrMXd45y5useLivWJAAZ9hCfVU1TwRk6XFKQXf8sDvQzWJF
-   vLBkAsz4QHrkvg3QZuG1qHClCyws7mSTNDmtzjOHKUZIWs0z1vGBssaBN
-   Q==;
-X-CSE-ConnectionGUID: lI0/QEbESyuRoZDkvKZICA==
-X-CSE-MsgGUID: KPi1vuyURpm9PgVtIpfhXg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11995"; a="6331887"
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="6331887"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:38:39 -0800
-X-CSE-ConnectionGUID: IpGp32VZRySFvp8mzBSMWw==
-X-CSE-MsgGUID: qo38vivKQUKagTyX75mlaw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,98,1794902400"; 
-   d="scan'208";a="18319881"
-Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 02:38:37 -0800
-Date: Mon, 14 Dec 2026 12:38:35 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Lee Jones <lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I6W0lkDo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 042731F01563;
+	Mon, 14 Dec 2026 10:47:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797245264;
+	bh=Qvl6dqvcfxSst7qDM0xc3kZQvZ0cyw6r9XWlBUMvVcA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=I6W0lkDouWFQfCgTNl97nUbV4p2zM9Eb4OT6PcICIS18Ew0g0JTkDwkqv9C6xeAZh
+	 TrOJOTvh8S888zpk6iO4NAVOpBAcBfN7sAn9WCMen7aG4JW7yRC+B4RXqWqnnbHxfo
+	 DnQey2dNq80PJIsJE0temjqmQJavcK5WROzDAB17mqaFyny4AysEfSvPUkg2wCn405
+	 hP0ntYOMrUYF0dVO/qgkLC4Pjc7X9X+U++4q49b4WehoinO+Dfy8a6FwHRQBE5Il/9
+	 JWio+uRQHqlrKizCi9MAcLaIFJA/LUCorG7SUBJRTlqpNgB5o/Bp7v9YebA0z/cZq1
+	 +8cs9/xWshwog==
+Date: Mon, 14 Dec 2026 10:47:39 +0000
+From: Lee Jones <lee@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
 Cc: Mika Westerberg <westeri@kernel.org>, Linus Walleij <linusw@kernel.org>,
 	Bartosz Golaszewski <brgl@kernel.org>,
 	Mathias Nyman <mathias.nyman@linux.intel.com>,
@@ -71,9 +49,10 @@ Cc: Mika Westerberg <westeri@kernel.org>, Linus Walleij <linusw@kernel.org>,
 	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Subject: Re: [PATCH v3 2/9] gpiolib: acpi: Hold gpio_device reference in
  acpi_dev_gpio_irq_wake_get_by()
-Message-ID: <ax_HK_ojbaaqByW8@ashevche-desk.local>
+Message-ID: <20261214104739.GC4353@kernel.org>
 References: <20261213164134.3360665-1-lee@kernel.org>
  <20261213164134.3360665-3-lee@kernel.org>
+ <ax_HK_ojbaaqByW8@ashevche-desk.local>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -85,27 +64,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213164134.3360665-3-lee@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+In-Reply-To: <ax_HK_ojbaaqByW8@ashevche-desk.local>
 
-On Sun, Dec 13, 2026 at 04:40:29PM +0000, Lee Jones wrote:
-> acpi_dev_gpio_irq_wake_get_by() obtains a descriptor from
-> __acpi_find_gpio() without holding gpio_devices_srcu or acquiring a
-> reference to desc->gdev.  Because acpi_get_gpiod() releases its
-> gpio_device reference before returning, a concurrent GPIO controller
-> unbind can free gdev and gdev->descs before gpiod_to_irq() and the
-> subsequent descriptor configuration helpers run.
+On Mon, 14 Dec 2026, Andy Shevchenko wrote:
+
+> On Sun, Dec 13, 2026 at 04:40:29PM +0000, Lee Jones wrote:
+> > acpi_dev_gpio_irq_wake_get_by() obtains a descriptor from
+> > __acpi_find_gpio() without holding gpio_devices_srcu or acquiring a
+> > reference to desc->gdev.  Because acpi_get_gpiod() releases its
+> > gpio_device reference before returning, a concurrent GPIO controller
+> > unbind can free gdev and gdev->descs before gpiod_to_irq() and the
+> > subsequent descriptor configuration helpers run.
+> > 
+> > Expose gpio_devices_srcu internally within gpiolib, guard the
+> > __acpi_find_gpio() lookup with gpio_devices_srcu, and acquire a scoped
+> > gpio_device reference via gpio_device_get() before leaving the SRCU
+> > read-side critical section.
 > 
-> Expose gpio_devices_srcu internally within gpiolib, guard the
-> __acpi_find_gpio() lookup with gpio_devices_srcu, and acquire a scoped
-> gpio_device reference via gpio_device_get() before leaving the SRCU
-> read-side critical section.
+> Hadn't I given a tag?
 
-Hadn't I given a tag?
+Yes, you had.  Sorry Andy, I missed it.
+
+Would you be kind enough to add it again, so b4 can pick it up please?
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
+Lee Jones
