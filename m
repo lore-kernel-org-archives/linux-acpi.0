@@ -1,100 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.75
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797278904;
-	b=nzlXh/c93qtu0gEmHNk9tICxeoyn1H//qNbr+WPmzcQ1GN9BMDE1f1ReiHjFOETzeJYQ
-	 dYqdpxslU2jS7FeeMQ6PKzXkCDDVp0FZ33WxMs24sSxNfiQ6y9e7V54FONvOzdY5hieSw
-	 9rYhiMWMY2aezhgoNG/qxlh50OZSm7SjPKRAs3hDkABZDsoykGQXf22BcEeaXcjHEGhtc
-	 7WNd2WePhNttKNqychKwNSCTwIY4e+abrh/BS3eJv32l+AA5CSq6PFKpSCNoItrMAzlBO
-	 W2T/dQpHwhV9KHAOZrygBn0Q3EUmVfSX16XSuklrsgnz8HGdwfJhhz+Wm3kzwE7JfwA==
+	t=1797281053;
+	b=FRAhCcBl5eo9D+4Cr3lbePj71EhnM7LqXPJOZNxBn2SaXSEBXCzpMAjf1cMhog4VfD8G
+	 IQwoUTiFYWEhmNAefm2W4dlXVbm+0wpIvDfe3DR+aXSfaMLP9lC2KTg7cJ0uNmgr8jBr/
+	 Tb/01Ge93Xz9xDOv+wDF4nfBcnnqe19O+8IH27ZUB1dBvFuovUKpsMtt0YcSfAn16v0YJ
+	 nMKl1Ya4dFV/1iXkjwR0CCkAlqKpbYWOTqyN4XDLVKbAiE/vSdR1gpfJcRDH3xkzPyhqi
+	 o1GcESFCMIpsmcSyg40k2XAujlMWBRzOTnL7/qaFrkAr10uzGVHP5jbm8UCw5ZRxXkw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797278904;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=935W8HVMBpLvWv3/y8z7plQuMcR2tzdC4pXMbcOhXgQ=;
-	b=gI57sxIxrP+daN5WZggIlYtVTM1gY1qRmCeriXo5M4LIrgsCJ37U8ofEHGB8FO2XoXTa
-	 tFR4YgDevYDNp52RZ4ifAJzHRIvjCLpxCiDznB8p/LnqoZCJdUSVnIk0xiGRTP2aycRCg
-	 RHp7OngWpCV6kekfBhhcGptUuzZFVJiE0PFoT9PbQTJSoEm41GMWFItWFfQTgWgOKSac6
-	 dzV5bHEFQqDEu7C1Ifg9utfRtGLkLURRDhRMREP1LLHwZAxwcC+wtg77shaxLr2FraH/0
-	 1+S8JI1kgaBg3lFoBTiKXePHmdD2Se8ckeYb1r9O/opoRdLQx+Oryqk2Jn3CbJca0ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797281053;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=TqUgymlCS3DVmkcLTh5mDArfPb4rrhB1ef/kHvae480=;
+	b=KokaXh+KV0f2zSCstsdlJkQiV7QRp7G7o8yU9ZcdTLngqmJ6Z21F0QNXUuTFDVKZpDq5
+	 LVagO+KFYRYdMsiF0Q+V49XfqMRZPXkk4kUExjzc5qC18PoQwXxKU+yEGr9wK5zeR4Nan
+	 v9fNKK3zpODcO9D8TpqA9rU9IBPoZjmPvI95N3uvmNLguRg1OdDiUoJ37bRx+WPFh3jW/
+	 DjPUjPaxQAzAygbxCyaRi43slzGmJIYq/TXbcGtTRL67DALssDOrfWI9J2wFZdJu1vLRT
+	 DWRurTfMz2ai6eybRZirlPs/lXZOlUP17dbO3qvp7Vb4hKjV32VfD8nXoYj8MQjJukQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amperemail.onmicrosoft.com;
-	spf=pass smtp.mailfrom=os.amperecomputing.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.75
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11021075.outbound.protection.outlook.com [40.107.208.75])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y+F5USui;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0C57606A322;
-	Mon, 14 Dec 2026 20:08:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0C57606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amperemail.onmicrosoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=os.amperecomputing.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yaJyoaSWYdUNgc4rEpSSHxK0B4qVNkwCtYeMk4QzziDx6ZfQT/8vauErzdsmjHAPv1MbuFGq+R5d3g6Nd6h5qjA+g2pKDq/P8hNHU1FmJLrRLk4V57pp9L1n7ZVIZfdkdX+v9qnra6ZdbBhJd+g6n2xCAOHZOkH90nZqf0fAXL1i2uxC9y8IjRuTp9b5gecBtAkhC58IzvGwtuCcHGSESWp9Yr0TXv2e7hNKAww0bR333SIxeihuLTldCfx+jNRPXj/PYSH3JJrF0jaLeUoxy2TBQ1xFCTaZ/HZQomVYyptJpixbewiabPagsWwPXwIyGv6edStMe2iHKtyOuTfYYw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=935W8HVMBpLvWv3/y8z7plQuMcR2tzdC4pXMbcOhXgQ=;
- b=JdVObwZitpuRaUDFB1I7qFrBI7ksuTWzu4kc46+G+yA9dxdzmcYb6n+HyZyG1GBz/jPQ5xjBkiQ6Az/WcAujZiOi3xf5n5ZRFdbxJtoh8r4iCAzlpw4I7heu9EozeWrzKeLzuZR7yBrr3NS5KJ88Mv771eayDM/woie22xXu/MwPRj4owEv2rQnjOC0oq1hOS6J/u0hYHIMuWOallStdkmZF5kPOD51nh3cFgvIw1O66KmjBP3xiYPlCraJNY/9dS4LJgHNhtVefu24DVOeuYv9ye70dQ9N24HJEsGrVX5r9sd/6CD3I4F4fn1MwPaMhitP90WFwToZs107VQi8Nvg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=os.amperecomputing.com; dmarc=pass action=none
- header.from=amperemail.onmicrosoft.com; dkim=pass
- header.d=amperemail.onmicrosoft.com; arc=none
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C07D606A31F
+	for <linux-acpi@vger.kernel.org>; Mon, 14 Dec 2026 20:44:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C07D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y+F5USui
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c5588e01920so83857866b.0
+        for <linux-acpi@vger.kernel.org>; Mon, 14 Dec 2026 12:44:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797281051; cv=none;
+        d=google.com; s=arc-20260327;
+        b=e78nZoJ+poXEqqsWvwy78rsbEoVX9l8n2Dj1sDOaJHMe6vTUZwf57JXchM7G3tE6kE
+         pj8iPRPypwWljPFXpxIEQIg2oGLkELZrr5qO7PkBZbJ5KUkIDzKWVoCCmTeUgw7R81oW
+         NMekZaLznzFET10wTaT9S9kUDCaxxT/KbahfGBRNvfc6BgCjt+FAoo5fozeav5JOF0wz
+         lYYXW2RfzPEObuniuqsVminQibFPV9Bqg+CuiuB9T4+81P7YgyHH+N3h0NetrYGBTiLk
+         AWo2dnVLYw/ycPiq1rcSyfBurWxOdpkL6BC0Oc74B2pgTfUZtxPaIhnaQj49rVGXUB1u
+         PwgA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:references
+         :in-reply-to:dkim-signature;
+        bh=TqUgymlCS3DVmkcLTh5mDArfPb4rrhB1ef/kHvae480=;
+        fh=b+RwnSajpnQ/paky0PO/QbfzDm3/lxgOvHPsZKfVVMk=;
+        b=Aq+Lm1Pup+l6buM1/kiR4Il4fwrpDknawd8zQJ5P2aEfU+fEdOlTuhTwOL93m5l+QV
+         t+5yET9ZV4yon3gpzl/ImsQshAp/kQiHdLG9rZZ1IRXawCmPDiRz7x3yGiasNJuVr9wx
+         2fW4RcQ9sFmfoYpmjql6O2LewmqUP89vFcLXbW3GlicOXXbJqS/C4XtGdqtdgLhnDf84
+         RgW/YwNbPbBxBK5fvd/bp+rkJfyi98D62FN3evq6zuC4gi8zdDbq3AIP3WaSrTtjEw2V
+         w+VBYasCwnAUPz5mT7YJFP7hvWreSrGP0l0UEgGoN1kZ22vsbzyJ3O+W5BBOY21IKt49
+         veqA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amperemail.onmicrosoft.com; s=selector1-amperemail-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=935W8HVMBpLvWv3/y8z7plQuMcR2tzdC4pXMbcOhXgQ=;
- b=E4teNddJs311o2hiLUI2fxC6CGgNsyJbMQ321eqP4eI8vhc9z2MToBrV5VLBQdZJRmOiT0UAE7De9aKoob3ZYcMgLpTe5h5d78APpvdZKA+cfA6BnuS9DPynzeyxamzwbJHg4v5+V4NuiVhFd+id1DfoB+2WLEFoh5Cvsd3eAt8=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amperemail.onmicrosoft.com;
-Received: from LY0PR01MB165754.prod.exchangelabs.com (2603:10b6:404:212::11)
- by PH8PR01MB999822.prod.exchangelabs.com (2603:10b6:510:3c3::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.7; Mon, 14 Dec
- 2026 20:08:20 +0000
-Received: from LY0PR01MB165754.prod.exchangelabs.com
- ([fe80::76a1:3b69:a2fb:3b2b]) by LY0PR01MB165754.prod.exchangelabs.com
- ([fe80::76a1:3b69:a2fb:3b2b%5]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 20:08:20 +0000
-Message-ID: <c090aded-dd48-4a29-888a-e0ce6c2d3ea9@amperemail.onmicrosoft.com>
-Date: Mon, 14 Dec 2026 15:08:18 -0500
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] mailbox/pcc.c: ignore errors on type 4 channels.
-To: Sudeep Holla <sudeep.holla@kernel.org>,
- Adam Young <admiyo@os.amperecomputing.com>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, linux-kernel@vger.kernel.org,
- linux-hwmon@vger.kernel.org, "Rafael J . Wysocki" <rafael@kernel.org>,
- Len Brown <lenb@kernel.org>, linux-acpi@vger.kernel.org,
- Andi Shyti <andi.shyti@kernel.org>, Guenter Roeck <linux@roeck-us.net>,
- Huisong Li <lihuisong@huawei.com>, MyungJoo Ham <myungjoo.ham@samsung.com>,
- Kyungmin Park <kyungmin.park@samsung.com>,
- Chanwoo Choi <cw00.choi@samsung.com>, linux-arm-kernel@lists.infradead.org
-References: <20261214160709.1203742-1-admiyo@os.amperecomputing.com>
- <20261214-ingenious-sparrow-of-energy-ec57b2@sudeepholla>
-Content-Language: en-US
-From: Adam Young <admiyo@amperemail.onmicrosoft.com>
-In-Reply-To: <20261214-ingenious-sparrow-of-energy-ec57b2@sudeepholla>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: MN0PR04CA0020.namprd04.prod.outlook.com
- (2603:10b6:208:52d::19) To LY0PR01MB165754.prod.exchangelabs.com
- (2603:10b6:404:212::11)
+        d=gmail.com; s=20260707; t=1797281051; x=1797885851; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TqUgymlCS3DVmkcLTh5mDArfPb4rrhB1ef/kHvae480=;
+        b=Y+F5USuiiT78D/9hzp1R1oCKt1O3HM8oHD5SKTblXzjEblXRDMUpQHZqwMyt0GZ96F
+         CYu/EJhOYXy/KIKNhNTYlFfUwO9Pct5SdsqN6+zUWY/KBFRZPMbWF72I6sIUGBAYM86Z
+         OVy3bVeeLdEYjfh3uLGvShR9wta/OBiUzh/MDh9Tsg6Yf1p9a+52TZYIksbeSnlrvX7R
+         C+4zweNvh3Kj2kOMOvhSTQaS7ds9EN5dQ02Jik6i1ftqNCmN9X0Dvn2SctosxHaH3E06
+         0ufoJ9H9JpUJt4XxcNw6tTm1K/5NonwaJXGFnx9x8Kd4RwjkIh7oSUS+CZ1b+m3GeaOC
+         UvSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797281051; x=1797885851;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=TqUgymlCS3DVmkcLTh5mDArfPb4rrhB1ef/kHvae480=;
+        b=HMImKEr0zUgP2Zm3E0biJ0GCj7XMLcOUVGR58EFgAEZBvREyqWo+xgkPR3vp78UewY
+         d2HqD2ZMKUucMklWJwWYnaCnVtXVilFaY+SU7bI1aTkzVNJz1o299rZMQi85WqbPHke1
+         xYIaDsi/GM+Vhn9L0sVWhHbHo9gsKJcvBcLsVig6lxD+4y5WN/StBp29l7iwwt9AY/ti
+         OuoaNrOuqE5ak6aynhfR1N+7ukV3yfqJJkZwNq4MPQa286GfLK0WZ+5QDSA11f/JJZvZ
+         ONXGdi8o2dXdomI05ZKrpZzQlk8mUuD5+QCUYQnysaUeysg3d4Ckz+l+K1MXXBGHKaH5
+         nEOQ==
+X-Forwarded-Encrypted: i=1; AL+hErHM3GlzrB7Wf7JQXP9rrVSYdLUNCpcnmwNIBE4B3phGqSsYogZTlCsOgiZG4+PLfkN96OYzQHzbKUP4@vger.kernel.org
+X-Gm-Message-State: AB4q+uEP5sX6ExtHee6fd+o7m2UdByen7VV1VR3lY1Ud/8eWGfFSf6CA
+	b0ZFexKZmQPv32CPL/+0RRpTXUvzT2EwhIRm+S4/SWBBU0YdXpXWDVjq0N+t/3YqFm4avxhUA4X
+	S/SCVEMOl7+PWC73O+B/yzmNR7sp+tig=
+X-Gm-Gg: AZFdTZeTET+myVhYcbrLNDitgK9xlTkAgShMkNx38ShssYEWmC6GdLGeC2ZTwsUgAce
+	pVa+Jd4kLkP41vNhqGN/LHF6HnDfcS7qQEhQjr1a0atVbLA02upVYmXMOwOqHo/H6l1Ej4lwhoG
+	oI+NTIE5v+it5YPM5GQfhV5mpOqd7MQ7pyRTVf+B8v/6obC8kc6wN2hjVmPsrsWA0LcHNPGxEF0
+	Qq5js4BAV8FlbJkW7lKGWggYOarMlxhWnOn9DZrbmFFTwFPyDUJaDdj73E0YwupoM9yAbONakrb
+	9evoU9SKZ588LyF+ni2Vb5S1FTzQ5YfVLZWvkwLWB1S6SOYIBVYjytzgTw9KorYViB32P+hA7W5
+	ldGZBoYpbNBeDipgLbfqe1rlruY4h2CCzIxyr
+X-Received: by 2002:a17:907:7f88:b0:c55:a2bc:f847 with SMTP id
+ a640c23a62f3a-c564b01f8e8mr20223666b.0.1797281051315; Mon, 14 Dec 2026
+ 12:44:11 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 14 Dec 2026 20:44:10 +0000
+In-Reply-To: <5a7cf04f-170c-4bd2-8597-f4dbd1b17bc5@kernel.org>
+References: <CAFvbL31N71EaUp8GLj8YLUyHAEstQvm8m-YkNdQ2=80cwxAR0g@mail.gmail.com>
+ <5a7cf04f-170c-4bd2-8597-f4dbd1b17bc5@kernel.org>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -104,149 +108,130 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LY0PR01MB165754:EE_|PH8PR01MB999822:EE_
-X-MS-Office365-Filtering-Correlation-Id: 02fb5c6b-6273-4130-da47-08df5a1dffee
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|23010399003|366016|1800799024|376014|7416014|4143699003|11063799006|56012099006|22082099003|18002099003|55112099003|261026121527099003|261022105027099003|261021135927099003|261021121427099003|261026140227099003|261028144727099003|261009223027099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	6CzY2Utx2VC5UMaNtZQ5vIy9K9yHxwAAXL1azRHErHhirAAIH0sD4+0Xq0d+XTj0nYBjGfRuvFuSBNrdULW2l8nEY2vGfQ+qr8qIvJ2iucDUlrRqEsZGNRWgSNLpJXsZwwlSurxfNZAX/JWrk13vA0Q1IbfZOSinhv+f0wuN/hbYJwLUEjTFn5uQEeAH6evkUV3gel3ygwdHlOvQlkzEiuC9YLVMzrg7AbOmt17OLEaq2361zC04yok6W24j8ahKm5O3YOX6jm0wRuctHIQZL/QcZwHLTRLTIEn9D2BHviCEWiNTZWxa5/dA8BTeo8tjOF5njI+xf8udM7dHn3K/nVGVJMvrCEKjRVJlbAGNOiUZSVotFmGkkL8H9KJwStGcy2Ld0akNbAr5CWqinscbzyliXJ75G3IYs3Z3+7n2Fmhq5E8LXoPE5rNwrzqom32CYy/cKCRBbZKb9EoGzASdqCpfs+vbQAUpggYtxzuqlXWD0BxI00lqvfLMS47W7+8ERluPL62VI1lIEwXaRLOhnIKxQN7/eh7YFEqWJ7EMCwEJG/JNCn1zPjKoF9tuBbt7Hq34bH1NNCet2e4AqsEJv1jhpfIAg0OwK24IuJ1T0ck=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LY0PR01MB165754.prod.exchangelabs.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(23010399003)(366016)(1800799024)(376014)(7416014)(4143699003)(11063799006)(56012099006)(22082099003)(18002099003)(55112099003)(261026121527099003)(261022105027099003)(261021135927099003)(261021121427099003)(261026140227099003)(261028144727099003)(261009223027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?czdneDlVT1RueVFRZmcyZnEwZGFMZHB3UVZ2U2hDSllTNktGajF0N1crM2c2?=
- =?utf-8?B?dkZoZnlzenJhVW9oWldOMkdsbU0vckNUZ0lzY0JPN2lRUVpvRG1zL21Yd1RN?=
- =?utf-8?B?WUl2Mko5dlRucHc3azlva0RrTXBpWlJqcWh4akl6VXFPODNJcllWWkdzNldC?=
- =?utf-8?B?L3BFS2xtSzlEcFIyZ1UwNm9maTgyZWlNL2ptRzRRc3lvRDVXTVM4TlBDaS80?=
- =?utf-8?B?ZytNdnRCMWlTQXh6cW4yaFBwQU85eDdKK1pXRXJBZ1ZUSVJyMWsrS1Q0bG1J?=
- =?utf-8?B?MU03cVNWbXFWUW9nWHZoTmorVlMwN1QwdDlVME96QTl5NmRVQVh0V1BTWUE5?=
- =?utf-8?B?Z1R5V1BJdlNUSGNjM05JTXVLcktycy9McHF1M3RmOUl3aCtBQS8rY0J4STl0?=
- =?utf-8?B?bjJ5NmxoMlRNNjVZU0xEOWc1aTM1YWJrVWxpS0V2QlFFUGJjQ05FZE05TDVW?=
- =?utf-8?B?bmpjVk5Fc3E5MGx4Mm8yeWRBSDYwZWdTL0V5Q1FPclNjMUhFTDV5blhSd29x?=
- =?utf-8?B?ZVVGTjdHaTZWWDZJY0kvRE1Gb2lpcjAwUjdncTJnbGVkYlhWNmhQYzR0dUd4?=
- =?utf-8?B?UE9lcjdMS3FCZ3pHaEZzQUpUeFhKMlpZNU5iUGZGOFNYam9JYW1VdzUzOWpF?=
- =?utf-8?B?QkdodW9BUUtJMWpVRU5oMDdHbDU2cEFSa3RlamM4M0dObXFuaEJsYkxFN2d1?=
- =?utf-8?B?bGU0ZDFscDgwYlVJdEdrckNrS3UvMUdZS25hT0ZNVmtZbDVuZXBxZk1aU1Rv?=
- =?utf-8?B?R0UySExQRWdyTTNJYS8wbnppUUduWTFjNmNaZkVHQXpGQVdMUm5oZXZ6Nk5p?=
- =?utf-8?B?VGp5T0pHYWc5WDZyNnQxRmFVcStEWnA2bGpXU3RKNHM5Ykkxa056Ry9aN0ZK?=
- =?utf-8?B?NE80cjJpNzB5YmZJNy96Y3VWcFZIODhmTG9KaEljbFVlS1JoMGVib2NIS0xa?=
- =?utf-8?B?SmlMY010MGNiekNYTWIzNmIyclNlM2ZDRFNsVmdJVWxOeDJSbWRxN3VqdXN1?=
- =?utf-8?B?b3BGSGxwcHVseHNGNldoWWhKN3V2bjNyckFwbjk1cWJxbmRpdFZ4Z3FqZHgw?=
- =?utf-8?B?U0pBVlQ0MUtlc3pVaDZna0JBZjFBUmh6Z244NGh0bVpUV0p2WEZONVJXMEtz?=
- =?utf-8?B?SkNub1hUTHlzSldpb1dhTXN5U09PUEkzM0Q5L1RJa2k0c3gxenlZd0Y0aVZB?=
- =?utf-8?B?Q0xKUzE3WTFvQ3d5VFFvRzNXWjhjODRLcTh0dVZpMmNZdmI5dXUybGlDTTNm?=
- =?utf-8?B?TVB4Uk05S1kvSXRBVjZqVFk3K3lTSFl0bFJiWTdtVGh2R1lkQkZodkZ1UWU5?=
- =?utf-8?B?bXhoZnJBNWFqRkV0LytxK1dDLzloUm1pZ0ZTdHNwRUJEVzJIWDNFRWNMZVlO?=
- =?utf-8?B?WHNnL3lTWjI1aG1UMnhBK3diYi9YTmNUNWRpR3dsbmRJUDFwZmVLNnBQa1RQ?=
- =?utf-8?B?QklRUkg2ZDVVaS92YWZVLy9RdW9yV0lzeHJvSjlXSkNyRUVKMnRDMjZxNVo5?=
- =?utf-8?B?cTlpU09BVnMwQzI5SDlVZTdTeURWSHNHRHViK01NM2NZSXdiaXBzRW03d1gr?=
- =?utf-8?B?MGlpS3A2czJVOVgxWExvSXMvT3IvaDQrcnBWQkZ1ckJQc3kzMnRaTXFndnZF?=
- =?utf-8?B?ZlVZUEU5ZStaZExRM1pmM2U3TXlsS2NRTHVMWlVUNHlLQTJJMnl4TEVvak5O?=
- =?utf-8?B?ZnVlQ2N4RHNSb2JXUHdLSW8rVFQvS2RNZ0FsNFdWZXNpbm9YZ1B2VkhHTG1t?=
- =?utf-8?B?VktpNVN0cXdSSWFrdzRvUzBKaGU5ZW9sd3grb0JyOEV3MG9PMXB4UGVHdmRu?=
- =?utf-8?B?dDZndXBhdmVIYkZrSU90MDFlQXAza093ekVzZi9nRSs3MHQ0ZnpIY1hpS3Q4?=
- =?utf-8?B?UlEvcU1GVUl3U3VvUURxVjl2NWVyZHBtY2dTQk9mc0FNNldveEpZZmpianVH?=
- =?utf-8?B?VDVQd0VrVEVSYU5jZVR4QUxCWFFIY1A1SWh2NE0xVzE3NUttREo5NTZPNktH?=
- =?utf-8?B?SVJkckdIV1FTYzlRQThPeGVGQXh6ZkE2V1o0R0UycEdsK3RTVzRodWdoZGxl?=
- =?utf-8?B?RUR2a0I0TndnK21HOUl4ZEkwZDNUSVM4V1drNHpCZmVyMGJTUm9XMGtxZk9o?=
- =?utf-8?B?SUFYdUlQRWdHVC82YlQ4WDlvYUh5czVKQjNNMC9JdysxVDdjZEFpdE9rOGR1?=
- =?utf-8?B?Z08yaDFjM0ROdDV4L2k1cHZWODUvL01wYWl5N0FHTlIvWGZLNE5SckZ3Y2dI?=
- =?utf-8?B?dUttMU5hbWtzME14RWlSWEUxK3MxZUJBcXhxbCtGTUpsUGhxZWgrUmZMSjVP?=
- =?utf-8?B?TU1DSGZGekl2MDNTeWNzdUxkRU90VFFCdzQ4ZmgyV2s3MExoZGd3TlAvQTdB?=
- =?utf-8?Q?YHiaoWRRIND9k2949ongIFl/EG9FdUINNM1Lrh4LFxjem?=
-X-MS-Exchange-AntiSpam-MessageData-1:
-	1IuebGdFBV49cl3mtKB+dX0mQUcwzFZGYs+Qlikht9K1P6CDLrKnZoH+
-X-OriginatorOrg: amperemail.onmicrosoft.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 02fb5c6b-6273-4130-da47-08df5a1dffee
-X-MS-Exchange-CrossTenant-AuthSource: LY0PR01MB165754.prod.exchangelabs.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 20:08:20.4872
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3bc2b170-fd94-476d-b0ce-4229bdc904a7
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hgpiYaC/Zx4afzhnZ6bm4rtvBz6SnhlMk0lcwAZACpKSOwDg9YKzFqLLvj67Sq2m4DFZsRdmXfb0/rq+4K/kHRiDdM16nF0naoc9jq10xUWE0KiIx0QDg6iSPJXvdwMA
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR01MB999822
+From: Davi <daviazevedopessanha@gmail.com>
+Date: Mon, 14 Dec 2026 20:44:10 +0000
+X-Gm-Features: Aa3M54pbPjX_g9PtZnc8tyxkK7CWKHunhimUHBuWge83WeY_Dr6gEl-b3MNfCZE
+Message-ID: <CAFvbL30ERBFCh98LXnT6xMw_S82EZQOmMbgYMMj1yaBgV8F=6w@mail.gmail.com>
+Subject: Re: [RFC PATCH] ACPI: x86: Override I2CD status on VAIO VJFE69F11X-B0321H
+To: hansg@kernel.org
+Cc: rafael@kernel.org, lenb@kernel.org, linux-acpi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, heikki.krogerus@linux.intel.com
+Content-Type: text/plain; charset="UTF-8"
 
+Hi Hans,
 
-On 12/14/26 12:59, Sudeep Holla wrote:
-> Hi Adam,
+Thank you for looking into this.
+
+I've generated the requested acpidump. It is ready for upload to
+Bugzilla #2597506.
+
+An additional update: the touchpad also fails under Windows 11.
+
+On Fedora 45, the existing out-of-tree DKMS workaround is now working
+with the stock kernel 7.3.8-300.fc45.x86_64, Secure Boot enabled, an
+enrolled DKMS signing key, and kernel lockdown in integrity mode. This
+is separate from the RFC patch test.
+
+I'm available to perform further tests if needed.
+
+Regards,
+Davi
+
+On Mon, 14 Dec 2026 10:14:25 +0100, Hans de Goede <hansg@kernel.org> wrote:
+> Hi,
 >
-> Please follow patch submission process.
+> On 13-Dec-26 03:33, Davi wrote:
+> > The VAIO VJFE69F11X-B0321H with BIOS V1.24.X reports the I2CD
+> > controller as absent while its TPDD touchpad child reports present.
+> > Without a platform controller, the in-tree I2C HID drivers cannot
+> > register the touchpad.
+> >
+> > Hardware is Positivo Bahia - VAIO VJFE69F11X-B0321H, board VJFE69B,
+> > Ryzen 7 5825U (AMD family/model 0x19/0x50), AMI V1.24.X dated
+> > 2025-06-19.
+> >
+> > Static ACPI analysis found that I2CD._STA requires TSOS >= 0x70 and
+> > IC3E == 1. TPDD._STA separately requires TPOS >= 0x60 and THPD == 3.
+> > In the control boot, firmware status was 0 for I2CD, with no platform
+> > node, while TPDD reported 15. The initial TSOS and IC3E values were
+> > not measured.
+> >
+> > The physical A/B used the same Fedora-prepared 7.3.8 source and
+> > identical resolved configuration, with different release suffixes
+> > and local signing keys. The prepared command lines had no explicit
+> > acpi_osi argument. Secure Boot remained disabled. Neither
+> > amd_i2c_enable nor v4l2loopback was loaded. These were not official
+> > Fedora-signed kernels.
+> >
+> > The control had no I2CD platform device or touchpad event node. With
+> > the override, the I2CD DesignWare adapter, TPDD i2c_hid_acpi client
+> > and hid-multitouch Mouse/Touchpad devices registered. A repeated
+> > five-second input test on the 0911:5289 Touchpad node counted 0 bytes
+> > hands-off and 30480 bytes during finger movement. An earlier run
+> > counted 13680/21696 bytes and was inconclusive. I2CE/F remained absent.
+> > These are photograph transcriptions and physical observations, not
+> > raw logs; cropped paths have not been reconstructed.
+> >
+> > Override only I2CD on the tested CPU, product, board and BIOS
+> > version/date. Retain the exact CPU, path and four DMI checks used in
+> > the tested build. The candidate changes only the source comment
+> > relative to that entry. It neither writes the firmware presence
+> > fields nor explicitly invokes RSET, and leaves all children and
+> > siblings to their existing methods. Successful enumeration does
+> > allow the normal drivers and firmware power callbacks to operate.
+> >
+> > The A/B supports enumeration and touchpad activity, not which parent
+> > firmware condition caused absence. Clicks, gestures, suspend/resume
+> > and long-term stability remain untested. Secure Boot and EAC
+> > eligibility have not been established.
+> >
+> > Link: https://bugzilla.redhat.com/show_bug.cgi?id=2597506
 >
-> 1. Where can I find v1 and v2 as this is marked v3 ? It is better to
->     point to last 3-4 versions atleast if vN becomes too big to list all
->     N-1 versions.
-
-Will do.  However, the change is identical to previous versions. I did 
-not understand the reason for not accepting it before.   I appreciate 
-this feedback, as I now know what I need to clean up.
-
-
-> 2. Most of the submissions have followed "mailbox: pcc: ...."
->     Yours seem to change that pattern, not a must but good to have.
-
-I had  not noticed that.  I will correct in V4
-
-
-> You have been posting patches for a while now and you must take care of
-> some of these basic things by default by now and not expect to be pointed
-> out by the maintainers/reviewers.
-
-Heh.  Obvious to you, not so obvious to someone new to this. Thanks for 
-being explicit.
-
-
+> Before we add a DMI quirk for this, can you attach an acpidump to
+> the bugzilla please ?
 >
-> On Mon, Dec 14, 2026 at 11:07:09AM -0500, Adam Young wrote:
->> THE ACPI spec states:
->>
->> "[The Error status register] Contains the processor relative address,
->> represented in Generic Address Structure (GAS) format, of the Error status
->> register. This field is ignored by the OSPM on slave channels"
->>
->> Referring to type 4 channels.
->>
->> https://uefi.org/htmlspecs/ACPI_Spec_6_4_html/14_Platform_Communications_Channel/Platform_Comm_Channel.html#hw-registers-based-communications-subspace-structure-type-5
->>
-> Can you just refer the section by name as this seems too big and the link
-> is truncated. It is wrong as well as it is pointing to type 5 which is not
-> supported yet by the driver.
-
-
-
+> I wonder how TSOS gets set, note that is different for the TPOS
+> TPDD._STA checks (according to your text).
 >
-> You can add what change does, you just seem to state what specification is
-> saying but not what this change does.
-It is summed up in the title of the patch:  "Ignore errors on type 4 
-channels."  I can try to make it more explicit.
+> Regards,
 >
->> Signed-off-by: Adam Young <admiyo@os.amperecomputing.com>
->> ---
->>   drivers/mailbox/pcc.c | 3 +++
->>   1 file changed, 3 insertions(+)
->>
->> diff --git a/drivers/mailbox/pcc.c b/drivers/mailbox/pcc.c
->> index 14dc4a187bfc6..28e0918a17445 100644
->> --- a/drivers/mailbox/pcc.c
->> +++ b/drivers/mailbox/pcc.c
->> @@ -271,6 +271,9 @@ static int pcc_mbox_error_check_and_clear(struct pcc_chan_info *pchan)
->>   	u64 val;
->>   	int ret;
->>   
->> +	if (pchan->type == ACPI_PCCT_TYPE_EXT_PCC_SLAVE_SUBSPACE)
->> +		return 0;
->> +
-> The change itself looks ok.
-Good to know.  I will resubmit it with the above corrections.
+> Hans
 >
->>   	ret = pcc_chan_reg_read(&pchan->error, &val);
->>   	if (ret)
->>   		return ret;
->> -- 
->> 2.53.0
->>
+> > ---
+> > Hello,
+> >
+> > Tool-use disclosure: AI coding assistants GPT-6.3 Astra and GPT-6.1 Sol
+> > assisted with ACPI source analysis, the narrowly matched quirk, test
+> > automation and this message. GPT-6.3 Astra played a fundamental role
+> > in developing the fix and preparing and validating the experiments;
+> > GPT-6.1 Sol assisted with subsequent review and submission preparation.
+> > The requests were to diagnose native touchpad enumeration, minimize
+> > the workaround to I2CD and check it against kernel source and A/B
+> > evidence. I performed the physical tests reported above. Automated
+> > checks covered patch application, style and laboratory boot.
+> >
+> > This is an RFC for early guidance, not a request for stable inclusion.
+> > No Signed-off-by or Tested-by tag is asserted in this review draft.
+> > A genuine contributor DCO sign-off is still needed before a
+> > merge-ready submission.
+> >
+> > Are override_status_ids and this conservative match appropriate?
+> > Would you require a different way to constrain the quirk or specific
+> > PM tests before considering it? The four DMI slots are occupied by
+> > product, board, BIOS version and date; there is no additional vendor
+> > check. I have not generalized it to other BIOS revisions.
+> >
+> > The Fedora bug also requests an early officially signed test build
+> > while upstream review proceeds. VAIO has been asked for firmware
+> > guidance; no firmware correction is confirmed.
+> >
+> > Patch application was checked against mainline commit
+> > 239844758791b9204d574c61f67b87e9a08c6b43. That mainline revision has
+> > not been built or physically tested. The patch also applies to the
+> > exact Fedora source used for the A/B.
+> >
+> > The original patch is attached to preserve its whitespace and formatting
+> > for this preliminary review.
+> >
+> > Thank you,
+> > Davi Azevedo Pessanha
