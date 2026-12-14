@@ -1,110 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247404;
-	b=YuHkNIrodhUQLuEvIEAFUuNjeuU60t/AWCBuIAhZnHuYN3s2Hkg+YmfUoANT7I7V9tfz
-	 kSCcUqPm8t6wM4Hsx24stXO81S3hOLathO/abIZzjpO9CXH9z0Pgxts+8R61R+DsjEvnx
-	 BsSOvAzs4aJuMMtdsxN/PYCd3Z47wWe5XhIAmwVQlEAONoMx/0N0noxq+p+TiiUrFtts+
-	 VR82scHh1yFgK/ob04peIUhSmOHJYh4xjBlsCKN1eDXzAvxWBqJ1wM/SvTp7LoxkuRacf
-	 YMholdv/Xh6+gBona51jgNhAdKQnceXksfdAfWDPLssvp6EOoBViT1+gX8lBXzsylGA==
+	t=1797250950;
+	b=j06SIy4WJzU+ROpEjOYPAJJGR3UilcLQU278Qqd4wy3xsbXP5/y5p0tuXWmiqVDt8yzI
+	 1pM8uHHkqqouajUGEj0LsCeBxY4WTI+HXBb8ZsL9vUgpA3f7jsLMjbldxazVPZuLh+wC7
+	 Sw5F9jNC4Q0KgDZM1+SVjwSuTZIizWvDlaQyuIrJnNSWw7L+HpZ3R4fuseG/xCCWUd2lW
+	 1DvjECMrKJZ94AN4tG3iDt1wSwltRMmDmNI2niKoYEharnR3imPGldimrRvgXJoPpv4eY
+	 BUS/G2DeFfVhbpSHl7tHcbjuVyu5nvov/7bmemk+vLxYyDKwldvV2fNd9UcYfK6iwng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247404;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=RaqOPtpVTFbgmR8NbVYpjOXzbf0eu50J67F8jn556Fg=;
-	b=ST737sjduNTH2CL92BdHiY94nPXR85IElf2EDnCaRqU+FmkefulGh1AgQ2Gb7XyQr6LC
-	 M8pfNX//R8V620f5QhqAECMObjavA6jONvetGdRysWep5Y1MfndRZcVzEzE3UPpPX8thK
-	 jgUoV301eUbEpPcdM6lpuSD4T1hjLU5Ya0XA0H8EbuqQtVRlaeHIHjxAkWmrSGrzXirmk
-	 /o/owzCs41Z2KBsVnGcNi264FLoI3S5qHJaiRbejRl3jE7w0n2uGzmLM/BZYivL1fBVKC
-	 wSDBaVkRHVgiCaHQDOIQawWNKKtQK02Q6vk52yoCfcsIQkEAqWRCmSeEHilpB9TYu5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797250950;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=S4GTSwZqcl9ZpKIqtmPWioNXwS70bCalQqFKxtqxtSc=;
+	b=BmvmkLILji9FvQncJZSeQ26XJejt1QSiFNS/oN7xM9hXCrUr3sH6bG8xhxy7PrdxS+0G
+	 ulun8bw/UaNoJK2BxjCJIYAOibuwKZJ5dPERdOGO43eBGjp6EqxURBJzZypVUy741y/pd
+	 RaQv/FpCXn/cBMD8+ZXFXTzWrmsTQS68DrdVh7JdW38r+luQBajzWXaTvhem0QekwVxQJ
+	 WZFkRgIUGWs6asxCaX/jOe/d7Tc4JvgGHOYBaQSDDqbIZwqznZif8Z95Q/+q7xVMQfQxl
+	 hFLtItfMPtE+iOXstsgkKcALXZgHzDieMCbbRgpmm2g1SrBqCblkzRi8JU/dU60i62A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SMVXke2M;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=I5fq98V0;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Br1z0Pfq;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE22A606A336
-	for <linux-acpi@vger.kernel.org>; Mon, 14 Dec 2026 11:23:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE22A606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD5F606A327;
+	Mon, 14 Dec 2026 12:22:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FD5F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SMVXke2M;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=I5fq98V0
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEBHJh63307645
-	for <linux-acpi@vger.kernel.org>; Mon, 14 Dec 2026 11:23:23 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	RaqOPtpVTFbgmR8NbVYpjOXzbf0eu50J67F8jn556Fg=; b=SMVXke2Mw3ZQfWbR
-	Q2DDkH0Exs8LYn6SfpyyKYwTECS3/xw3z1Syni6tolG3uIEJkrjrJL+rdl072iUU
-	SHdOfJ2dTYWSluG5z3juc7x6ksJdVSnol6fx3evZwvEm4x9P/DnvygRjHBlRpOF3
-	B62WFNSJOe01veqlDPl1lTtAMnisXAvP/+zugn3Jy6CTLGr7ok8aj/n/h83w3o3o
-	QzDz1XMGwAK0GjLgUrpdZKcfB7OlL4KUbhEfoqt0c7WWaFXZ3+CgtfIqyr8qxFtq
-	7JU92PVn4XRh+7aHjqEL7ZbG6bCKlkw0HJHkHQUETIXEMGhqwYUeevGXPPnkXD5J
-	nFBGRA==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjdd98jme-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-acpi@vger.kernel.org>; Mon, 14 Dec 2026 11:23:23 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55ea074cb4fso32354221cf.2
-        for <linux-acpi@vger.kernel.org>; Mon, 14 Dec 2026 03:23:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Br1z0Pfq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797247402; x=1797852202; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RaqOPtpVTFbgmR8NbVYpjOXzbf0eu50J67F8jn556Fg=;
-        b=I5fq98V0Wb1H39hWcJYkgS4OCXU4gU4bUmn65Fe6Ib54WS8DxQA48hTeMn5EXrVw6A
-         VB8kVmiIv9VoO7W6N94U+ISG10cu7PBg+kShK3rTuIBi6zzVa98U7Ii+qibE1ZvGiPqW
-         Smi5rCOA1NbU8Bx+IhssV7BjNlVBUmJG4JIN2cPlJEJAHeMvIXSgnJOftiDnFBqusb9a
-         F2uNaeFrr/0E3us/r53GDwKaYSaURA1Og6fZ2gsv/1UuA/V6iVLJ0xjqHqxJCb2Oau9A
-         c/eWu7WLbKKMB6Ibvsl5WlxdIFerkHp8M6Vazx2vQvD9HONh4Y2jleUrKXZ+ZvIbqEI+
-         jvwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797247402; x=1797852202;
-        h=content-transfer-encoding:content-type:in-reply-to:content-language
-         :references:cc:to:subject:from:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=RaqOPtpVTFbgmR8NbVYpjOXzbf0eu50J67F8jn556Fg=;
-        b=vS/kdxo7lvGXMoplugxKLOp0D8tjYhFDDLqx9wpte+y8u9PbkgwbPDFPK9Es5l72gG
-         qE7ZChtYjMho0j6FBVGUxjojC+Yut6n96bRwrrpKa2+XwCBFn6YeEmU9R4XsUHXMX9OT
-         YuA7WuVcrmEpTfV98OUMtSUUF0f5FosKW1oGoWb2nRHzrLr10fufLc+F3CR96QsizYBL
-         B96ulV0S8ql4XG3rylLOjaT8jTYkUSViVtm95ijccGXWf/Ta8HLipv8CiH1dbQlmSvSz
-         WF3RnZl60fFSMoCKyqJw5ThfVOb6cEbcfnqHZxT3iEI+yvSaxxaVquJOKxuGdmRNEhFW
-         e6Yg==
-X-Forwarded-Encrypted: i=1; AL+hErHB6Xxd1zqLWrsdkXJ5rHWCZpytNvsutboTjg/uoNdFtPn6e3se9QCvr6yz9WiN3qtEj6ey0QImc9J/@vger.kernel.org
-X-Gm-Message-State: APuU4Z+8Rylet9+Sd0Fq/WYGuh0N2og0c9CwpUi2Jo7Yk3bP1Pdg7Tko
-	7gi5f0ji2Djvs6uYasAxliujOItDWbSYgtvCNJIa8Eo1Mv2EvCy4+ys6B+wFtG/Hhc3hz0O29vV
-	Oi0erpTu5+wVhNNYSWJTO6UZDJ+pdvXvofh5F2RkcaLgNTdtWiTQXNa8vBY4sMMBU
-X-Gm-Gg: AZFdTZcjwSTWFmClqFIn5JWu7v19oBpnjj48vFicMGhfGoWyUL5iQ5SWnXU4jNkcFZD
-	DOE66NwAVkvSYx15nZVbSqsYx0k12BfUwnq/UczCHkPfk707jYRPcBRPxbLO5qAwdJDWAk8WKzG
-	lBY8ejy67cq8USKW7q2OE0AWAZmTavZuMl3cKBv6fRghkrR4GwsiDYvwaj2r27GBKN2lmhznoHY
-	rngUavQ0gxELMK+BLVw8VGGncXvzIDEVJRhxHVor73oFzkCDaRzz1xJqhfdvCS3EsRZrozZA9Dr
-	mreiNueoEq0wYxxAql57JNqd76cTYrN7vDtg5yQUyUMKx8h30WIF4pWZefuED5J2jKvispBQyBz
-	aK8cuVa3VWqY37voZwRy/VGfjpkMgyXmK60I1BCbShD20eotimG24NQUCuh0OYPi6rkcErHw/cx
-	ttPHB15g==
-X-Received: by 2002:ac8:5e0e:0:b0:55d:84c7:7d7e with SMTP id d75a77b69052e-55eab574374mr121754241cf.23.1797247401824;
-        Mon, 14 Dec 2026 03:23:21 -0800 (PST)
-X-Received: by 2002:ac8:5e0e:0:b0:55d:84c7:7d7e with SMTP id d75a77b69052e-55eab574374mr121753851cf.23.1797247401328;
-        Mon, 14 Dec 2026 03:23:21 -0800 (PST)
-Received: from [10.40.99.77] ([78.108.130.194])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c40e0faa0dsm2049985a12.32.2026.12.14.03.23.20
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 03:23:20 -0800 (PST)
-Message-ID: <b487a92d-3cc4-4086-a265-e823ac8e2bcc@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 12:23:19 +0100
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797250950; x=1828786950;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=S4GTSwZqcl9ZpKIqtmPWioNXwS70bCalQqFKxtqxtSc=;
+  b=Br1z0PfqdtSwvfLUENInGIRZg/ho6qlMWR2G0H9dUZNHHApJZjcaeUFu
+   zjUCqfs6KlLlhV84ILuAW1k1d1D0SmlRymoV29wHAH1yS6XaJ2y2xx8xb
+   HojPJVJR0BaOJkfG5oqUxXVQDEulhKHw9hQTY83N//Lt0gqbgKFyCTogd
+   7I+0wxccDcfO/bAUf4n751aPN4K7+UHNbxwBo8RdDa/h1BVSRQig+AIme
+   ewKtGJHUZEgS5xCfDqdCP2Wp8f5I9tcw4+kR18VY9gxma3KjLHaNs8B9P
+   CqKN/CrA+lABysNS7kWWLsfhIKU+hPs69RVmbXrdkflbZ/3MTLDbJlkyM
+   Q==;
+X-CSE-ConnectionGUID: 8W2Lqn87S42kJNHhYuCulg==
+X-CSE-MsgGUID: EbOk7znBQGquKyZ63hruyA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6342104"
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="6342104"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 04:22:29 -0800
+X-CSE-ConnectionGUID: vPontjvBQjazdObGNuKKYA==
+X-CSE-MsgGUID: 3jRrW7CdSPq7hqZdQunR0A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,100,1794902400"; 
+   d="scan'208";a="16414631"
+Received: from conormcd-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.245.206])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 04:22:26 -0800
+Date: Mon, 14 Dec 2026 14:22:23 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Theodore Winterbottom <TheodoreWinterbottom20661@outlook.com>,
+	Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
+Cc: Andy Shevchenko <andy.shevchenko@gmail.com>,
+	"linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>,
+	"linux-gpio@vger.kernel.org" <linux-gpio@vger.kernel.org>,
+	"rafael@kernel.org" <rafael@kernel.org>,
+	"lenb@kernel.org" <lenb@kernel.org>,
+	"mika.westerberg@linux.intel.com" <mika.westerberg@linux.intel.com>,
+	"andy@kernel.org" <andy@kernel.org>
+Subject: Re: [BUG] ACPI: Persistent GPE 0x6F interrupt storm on ASUS N6506MJ
+ (Meteor Lake), two pending GPIO SCI sources
+Message-ID: <ax_ff6gjLQy88GgA@ashevche-desk.local>
+References: <BY5PR12MB5511DCDA81590EB57E7F9F40F9512@BY5PR12MB5511.namprd12.prod.outlook.com>
+ <ax6sDfTWg6xmFj29@ashevche-desk.local>
+ <CAHp75VdUwPzTNmL7_+7JxZzuMi1WS+0RcPti0Yjm9eg75aHr7Q@mail.gmail.com>
+ <BY5PR12MB551130360898CD468C689067F9502@BY5PR12MB5511.namprd12.prod.outlook.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -114,235 +89,277 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Subject: Re: Plan to fix nvidia_wmi_ec backlight issues, help wanted
-To: Armin Wolf <W_Armin@gmx.de>, Daniel Dadap <ddadap@nvidia.com>
-Cc: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>,
-        Jingoo Han <jingoohan1@gmail.com>, Helge Deller <deller@gmx.de>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
-        linux-fbdev@vger.kernel.org, linux-acpi <linux-acpi@vger.kernel.org>,
-        "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>
-References: <f10c039b-e9ef-4aae-8291-8f1e71074586@oss.qualcomm.com>
- <afoR5jUHLPXpYJ8a@ddadap-lakeline.nvidia.com>
- <8542a7cd-2be7-4c51-b843-658d312ad1c8@gmx.de>
-Content-Language: en-US, nl
-In-Reply-To: <8542a7cd-2be7-4c51-b843-658d312ad1c8@gmx.de>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=ApN7T+9P c=1 sm=1 tr=0 ts=6b1fd1ab cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=rrvG0T/C2D967D07Ol03YQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=GHR8O2WEAAAA:20 a=e5mUnYsNAAAA:8 a=iox4zFpeAAAA:8
- a=y0RUXVbT2wVl6FlTPagA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=dawVfQjAaf238kedN5IG:22 a=Vxmtnl_E_bksehYqCbjh:22 a=WzC6qhA0u3u7Ye7llzcV:22
-X-Proofpoint-GUID: uVfeE_czHpKjNtLpirPuFJ7voVZ-bZGM
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0NSBTYWx0ZWRfX9F/mXXqlfC5u
- QAqGhDN1OFE3mxd6vx38Y8k8aESHyCH1R+43MLlWnjw0s6jnNQCjJS4W2ih44yx/rnydK+KDTTl
- A4ss+ASw7ud2i0g7wYuSZS7WVEmundGG8CfxiP5w2aZ9t/zjdJNjdRlVaLRxYk3ZQ4voTs3Ih3h
- kFAf7jLM4cUJs4c5uKVdag4C6+WCUNkb1Cd2pv/AaCkcghO3mGXWRonAqE/ZeALtG3Sox/ENZNm
- 3Df6DEx4gLZ/wu+m0nARH3AMBFsvZJ+ZAdldn+ejO1B7Y59lI63+gaFM7E5C4BH/D8igph6n9Sl
- b+mlCfO4t5QRd7zPnpaUGqq56s7l+eNSndelk406TwYBfDL04ZlXq3/UiFGqyTX48NUoORD4miI
- hmOIKYKXLrH1qXZEe+/lgvdQDUAy+HjhXRbn0/jlGUbl2CPAF9KvjbD43Y+kmNWactgt70TDRyJ
- q99cbeoWOHubyYWo7tw==
-X-Proofpoint-ORIG-GUID: uVfeE_czHpKjNtLpirPuFJ7voVZ-bZGM
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0NSBTYWx0ZWRfX3WRATVM8uDhZ
- TpGPr/zahCWAFl36As4Gda/wQYM+h0LhF5+cOC/Y/RWBzVT7SQSwEWkxjlKMxkfjse96vLY5MEo
- xF7gnexwjgKDl/Lqd/7MbYo8t3ICheg=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_03,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 clxscore=1015 priorityscore=1501 phishscore=0 impostorscore=0
- lowpriorityscore=0 adultscore=0 suspectscore=0 bulkscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140045
+In-Reply-To: <BY5PR12MB551130360898CD468C689067F9502@BY5PR12MB5511.namprd12.prod.outlook.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi,
+On Mon, Dec 14, 2026 at 10:21:44AM +0000, Theodore Winterbottom wrote:
 
-On 6-May-26 09:46, Armin Wolf wrote:
-> Am 05.05.26 um 17:51 schrieb Daniel Dadap:
->> Thanks, Hans -
->>
->> On Tue, May 05, 2026 at 11:52:55AM +0200, Hans de Goede wrote:
->>> <resend adding pdx86 list, sorry>
->>>
->>> Hi All,
->>>
->>> A while ago Nvidia introduced a new Nvidia specific firmware method
->>> for controlling the backlight on laptops with runtime switchable
->>> Nvidia hybrid graphics.
->>>
->>> This is supported through the nvidia-wmi-ec-backlight driver, but has
->>> never worked 100%.
->>>
->>> The new WMI firmware interface has a method to ask the firmware if
->>> the backlight is controlled though the EC and this the new WMI interface
->>> should be used; or if it is directly controlled by the GPU and the GPU
->>> driver's native backlight support should be used.
->>>
->>> There are several bugs in the implementation of this on various laptops:
->>>
->>> 1. The method to get the backlight control source sometimes does not
->>> report the correct value.
->>>
->>> 2. On some laptop models which method (native-gpu vs nvidia-wmi) works
->>> changes at runtime, e.g. when plugging in a charger.
->>>
->>> Known affected laptop models/bug reports about this:
->>> - Acer Predator PH315-55: needs acpi_backlight=native
->>> - Dell G15 5515 with RTX 3050: *needs* acpi_backlight=native
->>> - Dell G15 5515 with RTX 3060: *breaks* with acpi_backlight=native
->>> - Lenovo Legion Slim 7 2021
->>> - https://bugzilla.kernel.org/show_bug.cgi?id=217026
->>> - https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/work_items/784
->>> - https://gitlab.freedesktop.org/drm/amd/-/issues/4512
->>> - https://bugzilla.suse.com/show_bug.cgi?id=1217750
->>
->> I believe there were also a couple of cases where different builds of the
->> same notebook (as far as DMI quirks tables could detect) would be driven
->> by different methods, exacerbating problem (1) because adding a quirtk to
->> fix one notebook would break other versions of the "same" notebook. (Oh,
->> maybe that's the two G15 5515 bugs linked above.)
->>
->>>
->>> It turns out that under Windows both a WMI backlight driver and a GPU
->>> native backlight driver get installed and Windows simply always calls
->>> both when the backlight changes working around these kind of firmware
->>> bugs.
->>>
->>
->> Yes, it's frustrating that so many notebooks have implementations of this
->> interface that have bugs that get masked by Windows always using both of
->> the interfaces. I wonder whether Windows behaves this way because bugs of
->> this type are so prevalent, or if the bugs are prevalent because Windows
->> always behaved that way so nobody noticed.
++Cc: Alan (he is GPE expert here)
+
+> Apologies for replying privately. I will keep the mailing lists included going forward.
+> I have conducted substantially more testing since my previous reply, including identifying an important confounding factor in the initial patched/unpatched kernel comparison and experimentally isolating the individual GPIO sources responsible for the interrupt storm.
+
+> SYSTEM INFORMATION
+> ASUS Vivobook Pro 15 N6506MJ_Q543MJ
+> Intel Core Ultra 9 185H (Meteor Lake-H)
+> NVIDIA GeForce RTX 3050 6GB Laptop GPU
+> BIOS N6506MJ.313
+> openSUSE Tumbleweed
+> Kernel 7.3.8-1-default
+
+Just to be sure, can you share here the output of
+	`grep -H 15 /sys/bus/acpi/devices/*/status`
+?
+
+> INITIAL PINCTRL PATCH TESTING
+> For those who were not included in my previous reply, I compiled and tested commit 8e5ea87931e7d98626186d6ab6fed3bfa650d825 ("pinctrl: intel: Mask and clear interrupts before requesting the IRQ") against the openSUSE 7.3.8 kernel source.
+> I performed an alternating patched/unpatched/patched boot comparison, with all three tests using systemd.unit=multi-user.target.
+> Patched boot 1:
+> 41 STS disabled unmasked
+> 0 additional interrupts over 10 seconds
+> Unpatched control:
+> 160143 EN STS enabled unmasked
+> 33274 additional interrupts over 10 seconds
+> Patched boot 2:
+> 41 STS disabled unmasked
+> 0 additional interrupts over 10 seconds
+> The pinctrl_meteorlake module was loaded in all three tests. No manual GPE masking or disabling was performed.
+> On the second patched boot, the total SCI count was 112, consisting of 71 GPE 0x6E events and 41 GPE 0x6F events.
+> The patched kernel successfully registered the touchpad and initialized NVMe.
+> However, the patched build used a separately generated initramfs and lacked the distribution's proprietary NVIDIA modules. Subsequent investigation established that this is a significant confounding factor.
+> I therefore no longer consider this comparison sufficient evidence that the pinctrl patch resolves this particular interrupt storm.
+
+Would it be possible to ask distro to build a test kernel with that patch included?
+
+> IDENTIFICATION OF THE GPE ENABLE SOURCE
+> Subsequent kernel tracing on the unmodified distribution kernel established that GPE 0x6F is enabled during runtime suspension of PCIe root port 0000:00:01.0 (ACPI RP12), associated with the NVIDIA GPU.
+
+This sounds like a wakeup event that helps to get RP out from D3cold. But it's
+far from GPIO controller features.
+
+> The captured call path includes:
+> pm_runtime_work
+> rpm_suspend
+> pci_pm_runtime_suspend
+> pci_finish_runtime_suspend
+> __pci_enable_wake
+> acpi_pm_set_device_wakeup
+> __acpi_device_wakeup_enable
+> acpi_enable_gpe
+> acpi_ev_add_gpe_reference
+> I independently verified this relationship by alternating the root port's runtime power control between "auto" and "on".
+> auto: approximately 2764 interrupts/sec
+> on:   0 interrupts/sec
+> auto: approximately 2728 interrupts/sec
+> on:   0 interrupts/sec
+> The GPU itself could remain runtime-suspended while the root port was held active.
+> The GPIO status and enable registers remained unchanged across these transitions. The difference was whether the aggregate GPE was enabled.
+
+> FIRMWARE WAKE GPIO IDENTIFICATION
+> Live ACPI evaluation established the following:
+> P4WG = 0x141096 (GPP_D_22)
+> P4RN = 0x15
+> GGPE(P4WG) = 0x6F
+> The RP12._PRW method uses these configuration fields to determine the wake GPE.
+> However, GPP_D_22 is not the persistently pending GPIO.
+> The two persistently pending and enabled GPIO sources are:
+> GPP_B_20:
+>     Firmware GPIO ID = 0x141014
+>     GPE_STS = 0x00100000
+>     GPE_EN  = 0x00100000
+>     PADCFG0 = 0x80080102
 > 
-> I suspect that both scenarios apply :(
+> GPP_D_23:
+>     Firmware GPIO ID = 0x141097
+>     GPE_STS = 0x00800000
+>     GPE_EN  = 0x00C00000
+>     PADCFG0 = 0x80080102
+> The intended wake GPIO, GPP_D_22, has PADCFG0 = 0x80080100.
+> Live evaluation of the firmware's GGPE method confirms that all three GPIOs map to GPE 0x6F.
+> Both offending GPIOs appear to be configured for level-triggered, active-high SCI routing, with their inputs asserted.
+
+The GPIO to GPE mapping is setup and configured by firmware as far as I know.
+(GPIO) driver has no clue about this.
+
+> GPIO ACKNOWLEDGEMENT TESTING
+> I also evaluated the firmware's CAGS method for GPP_B_20 and GPP_D_23.
+> Both method evaluations completed successfully, but subsequent register reads continued to show the corresponding status bits asserted.
+> This is consistent with persistent level assertion or immediate reassertion, although I cannot conclusively distinguish that from unsuccessful acknowledgement at the hardware level.
+
+> EXPERIMENTAL ISOLATION OF INDIVIDUAL GPIO SOURCES
+> I developed a bounded experimental kernel module to selectively disable and subsequently restore the individual GPIO GPE enable bits.
+> The relevant GPIO community has MMIO base 0xe0d50000.
+> GPP_B GPE_STS offset: 0x230
+> GPP_B GPE_EN offset:  0x250
+> GPP_D GPE_STS offset: 0x234
+> GPP_D GPE_EN offset:  0x254
+> The experimental module validates the system model, BIOS version, GPIO controller, resource layout, live ACPI routing and original register values before performing any register writes.
+> The results were:
+> Original configuration: ~2731 interrupts/sec
+> GPP_B_20 disabled:      ~2733 interrupts/sec
+> Original restored:      ~2728 interrupts/sec
+> GPP_D_23 disabled:      ~2737 interrupts/sec
+> Original restored:      ~2738 interrupts/sec
+> Both disabled:          0 interrupts/sec
+> Original restored:      ~2739 interrupts/sec
+> Each of the two GPIO sources is independently sufficient to sustain the interrupt storm.
+> Disabling both sources eliminates the storm without globally masking GPE 0x6F.
+> The resulting register configuration is:
+> GPP_B GPE_EN: 0x00100000 -> 0x00000000
+> GPP_D GPE_EN: 0x00C00000 -> 0x00400000
+> GPP_D_22 remains enabled throughout the intervention.
+> The original register values were successfully restored following each experimental phase.
+
+> EXTENDED RUNTIME VALIDATION
+> I subsequently extended the selective GPIO isolation experiment to 240 seconds.
+> During the corrected interval, the GPE counter remained unchanged, including during GPU computational activity and subsequent runtime suspension.
+> Validation included:
+> Two successful CUDA computational workload cycles.
+> Approximately 266,801 CUDA kernel launches.
+> Verification of 1,048,576 computed integers in each workload.
+> Successful NVIDIA GPU runtime resume.
+> Successful subsequent GPU and RP12 runtime suspension.
+> Short manual peripheral functionality testing.
+> No observed peripheral enumeration changes.
+> Successful restoration of the original GPIO enable registers.
+> Hardware-initiated wake through GPP_D_22 has not yet been independently verified.
+
+> POWER CONSUMPTION
+> In the first controlled validation experiment, average turbostat measurements were:
+> Original configuration:
+>     Package power: 11.11 W
+>     Core power:     3.79 W
+>     CPU busy:       7.04%
+>     Package C2:     0%
 > 
-> That being said, i am asking myself if "both interfaces" also includes the backlight interface from the iGPU. If not then we could simply use a notifier to dynamically tie the WMI device to the Nvidia GPU backlight interface.
+> Selective GPIO isolation:
+>     Package power:  8.96 W
+>     Core power:     1.88 W
+>     CPU busy:       2.85%
+>     Package C2:    23.40%
 > 
->>> When this first came up, about 2 years ago, I came up with the below
->>> plan to fix this. Nvidia was supposed to work in implementing this,
->>> but so far an implementation of this plan has not happened.
->>>
->>> Note I do not have time to work on this myself. I'm posting this here
->>> in the hope that either Nvidia will pick this up after all; or that
->>> someone else can make this happen.
->>>
->>> I'm more then happy to help answering any questions which may come up
->>> while implementing this; and to review the resulting patches.
->>>
->>
->> Sorry about that - I totally forgot about this proposal. I'm still happy
->> to help here, although if someone else is especially eager to implement
->> these changes, I'm also happy to answer questions, test, review, and help
->> in other ways as bandwidth allows. I have some clarifying questions about
->> the plan - it's been some time since we talked about this, so I apologize
->> if I've already asked these questions and you've already answered them.
->>  
->>>
->>> The plan
->>> ========
->>>
->>> 1. Modify the core backlight code to allow registering a backlight-device
->>> for in kernel use only, disabling the registering of a class device under
->>> /sys/class/backlight .
->>>
->>> 2. Add a new backlight-aggregate.c backlight driver, which exports a
->>> devm_backlight_aggregate_register_or_add() function. Drivers can call
->>> this passing in an existing backlight-device (with its sysfs interface
->>> disabled). This either creates a singleton /sys/class/backlight/aggregate
->>> device, or adds the passed in backlight to the existing singleton instance
->>> if it already exists.
->>>
->>> This new driver always exposes a range of 0-255 to userspace. This acts
->>> as a proxie for any backlight-devices registered to be part of
->>> the aggregate, forwarding any brightness set calls to all backlights,
->>> scaled to their actual range. For reads this will report the last set
->>> brightness value (starting with the value of the first registered
->>> backlight-device).
->>>
->>> 3. Add a new nvidia_wmi_ec_and_native type to drivers/acpi/video_detect.c
->>> for both DMI quirks and commandline handling.
->>>
->>
->> So by default both the native and GPU drivers would register a "normal"
->> backlight handler, and if the "both" quirk is set (or if requested via
->> kernel command line) they'll register with the aggregate device?
->>
->> Would it make sense to make this more generic, with a parameter which
->> can be set via command line or quirks for which backlight devices to
->> aggregate? And then maybe instead of a new "nvidia_wmi_ec_and_native"
->> backlight type in video_detect.c, it could be called "aggregate" or
->> something else along those lines, used in combination with the list of
->> backlight types to aggregate.
->>
->> Have we seen systems where both the iGPU and dGPU register their own
->> native handlers? I vaguely recall seeing such a system, but I do not
->> keep careful notes about this sort of thing, so I'm not certain. If
->> there are indeed such systems, then "native" might not be specific
->> enough, and it may be necessary to explicitly name backlight drivers
->> individually in order to aggregate them.
->>>
->>> 4. Modify acpi_video_backlight_use_native() to also return true if
->>> the __acpi_video_get_backlight_type() call there returns the new
->>> acpi_backlight_nvidia_wmi_ec_and_native.
->>
->>> 5. Add a new devm_backlight_device_register_native() helper which
->>> calls __acpi_video_get_backlight_type(true, NULL) and if that returns
->>> the new nvidia_wmi_ec_and_native type then registers the passed in
->>> backlight with the flag to not register a sysfs class interface and
->>> then on success calls the new devm_backlight_aggregate_register_or_add()
->>> with the just registered backlight device; and if the returned type
->>> instead is acpi_backlight_native register the passed in backlight
->>> normally through devm_backlight_device_register()
->>>
->>> 5. Modify the i915 and amdgpu drivers to use the new
->>> devm_backlight_device_register_native() helper. Since this new helper
->>> checks the backlight-type itself, drop acpi_video_backlight_use_native()
->>> checks *if* the registration is the only thing guarded by that check.
->>>
->>> 6. drivers/platform/x86/nvidia-wmi-ec-backlight.c to not return
->>> early from probe when acpi_video_get_backlight_type() returns
->>> the new nvidia_wmi_ec_and_native type and for that type make it
->>> registers its backlight with the flag to not register a sysfs class
->>> interface and then on success calls the new
->>> devm_backlight_aggregate_register_or_add().
->>>
->>
->> There still isn't anything tying a particular sysfs backlight interface
->> node to a specific display panel, right? Is there a plan to eventually
->> support this? How would this interact with that plan? I'm just a little
->> worried about designing ourselves into a corner that makes things harder
->> to untangle individual devices later if the need arises.
+> Original configuration restored:
+>     Package power: 11.04 W
+>     Core power:     3.69 W
+>     CPU busy:       6.80%
+>     Package C2:     0%
+> This represents approximately a 19.3% reduction in CPU package power.
+> A subsequent experiment reproduced the improvement, with package power decreasing from approximately 11.73 W to 9.18 W, a reduction of approximately 21.8%.
+
+> SYSTEM SUSPEND/RESUME VALIDATION
+> I also developed a separate experimental module to apply the selective GPIO isolation during system suspend preparation and restore the original register values following resume.
+> Two RTC-timed s2idle suspend/resume experiments completed successfully, each lasting approximately 56 seconds.
+> The selective GPIO configuration survived suspension, and the original GPIO enable registers were successfully restored following resume.
+> There were no observed suspend/resume failures, although some PCIe and interrupt-routing warnings occurred during resume.
+> The system still failed to achieve hardware S0ix residency despite entering CPU package C10 during suspension. I am investigating that separately, since eliminating the GPIO interrupt storm was not sufficient to resolve it.
+
+> CURRENT INTERPRETATION
+> The evidence currently suggests that runtime suspension of RP12 enables GPE 0x6F for its intended wake GPIO, GPP_D_22.
+> However, two other persistently asserted GPIO SCI sources share the same aggregate GPE. Once it is enabled, those sources sustain the interrupt storm.
+> The firmware's _L6F, AL6F and SL6F methods do not appear to contain explicit servicing or acknowledgement logic for these two sources.
+> I have not yet established:
+> The physical functions of GPP_B_20 and GPP_D_23.
+
+Their functions in accordance with PADCFG0 values are GPIO. And the route for
+interrupt is SCI. The real idea behind that is what OEM connected to those pins
+on PCB level. Not that I may anyhow help with without schematics.
+
+> Why the firmware configures both as enabled SCI sources.
+
+Exactly a perfect question! But not to me, I would love to know the answer,
+but this all is done outside of the pin control and GPIO drivers.
+
+> Whether their persistent assertion is expected.
+> Whether permanently disabling either source would interfere with any hardware functionality.
+> Whether the original pinctrl patch independently affects this problem when the NVIDIA runtime power-management configuration is held constant.
+> Consequently, the selective GPIO isolation should be considered an experimental diagnostic intervention rather than a proposed production fix.
+> The diagnostic modules perform direct MMIO accesses. Although they validate and restore the relevant register values, their accesses are not synchronized with all possible firmware or driver accesses.
+
+> REQUEST FOR GUIDANCE
+> Given these findings, I would appreciate guidance on the following:
+> Is the sharing of GPE 0x6F between RP12's intended wake GPIO and the other SCI sources expected on Meteor Lake?
+
+No idea, it is not related to the SoC, it's related to firmware / platform
+vendor(s).
+
+> Is there an appropriate mechanism in the Intel pinctrl or ACPI subsystem to handle persistently asserted GPIO SCI sources sharing an aggregate GPE?
+
+You can block them as "spurious" interrupts, moreover somebody recently
+submitted a patch to disable events on some dGPU on AMD machines.
+
+https://lore.kernel.org/linux-gpio/20261125-legion-gpio-wake-v1-1-8d49be040868@proton.me/
+
+In that thread Mika proposed a patch to handle GPEs in ACPI for all. Have you
+had a chance to test that one as well?
+
+> Does this appear to be primarily a firmware configuration or event-handling defect?
+
+Most of the GPIO related issues are firmware misconfiguration / misunderstandings.
+But driver's or system's bugs are not fully excluded.
+
+> Are there additional Intel GPIO diagnostic registers or documentation that would help identify the intended physical functions of GPP_B_20 and GPP_D_23?
+
+See above, nothing more I can tell. The driver pinctrl-intel.c has bitfield
+descriptions for most needed ones and you see no magic is there, I decoded it
+above for you.
+
+> Would a more tightly controlled test of the referenced pinctrl patch, with equivalent NVIDIA driver and runtime power-management configurations, be useful?
+
+Any additional test cases (even if they are not appear to be related to the
+changes) are always appreciated. A comprehensive testing is what we usually
+miss for Linux (or say, non-Windows) OS.
+
+> I have also contacted ASUS requesting escalation to firmware engineering and
+> opened an openSUSE bug report:
+> https://bugzilla.suse.com/show_bug.cgi?id=1295382
+> I have retained the diagnostic kernel module source code, complete kernel traces, ACPI table disassembly, GPIO register snapshots, power measurements, CUDA validation results and suspend/resume logs.
+> I can provide any of these materials in whichever format is most useful for further investigation.
+
+Perhaps Alan can give a fresh view on all this and suggest something
+interesting to try.
+
+> ________________________________________
+> From: Andy Shevchenko <andy.shevchenko@gmail.com>
+> Sent: Sunday, December 13, 2026 09:35
+> To: Andy Shevchenko <andriy.shevchenko@intel.com>
+> Cc: Theodore Winterbottom <TheodoreWinterbottom20661@outlook.com>; linux-acpi@vger.kernel.org <linux-acpi@vger.kernel.org>; linux-gpio@vger.kernel.org <linux-gpio@vger.kernel.org>; rafael@kernel.org <rafael@kernel.org>; lenb@kernel.org <lenb@kernel.org>; mika.westerberg@linux.intel.com <mika.westerberg@linux.intel.com>; andy@kernel.org <andy@kernel.org>
+> Subject: Re: [BUG] ACPI: Persistent GPE 0x6F interrupt storm on ASUS N6506MJ (Meteor Lake), two pending GPIO SCI sources
+>  
+> On Sun, Dec 13, 2026 at 4:30 PM Andy Shevchenko
+> <andriy.shevchenko@intel.com> wrote:
+> > On Sun, Dec 13, 2026 at 09:07:35AM +0000, Theodore Winterbottom wrote:
+> >
+> > > I am investigating a persistent ACPI GPE 0x6F interrupt storm on an ASUS
+> > > Vivobook Pro 15 N6506MJ. I have narrowed the issue down to two pending and
+> > > enabled GPIO events that the firmware's routing logic maps to GPE 0x6F.
+> > > I would appreciate assistance from the ACPI and Intel pinctrl maintainers in
+> > > determining the underlying cause and whether a safe kernel-level workaround
+> > > is feasible.
+> >
+> > Isn't this the same that was reported earlier
+> > https://lore.kernel.org/linux-gpio/CANRTNrMwu27kejOB=G3XoTKHuD5wbwvjymyEmThWB_zFkBH6Sg@mail.gmail.com/
+> > ?
+> >
+> > The patch is available in my tree
+> > 8e5ea87931e7 ("pinctrl: intel: Mask and clear interrupts before requesting the IRQ")
+> > (in the browser you can get it here https://git.kernel.org/torvalds/c/8e5ea87931e7)
 > 
-> Good point. I think it would be better if the GPU drivers themself figure out if a given DRM connector belongs to the internal panel.
-> They could then register with a notifier that notifies the WMI driver whenever the "official" backlight interface was changed to update the EC state as needed.
+> Sorry, wrong tree, the correct URL is this
+> https://git.kernel.org/pub/scm/linux/kernel/git/pinctrl/intel.git/commit/?id=8e5ea87931e7d98626186d6ab6fed3bfa650d825
 > 
-> If only the Nvidia GPU is supposed to interact with this WMI device, then we could implement this as a private interface inside nova/noveau. Otherwise we might need to come up with a more generic API.
+> > and will be passed to v7.5-rc1.
+> 
+> 
+> --
+> With Best Regards,
+> Andy Shevchenko
 
-See my reply to Daniel, the problem is that when in dynamic mode, and the iGPU
-(which may be AMD) is driving the panel we may need to use the amdgpu driver's
-native backlight control even though the WMI interface claims it is in control.
-
-Adding hooks to all native GPU drivers to call the WMI backlight method to have
-it mirror their setting is an interesting proposal.
-
-But I'm not sure this is a good solution because it is not really generic and
-it will not work when dynamically switching the panel from one GPU to the other
-GPU, while userspace expects there to be only 1 backlight device. Desktop
-environments do deal with there being 2 native backlight devices on hybrid
-GPU setups but they only detect which one to use at startup and then open
-a single backlight device. At least this is what GNOME does.
-
-Regards,
-
-Hans
-
-
-
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
