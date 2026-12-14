@@ -1,102 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.139
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797264440;
-	b=lR3k8H5IgcQRCChtnwYDysJechJ5xHa6fau3/7kLSHGObjusnyZB+lFLhuDFpBeQBMlI
-	 W43pkD93tjhJHUpFSyOTroLft6KHBGlrDkilBjv3qTDyv0qZD98PtxLDBiT2D9ztiGVbs
-	 VhrcCnrADqJjFe6efWzy3Lop7TXaFt3Hh4giReO1s+UXgEgilQEcCJF1P9qRqP47EbIIf
-	 8ulevwK9S4bR07ESDUNgpHOszxYDc/WNoEMp6z0fDil5bQ838MEt8ft1F8nlCvtQtV2Vn
-	 c3lKKHBXqTOxS3XOxsOsvb7r9T+ivjqfCVspHIZsMBI+VyKKqvF6im66JX9XUL+eqIw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797264440;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Lkigdg1az0iZbcweZ7Xqrbc8vx68/dfv/Cn/wmrKLyU=;
-	b=eqfHhe5LRTQDoKyX88wJSIp23mBP/MCZ6GYzIULZGpsIBOm1zmHEpfNyGUcSXh/xc5xh
-	 kCc2F/bMrv0GZ1twEV2leIz9N5iRKTiCUiOQ8tVptpx4AQaZiGBvP7lsl6OXpablO1jwR
-	 IzVsbiFum2XYKF0YjJvPmj+ttkiZ/cc7F6I509ZX4055vNnkyUQXtjUGS57eqUQMByzA0
-	 +hHrtlpYRz3yneRu/m/HDX11r/sqpgYDAiijjvliZTHaTDfqNGG/YCl9q32y6blN53Vv5
-	 WBubqt1nOSr84Vg5fvW5kYbd2tywWh43mLHGBpONppruJ5bOiEOg31sePgObSuaOKKQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=os.amperecomputing.com;
-	spf=pass smtp.mailfrom=os.amperecomputing.com;
-	dkim=pass header.d=os.amperecomputing.com header.i=@os.amperecomputing.com header.a=rsa-sha256 header.s=selector2 header.b=TgjTvo4z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.139
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11022139.outbound.protection.outlook.com [40.107.209.139])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797267254;
+	b=jYEoddSDrKaFlcsZ5yxTBYBZTkd8K9mlSZTa0LQVkOf5zuCEg7AQ/v0sv+7wdCdLCRIx
+	 u4gEWezLtvO4yqziqahQkHK3rHOSW3xrGof01aFp/ugQveXcgwKC3nFLeFsv2B4XSgKI5
+	 nY1LO5qi5VLIJfDCI/YTifmyS7r+Zo3zknYmnUOZ1GLaRNgPeltCh8EFby/EDt8NLGeMR
+	 rNXcbOj/3t/RgGLPNM7DqalgbcR00mbHBzOPXO2HvbPeefemIxQW1+dp1Bn95LmT0ilTm
+	 Fo/+v87GKnIPoC/HcX9Z75HHzQHOVOa1Ilb89JonIGHdQfx2cqlXlVAoG5Lh6NZ2/Nw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267254;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:User-Agent:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=kIhvntvSw0K080kYNAKwTGaZC685O7Zv/SEH6rh8zAc=;
+	b=vTSfLe4yfPElM4PRkXJbz2PC6wl9Jv8aTNSjCY+53OVhVzy4mk3pr2+yVxWOzJ19p/nF
+	 zzUi6aU5A8upcqRMgYWs73DBmrUXc8qiy1KlaSUWXxyGvYSuG1owY+9uE+LruJApUMW7i
+	 Kgm614TePkQSe+QUdT2mfAMYHtW7JNbYs3uRdm+XZQoAnyZnoaoi4hCK3Pw9N+J2bfzIp
+	 AYjtEDG5mCT/DFrh2B53maw07DF8x5Zs5FODkjHI7SkOBqkuCyyWGsAXBbwBY8/1a4DLz
+	 lsb65rxdxjly5G5qSYKMvS89yb7yC4BRucFRgIXOl7DUnmU60Fo+jM8tSueRQINi5yA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=beagleboard.org;
+	spf=fail smtp.mailfrom=beagleboard.org;
+	dkim=pass header.d=beagleboard.org header.i=@beagleboard.org header.a=rsa-sha256 header.s=google header.b=iMPCL623;
+	arc=none smtp.remote-ip=209.85.215.173
+Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2F48606A327;
-	Mon, 14 Dec 2026 16:07:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2F48606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=os.amperecomputing.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=os.amperecomputing.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3269606A327
+	for <linux-acpi@vger.kernel.org>; Mon, 14 Dec 2026 16:54:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3269606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=beagleboard.org
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=beagleboard.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=os.amperecomputing.com header.i=@os.amperecomputing.com header.a=rsa-sha256 header.s=selector2 header.b=TgjTvo4z
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MIXoe/1HuEKrMZ5HkIoYIvn9F4Z1PnufbKdcysdJXsMUKu1nkCYWJ78uMxFhYMqd4CeGKnDzokxdJCyKdpp5Hshdopb72+sIoh2ENqar25/FCp8cucgmHJw3QlcUN3LjFMFtjF75MskXjTz0QmkPr1jnGWjjyOlXJBt4tLbjIhzPSR/UWmQD6cTDqMCyYBQ9Sek2a6P/kiGUwEr+8RQy7ZV7lKERSwkKWg7TD30rACw9vPkNHUxpjvBeqnXXz7Ko7L6wsbvQosuWA1sZRjWg7d7t/y9vy6jYspmcuHb5GgLjAuQqRjHK9/GdhvhLcESFfFnnZTdSlge4WzeDrqUx5Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Lkigdg1az0iZbcweZ7Xqrbc8vx68/dfv/Cn/wmrKLyU=;
- b=fvn2XunN4Ll0DHr6Dp6RIdIyh7Chi7pwO75oaEQJyXi2WeyhKh7ZS2XS/sAgTgY40a4oQErmn6Mo4vqNy5O90tgceg5i8dMsdFzM4L32lYgUbtcDEK1PnU4/9sxrxNW9fXtuLyps833pZc4Mj+EZHzOffA7m7LDcHUnVnQ0b/tjpyFg7PmP+wSvWZrtJ6IwundnSwPmSW3qIF3iUPoIogtjcs5wLJRLSaxfkcVHpwqowk3GFavRAJ6vcH4LD4zA8Swn6UWbTkkm/+3cb4bkJZoifsZ5PEa9AZhee7iryLLh7l7nN7iiwTIuZ+9TyCTZsMIelZN+dCdp+ytJI7ctZ3Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=os.amperecomputing.com; dmarc=pass action=none
- header.from=os.amperecomputing.com; dkim=pass
- header.d=os.amperecomputing.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=beagleboard.org header.i=@beagleboard.org header.a=rsa-sha256 header.s=google header.b=iMPCL623
+Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cded3aee68bso125696a12.0
+        for <linux-acpi@vger.kernel.org>; Mon, 14 Dec 2026 08:54:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=os.amperecomputing.com; s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Lkigdg1az0iZbcweZ7Xqrbc8vx68/dfv/Cn/wmrKLyU=;
- b=TgjTvo4zQdYEVzSkAQ5TJSYOE+5dLqg1CjTLOrj5Sl4P3TBLs6x+UPOrJpeB0QL7yzBz+egt5Q1upcGsk2KXI2/19+NES3/6O7xUL6yzV1u8k+13a/trK3ecBFCMbvhT/TMGrMSTBujSa5f8qVqjItg1p34K8SqgWag7nj/Kd48=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=os.amperecomputing.com;
-Received: from LY0PR01MB165754.prod.exchangelabs.com (2603:10b6:404:212::11)
- by DM4PR01MB7596.prod.exchangelabs.com (2603:10b6:8:60::8) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6; Mon, 14 Dec 2026 16:07:13 +0000
-Received: from LY0PR01MB165754.prod.exchangelabs.com
- ([fe80::76a1:3b69:a2fb:3b2b]) by LY0PR01MB165754.prod.exchangelabs.com
- ([fe80::76a1:3b69:a2fb:3b2b%5]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
- 16:07:13 +0000
-From: Adam Young <admiyo@os.amperecomputing.com>
-To: Sudeep Holla <sudeep.holla@kernel.org>,
-	Jassi Brar <jassisinghbrar@gmail.com>
-Cc: linux-kernel@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	linux-acpi@vger.kernel.org,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Huisong Li <lihuisong@huawei.com>,
-	MyungJoo Ham <myungjoo.ham@samsung.com>,
-	Kyungmin Park <kyungmin.park@samsung.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v3] mailbox/pcc.c: ignore errors on type 4 channels.
-Date: Mon, 14 Dec 2026 11:07:09 -0500
-Message-ID: <20261214160709.1203742-1-admiyo@os.amperecomputing.com>
-X-Mailer: git-send-email 2.53.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: CH2PR18CA0012.namprd18.prod.outlook.com
- (2603:10b6:610:4f::22) To LY0PR01MB165754.prod.exchangelabs.com
- (2603:10b6:404:212::11)
+        d=beagleboard.org; s=google; t=1797267253; x=1797872053; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:user-agent
+         :message-id:date:references:in-reply-to:subject:cc:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=kIhvntvSw0K080kYNAKwTGaZC685O7Zv/SEH6rh8zAc=;
+        b=iMPCL623CsCUZogUSpIHwLkobaXinRxzoHRV5CLfjv8dusH+PMWYxbeaEBd824zOdZ
+         dNqGaoE0+GJ/AuwljNtAg6+7mWW3j8w9fatb006z/BV36pMX2PQsIncdiqmxO6JVcQEV
+         5H7NgAKrEGyLGIP2VPOdlQFUsDlY6xoXAb2MkrIETdZ/v4vMs0+BAsuNEE1Y15+TiKkt
+         BhI8iU7l0jH0Db431aLLB/r81dOk72Tw2OCsQpBPBV3c3e3IDOXURqNOrY9O1eFADk2c
+         zN/ragz9cJ6UR/9wr5NXlVfztN9u0x0hXCMHCkYqnp/6f5wWeSU8/J5ptXQFMyD6w9ri
+         UhtA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797267253; x=1797872053;
+        h=content-transfer-encoding:content-type:mime-version:user-agent
+         :message-id:date:references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kIhvntvSw0K080kYNAKwTGaZC685O7Zv/SEH6rh8zAc=;
+        b=CMFSpPLZLsADgayYZZ5Rp7hDKHYgy3JE4+1DwYqy1BE6wjvQfdZbEttEjsZlbyNB2t
+         MH+XaubV1Sd7jyWhpItixiHdhLSYIwxQSIcsQSCOd8Zirl63tHu63WR2jThdZhIpdGPo
+         wlQNi6eruI9SKSMiGkan1Oz3vlQ+qAAV7HWc4IGuu8bKwmThP1ECpa7Vnyf6B+xbrF+C
+         0rW5iCLdYB4GLr/vhq75pIYBtLc1BTOflYE5u2ckcFlD+MeXxSiE3WhVtntP6mSbSJwb
+         9m0kYMmqx7mVc3O6OvwYEVptSM1wtoVYWWUM3HH7mwMID/ug1XVs0opbRUYhqx/UFWKv
+         Q0eQ==
+X-Forwarded-Encrypted: i=1; AL+hErE37n8BqUjEDZ6f3/77UaEMYCqnOCTNas9cKYo1cPA5qEOMsfeLpnMDeT2nhfbx9XENLaLypnA1cR1p@vger.kernel.org
+X-Gm-Message-State: AB4q+uHnx06xQBBOwFG0rVp0/uhHSfZr3zOi8I02LkIm05p6di3x9wza
+	u07qqC99vYGyhrzMS1/s6VDcxx9vqX2+Y6SwjjBPd6MuvhkVmTgI8x4dTevfZzD3+A==
+X-Gm-Gg: AZFdTZe9uMT8Qexoyj7IzYMNOaxwhrz1UtLP5GSyjdH5d73amPbPUF65VhqS73tc3+G
+	29+Tczv78xPrkW7aFTreMlL5py6uTK9udBHJRoaHykteZ11iVQ/qn0K7JASDL+5oyKKQMDNv3C1
+	D0MqWUjtAp5spxHolFOU3IeeYEt1ycbFUTMP3+BQ8x/SgXknbMkyfyhJKGBhkhpf3mz6eWXYG+p
+	qYCYv8St37HjpYH/rCSuEsTOsElSuPXfwrzwMvuFftwpkKa8D/kwRzk+yvZBod/Wp6zlhCyARaJ
+	VJOJA8LJHLgivfLjXZNq2LPCLhMiwJsxV33wNy1ql4/o7eGIcokDLx2ZhNNuLFaJwaSmHAMzWG1
+	NdyFb2mYjhbbWDiyT+rCq3T7WE985ACBrlCUAXjDAXRw5bUamHAXF3BnVGW3BwR/YaIivbqU8ub
+	Fds+CEEuRBcattwxFAaOZoCAmcwp00jmaf7SAin1HgChEhu9CjsdO02BZENhZ7MN0tEopb4XSM1
+	mi2HX4ejgjme0Ay1nTJBi6SAyTcDEVQVldMQioAYlY0TLK4fXsfxHRdqkzi2KbExw9YMmOOVBon
+	ZQ90bYjDFsz89eaWyQDu0cOsN6SLcec=
+X-Received: by 2002:a17:903:1a67:b0:2f3:fd5a:8c8 with SMTP id d9443c01a7336-2f4fadf9310mr5295745ad.26.1797267253033;
+        Mon, 14 Dec 2026 08:54:13 -0800 (PST)
+Received: from fedorapc ([2405:201:4019:32fc:3c55:6b24:5147:322b])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b9d22fsm48203485ad.67.2026.12.14.08.54.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 08:54:12 -0800 (PST)
+From: Ayush Singh <ayush@beagleboard.org>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: Ayush Singh <ayush@beagleboard.org>,  Len Brown <lenb@kernel.org>,
+  linux-acpi@vger.kernel.org,  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] ACPI: power: Serialize power resource _ON and _OFF
+ methods
+In-Reply-To: <CAJZ5v0gTXqaXkeB45zsjVpsFobf5+ue9Lnp=5c=x-RP-MeGh+Q@mail.gmail.com>
+References: <20261210-ssd-fix-v3-1-3cf8d2ec9ff8@beagleboard.org>
+	<CAJZ5v0gTXqaXkeB45zsjVpsFobf5+ue9Lnp=5c=x-RP-MeGh+Q@mail.gmail.com>
+Date: Mon, 14 Dec 2026 22:24:09 +0530
+Message-ID: <87qzfj4xce.fsf@beagleboard.org>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -106,93 +100,108 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LY0PR01MB165754:EE_|DM4PR01MB7596:EE_
-X-MS-Office365-Filtering-Correlation-Id: 759cc59e-c5f5-4aa2-b770-08df59fc510b
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|376014|7416014|366016|23010399003|1800799024|11063799006|261009223027099003|55112099003|18002099003|56012099006|261028144727099003|261102123227099003|261021135927099003|261021121427099003|261026140227099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	LONUTEd5ZsK3NbcQXKp55RM7iLF6DNQyy7+cTElMJyS5DOh+daduE2pk/dQeBS2rgZuzCGraBHqVGNxLskstWg2lUStQlKakrCOqN0RszWA3zm2corTfcoNus+TfX/5X6CqyjOGADvlcPULYmXzpQgizjn0Vfd5QD3mERFS9t3wpa8dPBRuczRle8SKO9OW28u0IScq2ILRU4qGAR8054DtlYQgzu8aagOYnt+/S5vW8eeYf5jhXQ0SJYOzjSJcvMuBqHEaFOHQ7VrNCc0l3/YC5q5sLFuJ2szwQxXKoTPSTzZP8U/IdqorJb1yNFyHfsrVCFEoAi8+SYERq3Kbzp4pukSEG2bIjy050wvn/1HSgwK6Kpw7Ircot27yDcaATmfnGIfwFHs4xPgIBbBT/TuYN8fPzi4b3QD3ljnSdkOTWUWPO90g3KCouJjlZJjzgN0UsG7yWXsktbkimjv9xZ0dxlQ/3zJCV7U2+a3u7LYyEU9KwUy9kexzYAVUoaKl3G/tLy25v2rat2JKCHB4bmYkldT8yo6QwoukKXvhjM61OXARoLcH2w+KIN11wf3X92FRxHJbdDAZIdtkidwrghYiE+mskeHdLYP0GmSWDg0fIxprSugXbyTufAKRwF5UE
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LY0PR01MB165754.prod.exchangelabs.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(376014)(7416014)(366016)(23010399003)(1800799024)(11063799006)(261009223027099003)(55112099003)(18002099003)(56012099006)(261028144727099003)(261102123227099003)(261021135927099003)(261021121427099003)(261026140227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?vU6py445tPhG2W9nQpVLr005yQtXCkQfPpfTRwF1burprOrCm8EtWnC0QUfl?=
- =?us-ascii?Q?wdwLMjxTLc+9NDeysJcMmbXFQteQdvS7MiYBF6wC04Zl/YQ1Gj6+FNeWSIVO?=
- =?us-ascii?Q?VYKThhPnPAiMLwrz95gjwWjFP7h9Nzxd2ufUKL5DCvdsEInH70Virj3Dfk2p?=
- =?us-ascii?Q?XuNgk7rAL60l9IQpRIfbOjPdxd7dTljZgXnPy8KIer2zUTi/4yuhgsxTChII?=
- =?us-ascii?Q?5DtyJdVHfLbKgaDKaJLK6cn2ZeNINDvu0NsWYmoqBqXc4YpVAbVziN1SDqrY?=
- =?us-ascii?Q?wEBkDVxHdzn4zhqlnuHnr0gR9+jiUt2PVc0a0B6WVUybKOvwSE0ewWDqSjzX?=
- =?us-ascii?Q?TI2QXs5wRWyUiDRyB+8jBF0A3rH6n+YSzkfwsoyxAOBvF0wf1ZY80KB40VeC?=
- =?us-ascii?Q?L8sR9LGvhT82gYlIBjo8ylHf72WYMlY+EsEIk9hWzhMz7Dj8Ci5Ihqy4c1s/?=
- =?us-ascii?Q?hdljvx3Hm6nLF8p1M3K5izmW45uPOyaJSCgtuvgis8hwP9LBeeBCnuN2DBrE?=
- =?us-ascii?Q?ZqIiMGKACwpF6gmXyKBiiv93TdnHGj7Jq0Juh4udI3Aef/YOiXx22DV/Gjd0?=
- =?us-ascii?Q?NQMoYYELXHi1N3X/XQGzibMHEeq3tky3AJ2CwF4JLhy5eiITYERbSKLB34iq?=
- =?us-ascii?Q?65oXPA6tuxEuXESJYABMsbOotl9ScOQEpML8k/OZd0DgOxtNM0rHug6854xp?=
- =?us-ascii?Q?5F/NCYLDSRxbb7OHWaxBjbYmeQhmj1dJLEMIi9v/PNzzWciCX1j2gd4fGjPe?=
- =?us-ascii?Q?dejb6z/O2ykiA7I3YjSyVrLHabmCOzG6afbNkWmKO16oBoPFoOx7y31SbNgs?=
- =?us-ascii?Q?uf0fXX4tid8rYnhoXoFHu/SYs3dWaj2a7ZpC8y/LYVLkySzW6mjEBy61EjHy?=
- =?us-ascii?Q?QjurfwO98ebBWSEIvCroDbqk0MCVT5mdw1QlN40PxwKAXavrNkw+oMBytmSD?=
- =?us-ascii?Q?ImUQObN5KNCvFCrAMr3Lz9qAh3qXxz8R8dYfUVbLrSUu+phTZn74T4rauezb?=
- =?us-ascii?Q?YiKoX5cU4wesVSJSBMx/qMLFILLoQcuzW6Va879o9tSvMnVWNf2MdkvfGA7P?=
- =?us-ascii?Q?5aP5POAwJRk6g8LAZOUFcmQ1qfh4ObGJ/UvGz5isvTSPFBJxC2/35VIewvDN?=
- =?us-ascii?Q?OzSWdNwJeJMYNxfPBzcmbeCu3Ddsrarmx0plTV/RFv77G4ikK2Y0KQgu4cdj?=
- =?us-ascii?Q?1yhahUM9JBB48G4wgGFNRHYZkPCPAiyJVNg3h5M5tt2BV3PF3oyBpGMdZvlV?=
- =?us-ascii?Q?1SLSh4Cm9gfBVzrh0vNxLuTGZfSHG2qEcGJ2klBtC9PjEw/5I2xXTH2q4xzE?=
- =?us-ascii?Q?0xHcyFnVRX7SjzePoYhbzj9wFfCdFWzvbAXpo7ZglGPJl0l2TqJK/tCX9aHm?=
- =?us-ascii?Q?l/++G+sHduJuM3nH91KJSCtY2ml8VBd5qElUapbYrr2gI42Sv1QR3A3OprRI?=
- =?us-ascii?Q?3z3zFHN0HFXY27GT9ayelRtUEWPK0XlFH5THCCaQRezIPFtAnDVQwcJ8OSxY?=
- =?us-ascii?Q?lEmYtdn8W260b6QCBm4NneSebGNPhwjgAfSgveFmA7SrPxUZLttGG5lnkMvh?=
- =?us-ascii?Q?sCxhNn4w+ByNIcaYn7OlqrXlutkVzMv69swIjxqqE8MHtDV97Uq6d3bNfjYF?=
- =?us-ascii?Q?u2Z6l8f1o4cmjOnpjKS6rrP9C+d0y6xxVjfkxS8cDCzhkcF6hH3REE+snO7M?=
- =?us-ascii?Q?JejXWLqjoJ56sBLeqHGhyKp5SMu3eahdoyuC5MwU7CuSX6iA5Uwkeu2s8EBx?=
- =?us-ascii?Q?Lvp0DBaUduItRFWVQywmtljbYSkieMh+cfApTfnWJ7O3Dod7J3eB0UQprNSs?=
-X-MS-Exchange-AntiSpam-MessageData-1:
-	4lRmaHVYwLHwCG5alBbPmqrEBSEdNLnraYY+7S4aGQapw6GLMiRsOIwQ
-X-OriginatorOrg: os.amperecomputing.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 759cc59e-c5f5-4aa2-b770-08df59fc510b
-X-MS-Exchange-CrossTenant-AuthSource: LY0PR01MB165754.prod.exchangelabs.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:07:13.6705
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3bc2b170-fd94-476d-b0ce-4229bdc904a7
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 8+MBvrnIrE54HxTj2AbumquoVgahchv5aHHM/oPWZG8w10ETZKN9Hlbk2CdcJzfnRoOVnnJAKycnGmg51Ja7RO24zZVs2mlgwRJTTbPXh+mWL8nxJuiBvL8z/5FiuIKJ
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR01MB7596
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-THE ACPI spec states:
+"Rafael J. Wysocki (Intel)" <rafael@kernel.org> writes:
 
-"[The Error status register] Contains the processor relative address,
-represented in Generic Address Structure (GAS) format, of the Error status
-register. This field is ignored by the OSPM on slave channels"
+> On Thu, Dec 10, 2026 at 6:10=E2=80=AFAM Ayush Singh <ayush@beagleboard.or=
+g> wrote:
+>>
+>> On the Lenovo Yoga Pro 7 14AKP10 (83KG, AMD Krackan), the NVMe drive in
+>> the second M.2 slot is frequently lost after resuming from s2idle:
+>>
+>>   pcieport 0000:00:02.1: broken device, retraining non-functional downst=
+ream link at 2.5GT/s
+>>   pcieport 0000:00:02.1: retraining failed
+>>   pcieport 0000:00:02.1: Data Link Layer Link Active not set in 100 msec
+>>   nvme nvme1: Disabling device after reset failure: -19
+>>
+>> The _ON methods of the two M.2 slots' power resources update a clock
+>> control register shared by both slots without any locking, and sleep in
+>> the middle of the update. Since the root ports are resumed
+>> asynchronously, the two methods can run concurrently, and one of them
+>> can undo the other's change, leaving that slot's reference clock
+>> disabled. Its link then never trains.
+>>
+>> The same symptom has been reported on the closely related IdeaPad Pro 5
+>> 14AKP10 (83JL) [0], which likely has the same problem and should be
+>> fixed by this as well.
+>>
+>> Evaluate power resource _ON and _OFF methods under a dedicated mutex,
+>> so that they cannot interleave with each other. A separate lock is used
+>> rather than acpi_evaluate_object_exclusive(), because the latter is
+>> shared with unrelated methods and held across OperationRegion handlers,
+>> which may runtime-resume devices and so evaluate _ON themselves.
+>>
+>> With this, 20/20 s2idle cycles succeeded, versus failure within 1-2
+>> cycles before.
+>>
+>> [0]: https://ratatoskr.run/linux-pci/2026/04/6586201/t
+>>
+>> Suggested-by: Rafael J. Wysocki <rafael@kernel.org>
+>> Assisted-by: claude-opus-5-5
+>> Signed-off-by: Ayush Singh <ayush@beagleboard.org>
+>> ---
+>> On the Lenovo Yoga Pro 7 14AKP10 (83KG, AMD Krackan, BIOS QFCN29WW),
+>> the NVMe drive behind root port 00:02.1 (ACPI GPP3) is lost on nearly
+>> every s2idle resume, while the drive in the other M.2 slot (GP10) always
+>> comes back. Updating to the latest BIOS did not help, and neither did
+>> disabling SSD power management via kernel parameters or recovering the
+>> device from userspace.
+>>
+>> The "broken device, retraining non-functional downstream link at
+>> 2.5GT/s" / "retraining failed" messages come from the Target Speed quirk
+>> reacting to a link that cannot train at all. The actual cause is a race
+>> between the two slots' power resource _ON methods in firmware, which
+>> can leave one slot's reference clock disabled, as described in the
+>> patch. I can share the relevant AML and debug logs if useful.
+>>
+>> Testing: 20/20 s2idle cycles with real S0i3 residency, versus failure
+>> within 1-2 cycles without the patch. Earlier versions of this fix were
+>> also used normally for a few days.
+>>
+>> The IdeaPad Pro 5 14AKP10 (83JL) appears to have the same problem on
+>> the same root port [0].
+>>
+>> As suggested, v3 serializes both _ON and _OFF with a dedicated mutex in
+>> drivers/acpi/power.c, unconditionally. Since the lock is only shared by
+>> power resource methods, the deadlocks through battery/thermal methods and
+>> I2C bus locks pointed out for v2 no longer apply. The lock is still not
+>> recursive, so firmware whose _ON or _OFF accesses an OperationRegion that
+>> requires turning on another power resource would deadlock. I am not aware
+>> of any such firmware, but if that is a concern this can be limited to the
+>> affected machines with a DMI quirk again.
+>>
+>> [0]: https://ratatoskr.run/linux-pci/2026/04/6586201/t
+>> ---
+>> Changes in v3:
+>> - Use a dedicated mutex around both _ON and _OFF instead of
+>>   acpi_evaluate_object_exclusive(), which could deadlock through
+>>   OperationRegion handlers and left _OFF unserialized (Sashiko review)
+>> - Link to v2: https://lore.kernel.org/r/20261126-ssd-fix-v2-1-32c91f6532=
+e3@beagleboard.org
+>
+> Sashiko still complains and appears to have a point though:
+>
+> https://sashiko.dev/#/patchset/20261210-ssd-fix-v3-1-3cf8d2ec9ff8%40beagl=
+eboard.org
+>
+> I guess we'll just need to do a quirk as you originally proposed
+> because those serializing locks cannot be used in all cases.
+>
+> I'll look for your original patch.
+>
 
-Referring to type 4 channels.
+Do you require me to resend patch v1 with changes to serialize both ON and
+OFF (I was only doing ON at that time)? Also, if the patch is going to be
+machine specific, should we just switch back to using
+`acpi_evaluate_object_exclusive`? After all, it did not cause any problems
+on my machine.
 
-https://uefi.org/htmlspecs/ACPI_Spec_6_4_html/14_Platform_Communications_Channel/Platform_Comm_Channel.html#hw-registers-based-communications-subspace-structure-type-5
+Best Regards,
+Ayush Singh
 
-Signed-off-by: Adam Young <admiyo@os.amperecomputing.com>
----
- drivers/mailbox/pcc.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/mailbox/pcc.c b/drivers/mailbox/pcc.c
-index 14dc4a187bfc6..28e0918a17445 100644
---- a/drivers/mailbox/pcc.c
-+++ b/drivers/mailbox/pcc.c
-@@ -271,6 +271,9 @@ static int pcc_mbox_error_check_and_clear(struct pcc_chan_info *pchan)
- 	u64 val;
- 	int ret;
- 
-+	if (pchan->type == ACPI_PCCT_TYPE_EXT_PCC_SLAVE_SUBSPACE)
-+		return 0;
-+
- 	ret = pcc_chan_reg_read(&pchan->error, &val);
- 	if (ret)
- 		return ret;
--- 
-2.53.0
-
+--=20
+BeagleBoard.org Foundation
+https://www.beagleboard.org
