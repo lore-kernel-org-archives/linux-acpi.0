@@ -1,45 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344076;
-	b=y+9/F08klWCgsVPgEHYjWY+sATl67Gd60Qk9VFCBlC72pdRgqR+oFwwOfdAw0+pmWVPt
-	 zIzr/b/c/F/2GQw1R6F61MTNMjjWCQD6E9piGkoj6XWb277iJ7mb65t31BO73JfBKj17k
-	 JEFiBK9VfXlt5T9AR0gwYMmBPFwbSjT5SUCo1PmBBlGeNhnctY8QADjoVoD2DYmjmsn2r
-	 59MOO+PsSnnmEQS2G6jVGDhNMuEewOJPWAVHhIa+2+Eosy4ERnkDhGxZdHPsGsdHmg1AJ
-	 2f9FoDK0xw3G2r8324rimbyaDFeoKZCFs2ck3/vu9vt8TPzVckysuRHU7+6IjmoXqKw==
+	t=1797344083;
+	b=gSH9I8XHNxSj0KoCMyGZ80d2vx+VrQMZq/va4s7hlvOE8emvriMMNJiIaiyZsgVqH/E7
+	 QJMF6FHASk4+RAslvYq92Eqjv60q5/FWHwk5T6vntQTQz6Ea8tqXDtkMRo+cD9KsxbAij
+	 Dz9SW1KnifdF9WOX0O2lVm8uebC0qmR3U8q8EqZMhy2zL26IBxE0sr/ZdUD2TLNDaP4M9
+	 YkKAPDIil6VfLOb0kr8F79KyLNQgqJCQGb/fJJIxJOdikb6NqL4O40xTaGdPPlgnZwQds
+	 tOEQrGbjxiQ/P2U0uq8LfyX42YerTHLbkl9vtUwNZUuxQalf1jyLP1QLNWguvoh0cIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344076;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344083;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 Organization:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=TPdIwnEEIPmDiMsKO1kkMAYPgabLT4ufO2vak/aJEAI=;
-	b=hz+NHy/JEi7gxuJEbexHGbrEzmCJeOjMIQduLtEfNRGKKN5tws3ReAtQcCwaMfaWeRmZ
-	 teT+JrFxe47R1kwzDv/7S6w9hq3mDUKAZjpRRAuyKqcbhQCU8yAvyRdn8198qE7GRrpsj
-	 S/ApyzMfIGY/AEXs4k5dm/q3s5wIkID1wKCvmj6ggMvoysUjlCW9H2mu6hQP2Et+FpsrT
-	 GZJI3fYY2KsiCfI91tqi03LROZk+BwUHZV2vAH5Shp/fAkeicdSI5hQFGk5CAum3+WMSw
-	 XNeBHH8ZXD0MTe0aOZSCE+sD7bVTDDkq9JeKA6zGNirzqnqPUqGL5/P5EFPoG8rgtNA==
+	 Organization:MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=uAGyPT7ngLTbEixc9/A2mLsYGkYSKzRu9NmmXBR3Vug=;
+	b=aH4oV9YmCHRS75pXJSabInXHaaGSSXKiUv/KxLqkG+70yEEmv1quEeMYtUI0P1Z+D1Sb
+	 0/JWVzzIZmTp4K2rEE9RUINdQHTQvZvxzKozTVJ1qI5MSyQY4GSOFt2vhmDSMJ5o1pPL4
+	 1+POb4ZkigkMEh/u54uT6ayNVdwlnNGMKpccD9TtsRjBYKkVvLoLNoCTMaRjh79mvyxVq
+	 /NEOTdWLrSylQhWOnLgX2G394XCypS9dJYBorlsZ1dNb6RakRIwDmXTSwNNtcKwkghbYs
+	 biaa16dvfmHmIvN9AjG7UVdclF05yjNUFVW9mB/ts/wJMQB5oYkoqvCkXaiBu5nHMyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRWe9JFf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dmExU/vj";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5E02606A324;
-	Tue, 15 Dec 2026 14:14:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BD5F606A326;
+	Tue, 15 Dec 2026 14:14:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YRWe9JFf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEA981F01567;
-	Tue, 15 Dec 2026 14:14:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dmExU/vj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEC7D1F01564;
+	Tue, 15 Dec 2026 14:14:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797344076;
-	bh=TPdIwnEEIPmDiMsKO1kkMAYPgabLT4ufO2vak/aJEAI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YRWe9JFf1yGv/Yq5vQSXpB8Wcmzkt4EeTVOEWrhWka5r3TKD/m5BBCCQnvN7RDqnQ
-	 PifJgV8EaxnlEthzWYsLiEpuASlvBf73LrfbjQfvMBPNaxEQzJelFUtZHGKcTfNM+a
-	 hJa5vb07bmUVMzSmqys7vsz1Y0ODYtE8QJ1MeIIj2owYxUggBrRDabBR1d9CDeJzU8
-	 BqwyFpBLpEHpPTD41guXB6cF9YhYur8c7KzvUc3698m6Ms/jFXgPdznaGxmEfUILAM
-	 QfaZ1bULV/i4V8Uy4JlV7gX/UuzWL2+2j4TkeT4+d170SehAl6QbPPghLE7/7aCbOA
-	 RkMm/++YPFwbA==
+	s=k20260515; t=1797344083;
+	bh=uAGyPT7ngLTbEixc9/A2mLsYGkYSKzRu9NmmXBR3Vug=;
+	h=From:To:Cc:Subject:Date;
+	b=dmExU/vj8kSX/5w2L1tevCRjMn9NqaNDsEi+Ubn1O5Zwm/80g1S9uosZfofXvaMM/
+	 LRCm1Z4nsM0iLOZTapLHMjDF+Jwnt3FxQM64Zz0cIsJ6uMBkK5Epdl+g3u2fBJOsYS
+	 JnplYLRzIsva0eb4dN7Uu19BRKB1jKbObMIedrZNyoh8325t4gnYpi+WSQtVwd5rLE
+	 vAAFswqo4y0ugrEnPfgFpx03MJnIEHkJYvpLzagOOZ00uSX8OtTdFU0vhMXiW8ppy4
+	 /kRwAFhrxsIrIJKwioc2oU1lbxmrcoQEu1L0ujcQ1xYsL4WRDYT19YFDftAlnyCXRM
+	 GjNp6k58lJ7rw==
 From: "Rafael J. Wysocki" <rafael@kernel.org>
 To: Linux ACPI <linux-acpi@vger.kernel.org>
 Cc: Hans de Goede <hansg@kernel.org>,
@@ -48,16 +47,13 @@ Cc: Hans de Goede <hansg@kernel.org>,
  Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
  Benjamin Tissoires <bentiss@kernel.org>,
  x86 Platform Driver <platform-driver-x86@vger.kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>, Linux PCI <linux-pci@vger.kernel.org>,
- Mika Westerberg <westeri@kernel.org>
+ Bjorn Helgaas <bhelgaas@google.com>, Linux PCI <linux-pci@vger.kernel.org>
 Subject:
- [PATCH v1 2/2] PCI: acpiphp/ACPI: scan: Add requisite locking to
- acpiphp_enable_slot()
-Date: Tue, 15 Dec 2026 15:14:22 +0100
-Message-ID: <9719582.CDJkKcVGEf@rafael.j.wysocki>
+ [PATCH v1 0/2] ACPI/PCI/platform/surface: Fix incorrect acpi_bus_scan/trim()
+ usage
+Date: Tue, 15 Dec 2026 15:11:40 +0100
+Message-ID: <23346337.EfDdHjke4D@rafael.j.wysocki>
 Organization: Linux Kernel Development - Intel
-In-Reply-To: <23346337.EfDdHjke4D@rafael.j.wysocki>
-References: <23346337.EfDdHjke4D@rafael.j.wysocki>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -70,77 +66,27 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 7Bit
 Content-Type: text/plain; charset="utf-8"
 
-From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+Hi All,
 
-Even though acpi_bus_scan() is required to be called under
-acpi_scan_lock, acpiphp_enable_slot() calls it without that
-lock by mistake.
+There is a requirement to always call acpi_bus_scan() and acpi_bus_trim()
+under acpi_scan_lock, but that does not happen in two pieces of code.
 
-Add the requisite locking to acpiphp_enable_slot().  To avoid similar
-mistakes in the future, also add lockdep assertions regarding
-acpi_scan_lock to both acpi_bus_scan() and acpi_bus_trim().
+The first one is the surface3-wmi driver which ostensibly uses
+acpi_bus_trim() to unbind the generic ACPI button driver from the
+lid device and then it uses acpi_bus_scan() to restore that driver
+without the requisite locking.  Moreover, this doesn't actually work
+any more after not-so-recent changes because the generic ACPI button
+driver cannot be unbound by acpi_bus_trim().
 
-Fixes: 3757b94802fb ("ACPI / hotplug: Fix concurrency issues and memory leaks")
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
----
- drivers/acpi/scan.c                |    4 ++++
- drivers/pci/hotplug/acpiphp_glue.c |   15 ++++++++++++---
- 2 files changed, 16 insertions(+), 3 deletions(-)
+The first patch updates surface3-wmi to use device_release_driver()
+and device_attach() on the lid device to get what it wants.
 
---- a/drivers/acpi/scan.c
-+++ b/drivers/acpi/scan.c
-@@ -2797,6 +2797,8 @@ int acpi_bus_scan(acpi_handle handle)
- {
- 	struct acpi_device *device = NULL;
- 
-+	lockdep_assert_held(&acpi_scan_lock);
-+
- 	/* Pass 1: Avoid enumerating devices with missing dependencies. */
- 
- 	if (ACPI_SUCCESS(acpi_bus_check_add(handle, true, &device)))
-@@ -2837,6 +2839,8 @@ void acpi_bus_trim(struct acpi_device *a
- {
- 	uintptr_t flags = 0;
- 
-+	lockdep_assert_held(&acpi_scan_lock);
-+
- 	acpi_scan_check_and_detach(adev, (void *)flags);
- }
- EXPORT_SYMBOL_GPL(acpi_bus_trim);
---- a/drivers/pci/hotplug/acpiphp_glue.c
-+++ b/drivers/pci/hotplug/acpiphp_glue.c
-@@ -982,19 +982,28 @@ void acpiphp_remove_slots(struct pci_bus
-  */
- int acpiphp_enable_slot(struct acpiphp_slot *slot)
- {
-+	int ret = 0;
-+
-+	/*
-+	 * Ensure proper synchronization with ACPI device enumeration and
-+	 * system suspend-resume.
-+	 */
-+	acpi_scan_lock_acquire();
- 	pci_lock_rescan_remove();
- 
- 	if (slot->flags & SLOT_IS_GOING_AWAY) {
--		pci_unlock_rescan_remove();
--		return -ENODEV;
-+		ret = -ENODEV;
-+		goto unlock;
- 	}
- 
- 	/* configure all functions */
- 	if (!(slot->flags & SLOT_ENABLED))
- 		enable_slot(slot, false);
- 
-+unlock:
- 	pci_unlock_rescan_remove();
--	return 0;
-+	acpi_scan_lock_release();
-+	return ret;
- }
- 
- /**
+The second place where acpi_bus_scan() is used without acquiring
+acpi_scan_lock is acpiphp_enable_slot() which is addressed by the
+second patch.  That patch also adds lockdep assertions regarding
+acpi_scan_lock to acpi_bus_scan() and acpi_bus_trim().
+
+Thanks!
 
 
 
