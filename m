@@ -1,97 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797309809;
-	b=EvgWtJfVK/OefkGyS8biQtgYF4OBqaPId+V1jf7xaiMNoToc7q1fsNxFPWFZK6LKvmNm
-	 2Sr/XzTjdVG7+gmVInGOooff1lmgjUPb1JG3Xy1KCTLRnPlNIdbCdWiISNPHbierxIFiF
-	 kc+Pthsm/RyiNfL+j19gjDKBI3XAEooA4sY+rs9NtYQTEPdU2Cgyb1f/zMtRCIM7sHuTh
-	 J9Jq4AHj1km5YVKY44dndJgq2A0ynj/whnxiQ/0dF9jp6BMS3KsLu+u74r9/YRA6q1VCg
-	 y7iolQtUz6baVtFtOz0k5eQe/17jfrdyZ9ihTrRkuTVYEBEFU0fTPPNYty4WFqZRZ3Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797309809;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=kWF+S42Xtvo6rncI1Vc3mVgI1CZxuV2qHxJV92wH180=;
-	b=I+5StGOiL736lIR2DJXGhtwxF7INP5zQm6mQlsgjnI/hl6UMbOGvXh2XVLZ+VF1Jo0MB
-	 4VUkN5p3UuzaiRPkneaLqIuGEzX5WJ/hOZ9iMlHrpQO5JQaXHrVq3JmLBfZYhq5Wmrzuu
-	 p9+ANTnFQuI9R9vJXmSIZPC+02R6rvW6kgpe9VwfSG5WCKZhHwWBu5Uin3a+wA3G6dsDA
-	 SWkwoGUaq4eUlkFvZQA6kBwJf0fBzrNJ/hcvQyrSGCb3Dl0i5d/LtsMwxdH4dWvUoT8Nv
-	 qcUVt9z7RYBQlc5tBm8tqEP1UXty0x9vDJkNMAAVj1BIB6CfOLUbMVxllTrFvfplHRg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SjmFLVAN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797326399;
+	b=2dXmLsa2D13fUGSpfix0IAAx60mfNfhPmzKLrpDack+yk3rVlWJ97BARXf6V3eRCGk7S
+	 l5VIAKH+dyj14OvABCdU5EeuOrAiZstiFqNT8o2W2D2YWjLcIp8e+WLEEoVWEJh7yek+d
+	 BVJ1/Tp7YBpRz0676RBs5V8lkAqxTfGMlFyf2ek+ciZWSMv+ZAM6HHYz6s6soy2PsosP1
+	 TEpKZdskxdau6b8TAPEU+aE55uY8nVH8S1clRMh4uCP9ZWjxTgv0tIGaRW0uL/EgtEml8
+	 m8Nvr3t/RWalOJ0yvHaaJJA7DBPQDLhGadOcT/j+LDiF18ILglZTDXLk+MH1gU+hjOA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797326399;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=V3nwOqIUfAXNWirtZhJa1dQ9E7mh87hVJEYiS/HbQCA=;
+	b=tJlgPsIULgs9rHayE9xNopN5uMVzkQcd8Q+uM6u+PRxxoH3mPkC4w9AbgAipyPnLSEH2
+	 ctdTkzRjPu9EbUgFQ7jix5RL+n31cj7wej/nBVkiDX2dsAPX/DmMbYnB2j/gPgZnGlXiC
+	 EVmCi6ZhOOEDczXJmgE6Ofvn0NilJUrcxIPeGdXQg+dJWbAU1VvCQkfF9pA1WUU1ho0LE
+	 5cJeLnTZNwtscEHpKZ0KDEgpLaQykgJH5DyO0a2YKvwD/BZinmZ8hb0JqfPaWUTzEcfE5
+	 csceNC/mSFHuDiFyb7fNvFL6N2V1Owe5gh83mplVHinMevMcT7kuFN0L5C1SL0Wgt/Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9wVMvIJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1E4E606A31D
-	for <linux-acpi@vger.kernel.org>; Tue, 15 Dec 2026 04:43:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1E4E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68F8C606A322;
+	Tue, 15 Dec 2026 09:19:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SjmFLVAN
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so255423a12.2
-        for <linux-acpi@vger.kernel.org>; Mon, 14 Dec 2026 20:43:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797309807; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Z6c3D4XUWpq7f9mNFsOjefBzl0tOWRIWVEAuAOtsFQDk39fcgzlxBv4NQLGLsicZ9T
-         tOt+JF5T3zGORa63ACP67pvJ6J5UNWp4yuXh49Pu4d/2KC1A5WS6BqImEEAsPvtq3i8Q
-         qcs0GQJwENdqBH5Xm56wc4ZIC8KQrz3s5afu6voiXSQZilS2UySWO533y1+CNp7MVNdb
-         vCa6tujcjW1f8E15jTmPdIBtGUPtqDGNUJQikQNIajW7dfVIdx0IPXJQzOSwmzoJC8l2
-         XN0w35AZWWjnpoKcQ8J7+3mZos5d9TuOEx2bx4MVcR/5ycpY4zFRi8Hiqz5aFevDGYoJ
-         VwTA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=kWF+S42Xtvo6rncI1Vc3mVgI1CZxuV2qHxJV92wH180=;
-        fh=GmFy5nA39On4RWbrn/GETH8dUHq8oY5XORs93v5i3qg=;
-        b=Aq3vwJSHM38jOePWjMba8RIGaCv8zWG5Cwey2zJ9oqS581ChIT4j2d8HfYQI6Kv/hb
-         R/6OeCD8fIhq2cnPtQmzbbtVuzY07fKNxwjWCIyQ5FUHhSUsUKXPlSf/F9oWoMDFbpE6
-         /4tDP+fFS6NHV4CVPYpXLRRNuzngt8pm5dZPkMZVXyX5eEqiqT3hO6kmQd3k26v3MgcE
-         teimwlfOmCcTvUAKHQMJWThsnUwUNxj3TCJgZki/kJb6v4eWmxFjsw2a+Lw9OND+CaVi
-         BjGoeiOXrWtyOuQJcPECqW6Y32CtwchR0tgWASkTWCgkcNiuvCGL74a4QFBmkQSX9Pc+
-         UfSQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797309807; x=1797914607; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=kWF+S42Xtvo6rncI1Vc3mVgI1CZxuV2qHxJV92wH180=;
-        b=SjmFLVANCqKf1WIFl9fxvPZFw+h0RdgYj5kd8xt7rLW+DNIdtYE5AaucZOsqW3TYdB
-         G2yG1g6vkl1rRdjW4xXxWdR2VDyt/U/+8vSZ03kUJXK0mpFFNO/uLNzvrv/3nnL7degH
-         nayEYJ8pWvRmOhRixwVpc3n91B6FFbS4UnbKWxCVw+usi5qA+EYSQB+mVDcTwbiA7+o8
-         VYz1AxJ9sSIGR9yZEqszsdRGX+YKUa6pe3K5ZWRk2vYK+qpLuaa4+1K50nK3H4pTLGUw
-         yGW+U3JKLDsyvP9kIGRNGoU5e6+8hUAa43uvPbH/al3j1Dcz6/Fm/Xgzv8/BmCpYozjf
-         ngoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797309807; x=1797914607;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kWF+S42Xtvo6rncI1Vc3mVgI1CZxuV2qHxJV92wH180=;
-        b=ZO88hIdd1CgSmJceeahF4Cokm3v7hAPiovKNF8JgAMrGBAfdOgm5HmcsQEN/FLtg1h
-         7w1PpdkpsP6irnAJ7AtsXvkRMxr6IdILaP0fEBAuovrLnDe9dbmQCcNVyQLPt51RKdMr
-         s4d0rNM3I5L+Amu+uev5nmlCZVsl4wNm23vLKDXAH+VdDqdvD6BpsttprKz2hZF3p4Yo
-         maSjoNbiil8xxIy7iBFDXvTWSg6hA17rqAcYL5mZKIqZbrxQv118bkZ9KTudBdFHtk7A
-         Ky+9kINU6zeGWp5FfS9YQtPBE8tYbWMRT0AgiPT0qTING4lvFq1xBHAfUbch9JDAJf76
-         /++A==
-X-Gm-Message-State: AB4q+uHCyvstBCRYJqrjKTMoGWRESWKBs/5wD35JHf3YzBT2XnELVCvq
-	rcUXihXVHwVwOcvP7/tqJgXB8In1PHFQxIOWzZeZgXjRb/vKUBWunMx4WdvjJ9jU6AmgylI4X9B
-	G65oWHXvPywOt1vzRzYGloMCTHU9QHLp9A1RiKWc=
-X-Gm-Gg: AZFdTZfJQcgYWB95AXa+sZJKQ6JV99H3LfYEL5a/AfXDs1FmzICGGtpCOkfTo/ZbIZy
-	MdKzluuIDczZdrGl0f9NU0L2BhHhd4Y2OltdH6CiQwDBdeTaq++j0578z8TNgh9BnUU0n4Ftuxy
-	mcbzFypHsw0CxE1tpx7nH17MnvJpvbtOLWSdCihQAskk1SK6nEvNpuT3ttLcwiEbsBtmXLCPYnF
-	++Aug2wIjKlqsIQl/8M0mYK5q+Mlk4i1NakY+GTALJluZJuUN1rmLADvBKOcPoq+HtAocvB0JdZ
-	TXoMvmotCVM7VV19KpoVVagDKh0vNAxeZ9HRW6gTSTeoRRI/+14JWcB18oG6sZthEotPmpl8Nbx
-	pdam1VBPbrwHJoBGnihh2u4PuofxYoDaKFIqnXjXv2MoVMdZr6TD7TL0+7XpHpUHMBijKvhf4rE
-	ygTgrDKuvOe7EZ/lL+r7ehhGUKJcp/o8cqgxxjbHV00OaWcx8+MlzpCEcqxCDAMauZqz/SZj9Po
-	g==
-X-Received: by 2002:a05:6402:c4c3:10b0:6c2:ff6c:9377 with SMTP id
- 4fb4d7f45d1cf-6c7fa2b1330mr235402a12.17.1797309806983; Mon, 14 Dec 2026
- 20:43:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l9wVMvIJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C241D1F00936;
+	Tue, 15 Dec 2026 09:19:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797326399;
+	bh=V3nwOqIUfAXNWirtZhJa1dQ9E7mh87hVJEYiS/HbQCA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=l9wVMvIJgQfZ3VB1/6ZrINRNLj9XkDvR3vHuQ57CHAqnoRAOlodacr09sbwd87OeX
+	 so0D2QEP83klTdnTbZPVL0fXEGh/KjjQngriGUJ52yKDk3b7aRa8YhxX8hnjV7dUwW
+	 AC+W3LDWwRpqTQobGSBRyyCQTn4tZiYdtSr4iNdLLUIXx8PDPLOqdkoCBHK7SP5erK
+	 O4iYZeaVxBrNaRXLEQ/4wu4PpgyGloaweCq+971tClD3Q2Ugb1P0ysq/dSD6G1Z0W6
+	 OJj5VYI1oCId7QWPsbCvSTPsTFZEUUs7auLU3D3Yw7nWSoSUU/SZUCmG7SVyW3655x
+	 M5PW/58zBGMCg==
+Date: Tue, 15 Dec 2026 09:19:54 +0000
+From: Sudeep Holla <sudeep.holla@kernel.org>
+To: Adam Young <admiyo@amperemail.onmicrosoft.com>
+Cc: Adam Young <admiyo@os.amperecomputing.com>,
+	Jassi Brar <jassisinghbrar@gmail.com>, linux-kernel@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>, Len Brown <lenb@kernel.org>,
+	linux-acpi@vger.kernel.org, Andi Shyti <andi.shyti@kernel.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Huisong Li <lihuisong@huawei.com>,
+	MyungJoo Ham <myungjoo.ham@samsung.com>,
+	Kyungmin Park <kyungmin.park@samsung.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v3] mailbox/pcc.c: ignore errors on type 4 channels.
+Message-ID: <20261215-hopping-fearless-impala-2f5d74@sudeepholla>
+References: <20261214160709.1203742-1-admiyo@os.amperecomputing.com>
+ <20261214-ingenious-sparrow-of-energy-ec57b2@sudeepholla>
+ <c090aded-dd48-4a29-888a-e0ce6c2d3ea9@amperemail.onmicrosoft.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -101,94 +69,83 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Yesunbileg Gantumur <yesunbileg.personal@gmail.com>
-Date: Tue, 15 Dec 2026 12:43:15 +0800
-X-Gm-Features: Aa3M54omsjGVV1vFlzrUTdaPxDtU6Os5M0rPefvDK2DIXucd8-9OWP83wFv-2Jk
-Message-ID: <CAKiCRoCMGzXYfXF7+eCFJ-ph4wV_ZO7JEGzUHbNEiGanWWBdNg@mail.gmail.com>
-Subject: [BUG] ACPI: Battery capacity jumps from 97% to 100% when connecting
- AC power
-To: linux-acpi@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <c090aded-dd48-4a29-888a-e0ce6c2d3ea9@amperemail.onmicrosoft.com>
 
-ACPI battery capacity jumps from 97% to 100% immediately after
-connecting AC power
+On Mon, Dec 14, 2026 at 03:08:18PM -0500, Adam Young wrote:
+> 
+> On 12/14/26 12:59, Sudeep Holla wrote:
+> > Hi Adam,
+> > 
+> > Please follow patch submission process.
+> > 
+> > 1. Where can I find v1 and v2 as this is marked v3 ? It is better to
+> >     point to last 3-4 versions atleast if vN becomes too big to list all
+> >     N-1 versions.
+> 
+> Will do.  However, the change is identical to previous versions. I did not
+> understand the reason for not accepting it before.   I appreciate this
+> feedback, as I now know what I need to clean up.
+> 
 
-System information
+If there are no changes between versions, you can mention that. I can't go
+dig for v1 and v2 without the references. I don't remember seeing it, sorry.
 
-Laptop: Dell G15 5530
+> > 2. Most of the submissions have followed "mailbox: pcc: ...."
+> >     Yours seem to change that pattern, not a must but good to have.
+> 
+> I had  not noticed that.  I will correct in V4
+> 
 
-OS: Arch Linux
+Simple git log on the files you are touching will tell you lot on how
+the commit messages are written and what is the maintainers general
+expectation in that regards.
 
-Kernel: 6.18.65-1-lts
+> > You have been posting patches for a while now and you must take care of
+> > some of these basic things by default by now and not expect to be pointed
+> > out by the maintainers/reviewers.
+> 
+> Heh.  Obvious to you, not so obvious to someone new to this. Thanks for
+> being explicit.
+> 
 
-BIOS: 1.34.0
+No, such simple things are not rocket science. As I mentioned, just a brief
+look at the history of the files you are touch gives you lot of such info
+and I repeat you have been posting patches on this mailbox and PCC for quite
+a while now. So, you must also follow other changes in that area more carefully
+and understand some of the basic expectations. I have pointed some of these
+in the past as well. That is one of the reason you patches may get ignored
+as you ignore the comments given to you.
 
-Battery driver: ACPI Battery
+> > 
+> > On Mon, Dec 14, 2026 at 11:07:09AM -0500, Adam Young wrote:
+> > > THE ACPI spec states:
+> > > 
+> > > "[The Error status register] Contains the processor relative address,
+> > > represented in Generic Address Structure (GAS) format, of the Error status
+> > > register. This field is ignored by the OSPM on slave channels"
+> > > 
+> > > Referring to type 4 channels.
+> > > 
+> > > https://uefi.org/htmlspecs/ACPI_Spec_6_4_html/14_Platform_Communications_Channel/Platform_Comm_Channel.html#hw-registers-based-communications-subspace-structure-type-5
+> > > 
+> > Can you just refer the section by name as this seems too big and the link
+> > is truncated. It is wrong as well as it is pointing to type 5 which is not
+> > supported yet by the driver.
+> 
+> > 
+> > You can add what change does, you just seem to state what specification is
+> > saying but not what this change does.
+> It is summed up in the title of the patch:  "Ignore errors on type 4
+> channels."  I can try to make it more explicit.
 
-Battery model: DELL 70N2F47
+Not just try, please be more explicit as why you need to ignore. Is it
+causing any issue on you platform or are just being cautious and aligning
+to the spec. All those info helps the reviewer and future readers of this
+change.
 
-UPower: 1.91.5
-
-Charging mode: Custom
-
-Start threshold: 75%
-
-End threshold: 80%
-
-Description
-
-The battery capacity reported by Linux immediately jumps from 97% to
-100% when the AC adapter is connected.
-
-Disconnecting the adapter immediately restores the previous battery percentage.
-
-The issue is observable directly through
-/sys/class/power_supply/BAT0/capacity, independently of the desktop
-UI.
-
-Steps to reproduce
-
-Configure custom charging thresholds to 75% and 80%.
-
-Disconnect the AC adapter.
-
-Allow the battery to discharge to 97%.
-
-Reconnect the AC adapter.
-
-Observe the battery capacity immediately change to 100%.
-
-Disconnect the adapter and observe the capacity return to 97%.
-
-Actual behavior
-
-TimeACCapacityStatus
-12:35:39Off97%Discharging
-12:35:41On97%Discharging
-12:35:42On100%Not charging
-12:35:44Off97%Discharging
-
-Expected behavior
-
-Connecting AC power should not artificially change the reported
-battery capacity.
-
-The battery should retain its actual charge percentage.
-
-Charging thresholds should remain effective across AC connection and
-disconnection events.
-
-Additional findings
-
-The battery previously also charged from 93% to 100% despite the
-intended 80% charging limit. However, the active firmware policy
-during that earlier event has not been independently verified.
-
-The current BIOS and kernel thresholds have been verified as 75%/80%,
-with Custom charging mode active and Advanced Battery Charging
-disabled.
-
-Investigation requested
-
-Determine whether this behavior originates from the Linux ACPI battery
-driver, Dell firmware, or battery management controller.
+-- 
+Regards,
+Sudeep
