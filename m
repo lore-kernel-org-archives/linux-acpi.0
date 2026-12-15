@@ -1,157 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.39
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797294086;
-	b=N7vRf5QbrPcBq8jm7dpubU1iPwWqh06MtKYYfvm2SULr/spRuGX9uaDyaPyrcM8fHK62
-	 u3l8hNnqMWpmJqSch7OFRmbiI/AEH9HYOY0XBmYactUiq6UNUZWB6cD6gnxTPpmAO3mIn
-	 R3VeSd6+aHSJ+xj7GKIOwytG7xrGcb/WVECZeTx2CPU+ZNTwUIU//SYASZ32wUhBN2Qrr
-	 0y2Go3CVHdDFiLek2tuS0MAT5Pe9jEfVAUDXaIPGxb4/4IWW5u6IBBczLGT4gyDGX5aG4
-	 WfSJqvEEVDFGBASPfptPfNgfblgey4KinAd/ricXsLokYQFnzoFbz0gR7pUgz2ghVdA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797294086;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-mailer:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=klkEc7qGQiJzzok1T+3aXQhf0/XH/B5lEsEfGnjjjBs=;
-	b=ZdzinFkNJLjhZ4lLd5ao+5ogBEpuh65rfiN6b3mzZVpuL6+3Avn9+2gj7jf7RgJvbaNC
-	 kUekjjpcIVQubtK/sxIpptcBxM8HVQyyU19vU9mTAm5FdSVNL1jMrr1jKgeC1zk+i2rDW
-	 z9Mo82C2gaX6rYxVM/ErZsVsqpNThbgllo7IXcaNX/ehIQpDhOOe9kUefWsmtGp57jUPT
-	 esepC4Sq4jNCLLcX1FouofcM9aihbRWksvvVLAJVTYfrqV1YItbb1SZqQMpT2neQse4EA
-	 DZKoqyN8hOz0/0WXem0N5Od1eVtdd+rI3KQMNr6drr5Pjc1/XaLltFtk+QeDFGlm8JQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ki03JUhX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.39
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012039.outbound.protection.outlook.com [52.101.48.39])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.220
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797296360;
+	b=LPAJ+ciayC98aKyQCBLCiE3mWQdqI+hkBzg+4cIr3j29NeTRN3bpbJws0jUSr4y6Z3Pn
+	 VS7oosjIoLUFJVEFVPer0bdYwOVSf+AaDQIWOaME2sIcfTzm5scZKngzmJMVPMA0Yttfl
+	 QSRfTl+h9au4DLgU5onaKLzTUofQ/17Sp+yr9rLsoOW7rqcIlOjWX7skhMZEzu4qqTakW
+	 mHWJaV3DteMEBIWm+aN8wT28rUFSc4O3nJ5NVpCt+sb/z7UIKD0DChZMwolyWUbof57C3
+	 y5bpVnXAx/7CoVQGipXvg9NmpI122qMDSMA57U/GecwFaG9UUzhyZ7sLG23i0/DmMPQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797296360;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=ERw86aXqiOoyBR+xvV8+/qD5C2fWWmaq1H62M/87Us4=;
+	b=VGYRX9hTf0kW/lXDYLQT/MT2hMd6OWYgAZbqhMdgavLw/h5GNFiMPD9RSqTt+kDJy/uy
+	 A3VvAEtWmn0mzaOnCGeGrW0DM8KEZ5fEn9NNI5eFF86rrHiJZaJNRxSyeJwGARx1u6t/e
+	 CDx2H5Z59cGO1daJzjnGegEFYaePoAmeRrbNUufH8JrLl0GQK3zumTlN86VpdGcQVXjt4
+	 xyBdseFomce+tRCAcfWjedDc/HA+67ecES/A5M2ng9lTififn7MQrbhjEuKmNOdGEl3fd
+	 rNHE6vZXdv/1OzaZ+DOwiTFJYhztdJQo5saT6JtaJjs0xBbEiu0r83+1n2ipaxigm1g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=kAHvoJNg;
+	arc=none smtp.remote-ip=113.46.200.220
+Received: from canpmsgout05.his.huawei.com (canpmsgout05.his.huawei.com [113.46.200.220])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FA78606A322;
-	Tue, 15 Dec 2026 00:21:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FA78606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 179F6606A31F;
+	Tue, 15 Dec 2026 00:59:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 179F6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ki03JUhX
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cpvpSOunhErZ3wKJ1G4UIohAuYVrL5Y0FMRvTyELvbebMgtfxw8W6pUNuE2QSDqnJX9yyDXe3WfugMCbsp5QKCSrJj8+r3FfuYgrGsGEVuiExxaMNdMMxOzhWOrEHhkQ71ug2FOKCAu01krWmcGwOiiiZqjRll9cH2GTDIHkRpBdiOGDN2RrNVOD7DnQ2iDz+CFQ3+ucEIzDtP/fhkQHPBouZq6C6OKssiaFU0yGMQr7Hb0KRYj6iI5YvZyhFtK8JZ1en2wX2jRJd9MAs43lfN7h5KxyOR3Jg9gZ1KpYB2xnQcz9sfH4Zs8FV6mHHirT9xT9he2MWnvqh27FRdPq6g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=klkEc7qGQiJzzok1T+3aXQhf0/XH/B5lEsEfGnjjjBs=;
- b=J/5TY7hcGglXRgTt8NFp+9nHNJH/W+oL/pL/ENuhdmQo2vyZz8p/YCb+yov9D4gvd6k0VTkz1vWp9ma3tIuy/FgyQmMIxKU/wJ2Zu9iiWrddbYGAQYoZ3t9E8A5znHy+kVxhbWDqVTKbKR17kuG+S1o2Dig7fbu/9JCII/8rMgHa+wIw2FHbLYoNyhXuaLVMwFXXzlQ2JGd7HWlMjqcT5IZDriRFjTHPUzxXm5Ethfdg0Ou4GhG1f4gx9k06X54f2KhFgCP2JhUhn4zxE9qFg6H/XsvnQbYdAU+AHE5WUjVbaAD9XI2joohIHTc+ZA6wIfPH8YhCeyfG9wzBHzJ0BQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=klkEc7qGQiJzzok1T+3aXQhf0/XH/B5lEsEfGnjjjBs=;
- b=ki03JUhXrOWKBQ1rXAOn8BS/X4W6CHLjChigG0YTiXLIda9UELSTRNtzDuLJrma+yKwBMmMt7IwL74zQ6Wk1diN+6MRrMYojBnkd0SA5se6Zh84plmXg4zyleUzW1LkzqsAQaT7NRLnCZ4rGRggqIZScohEviHPjSOp9uBhiv+re8LI7tjyrIsCNbLntcE4VlyoOE2xcMSc18v2aFcX7XSLSaA6uvZ2KlTvA0D45atjhGpP7rY8h8TUE1EsunVkPRDo7T141YOSNDsaJdZKaXp31R5MArzDJSQK+z7HDwQKKLNyZr6aZK5RZLMol/0pKc27I61s57SI2hdU/JQkcjA==
-Received: from DSVPR12MB664020.namprd12.prod.outlook.com (2603:10b6:8:3e5::8)
- by IA0PR12MB7506.namprd12.prod.outlook.com (2603:10b6:208:442::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
- 2026 00:21:18 +0000
-Received: from DSVPR12MB664020.namprd12.prod.outlook.com
- ([fe80::76b4:63e0:3d27:bacf]) by DSVPR12MB664020.namprd12.prod.outlook.com
- ([fe80::76b4:63e0:3d27:bacf%4]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
- 00:21:18 +0000
-From: Daniel Dadap <ddadap@nvidia.com>
-To: "rafael@kernel.org" <rafael@kernel.org>
-CC: "hansg@kernel.org" <hansg@kernel.org>, "ilpo.jarvinen@linux.intel.com"
-	<ilpo.jarvinen@linux.intel.com>, "linux-acpi@vger.kernel.org"
-	<linux-acpi@vger.kernel.org>, "platform-driver-x86@vger.kernel.org"
-	<platform-driver-x86@vger.kernel.org>, "denis.benato@linux.dev"
-	<denis.benato@linux.dev>, "W_Armin@gmx.de" <W_Armin@gmx.de>,
-	"luke@ljones.dev" <luke@ljones.dev>, "riccardo.z.dev@gmail.com"
-	<riccardo.z.dev@gmail.com>, Daniel Dadap <ddadap@nvidia.com>
-Subject: [PATCH v2 2/2] ACPI: video: Add quirk for improper dynamic backlight
- source reporting
-Thread-Topic: [PATCH v2 2/2] ACPI: video: Add quirk for improper dynamic
- backlight source reporting
-Thread-Index: AQHdjCo09BaDXrjeXkCrzNKyAesKlA==
-Date: Tue, 15 Dec 2026 00:21:18 +0000
-Message-ID: <20261215002052.212854-2-ddadap@nvidia.com>
-References: <ayCFbrEPUpbkrXNj@ddadap-lakeline.nvidia.com>
- <20261215002052.212854-1-ddadap@nvidia.com>
-In-Reply-To: <20261215002052.212854-1-ddadap@nvidia.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-x-mailer: git-send-email 2.55.0
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DSVPR12MB664020:EE_|IA0PR12MB7506:EE_
-x-ms-office365-filtering-correlation-id: 7e51055c-4daa-4eff-e45e-08df5a4156ed
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|18002099003|22082099003|38070700021|10067099003|260925021311599003|260925022911599003|56012099006|260925021911599003|261028144727099003|261102123227099003|261009223027099003|261022105027099003|261022075727099003|261021123027099003|261021121427099003|261026140227099003|261026121527099003|4143699003|11063799006|3023799007;
-x-microsoft-antispam-message-info:
- hQwlguFzRzUCeJNVu3qenx7TwQA0VyLExTneMB0p5PPM99yS6r2taZIdQu1/eFN0of93W/XlYXUC3beBPpafdC2NuoU080JpuBmGWEN1Vr0Cra865kflBz+E4orDgQicRscs+yt+AMDydl9khwN79mqAbjiaSz6GR6aLR3/hDh8+0BpeS53Fc4J3O0R3I3++KLBtvrTUUcbMe3JYHB9EiqcGBgNESp7sR1V2fasnl4Y57Cxsfuzez5hH2lOGvx45NcGA//RAVce7Y9iIqqLUSOTafNh/SNYb+7lEr3GHyewrbmUbXs06b+ysJSobvLwteqKksgz2L740uKL4mIihv2q3gdur8pwKiCR6FYqNYb4efpVbO7XtnAJOAoit6Y+ZnNAVUWpSPD8NE8+Dj5BDdL2VDDboZADrZpGAitKssAHC6TFn2ML2gEF6usDQ4+56ty15/a1VUn5x5K7R94CbEQzVKvNz+xuaFnwKiV86bqNK5f71QJwuhHsqzT660mOR+7+OsKnZzhzq6KZm2MgWNUSXUH7oJj20rztJvGqnUA7e/ARenXKu6gcz6omURrG9+B4q8sAUyscj+0n7KBFOkIC1Ccv1ULQgiA9i0+ua2k5gCuFnQkl7rPlZQKtbUeVvZN1ctLBxCOes2irgx0OLvWVAgirjk/aRGHGTrkdkFphwd/ZJE1AN/IoHpNYfh1t9Ussrvggck4HSg3utFykQkUxcdhWo21CKMwz+rK1NjRQ=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DSVPR12MB664020.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(18002099003)(22082099003)(38070700021)(10067099003)(260925021311599003)(260925022911599003)(56012099006)(260925021911599003)(261028144727099003)(261102123227099003)(261009223027099003)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261026140227099003)(261026121527099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?TXZtWWwxMmJ4YkZuY2dJUlpvbWRUTVRtNjEzc1JsSGhld0ZrQklBS3pEOTJP?=
- =?utf-8?B?YmU3MnBXb3NUQmtrM0FiVlRsQWhPSkJuSUh5OE5KM3NQSVVZUkNJVHJFSXJp?=
- =?utf-8?B?Y2xtRmR1d2h5eFdRL3lNK1NLb3Q2Q2diRXducjlwL2paTjNnL2lsSzMxT3RQ?=
- =?utf-8?B?UUVBa09sbXhKZlNCcHE3WmFZdkpNMWc0Y3AzVHY5bUtLaFdZcWNiVHZYS3Vv?=
- =?utf-8?B?aEp1UjRaZjh0MXgrZTV1R1BnTlZYNWNEZ2RWVVhTR1V0SGdGR3IxWDlSb1c5?=
- =?utf-8?B?dndDQS9POEVCRW1ON3MwMDBDM2x3VWRJalVWSWlvKzh0V2p3N1htc0tMV1E2?=
- =?utf-8?B?bFI3RnpiTDZTWFQ0S0VkY1V4ZmJFbG50bHBCS0F3MDJVa1pud3BFVHZHR3dJ?=
- =?utf-8?B?MGExTmtHWXQwYkNFWU1hamFVdUhHaC9BdXJPTDlucXZpYldFWU5OMGoyTHA2?=
- =?utf-8?B?bEIydDJHMXlRcVJQSEc5b0dQbkRSTUdQTmdXRFIySFc2T2FEZ3JnS1BEV3hj?=
- =?utf-8?B?Z2JSS3R4amlzeENIUklUdmxlQ2VORFpPOFdJUXJFQ2t4ZTEvZzV2OVBiV1A4?=
- =?utf-8?B?THl6WjNSUjR3M3lKdEhQUnE2WUxjYzFkY0lwZEo4ZnQ4SlJqRTJLaHFvaFFP?=
- =?utf-8?B?d1RtbVZhUER6cG10M2xWTEVsTXo1SjlraVMrWlNqRkFrdWF5RXVHU2NEUVFk?=
- =?utf-8?B?aUdtWEpOVXhGMWdUVkFvQ1lpZ01mNy9URVBhRVhGM2xzZzdNTUdlaUlVQlBT?=
- =?utf-8?B?UGYzL0p6RWZjOEF2SmZLbnJTMjJhUzhFKzdLUi92ZEdoQ2JSL21SVzdkUHRr?=
- =?utf-8?B?aWFaLytONE10RHhOWjB2YklGay9yVEVtVzBnNVcxaXVDOTlSTDlOK1FjSlNG?=
- =?utf-8?B?UkhYYmVmNmJzRFdmdFU1UzEzanh2MVkzM1FIUGJ2NlBQMHV4RWZuL3JUR2Uw?=
- =?utf-8?B?QVNxeDh5UVNqRXZzVklCeHVOVklIVS8wNWU3WWkxbDhiT3hFT2d5QXZlMUc3?=
- =?utf-8?B?VTFtNkRnZ0srRFpCZjJzV0dDRWg0SFVEU1lOYlZmZXZORFJyT3dZYmZhYVE3?=
- =?utf-8?B?d05wakp0UTlqYVBsbG0reWdCRjhyYmZaSVM5K1U3ZDB1TXU2b1BNNzFnWVRi?=
- =?utf-8?B?dmN3RkI1d1E4RWYzL21Ocms3eVJnL0JzalUxK0dyVTJuQnN3TXpUN3Z6MWVK?=
- =?utf-8?B?VG1SSXZtamFWMEwycElsTnFidDdSbU9MZGYvSWloaGxOTldteUlDdHh3d2k4?=
- =?utf-8?B?eWttc3RUOWlFanpscjF0ODZpQXlDK0p5WW0xRTNHNEZkM0RDMDluS011QkdW?=
- =?utf-8?B?R0pCMkZBN2pyU1ZsUDZGc1ZOMGs0MHl4eVEwaXR4SElWVTJyK0FpZUFTaFpT?=
- =?utf-8?B?UTRMUXhRMWx0YlRpUFpsM1hZTGN6ZWNlQlBSbmU2am9UMGdJalYvMXNKNnRB?=
- =?utf-8?B?N3M2TmhsOWMxVTNGTGRuKzRCN2pMbER5eGJVL3lYT1JQYlovdjMyYXFhdHBU?=
- =?utf-8?B?bnJMaStVK09hbWNUcFBYZU1iWi9rL1oydlBNUGZRek5ueXh6VE00V3lzZlN4?=
- =?utf-8?B?TXpFbFVyZVE4UmtjUlRubVFqaVNweUgzSGR4OFZRcmJUUWluV3RKRnRrbG1h?=
- =?utf-8?B?aEcxS3EzclJzeW5YZ056OGVlYXhNYW5XelhOL25XUGgzQ29BdFNYSFdla25Y?=
- =?utf-8?B?bFdSVnUvT09DaGF6eHpta0ZSMDNCL2dJUEJDVVJDQm1ndnhhWnZqZkhUZk1Q?=
- =?utf-8?B?MmxCS255Q25Xa2hYNTNZbFRpdExRM3UrUkZyZ1VRYUtQK3prRHBnY290SXY5?=
- =?utf-8?B?ZVZmVzFOVWJ1TmlrZjREZFZBQ2N4L1plU29wSUJHZzhtQUJBcXRxc1ZzWm10?=
- =?utf-8?B?TEhvcWszN1N1R1dJMWlOQm9uZ25CRVFCY1VJckVmNjlqRVJBalpKSkZhb0Uz?=
- =?utf-8?B?M2g4VUR3dGFkY2VnSTg4Z3VMZ2M5Z2gxT29KQi9RODlrNHNnbjljdEQwM0dv?=
- =?utf-8?B?Yng4anUvZ2VpNnV6N3VNK3V5em45RDlaKzBmeitPTDB1MEJvMGVWcjY1eFRE?=
- =?utf-8?B?eXpRNXR6RzY2RUIyZGhRaFQwanE2M0xUWUpSU1ZXOVRLVmFMeXBPYlFLOTN2?=
- =?utf-8?B?VUFsbEhEeE1nV3J5Q0hITGxzZUhjcTZmT2hSMXBSVUdiNXhqZ0M0cVdwYWpC?=
- =?utf-8?B?ODJMRm10QTZGYm9KOGdxRmYzb24zUDV0ZEsxKzBMbllzZkUreS81Uzg0S05C?=
- =?utf-8?B?Q1JmUHJwZVR1L21Jb2tJY1dxaWNuK28vaDNrdEF3dHV2Mk1DM0ExZHA1YVk0?=
- =?utf-8?Q?TO0VUMfNGaSZJyrlJq?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <0852EEB31B42C14A8570F26F2FFCC1C9@namprd12.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=kAHvoJNg
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=ERw86aXqiOoyBR+xvV8+/qD5C2fWWmaq1H62M/87Us4=;
+	b=kAHvoJNgo2MEjQtlPSmHErW8OnoAoKdr4306MTXoBKme+EWztSp0FL3/U8uUWlKbwwC3ZUPSW
+	8MGM8w49GRZRxj/zFClN7mZmh2qH0wkSXbHJek6thYKcZyiE2HSZcdOyp9KimyFHj7uHiiQcpd5
+	mZmJnNDXCq4Y+x5NTp3AX/Q=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jpJYY0R1kz12LgK;
+	Tue, 15 Dec 2026 08:57:37 +0800 (CST)
+Received: from kwepemr200004.china.huawei.com (unknown [7.202.195.241])
+	by mail.maildlp.com (Postfix) with ESMTPS id 58D474057D;
+	Tue, 15 Dec 2026 08:59:15 +0800 (CST)
+Received: from [10.67.121.62] (10.67.121.62) by kwepemr200004.china.huawei.com
+ (7.202.195.241) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
+ 2026 08:59:14 +0800
+Message-ID: <80267d5a-7229-438a-922a-532fee78625c@huawei.com>
+Date: Tue, 15 Dec 2026 08:59:13 +0800
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -161,116 +62,70 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DSVPR12MB664020.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7e51055c-4daa-4eff-e45e-08df5a4156ed
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 00:21:18.7501
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: JfLpwviC+EDclPdAWvnsIf8z9fQypdTrfue1DJ70bdZnd2ZYTNilqi7f45xVL1eTNw1mmP0EtnAEw66r19QRSA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB7506
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ACPI: CPPC: Tolerate a zero Guaranteed Performance value
+To: Christian Loehle <christian.loehle@arm.com>, <rafael@kernel.org>,
+	<lenb@kernel.org>
+CC: <linux-acpi@vger.kernel.org>, <linux-pm@vger.kernel.org>,
+	<linuxarm@huawei.com>, <zhanjie9@hisilicon.com>, <prime.zeng@hisilicon.com>,
+	<wanghuiqiang@huawei.com>, <xuwei5@huawei.com>, <zhenglifeng1@huawei.com>,
+	<yubowen8@huawei.com>, <wangzhi12@huawei.com>, <mojunjun4@huawei.com>
+References: <20261214130401.2124360-1-zhangpengjie2@huawei.com>
+ <c334dede-f70f-476b-b7ec-6fdf6398a2ac@arm.com>
+From: Pengjie Zhang <zhangpengjie2@huawei.com>
+In-Reply-To: <c334dede-f70f-476b-b7ec-6fdf6398a2ac@arm.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ kwepemr200004.china.huawei.com (7.202.195.241)
 
-U29tZSBub3RlYm9va3MsIHN1Y2ggYXMgdGhlIEFTVVMgVFVGIEdhbWluZyBBMTYsIHJlcXVpcmUg
-YSBkaWZmZXJlbnQKYmFja2xpZ2h0IHNvdXJjZSBkZXBlbmRpbmcgb24gR1BVIG1vZGUgKGUuZy4g
-aUdQVS9IeWJyaWQgdnMgZEdQVS1vbmx5KSwKYnV0IGluY29ycmVjdGx5IHJlcXVlc3QgdGhlIHNh
-bWUgYmFja2xpZ2h0IHNvdXJjZSByZWdhcmRsZXNzIG9mIHRoZQpjdXJyZW50IEdQVSBtb2RlLiBB
-cyBhIHJlc3VsdCwgdGhlIGJhY2tsaWdodCBjb250cm9sIG9ubHkgd29ya3Mgd2hlbgp0aGUgR1BV
-IG1vZGUgaGFwcGVucyB0byBhbGlnbiB3aXRoIHRoZSByZXBvcnRlZCBiYWNrbGlnaHQgaGFuZGxl
-ci4KCkluc3BlY3Rpb24gb2YgdGhlIEFDUEkgdGFibGVzIGZvciBhbiBhZmZlY3RlZCBzeXN0ZW0g
-cmV2ZWFsZWQgdGhhdCB0aGUKaW1wbGVtZW50YXRpb24gb2YgdGhlIFdNSS13cmFwcGVkIEFDUEkg
-bWV0aG9kIGZvciByZXBvcnRpbmcgdGhlIGFjdGl2ZQpiYWNrbGlnaHQgaGFuZGxlciBoYWQgYSBj
-b25kaXRpb25hbCB3aGljaCB0ZXN0ZWQgdGhlIHZhbHVlIG9mIGFuIEVDCnJlZ2lzdGVyIG1hcHBl
-ZCB0byBhIG5hbWVkIEFDUEkgZmllbGQsIGJ1dCByZXR1cm5lZCB0aGUgc2FtZSBiYWNrbGlnaHQK
-aGFuZGxlciBJRCByZWdhcmRsZXNzIG9mIHRoZSBvdXRjb21lIG9mIHRoYXQgY29uZGl0aW9uYWwu
-IEV4cGVyaW1lbnRzIG9uCnRoZSBzYW1lIHN5c3RlbSByZXZlYWxlZCB0aGF0IHRoZSB2YWx1ZSBz
-dG9yZWQgYXQgdGhhdCBmaWVsZCBjb3JyZWxhdGVkCndpdGggdGhlIEdQVSBtb2RlLCBzdHJvbmds
-eSBzdXBwb3J0aW5nIGEgaHlwb3RoZXNpcyB0aGF0IHRoZSBmaWVsZCB3YXMKbWVhbnQgdG8gcmVm
-bGVjdCB0aGUgY3VycmVudCBHUFUgbW9kZSwgdG8gaGVscCBzZWxlY3QgdGhlIGNvcnJlY3QgR1BV
-Cm1vZGUgZGVwZW5kZW50IGJhY2tsaWdodCBoYW5kbGVyLgoKQWRkIGEgbmV3IHF1aXJrIGhhbmRs
-ZXIgY2FsbGJhY2sgdGhhdCBjYW4gZXZhbHVhdGUgYSBuYW1lZCBBQ1BJIGZpZWxkLAphbmQgdGhl
-biBzZWxlY3QgYSBkaWZmZXJlbnQgYmFja2xpZ2h0IGhhbmRsZXIgYmFzZWQgb24gdGhlIHRydXRo
-aW5lc3Mgb2YKdGhlIGZpZWxkJ3MgZXZhbHVhdGVkIHZhbHVlLCBhbmQgcGx1bWIgdGhpcyBxdWly
-ayBoYW5kbGVyIHVwIGluIHRoZSBETUkKcXVpcmtzIHRhYmxlIGZvciB0aGUgYWZmZWN0ZWQgbm90
-ZWJvb2sgbW9kZWwuIFRoaXMgYWxsb3dzIHRoZSBjb3JyZWN0CmJhY2tsaWdodCBoYW5kbGVyIHRv
-IGJlIHNlbGVjdGVkIHJlZ2FyZGxlc3Mgb2YgR1BVIG9wZXJhdGlvbiBtb2RlLgoKVGhlIGlzc3Vl
-IGhhcyBiZWVuIG9ic2VydmVkIG9uIGF0IGxlYXN0IHRoZSB0d28gZm9sbG93aW5nIG5vdGVib29r
-IFNLVXMKaWRlbnRpZmllZCB3aXRoIHRoZXNlIERNSSBwcm9kdWN0X25hbWUgc3RyaW5ncyAoYm90
-aCB3aXRoIHRoZSBzeXNfdmVuZG9yCnN0cmluZyBvZiAiQVNVU1RlSyBDT01QVVRFUiBJTkMuIik6
-CgoiQVNVUyBUVUYgR2FtaW5nIEExNiBGQTYwOFVNX0ZBNjA4VU0iCiJBU1VTIFRVRiBHYW1pbmcg
-QTE2IEZBNjA4V0lfRkE2MDhXSSIKClRoZXJlIGFwcGVhciB0byBiZSBzaXggZGlmZmVyZW50IG1v
-ZGVscyBvZiAiQVNVUyBUVUYgR2FtaW5nIEExNiBGQTYwOCoiCm5vdGVib29rcywgaW5jbHVkaW5n
-IHRoZSB0d28gbGlzdGVkIGFib3ZlLiBBbGwgYXJlIGh5YnJpZCBzeXN0ZW1zIHdpdGgKQU1EIGlH
-UFUgYW5kIE5WSURJQSBkR1BVLCBhbmQgdGhlIE5WSURJQSBBZHZhbmNlZCBPcHRpbXVzIGZlYXR1
-cmUgd2hpY2gKaXMgYXNzb2NpYXRlZCB3aXRoIHRoZSBFQyBiYWNrbGlnaHQgaW50ZXJmYWNlIHRo
-YXQgaXMgY29udHJvbGxlZCBieSB0aGUKbnZpZGlhLXdtaS1lYy1iYWNrbGlnaHQgZHJpdmVyOiBJ
-dCBzZWVtcyBsaWtlbHkgdGhhdCB0aGVzZSBtb2RlbHMgYXJlCnN1ZmZpY2llbnRseSByZWxhdGVk
-IHRvIGVhY2ggb3RoZXIgdGhhdCB0aGV5IHdvdWxkIGV4aGliaXQgdGhlIHNhbWUgYnVnLgpJdCBh
-bHNvIHNlZW1zIGxpa2VseSB0aGF0IG90aGVyIFRVRiBHYW1pbmcgbW9kZWxzIGJlc2lkZXMgdGhl
-IEExNiBtaWdodApoYXZlIHRoZSBidWcgYXMgd2VsbCwgYnV0IEkgaGF2ZW4ndCBzZWVuIHJlcG9y
-dHMgb2YgdGhhdCwgeWV0LgoKU0tVICAgICAgfCBZZWFyIHwgQ1BVICAgICAgICAgICAgICAgfCBH
-UFUgICAgICB8IFRlc3RlZD8KPT09PT09PT09fD09PT09PXw9PT09PT09PT09PT09PT09PT09fD09
-PT09PT09PT18PT09PT09PT09PQpGQTYwOFdWICB8IDIwMjQgfCBSeXplbiBBSSA5IEhYIDM3MCB8
-IFJUWCA0MDYwIHwgTm8KRkE2MDhXSSAgfCAyMDI0IHwgUnl6ZW4gQUkgOSBIWCAzNzAgfCBSVFgg
-NDA3MCB8IFBhcnRpYWxseQpGQTYwOFVNSSB8IDIwMjUgfCBSeXplbiA3IDI2MCAgICAgICB8IFJU
-WCA1MDYwIHwgTm8KRkE2MDhVTSAgfCAyMDI1IHwgUnl6ZW4gNyAyNjAgICAgICAgfCBSVFggNTA2
-MCB8IFllcwpGQTYwOFBNICB8IDIwMjUgfCBSeXplbiA5IDg5NDBIWCAgICB8IFJUWCA1MDYwIHwg
-Tm8KRkE2MDhVUCAgfCAyMDI1IHwgUnl6ZW4gOSAyNzAgICAgICAgfCBSVFggNTA3MCB8IE5vCgpJ
-bmZvcm1hdGlvbiBjb2xsZWN0ZWQgZnJvbSB0aGUgQVNVUyBzcGVjIHNoZWV0cyBwdWJsaXNoZWQg
-YXQ6CgpodHRwczovL3d3dy5hc3VzLmNvbS91cy9sYXB0b3BzL2Zvci1nYW1pbmcvdHVmLWdhbWlu
-Zy9hc3VzLXR1Zi1nYW1pbmctYTE2LTIwMjQtZmE2MDgvdGVjaHNwZWMvCmh0dHBzOi8vd3d3LmFz
-dXMuY29tL3VzL2xhcHRvcHMvZm9yLWdhbWluZy90dWYtZ2FtaW5nL2FzdXMtdHVmLWdhbWluZy1h
-MTYtMjAyNS90ZWNoc3BlYy8KCkFkZCB0aGUgcGFydGlhbCBwcm9kdWN0X2lkIHN0cmluZyAiQVNV
-UyBUVUYgR2FtaW5nIEExNiBGQTYwOCIgZm9yIG5vdzsKdGhpcyBjYW4gYmUgdGlnaHRlbmVkIHRv
-IGluZGl2aWR1YWwgbW9kZWwgZW50cmllcyBsYXRlciBpZiBpdCBpcyBmb3VuZAp0aGF0IG90aGVy
-IFRVRiBHYW1pbmcgQTE2IEZBNjA4IFNLVXMgYmVzaWRlcyBGQTYwOFdJIGFuZCBGQTYwOFVNIGRv
-IG5vdApleGhpYml0IHRoZSBzYW1lIGJ1ZywgYW5kIGFkZGl0aW9uYWwgcXVpcmsgZW50cmllcyBj
-YW4gYmUgYWRkZWQgaWYgaXQgaXMKbGF0ZXIgZGlzY292ZXJlZCB0aGF0IG1vcmUgQVNVUyBUVUYg
-R2FtaW5nIG5vdGVib29rcyBhcmUgYWZmZWN0ZWQgYWxzby4KClJlcG9ydGVkLWJ5OiBSaWNjYXJk
-byBaYW5naMOtIDxyaWNjYXJkby56LmRldkBnbWFpbC5jb20+CkNsb3NlczogaHR0cHM6Ly9sb3Jl
-Lmtlcm5lbC5vcmcvbGludXgtYWNwaS9DQU1uel8tRGdnMmVDZ1p4Y0NhR3VLUFY9My1rQ2ZnN2Fq
-ZDl3PXZzMmZHTC1DYjZodndAbWFpbC5nbWFpbC5jb20vClRlc3RlZC1ieTogUmljY2FyZG8gWmFu
-Z2jDrSA8cmljY2FyZG8uei5kZXZAZ21haWwuY29tPgpTaWduZWQtb2ZmLWJ5OiBEYW5pZWwgRGFk
-YXAgPGRkYWRhcEBudmlkaWEuY29tPgotLS0KIGRyaXZlcnMvYWNwaS92aWRlb19kZXRlY3QuYyB8
-IDUyICsrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysrKysKIDEgZmlsZSBjaGFuZ2Vk
-LCA1MiBpbnNlcnRpb25zKCspCgpkaWZmIC0tZ2l0IGEvZHJpdmVycy9hY3BpL3ZpZGVvX2RldGVj
-dC5jIGIvZHJpdmVycy9hY3BpL3ZpZGVvX2RldGVjdC5jCmluZGV4IDdmZDhjYWIwNmIwNS4uMTYw
-NzU1Mjk3NzBjIDEwMDY0NAotLS0gYS9kcml2ZXJzL2FjcGkvdmlkZW9fZGV0ZWN0LmMKKysrIGIv
-ZHJpdmVycy9hY3BpL3ZpZGVvX2RldGVjdC5jCkBAIC0xMzMsNiArMTMzLDQ0IEBAIHN0YXRpYyBp
-bnQgdmlkZW9fZGV0ZWN0X3BvcnRlZ2VfcjEwMChjb25zdCBzdHJ1Y3QgZG1pX3N5c3RlbV9pZCAq
-ZCkKIAlyZXR1cm4gMDsKIH0KIAorCisvKgorICogSGFuZGxlIGNhc2VzIHdoZXJlIHRoZSBjb3Jy
-ZWN0IGRyaXZlciBkZXBlbmRzIG9uIHJ1bnRpbWUgc3RhdGUgdGhhdCBjYW4gYmUKKyAqIGxvb2tl
-ZCB1cCB2aWEgYSBuYW1lZCBBQ1BJIGZpZWxkCisgKi8KK3N0cnVjdCB2aWRlb19kZXRlY3RfcnVu
-dGltZV9kZXBlbmRlbnRfZGF0YSB7CisJYWNwaV9zdHJpbmcgYWNwaV9wYXRoOworCWVudW0gYWNw
-aV9iYWNrbGlnaHRfdHlwZSBiYWNrbGlnaHRfdHlwZV9pZl90cnVlOworCWVudW0gYWNwaV9iYWNr
-bGlnaHRfdHlwZSBiYWNrbGlnaHRfdHlwZV9pZl9mYWxzZTsKK307CisKK3N0YXRpYyBzdHJ1Y3Qg
-dmlkZW9fZGV0ZWN0X3J1bnRpbWVfZGVwZW5kZW50X2RhdGEgYXN1c19mYTYwOF9kbWlfZHJ2ZGF0
-YSA9IHsKKwkuYWNwaV9wYXRoID0gIlxcX1NCLlBDSTAuU0JSRy5FQzAuRzQwQyIsCisJLmJhY2ts
-aWdodF90eXBlX2lmX3RydWUgPSBhY3BpX2JhY2tsaWdodF9uYXRpdmUsCisJLmJhY2tsaWdodF90
-eXBlX2lmX2ZhbHNlID0gYWNwaV9iYWNrbGlnaHRfbnZpZGlhX3dtaV9lYywKK307CisKK3N0YXRp
-YyBpbnQgdmlkZW9fZGV0ZWN0X3J1bnRpbWVfZGVwZW5kZW50KGNvbnN0IHN0cnVjdCBkbWlfc3lz
-dGVtX2lkICpkKQoreworCWNvbnN0IHN0cnVjdCB2aWRlb19kZXRlY3RfcnVudGltZV9kZXBlbmRl
-bnRfZGF0YSAqZGF0YSA9IGQtPmRyaXZlcl9kYXRhOworCXVuc2lnbmVkIGxvbmcgbG9uZyB2YWw7
-CisJYWNwaV9zdGF0dXMgc3RhdHVzOworCisJc3RhdHVzID0gYWNwaV9ldmFsdWF0ZV9pbnRlZ2Vy
-KE5VTEwsIGRhdGEtPmFjcGlfcGF0aCwgTlVMTCwgJnZhbCk7CisJaWYgKEFDUElfRkFJTFVSRShz
-dGF0dXMpKSB7CisJCXByX3dhcm4oIlVuYWJsZSB0byByZWFkICVzICglcyk7IHNraXBwaW5nIHZp
-ZGVvIGRldGVjdCBxdWlya1xuIiwKKwkJCWRhdGEtPmFjcGlfcGF0aCwgYWNwaV9mb3JtYXRfZXhj
-ZXB0aW9uKHN0YXR1cykpOworCQlyZXR1cm4gMDsKKwl9CisKKwlpZiAodmFsKQorCQlhY3BpX2Jh
-Y2tsaWdodF9kbWkgPSBkYXRhLT5iYWNrbGlnaHRfdHlwZV9pZl90cnVlOworCWVsc2UKKwkJYWNw
-aV9iYWNrbGlnaHRfZG1pID0gZGF0YS0+YmFja2xpZ2h0X3R5cGVfaWZfZmFsc2U7CisKKwlyZXR1
-cm4gMDsKK30KKwogc3RhdGljIGNvbnN0IHN0cnVjdCBkbWlfc3lzdGVtX2lkIHZpZGVvX2RldGVj
-dF9kbWlfdGFibGVbXSA9IHsKIAkvKgogCSAqIE1vZGVscyB3aGljaCBzaG91bGQgdXNlIHRoZSB2
-ZW5kb3IgYmFja2xpZ2h0IGludGVyZmFjZSwKQEAgLTk4OCw2ICsxMDI2LDIwIEBAIHN0YXRpYyBj
-b25zdCBzdHJ1Y3QgZG1pX3N5c3RlbV9pZCB2aWRlb19kZXRlY3RfZG1pX3RhYmxlW10gPSB7CiAJ
-CURNSV9NQVRDSChETUlfUFJPRFVDVF9OQU1FLCAiTWlwYWQyIiksCiAJCX0sCiAJfSwKKworCS8q
-CisJICogQVNVUyBUVUYgR2FtaW5nIEExNiBGQTYwOCBtb2RlbHMgaGF2ZSBiZWVuIG9ic2VydmVk
-IHRvIHJlcXVpcmUgZGlmZmVyZW50CisJICogYmFja2xpZ2h0IGNvbnRyb2wgZGV2aWNlcyBiYXNl
-ZCBvbiB0aGUgR1BVIG1vZGUsIGJ1dCByZXF1ZXN0IHRoZSBXTUkgRUMKKwkgKiBkcml2ZXIgcmVn
-YXJkbGVzcyBvZiB3aGljaCBHUFUgbW9kZSBpcyBzZWxlY3RlZC4KKwkgKi8KKwl7CisJIC5jYWxs
-YmFjayA9IHZpZGVvX2RldGVjdF9ydW50aW1lX2RlcGVuZGVudCwKKwkgLm1hdGNoZXMgPSB7CisJ
-CURNSV9NQVRDSChETUlfU1lTX1ZFTkRPUiwgIkFTVVNUZUsgQ09NUFVURVIgSU5DLiIpLAorCQlE
-TUlfTUFUQ0goRE1JX1BST0RVQ1RfTkFNRSwgIkFTVVMgVFVGIEdhbWluZyBBMTYgRkE2MDgiKSwK
-KwkJfSwKKwkgLmRyaXZlcl9kYXRhID0gJmFzdXNfZmE2MDhfZG1pX2RydmRhdGEsCisJfSwKIAl7
-IH0sCiB9OwogCi0tIAoyLjU1LjAKCg==
+|Hi Christian,|
+
+On 12/14/2026 10:17 PM, Christian Loehle wrote:
+> On 12/14/26 13:04, Pengjie Zhang wrote:
+>> Commit 32299b29a887 ("ACPI: CPPC: Validate _CPC entry and control
+>> semantics") added a range check for Guaranteed Performance when the
+>> corresponding register is present.
+>>
+>> However, on some systems, _CPC provides a non-NULL descriptor for
+>> the Guaranteed Performance register, but the register reads as zero.
+>> This causes cppc_get_perf_caps() to return -EFAULT and prevents the
+>> cppc_cpufreq driver from initializing.
+> It would be nice to know which platforms these are then for future
+> reference.
+
+|We've seen this across Huawei's Kunpeng server family. On these 
+systems, firmware provides a non-NULL SystemMemory descriptor for 
+Guaranteed Performance in _CPC but leaves the register uninitialized, so 
+it reads as zero. Thanks, Pengjie|
+
+>> Since cppc_get_perf_caps() already reports zero for Guaranteed
+>> Performance when the register is absent, treat a zero readback the
+>> same way and only validate nonzero values.
+>>
+>> Fixes: 32299b29a887 ("ACPI: CPPC: Validate _CPC entry and control semantics")
+>> Signed-off-by: Pengjie Zhang <zhangpengjie2@huawei.com>
+>> ---
+>>   drivers/acpi/cppc_acpi.c | 3 +--
+>>   1 file changed, 1 insertion(+), 2 deletions(-)
+>>
+>> diff --git a/drivers/acpi/cppc_acpi.c b/drivers/acpi/cppc_acpi.c
+>> index f6b457c21b25..d2395023bbf9 100644
+>> --- a/drivers/acpi/cppc_acpi.c
+>> +++ b/drivers/acpi/cppc_acpi.c
+>> @@ -2963,8 +2963,7 @@ int cppc_get_perf_caps(int cpunum, struct cppc_perf_caps *perf_caps)
+>>   	    high > U32_MAX || low > U32_MAX || guaranteed > U32_MAX ||
+>>   	    nom > U32_MAX || ref > U32_MAX || min_nonlinear > U32_MAX ||
+>>   	    high < min_nonlinear || min_nonlinear < low ||
+>> -	    (CPC_SUPPORTED(guaranteed_reg) &&
+>> -	     (guaranteed < low || guaranteed > high))) {
+>> +	    (guaranteed && (guaranteed < low || guaranteed > high))) {
+>>   		ret = -EFAULT;
+>>   		goto out_err;
+>>   	}
+>
+> FWIW I guess this is fine.
+> Alternative would be to add a quirk never reading these registers on such
+> platforms anyway, but I think I prefer tolerating a 0 value.
+>
+>
