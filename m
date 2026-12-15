@@ -1,60 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374682;
-	b=z64QXXNkh2dlPMJOpdl3kJCoLdAbXjGc6W1350/mXaLW13PBKuEXYcuYls5HekLBxMCq
-	 4CmpezyVVKvC/iGhcgRWOxVCgHgF6Y67Ho6cr0ChupunIJn6iN49tpuR+mzAq03j0Jfy9
-	 HE3f+VsOTLqcuZzNHL+Jsk1wC6yHkXmrxPk3CM7iC1tgFuGvHvooGub2IIJomtWjrvUNx
-	 W/fgPw2LeRuoFqCVnanjCT16mHbCZx0Jit08jWf1u7EqHOUe6VB1UqZcBhFrrTjfmgZXt
-	 WxKgblbZ3xhoXgOfAaE68dlCIhG/lT6wkUAgKcgLsS5cNw7rx/Q2MS/mJ2AhrCXFcJQ==
+	t=1797376580;
+	b=b8TfwdNWaswVcfL/mxm/CiVU5N4oA2QL99/ApShoDoc6WGNDYR9d3QOIV5jSFnrhID5F
+	 bEjW947n6yh25Fleu+FIY7fqiH30vEPdgFeAsBlvHzXEkrZS0jDaITONG7DW6K2B+kAqR
+	 MD8CwAyIn3SQe5elp8r3O8yTzJUIkHZVG2jZXsomNx/+VYD4ZdRpktDnwGY7XtcoR5SSj
+	 THSgR3hETlsdmQDqV2Li/qDG4EGBcTEh6PGpAlnEZXr2jaxuav8i2reC5+bfeAyFpf2MH
+	 I1rHW266WWhDGs7sxJUXgznN7Kr2dv1iMIEGjw3nkoSLJQlvncHsGjeIE3S3HVAOo4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374682;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hQvs4KcMT5ahs6+YfqGpUzTv816rcdp5NkAYmuFgGH4=;
-	b=0GFXEX/lOF8aOyoOdMaCjrKnQde0K+BUaepS/s3kat/t5Rgmr64p9ce5gE0OZB5Hw9Sw
-	 4sRVnhehdlRJhXtkIJrEy8FDYM9mMTpeBiscjMEcax7zTOflV9V3I2K+dqTQQ+COpErAf
-	 wOTG7v2PvYug/7uUrsxiGEoiSglRTDzuIqtO4hNkPwMfotxFuHdWbddOriHinzN5OWACq
-	 ulgW2aoFaalLeFDWKfU4dYUcDxO82iNfSashp7a9xKPaGuvBgz8S65+JMUpNxwDKOgujE
-	 XZOl9V2oBEQjTIpATpcl+lqHFawC1G+CqSzXKxvJ4Jap8HB7+160tyOPho1aHJuMfZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376580;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=3iUEzAl/ORiP/v3CuSaiwbd/iNdh4hxFRt7dZzIEjO4=;
+	b=25OQ0TAu/bAX5ozIxC9VIBoos8KUQMvoLhFzp2/FeZ+LAL86l6BPOs1VQn29DIhFEZW7
+	 e1YVnyzxdPizy9gUsxPLalspXVVia9THjHuT6XOHl7fy7oTaqvQEmDmyHUzTzPRFA8XpW
+	 UHaMkWlHpkVFGP4aeL1cOniFLwMGy9lNynIc8p0j16LWEWnswD84jie/4OJGsj8kRDP3p
+	 7JnyUa+IfKdY1daAKmC460FjdXZacRBKXzWj2XYGVQUJToKAfucSP3kmLz0OzT/91nosP
+	 THmtmCQDa++8t2NVhE3VhovqKx5Esx4KKuSZZTX14jdsSfAIyMikeRt0FYp9lOyCLdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9rvrUGd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NeJ3HOx8;
+	arc=none smtp.remote-ip=209.85.216.69
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DAEB606A31D;
-	Tue, 15 Dec 2026 22:44:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D9CC606A31F
+	for <linux-acpi@vger.kernel.org>; Tue, 15 Dec 2026 23:16:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D9CC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R9rvrUGd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFD4C1F00936;
-	Tue, 15 Dec 2026 22:44:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797374681;
-	bh=hQvs4KcMT5ahs6+YfqGpUzTv816rcdp5NkAYmuFgGH4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=R9rvrUGdSGPRVOMNtknYXhgMGW2E24tg6nAjcflKeqeH/t3mrV6owT4Yqv6DnTziT
-	 nkc3RkmagNSDNEkpPk+OKzcEi8jy5hKIBlIvZZkm2BVPl9w+zIVX+YMaK5pQvrNG7c
-	 F8UT5+JCDNbEQFvQhpo+rl2eKYoZCEdOGppk0z6zjuzsLaWJjKUukwGb87WqIQM6n7
-	 POBWi9jByGJ7/yqQCoCzuRQL8EJb3o1R5tSAClbUmz9icN5zca5PpFzCGKVJQnrbtp
-	 2A/2Js3teqyxn3uu6XhVslRLPzlrxBFdf4w7jyMShOxZ7IeR24BBUeZIlcqyuHtpGE
-	 qJay9j/X9gAMA==
-Date: Tue, 15 Dec 2026 16:44:40 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Linux ACPI <linux-acpi@vger.kernel.org>,
-	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
-	Maximilian Luz <luzmaximilian@gmail.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	x86 Platform Driver <platform-driver-x86@vger.kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Linux PCI <linux-pci@vger.kernel.org>,
-	Mika Westerberg <westeri@kernel.org>
-Subject: Re: [PATCH v1 2/2] PCI: acpiphp/ACPI: scan: Add requisite locking to
- acpiphp_enable_slot()
-Message-ID: <20261215224440.GA2620561@bhelgaas>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NeJ3HOx8
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b4ca90ed93so1311526a91.3
+        for <linux-acpi@vger.kernel.org>; Tue, 15 Dec 2026 15:16:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797376579; x=1797981379; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3iUEzAl/ORiP/v3CuSaiwbd/iNdh4hxFRt7dZzIEjO4=;
+        b=NeJ3HOx8E78yerwFGBZXxS3fakBNV3yz/lVJzFbPk26t4QdK74OMyM5DX9NLbxoAfN
+         M/7G5RqgKGdfEYVRGkn7JpFpymE5ERQLOSEZ0VWqFDGv7VmdQWmdccguPd9Obf3JsPVs
+         8tqT9ApTSU01eR1nMZmW8V6OCF2FZp33mNZPqP7Niloyr2Te6DGu9ak+6GxwgT5Jh8jt
+         zXnbCp2ljQQYLI4SUOoI1zwR81umwegEZlhv3l7B49viBrVIp3yYcMdJQ/K3S/4n24iK
+         mgUFLCJHUBzrzvZqvMRguKIeDBKFU2J3CxRq2MxlLxNIByOCVpSkfKw78n8zFkhEja4Q
+         GmQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797376579; x=1797981379;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3iUEzAl/ORiP/v3CuSaiwbd/iNdh4hxFRt7dZzIEjO4=;
+        b=PvUR9JMMTP3kUuggZIWGW+76qZ2tQhCPvXcub7mQbVTZlfGPv+fCbpdWaSJz1Ycoix
+         4dDjoBwIXgT+fOhCYC8puRVwxw09qNUHXJ6Xqqff+OagF37/4m5/XlDcQQ2Q9I+ur6TV
+         05Sjfe9qCJ7IAFrWKGTkkgGJ/U1gVSo2cxSaBgjUbWz1iFdA3gWuUYULZ4P9H+PQTGgy
+         TFBXzonkKwakYBmL6y5uqBC473Uj+sTjD8mSe7+FVlIUpHkTEc/ivuqLMf5sTQjyWROH
+         qD9WtTd3L+sAEOypfVlSZldnuh55uUTV3FgzC1Qp6vS2UHJ4snLtjDhr/+nNocFyiY1v
+         YMaw==
+X-Forwarded-Encrypted: i=1; AL+hErFcsi7ViB8jOCdk5uvNn6h3pDDdFBkPzdiMHVO0gjMSZclWts4PlXtAku9zw66VbDE70xKxwvadd+NC@vger.kernel.org
+X-Gm-Message-State: AB4q+uHy5+22291KTf/cN3yvJsv02rif7zkMXMihqNHpOILTUdGvjzIY
+	fPr7YkKPG0aqkZhroU5vDeAb8WcX+ifQJNK2LtvIp51UAorKMbjO3vwRaCtr4lXig/2DQRw3CVN
+	Efmvnx16VkrkT93R3/k5zOebiUB+ybGc9pw==
+X-Received: from pjff13.prod.google.com ([2002:a17:90b:562d:b0:3a8:8d0:61eb])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:4b83:b0:3b9:47d2:ebc5 with SMTP id 98e67ed59e1d1-3b94c958b7bmr127477a91.19.1797376578856;
+ Tue, 15 Dec 2026 15:16:18 -0800 (PST)
+Date: Tue, 15 Dec 2026 23:16:17 +0000
+In-Reply-To: <20261204181556.1418843-1-yazen.ghannam@amd.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -63,95 +78,32 @@ List-Subscribe: <mailto:linux-acpi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9719582.CDJkKcVGEf@rafael.j.wysocki>
+Mime-Version: 1.0
+References: <20261204181556.1418843-1-yazen.ghannam@amd.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261215231617.142360-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v3 0/6] PCIe Flit Logging Ext Capability Support
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Yazen Ghannam <yazen.ghannam@amd.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org, 
+	linux-edac@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 15, 2026 at 03:14:22PM +0100, Rafael J. Wysocki wrote:
-> From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-> 
-> Even though acpi_bus_scan() is required to be called under
-> acpi_scan_lock, acpiphp_enable_slot() calls it without that
-> lock by mistake.
-> 
-> Add the requisite locking to acpiphp_enable_slot().  To avoid similar
-> mistakes in the future, also add lockdep assertions regarding
-> acpi_scan_lock to both acpi_bus_scan() and acpi_bus_trim().
-> 
-> Fixes: 3757b94802fb ("ACPI / hotplug: Fix concurrency issues and memory leaks")
-> Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-> ---
->  drivers/acpi/scan.c                |    4 ++++
->  drivers/pci/hotplug/acpiphp_glue.c |   15 ++++++++++++---
->  2 files changed, 16 insertions(+), 3 deletions(-)
-> 
-> --- a/drivers/acpi/scan.c
-> +++ b/drivers/acpi/scan.c
-> @@ -2797,6 +2797,8 @@ int acpi_bus_scan(acpi_handle handle)
->  {
->  	struct acpi_device *device = NULL;
->  
-> +	lockdep_assert_held(&acpi_scan_lock);
+Hi Yazen,
 
-I'd be happy to apply this patch only via the PCI tree, as long as
-adding the lockdep assertions wouldn't break surface3-wmi if this
-patch gets to mainline before the surface3-wmi patch does.  Let me
-know what you prefer.
+Thanks for working on this. I went through v3 and left a few comments on
+patches 3-6, trying not to repeat what Sashiko already flagged.
 
-If you want to take both via ACPI, that's fine too.  Previous
-acpiphp_glue.c commits have used subject lines like this:
+One general suggestion: consider caching pdev->flit_cap unconditionally
+in pci_flit_init() (like pci_aer_init() does for dev->aer_cap) while
+keeping flit_info allocation and counter setup gated on flit_is_native()
+and info->err_cor. Right now skipping pci_find_ext_capability() when
+!flit_is_native() and clearing pdev->flit_cap in pci_flit_exit() leaves
+flit_cap unset on Cap v1h Endpoints and on systems without _OSC bit 11.
 
-  PCI: acpiphp: Add requisite locking to acpiphp_enable_slot()
+Minor note: on pci/next, vmd_copy_host_bridge_flags() shifted down in
+drivers/pci/controller/vmd.c, so patch 3 will need a small rebase.
 
-Acked-by: Bjorn Helgaas <bhelgaas@google.com>
-
->  	/* Pass 1: Avoid enumerating devices with missing dependencies. */
->  
->  	if (ACPI_SUCCESS(acpi_bus_check_add(handle, true, &device)))
-> @@ -2837,6 +2839,8 @@ void acpi_bus_trim(struct acpi_device *a
->  {
->  	uintptr_t flags = 0;
->  
-> +	lockdep_assert_held(&acpi_scan_lock);
-> +
->  	acpi_scan_check_and_detach(adev, (void *)flags);
->  }
->  EXPORT_SYMBOL_GPL(acpi_bus_trim);
-> --- a/drivers/pci/hotplug/acpiphp_glue.c
-> +++ b/drivers/pci/hotplug/acpiphp_glue.c
-> @@ -982,19 +982,28 @@ void acpiphp_remove_slots(struct pci_bus
->   */
->  int acpiphp_enable_slot(struct acpiphp_slot *slot)
->  {
-> +	int ret = 0;
-> +
-> +	/*
-> +	 * Ensure proper synchronization with ACPI device enumeration and
-> +	 * system suspend-resume.
-> +	 */
-> +	acpi_scan_lock_acquire();
->  	pci_lock_rescan_remove();
->  
->  	if (slot->flags & SLOT_IS_GOING_AWAY) {
-> -		pci_unlock_rescan_remove();
-> -		return -ENODEV;
-> +		ret = -ENODEV;
-> +		goto unlock;
->  	}
->  
->  	/* configure all functions */
->  	if (!(slot->flags & SLOT_ENABLED))
->  		enable_slot(slot, false);
->  
-> +unlock:
->  	pci_unlock_rescan_remove();
-> -	return 0;
-> +	acpi_scan_lock_release();
-> +	return ret;
->  }
->  
->  /**
-> 
-> 
-> 
+Thanks,
+Priyank
