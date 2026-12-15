@@ -1,100 +1,146 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.34
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.39
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797293440;
-	b=fqO5v+khYXmAp2d3g2umeEVmMVDIFz344eQ25rqUmaw1GcpxMIrPCrfAC+pXaciPy6mn
-	 Sii8llcCf+VxprxFhFN6WvouxHu5iXty1ElZ0UlSCwCIi5OZvflisCq1UtNDDuJwa/2SC
-	 VqMuYzydDb+zOupe3UdkJPeTVB/eGFTcQb8J97G5N5e03Fu/klfK78IM3Z6gmYCS0ZbhD
-	 pmIjfFjDQVFhnQCJJ63TSr0mcIR8/p/Yeb4mX4TLhCI2yNwgFU+Nobjjs93X0CFZy3nOV
-	 dMgFlZtd3f66hFDkjw+XwXpYMxPgb+MRNmPMMTxV4GcDwM4PfGd7kNVYiOzPrTp1jwQ==
+	t=1797294085;
+	b=wotWLFVBpy6lIkZO+qpafmlJfYSbM+uhLM791WITHgKXBwUkIHzbgNjYCASHKxQ+tGTO
+	 Iu2v0wqpqQMAorDbDlMkuJ1ljj3OQ0eJrEj2JljGJv8Nza7J4yeRnrVdIRvk29qDMo3MK
+	 DuwOOavfd3LDOhpW0cQt6wzhVB2dJ5up/e7zP39XXQ20wyQiQ4Aarkxkh6xEH7Q+FPFvq
+	 9Xe2SGW393vJkFRLDNpT+t5RpHjY/v8ZsohLMFD4djd6ythYpsGH5Luokba0M6vFMQSOk
+	 9bWtDw35ksEa8kxRlfES9GJlbyceu3Mzt6oixrWtZe5bezLN9obP90y5o/7BWmiVq5A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797293440;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797294085;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-mailer:x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=2YlvwT1j4az0RDqtK0eKaNQddIyT2RqVWVSaWDJ9xoE=;
-	b=Nrfk0jgQdyqgvCbRoWytfCpyk4cnN2l21y0WrmZHJA//Kmqa0AXBnvHWJ9J27qk4z8J6
-	 1xsTv/DG6BezYp43Vb78xkmTZO90sQvqKqi/hDTiqbrnU3lYDpQOnUvtnTXRSbmgqTu2a
-	 9gDWnBwlKB8lf9HqaCFbLgQp31GCXT7GQJltrMaZjheUPAYOQrwz3WMdTIZrjdV6UL2m3
-	 RhJTEdl4c9DezKdImeMM57PdECjc6Az46q4bGgHf9VzJMhZk+Hh/K6Xnr9X++vxi50kXZ
-	 HKPWq6R66PF2WELMF/PWJo8hqAm3nfcNu7Z6LHfhMwqT07nA2kxQ9C29CkKfUXS1LoA==
+	bh=ANQOh7tJFs+ww/NeGG0VZ8NvA1jeIf1TmFQPS7DnWh8=;
+	b=DKXAOwEfXUXekVakA5ayGKtC8sYS8WSOp0qa8P8i7Ikl2kzzlapBXzi/bt/e9CT5Tu0B
+	 x9/onw+qQbpDEn7A954sFVAk79qHbagfZv6Ub2gWiq2AlosKV4XgfXqvG/rUGJCIN6yDX
+	 VueXSvY05u+4ehf4xqx2V/h+3yerzJbnitKPVoOuBHxcTldM42EfMTdDR7NVEpi68QnIn
+	 n7lyIlI8MlMd0jjTee836e6Cl8DiMKmDmPxTBHkOYRimV16aXdVV+xQun8qMMBFruUMTE
+	 PnRDtbzvK0eSj21Xqjjy6wgaKGkLfNJwmYZM9esgy0rWNiyG3Uu7nPE0NWwtQTFbdjg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="Qp711y2/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.34
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011034.outbound.protection.outlook.com [52.101.57.34])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pZiNOmgL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.39
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012039.outbound.protection.outlook.com [52.101.48.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5AE8606A31D;
-	Tue, 15 Dec 2026 00:10:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5AE8606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD85D606A31D;
+	Tue, 15 Dec 2026 00:21:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD85D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Qp711y2/
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=pZiNOmgL
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=hlhhm4oiw17m6/GSIgcIB0bwASqV3DYY77BSYlLrXisz44xys0J6hm7o7pzWSvCEO3gB6H26IWsYSU7nvea1xxbbMg+cGO8+VtpOZMwlRBkiJc0A+GeKlEJFWZU6e9xONmHUh0KdDtA66lfHPtRRXe5CQ57m7F2RPvt0vEgYj0JYiQDnlECNrk8j7ATZBMOenFiz+rstuUH4wbZarLWHFxsL6I0JBkqJ7S+qDwtuhQVWh6fa2XUB5TtAA4cGACzkm6oGZmb1GNO3Ru9RsddIuiPHsOO3cyy6hXLqb0eGPv3D3KAfDv6qqkaYgxBmht26OJwjJUhpkNMi9GKJaXPjCg==
+ b=YuMf22uSVvK7PNFS0mU7S1ls0m+W0/VcekNOTk1YFOnnv51IBpb3lLF9aW6xR8Yl0LWFJWjiaB0dJRze1cZL2n0lv9RjLU1YkhB+hYx7JjAnQ+QswxjASkTYGCwcK+JSDC8h9lVcWw3xDrIf8ksnPSuBfSLGVmFEHHMfydvhDToH88w83apdJldA4vREfAAoMNUjLU7B90OI93tfTgdL4ogXbShH8nFFAaIFi21ci92ytcvol1j/WGu1Z6MlXI2ooajnBy3WDY5cofl3DwmQ06rl3MGyG/kYqDdt53QYirwGubJmkI8ILfLYANqpklGrOgmTg8Q3NepbCyRiqx6tTQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2YlvwT1j4az0RDqtK0eKaNQddIyT2RqVWVSaWDJ9xoE=;
- b=VR5qEgnmE4jJEMz4/NVUpJj6Bi/6td+JF66qB/0+saogWgrtzjRUopzk9qTr07+7akfdlU2M+wRPye5iefTagL51Zfc6PFqIdQ5PlYc/PrB/UW/8Nn4Ee+71rR3ZBtQo1Un9fsHzgl8Id8ICy42diQ0E+feUDLCsCwdyzyVb2/Sx5ivsFh4eQ1dUGlwUs51usVeyBdN/GGhYPt1Df4xMlzBsWrKKTlKPCblKAuMPkRKJBtU/DpNiKczked8BhKAGGZaw3/KMtMgpjo7+I8Nyx7iLQHx+kaNnwUZPobMcvKEcdTHgPdQfUxxEC0+GAamBDahzk+lEL2DO13ZDpxByYw==
+ bh=ANQOh7tJFs+ww/NeGG0VZ8NvA1jeIf1TmFQPS7DnWh8=;
+ b=PwANc/Vu2tP4d0qtEwO8HcN3STsO5HtvZyswDZmyxJ8XPPp8lNB/C/zfImDen8DQYpiaeTWVmLowm+dAF0CIiVV5f6MensJHVBPVrc66UWvcVqxB73sSOrnM9GllmCiImLgvCp32uZPMzbMoa/tj6WQ6dYIlukBLetV+hvrMfmAsxNe+VUMdEIjccsE+5Q6/ZviLttLoV/r8+02lBQBypMSKUslxTFUf79uS8xHuIM2fwTnLQZesU2yI1nrCf/vCEgdPv4z6ldFfI4c8SW1AVxP0EpqLQczK6wiZJoBPglkEWqlbyj25Y8f0l8ss6w/N84z+v3wDCfHLY6ReO/ijMA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2YlvwT1j4az0RDqtK0eKaNQddIyT2RqVWVSaWDJ9xoE=;
- b=Qp711y2/z7r8+cQP3o5uJapzzKYsymZ3fQsE9UBJf0lnwYBXHjK3rc0iRqmepICqn2WMHBcSVgi5MTEVAOQJTGslegUqqlVjmj8zp1hyBLvhyNDmptdKphVXqJqcljiOEAyPPmFE0nEkgwQ08IKc4X3QsOz0Ym3swe6Jjn36KPKO3VDn0OxSrFD4FToH7qjZyLYgu07OPj4TEiMqKasvaL6HDFJ3cnRw/XgK/wButg1aPnOXKD7F82gJtaarbPP+BmWhEaGnNLf+DtHGcGN2RnIAsFhBMHr1N9shNXMjosn+esFoRR1bJHtw2wcPd5L3lj6hRL7U5pU15FFJkU3thQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
+ bh=ANQOh7tJFs+ww/NeGG0VZ8NvA1jeIf1TmFQPS7DnWh8=;
+ b=pZiNOmgLOQhlUBq8rXSb7nR/WpAYaPUbi5b8dQ8FwWtXFNTcNTYfI93zo9h8l8mCWG+MJUHvNFrtBx+N09v/4ZREIHgEfoX9uUXtxDM0r+Ols2N9S/VbI1ki/shlrdaQgw1XjLvA4o1rL06+4tMU1ipSCl6tAnlrhdA8KG0Ik4MTbj9GvL+nL+3W9qQw97a/ksU7rxpfpbweiHut9PWjisFEWYHqB5LkNS20W2qv3d9PrFE9nE3S5e8Aj3HdoGLKHEGmtkMhGFcXBp03TXrAY8w0A1X7fcBpZIz3nvb9RKPTdBX4Phr6Fv4C8lo/ZqN2mdllAPo8W23SVdOjK494sQ==
 Received: from DSVPR12MB664020.namprd12.prod.outlook.com (2603:10b6:8:3e5::8)
- by CH2PR12MB9460.namprd12.prod.outlook.com (2603:10b6:610:27f::6) with
+ by IA0PR12MB7506.namprd12.prod.outlook.com (2603:10b6:208:442::14) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
- 2026 00:10:26 +0000
+ 2026 00:21:18 +0000
 Received: from DSVPR12MB664020.namprd12.prod.outlook.com
  ([fe80::76b4:63e0:3d27:bacf]) by DSVPR12MB664020.namprd12.prod.outlook.com
  ([fe80::76b4:63e0:3d27:bacf%4]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
- 00:10:26 +0000
-Date: Mon, 14 Dec 2026 18:10:22 -0600
+ 00:21:17 +0000
 From: Daniel Dadap <ddadap@nvidia.com>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	"linux-acpi@vger.kernel.org" <linux-acpi@vger.kernel.org>,
-	"platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
-	Denis Benato <denis.benato@linux.dev>, Armin Wolf <W_Armin@gmx.de>,
-	"Luke D . Jones" <luke@ljones.dev>,
-	Riccardo =?iso-8859-1?Q?Zangh=ED?= <riccardo.z.dev@gmail.com>
-Subject: Re: [PATCH] ACPI: video: Add quirk for improper dynamic backlight
- source reporting
-Message-ID: <ayCFbrEPUpbkrXNj@ddadap-lakeline.nvidia.com>
-References: <CAMnz_-D1tuK1th52nOUDX0FCF6dpzuXAbaacmVAtviMf5-NhiA@mail.gmail.com>
- <20261208055336.462758-1-ddadap@nvidia.com>
- <CAJZ5v0gCh7Du7EHzCgJ2Nf3PwF68V4zKnvGp7uForqDnJhZ5eA@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAJZ5v0gCh7Du7EHzCgJ2Nf3PwF68V4zKnvGp7uForqDnJhZ5eA@mail.gmail.com>
-X-ClientProxiedBy: BY3PR05CA0018.namprd05.prod.outlook.com
- (2603:10b6:a03:254::23) To DSVPR12MB664020.namprd12.prod.outlook.com
- (2603:10b6:8:3e5::8)
+To: "rafael@kernel.org" <rafael@kernel.org>
+CC: "hansg@kernel.org" <hansg@kernel.org>, "ilpo.jarvinen@linux.intel.com"
+	<ilpo.jarvinen@linux.intel.com>, "linux-acpi@vger.kernel.org"
+	<linux-acpi@vger.kernel.org>, "platform-driver-x86@vger.kernel.org"
+	<platform-driver-x86@vger.kernel.org>, "denis.benato@linux.dev"
+	<denis.benato@linux.dev>, "W_Armin@gmx.de" <W_Armin@gmx.de>,
+	"luke@ljones.dev" <luke@ljones.dev>, "riccardo.z.dev@gmail.com"
+	<riccardo.z.dev@gmail.com>, Daniel Dadap <ddadap@nvidia.com>
+Subject: [PATCH v2 1/2] ACPI: video: Add shared header between constituents of
+ video.o
+Thread-Topic: [PATCH v2 1/2] ACPI: video: Add shared header between
+ constituents of video.o
+Thread-Index: AQHdjCozIBqJTQsicEOFWIscQLoVwQ==
+Date: Tue, 15 Dec 2026 00:21:17 +0000
+Message-ID: <20261215002052.212854-1-ddadap@nvidia.com>
+References: <ayCFbrEPUpbkrXNj@ddadap-lakeline.nvidia.com>
+In-Reply-To: <ayCFbrEPUpbkrXNj@ddadap-lakeline.nvidia.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-mailer: git-send-email 2.55.0
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DSVPR12MB664020:EE_|IA0PR12MB7506:EE_
+x-ms-office365-filtering-correlation-id: aed2e2b5-9750-41b4-4114-08df5a415662
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|1800799024|366016|376014|23010399003|18002099003|22082099003|38070700021|10067099003|260925021311599003|260925022911599003|56012099006|260925021911599003|261102123227099003|261009223027099003|261022075727099003|261021123027099003|261021121427099003|261022113327099003|261026121527099003|11063799006;
+x-microsoft-antispam-message-info:
+ ezRNED10Gpddg1E3O+jA92pODlFJ8vMFzE/Aew//SiQcEZ3/tA7+dZ1B3q6ve0urFvlWpbgaR/0mpjHQ56ggROIJgMM/d/t5L6Lt6skRm43B6P6ncNffazs4BEaczZNay5qvcjFxSSEDfumOr45L1nZw7PQNvyCtn0TnUHNA9NreMBurvUvqI6KTMq92hedoJT5XBSEV455c7jPOwsoQfmTZEhuZxuAfIOSmnhVuLHBWMsYmUQX8moQt5s0/2uzkRgCTY3ZvDk03p8fr+n5IQ680dJHa2azecfd1vqMU17azzNmsMyRR/h7BiBulHMl3h6du2TSDiHvLTgy3GlzloAY3IiJuEGjvEugPwzNGwfHnizhaAJiZ9Bxe2KmNFyo/6y0fNvTjNwhLR1NmsKAvxG5Rl+bLIgUO5jTWAJtU10KjzJExuumteoCtMbgb0o436b61Rn48y4S/CpEKXG9why11ga8OgKZk8r/P9jG1GZJV2lgkBgRzLvx3C8Imn9I6Wt6+AWT31HioaqU1zma8IEXsrkZaTDHNf4vUcCAyuvbR6D65y7ogSJtftnhD5/205A8EpF5k2ns4OGNh4zrPUhbWarUokDUXVUbW4R83kKTMjF7Tt1J9xpRFJt0N2d/GIrggRWzHFRIIpyPSTygFxWB4ER84KhuEUoFK0aJXoeogJtN3wkiMC93B9VebICS2/v4xBtcjSG8T9Kp89rSMPg==
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DSVPR12MB664020.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(376014)(23010399003)(18002099003)(22082099003)(38070700021)(10067099003)(260925021311599003)(260925022911599003)(56012099006)(260925021911599003)(261102123227099003)(261009223027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261022113327099003)(261026121527099003)(11063799006);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?70g1ryThRQmRyCrqSqauRsD3msT572Vj2lPFGm/gykr5tr1QgBPV0ApNhu?=
+ =?iso-8859-1?Q?K8E2wo3kd3Wl6RH94MYhudVN9gTlmdTLj5wulCUvOj1RLR4bvZez/Sa35w?=
+ =?iso-8859-1?Q?PGq/AUMaOEC5/tpbFGD20IlAgsxiPGkUTKMREhqj1Jfv626YVIH5MEDsc7?=
+ =?iso-8859-1?Q?hdSu8yZ3yV/1dXbf9bQuR0qeBRbA3ZflAha4e6T4gKxAgIp+2fzPqKvUwX?=
+ =?iso-8859-1?Q?hDwEdbz9CnMZpzNerDeNlx7uT6+BkKcSY4/hHIonYkLxdK5PcwoWz0b6QS?=
+ =?iso-8859-1?Q?tL/nAA3Tm1bwHb6kVV1/4Z+1wpgdM7cb9lc8mPb22ep1lcl0bjVPJV6N+o?=
+ =?iso-8859-1?Q?ri1Vbqr12Tb3ojVXdJoVcPgU1dak8IsW1oqcH23AUBS1FYta+wPiJqS1bF?=
+ =?iso-8859-1?Q?PZsSq0H/5ZcqlLYzQxxXo0cYgYcGINqwov96B4Lz9Cji6wRRiEuDe8lC5c?=
+ =?iso-8859-1?Q?x+Wd3ydgmDey2cxAkHCVQLgfxIu0mX2m0oXXZtPFakyb+VAv9Eu+9E0mt+?=
+ =?iso-8859-1?Q?+1a35dtV07TyobDYEzzrNomfRDBi2+AhDdIR0bhwYVJup9nOczzULlphj7?=
+ =?iso-8859-1?Q?olhVLwGPO9V302YVImauiUzBS3zlVFlnFXgTfy+0CgoWf5jA4EOwZo+AHi?=
+ =?iso-8859-1?Q?xDmf+Z3RopTYGm4I6AH0vGdU6iwc8cTlbJ3sfO0WoziTCXdgW3RldZ8d3s?=
+ =?iso-8859-1?Q?zqGkxz7pJeBJErCWmdwFzaSio7eBKIbOADf4nzVVvRFCaYOOiTOLgmAVf+?=
+ =?iso-8859-1?Q?w6CEQSS2Zhah6FJDiF5qdFQ6dN5izxqQHDaK1UcFseUQVbwbUIjLN5gdtZ?=
+ =?iso-8859-1?Q?ao1aQ+ekYP1Ud/JFN+ynZ0cgyuHICb3dKcp1kX1GCwxvMwF8AlNWZBxhc4?=
+ =?iso-8859-1?Q?ybjAfC46agdNScSZtJk8sL0latpGZWsWW7diYjts/kVRvzn9o4nRgPzQHq?=
+ =?iso-8859-1?Q?ri+RxE1igHiEcawacOTBBLrcKYZUqjwdnsz0MvkKjdQYHe4cY9qNPUEtV5?=
+ =?iso-8859-1?Q?cmHdo+Gp+3V+LjFbM9UdekWQA606lEBcepGxVvY80FJCaBnm/W7842qV85?=
+ =?iso-8859-1?Q?2NgkR/kJXTlLkqOTCQsW3xTAoa1bt3nwZw2j6nJxDI9a9HUCnfua4S0VAT?=
+ =?iso-8859-1?Q?+JlRJVaGLPGTyuTYxxr2a1KDAhT4laBzjuJI1rof4sBDh6QnH9lgT5syu1?=
+ =?iso-8859-1?Q?2S86ByqTUSZMSmt/bvvyBeh7cS64QiktXEAGPyIMpJze8o6lbgoVi1Qfj1?=
+ =?iso-8859-1?Q?03OPOYlXDXFFgFK8cZEy5avcX65m5v7pmtycVvyWl/P90PXvvEVvYdd+WZ?=
+ =?iso-8859-1?Q?VW3fysghfs7iJKDUsA8wm9dZAL52kGuDj1q9DZxMOMotDwt8r0JFit6fiw?=
+ =?iso-8859-1?Q?kGjmKmQzPg5TFMz5wUGtbZce9oXMknV6iWTo6pNd5jBEjfoB/UQQStqoBA?=
+ =?iso-8859-1?Q?kq4eecdSnabHeBNy+2oV5lLnOHNXzB6b+tLVElFWeA0lh5SVzf8Sa81DUD?=
+ =?iso-8859-1?Q?Cls6cr4FkkB/cdbMQ2iaikvtcco5AUxylVhaFYffjwNrpsWUDoyBUfIdxk?=
+ =?iso-8859-1?Q?9HBKMGeWGGrb1OjW55FgKa49XpppdHsvtd84nZEWkkFnsKmCJFNV45ZW/9?=
+ =?iso-8859-1?Q?Xj6/EG9Iggz5ARC8MISu6S8Kii3qVnjeXeLHkiXLq900qtxmsw1fo+FFFm?=
+ =?iso-8859-1?Q?jBKJQub+NL/mOQAAe7lAT3hwCiN/X7bIzyKlzH5hwz8QvJbeIJelICcYjl?=
+ =?iso-8859-1?Q?nwkMNlmIEp9uKCuxLwkWdliyYSsEPkxpW3xtZrrgt0z20Q?=
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -104,221 +150,89 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DSVPR12MB664020:EE_|CH2PR12MB9460:EE_
-X-MS-Office365-Filtering-Correlation-Id: 34989725-cd13-4d9a-4042-08df5a3fd1eb
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|23010399003|1800799024|11063799006|4143699003|56012099006|18002099003|22082099003|3023799007|10067099003|261009223027099003|261021123027099003|261022075727099003|261022105027099003|261026140227099003|261021121427099003|261028144727099003|261026121527099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info:
-	8PbHq0d1v3F6RRRdgQPI+YUz2hP2BtTbuS8ufFSe8JD53LWp1kUJMkBcUn3/Hf1fu+7P2qkkO8RQrgX1ZxBf/MdZojv5aELwl3Hqv2HlqHoAeibAjGGjNzZgs6vFQysFTy2dGD43BuDsn/qq1KccQE8uuisDsNgI+frSuTJEj7CvINpE5YwKa6t8u//MIFfWB71tq91wwxT7KM9D0YaM6xrH9Bc2S6j9sstuWMgOGiy4R0OB2HVaKAjQwPC8LBPi2Y0JWIXHZm/Xuu4MKSxkZBb9zibWMGRMzC+/uj6mFhy13a7JnUmvT3zMlHTzhNOcRu20KX8a0G1q2LgrD03uF/hPojTMeCsttqRAVNlShuFpSgDPR+TztuR8gvRNVrWrA5v21+/fhyT39n27POCXqqWU6bJ6VcOrTxnja19Yc/I9jbirWleaKvqv3a9WDMT44nQCi/Xx31DyjCS7k2cA3KRJKv0JZ93c7QuiSe8NuP/VChIDZvD3VSSCd+phZk30EeAQNPsVzSa640i5t4HJYoyRbyW2OPNAkoFSy+XJUexmmPJjZWvDTefzK/Uy/zrADjfPTYmoPPFYkLVIg1HylhxWduAyCrfkOB0jAGDRDSYY4KKCVjRmGzyBBJS3SWyLPj2VCcydEQlI0SzUSW0ZejbdNxQgxtQLEK3KuHomLhs=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DSVPR12MB664020.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(23010399003)(1800799024)(11063799006)(4143699003)(56012099006)(18002099003)(22082099003)(3023799007)(10067099003)(261009223027099003)(261021123027099003)(261022075727099003)(261022105027099003)(261026140227099003)(261021121427099003)(261028144727099003)(261026121527099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?U3l5VEZrallqWnhzVEFnLzdYdUlFUjNYeU4zTmEvY0hnREwvKzQ4Y1h2cWVE?=
- =?utf-8?B?L3ZkVlJVdW91NHJ1RVFXMUVkc0FzbmIweHdTZTloc3NQN1RWaTNCVWNzaVlz?=
- =?utf-8?B?eHpzRVM4c3VMWkdXVVlGWThJY2JRVVlxVTRMWms0a2g0OGxwbmFNUzF5ZWVD?=
- =?utf-8?B?eDdGTWh2N2s5a3FvL01SWjA5dWcxT3oyK2pyWmVqdE5acUJoQU9XK25UVFJU?=
- =?utf-8?B?MjBNYlNLMys5dGxiVG9venU1ZlNha255bHY4Y2dzRFRzcXZzZ1htNnd5ZEV3?=
- =?utf-8?B?dHFObE0xeFlWK1oxZXNHYmZuMDU5Qm1ZeUJJYTZ0YzZMQWl3SjZsajQxOWU2?=
- =?utf-8?B?UUUxWGV3YWo1Z3Jxd1N6eFJTR3dRVmltQkMwSmlab0w0Z2doNVNjbjFUcEZm?=
- =?utf-8?B?TlIrVmlTeUFTTlFGSVE5eEl6MEJ3VEZMOFRHZ2Y2ei90NVlWSkJmOTFBL1lU?=
- =?utf-8?B?OU1IWEd0MWN3R1U3NVV5VWtHYXptRUl2ZDBrS2hwK1NvdjByOHRITnZHSGhB?=
- =?utf-8?B?VEVHN1dTUWpESGJTUEtxQWdLQ0c2alZDUVZvaXg3UGxQL3AyM1BsNEhubzdk?=
- =?utf-8?B?bzV3em5sc21iYTRRbzVySjVhZnpuZUplUmFVUzlOaWEwcDZBVVpGVkpsUjQz?=
- =?utf-8?B?U3hYNHZ6bmtQM1lid3ZJTlo5RC95VGYvVGFDOU1KQXIxUmdYVE5vNXpsWjky?=
- =?utf-8?B?c0RkcmI4UWtHYXp0SllteEZDa256VDNBZ28vcGtWWHBjd0pNSEp3OHV5Qm9S?=
- =?utf-8?B?OTlwVzRFRkdxMGFkVzZTNUFQbkxTZEgyUktwMmVoclE3TGNjU0d0VFplcEZB?=
- =?utf-8?B?Z2tERHQ0dnRvc09YbGFBdWJacEJjNnNRK2QzakFXUGtjU0dUQUExNjAwelll?=
- =?utf-8?B?RFZENEphck43U256aitZWU9EMXJZb0RMb1Z3NHFBeVhhQ3ZaTVJPalNFekdv?=
- =?utf-8?B?WFl3ay9nNENMT0dKbUtjYlpQaEFMS1pFdjh5UlcwOVU0ZHFCYWpucTBmREVH?=
- =?utf-8?B?RkJNSm1BRzZYSUhFT0ZKK2lxeEpBVVNzYXpXaWJGNW5Cdnc1MUk1d1UwVmMr?=
- =?utf-8?B?YlZaNm1scm5uaWdiaFR1NjNUdkJ6MDVNaERwaXpRVU04aklKWmc5dTc4Z1J1?=
- =?utf-8?B?K2FIb0hlRFE1THZQTTJiZTh5NFlSMzgyUTlvaGNyWi9RcDU5YWIwNTJHSVhT?=
- =?utf-8?B?bjFDN3pNTVdxVmZCUjRaYnJabmpXTDltbDNWS0tXc3c4bXdCSmVVcjRBSDFk?=
- =?utf-8?B?ZllxcDNlWFgxak5vb0tQVkNsZTBuOW8vNm1uVWhxUXY1OHl0V1VSTVo5V2Js?=
- =?utf-8?B?M202RllBb3B4OEFaVHk2ak1ZSHRZbHUrRUcrSm5GajYvSEp5ZmNaeGFmckIw?=
- =?utf-8?B?V0FVYUo4OUVDZTV3SVRUTXFKZVpQWGRIRnJKU0NwNzdGZ3J6YVFYNVF1WEEz?=
- =?utf-8?B?cEVvWUpFd1YxWUlwTC8xL2xva2J0TFEyamJncXlGd0kzTlkwVHlHdVoxcGJF?=
- =?utf-8?B?eUJOV2dRYVNBQ2ZVWWcxUXA3R3Vla2JBdkZEZ244UVh5M0QvYWNYc2l2a0hD?=
- =?utf-8?B?aXZPaWs2Z0xYbHBNblpkYWhVTmRqZXo4STdxTExBaG4xRkkrYlFpcHhOOURM?=
- =?utf-8?B?bnZIcFg4WVdQVnc3TmdqSjFWR3NvcnV5bG0zM3RIOVJ1Q2tGKzdycHQ4WHEx?=
- =?utf-8?B?RWtwcU1MN0ZiV2VpcCt5b1RBdExCdkdWT1lNZVVLMlA4eG9iOW5USGNvOWNP?=
- =?utf-8?B?QUZBZFBNMW03V0JSWTNUWDhvRlgvS041QXMyd0RtbUN0bEliUGo2eVdMTTgw?=
- =?utf-8?B?cno0MGNkUjl3L09NamRDNDRnU1E4Zm10UFZ0ckZ1WGxEVVJxUjhYRkcvRWZ4?=
- =?utf-8?B?RzBHYVp2b2VaQ2lkN0crWnZGM09jTUlMMFJhY1NvU09ZNjFrU0RyNmgvRVpW?=
- =?utf-8?B?NUlTQmZ2emEvamJ0UVhlR1piVFFncS9Ba0JZTkZXb3VTN2hkeVpyZnR0UTdI?=
- =?utf-8?B?ZnU1Y1NoZ3VuK2NaRlBRc2hBbWR4cFlQc3VoVkIzUFoxdVk4RmhxRDRvS0lm?=
- =?utf-8?B?aVNDaExTZFhDWUc0dExEdWZKR1E4NU9ZN1JjbjFwaTl5emt3cVZKeGlydk1r?=
- =?utf-8?B?VG9mREdrVUw4anhTdFJpUDVXamVacThybWtDQnZHK2NJc3RKd1ZKdVFSd1pM?=
- =?utf-8?B?ZVliTnE0Vmt4b2Q5Q2VaU1h0TU5PaEQ0ejAzekFwZ2htdkl2NmRZK01TTE40?=
- =?utf-8?B?UkxFcFMwSnkvOENLZmNqV3lZOTJYTkFydHljVmhtTWdTMTE5T1V0RlJDS2o5?=
- =?utf-8?Q?VMYcLbTE4AGRJmKBbI?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 34989725-cd13-4d9a-4042-08df5a3fd1eb
-X-MS-Exchange-CrossTenant-AuthSource: DSVPR12MB664020.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 00:10:26.2283
+X-MS-Exchange-CrossTenant-AuthSource: DSVPR12MB664020.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: aed2e2b5-9750-41b4-4114-08df5a415662
+X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 00:21:17.8376
  (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: e0q1qgXtVs6fmWk+j3Eb5pWhvjktnmkOFq0YIGxDujwrqCPeC5di/TIrbYNRo732boWGG9DFe/NP8EvvX4/Rcw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB9460
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 7l7EqXMPlQkcpH0wp0k4bPNWLGkTiXX9ZLSJMMw3gER0aOeZGnCUAO1SdeyRds0lSfiFXJqLPBtRUsPo0zRVNg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB7506
 
-On Fri, Dec 11, 2026 at 08:24:51PM +0100, Rafael J. Wysocki (Intel) wrote:
-> On Tue, Dec 8, 2026 at 6:55 AM Daniel Dadap <ddadap@nvidia.com> wrote:
-> >
-> > Some notebooks, such as the ASUS TUF Gaming A16, require a different
-> > backlight source depending on GPU mode (e.g. iGPU/Hybrid vs dGPU-only),
-> > but incorrectly request the same backlight source regardless of the
-> > current GPU mode. As a result, the backlight control only works when
-> > the GPU mode happens to align with the reported backlight handler.
-> >
-> > Inspection of the ACPI tables for an affected system revealed that the
-> > implementation of the WMI-wrapped ACPI method for reporting the active
-> > backlight handler had a conditional which tested the value of an EC
-> > register mapped to a named ACPI field, but returned the same backlight
-> > handler ID regardless of the outcome of that conditional. Experiments on
-> > the same system revealed that the value stored at that field correlated
-> > with the GPU mode, strongly supporting a hypothesis that the field was
-> > meant to reflect the current GPU mode, to help select the correct GPU
-> > mode dependent backlight handler.
-> >
-> > Add a new quirk handler callback that can evaluate a named ACPI field,
-> > and then select a different backlight handler based on the truthiness of
-> > the field's evaluated value, and plumb this quirk handler up in the DMI
-> > quirks table for the affected notebook model. This allows the correct
-> > backlight handler to be selected regardless of GPU operation mode.
-> >
-> > The issue has been observed on at least the two following notebook SKUs
-> > identified with these DMI product_name strings (both with the sys_vendor
-> > string of "ASUSTeK COMPUTER INC."):
-> >
-> > "ASUS TUF Gaming A16 FA608UM_FA608UM"
-> > "ASUS TUF Gaming A16 FA608WI_FA608WI"
-> >
-> > There appear to be six different models of "ASUS TUF Gaming A16 FA608*"
-> > notebooks, including the two listed above. All are hybrid systems with
-> > AMD iGPU and NVIDIA dGPU, and the NVIDIA Advanced Optimus feature which
-> > is associated with the EC backlight interface that is controlled by the
-> > nvidia-wmi-ec-backlight driver: It seems likely that these models are
-> > sufficiently related to each other that they would exhibit the same bug.
-> > It also seems likely that other TUF Gaming models besides the A16 might
-> > have the bug as well, but I haven't seen reports of that, yet.
-> >
-> > SKU      | Year | CPU               | GPU      | Tested?
-> > =========|======|===================|==========|==========
-> > FA608WV  | 2024 | Ryzen AI 9 HX 370 | RTX 4060 | No
-> > FA608WI  | 2024 | Ryzen AI 9 HX 370 | RTX 4070 | Partially
-> > FA608UMI | 2025 | Ryzen 7 260       | RTX 5060 | No
-> > FA608UM  | 2025 | Ryzen 7 260       | RTX 5060 | Yes
-> > FA608PM  | 2025 | Ryzen 9 8940HX    | RTX 5060 | No
-> > FA608UP  | 2025 | Ryzen 9 270       | RTX 5070 | No
-> >
-> > Information collected from the ASUS spec sheets published at:
-> >
-> > https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2024-fa608/techspec/
-> > https://www.asus.com/us/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2025/techspec/
-> >
-> > Add the partial product_id string "ASUS TUF Gaming A16 FA608" for now;
-> > this can be tightened to individual model entries later if it is found
-> > that other TUF Gaming A16 FA608 SKUs besides FA608WI and FA608UM do not
-> > exhibit the same bug, and additional quirk entries can be added if it is
-> > later discovered that more ASUS TUF Gaming notebooks are affected also.
-> >
-> > Reported-by: Riccardo Zanghí <riccardo.z.dev@gmail.com>
-> > Closes: https://lore.kernel.org/linux-acpi/CAMnz_-Dgg2eCgZxcCaGuKPV=3-kCfg7ajd9w=vs2fGL-Cb6hvw@mail.gmail.com/
-> > Tested-by: Riccardo Zanghí <riccardo.z.dev@gmail.com>
-> > Signed-off-by: Daniel Dadap <ddadap@nvidia.com>
-> 
-> Sashiko found a small nit in this one, see
-> 
-> https://sashiko.dev/#/patchset/20261208055336.462758-1-ddadap%40nvidia.com
-> 
-> Can you please address it?
-
-Thanks. Looks like acpi_video.c defines pr_fmt() - I'll move that definition
-to a header shared between acpi_video.c and video_detect.c, and include that
-change before this one in a v2 series momentarily.
-
-> 
-> > ---
-> >  drivers/acpi/video_detect.c | 52 +++++++++++++++++++++++++++++++++++++
-> >  1 file changed, 52 insertions(+)
-> >
-> > diff --git a/drivers/acpi/video_detect.c b/drivers/acpi/video_detect.c
-> > index 2050b8ff5384..2c4f94bfae62 100644
-> > --- a/drivers/acpi/video_detect.c
-> > +++ b/drivers/acpi/video_detect.c
-> > @@ -131,6 +131,44 @@ static int video_detect_portege_r100(const struct dmi_system_id *d)
-> >         return 0;
-> >  }
-> >
-> > +
-> > +/*
-> > + * Handle cases where the correct driver depends on runtime state that can be
-> > + * looked up via a named ACPI field
-> > + */
-> > +struct video_detect_runtime_dependent_data {
-> > +       acpi_string acpi_path;
-> > +       enum acpi_backlight_type backlight_type_if_true;
-> > +       enum acpi_backlight_type backlight_type_if_false;
-> > +};
-> > +
-> > +static struct video_detect_runtime_dependent_data asus_fa608_dmi_drvdata = {
-> > +       .acpi_path = "\\_SB.PCI0.SBRG.EC0.G40C",
-> > +       .backlight_type_if_true = acpi_backlight_native,
-> > +       .backlight_type_if_false = acpi_backlight_nvidia_wmi_ec,
-> > +};
-> > +
-> > +static int video_detect_runtime_dependent(const struct dmi_system_id *d)
-> > +{
-> > +       const struct video_detect_runtime_dependent_data *data = d->driver_data;
-> > +       unsigned long long val;
-> > +       acpi_status status;
-> > +
-> > +       status = acpi_evaluate_integer(NULL, data->acpi_path, NULL, &val);
-> > +       if (ACPI_FAILURE(status)) {
-> > +               pr_warn("Unable to read %s (%s); skipping video detect quirk\n",
-> > +                       data->acpi_path, acpi_format_exception(status));
-> > +               return 0;
-> > +       }
-> > +
-> > +       if (val)
-> > +               acpi_backlight_dmi = data->backlight_type_if_true;
-> > +       else
-> > +               acpi_backlight_dmi = data->backlight_type_if_false;
-> > +
-> > +       return 0;
-> > +}
-> > +
-> >  static const struct dmi_system_id video_detect_dmi_table[] = {
-> >         /*
-> >          * Models which should use the vendor backlight interface,
-> > @@ -986,6 +1024,20 @@ static const struct dmi_system_id video_detect_dmi_table[] = {
-> >                 DMI_MATCH(DMI_PRODUCT_NAME, "Mipad2"),
-> >                 },
-> >         },
-> > +
-> > +       /*
-> > +        * ASUS TUF Gaming A16 FA608 models have been observed to require different
-> > +        * backlight control devices based on the GPU mode, but request the WMI EC
-> > +        * driver regardless of which GPU mode is selected.
-> > +        */
-> > +       {
-> > +        .callback = video_detect_runtime_dependent,
-> > +        .matches = {
-> > +               DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
-> > +               DMI_MATCH(DMI_PRODUCT_NAME, "ASUS TUF Gaming A16 FA608"),
-> > +               },
-> > +        .driver_data = &asus_fa608_dmi_drvdata,
-> > +       },
-> >         { },
-> >  };
-> >
-> > --
-> > 2.55.0
-> >
+The ACPI 'video' driver (CONFIG_ACPI_VIDEO) is linked from two objects,=0A=
+see below line from drivers/acpi/Makefile:=0A=
+=0A=
+video-objs			+=3D acpi_video.o video_detect.o=0A=
+=0A=
+The corresponding source files are:=0A=
+=0A=
+drivers/acpi/acpi_video.c=0A=
+drivers/acpi/video_detect.c=0A=
+=0A=
+Add a header file which can be included by both files, for anything that=0A=
+may need to be shared between them. Initially populate it with a macro=0A=
+definition for pr_fmt(), and include it before all other headers (due to=0A=
+the pr_fmt() definition).=0A=
+=0A=
+Signed-off-by: Daniel Dadap <ddadap@nvidia.com>=0A=
+---=0A=
+ drivers/acpi/acpi_video.c     |  2 +-=0A=
+ drivers/acpi/video_detect.c   |  2 ++=0A=
+ drivers/acpi/video_internal.h | 14 ++++++++++++++=0A=
+ 3 files changed, 17 insertions(+), 1 deletion(-)=0A=
+ create mode 100644 drivers/acpi/video_internal.h=0A=
+=0A=
+diff --git a/drivers/acpi/acpi_video.c b/drivers/acpi/acpi_video.c=0A=
+index 2a2822516665..2cd1f031bd28 100644=0A=
+--- a/drivers/acpi/acpi_video.c=0A=
++++ b/drivers/acpi/acpi_video.c=0A=
+@@ -7,7 +7,7 @@=0A=
+  *  Copyright (C) 2006 Thomas Tuttle <linux-kernel@ttuttle.net>=0A=
+  */=0A=
+ =0A=
+-#define pr_fmt(fmt) "ACPI: video: " fmt=0A=
++#include "video_internal.h"=0A=
+ =0A=
+ #include <linux/auxiliary_bus.h>=0A=
+ #include <linux/kernel.h>=0A=
+diff --git a/drivers/acpi/video_detect.c b/drivers/acpi/video_detect.c=0A=
+index 2050b8ff5384..7fd8cab06b05 100644=0A=
+--- a/drivers/acpi/video_detect.c=0A=
++++ b/drivers/acpi/video_detect.c=0A=
+@@ -26,6 +26,8 @@=0A=
+  * always return acpi_backlight_vendor.=0A=
+  */=0A=
+ =0A=
++#include "video_internal.h"=0A=
++=0A=
+ #include <linux/export.h>=0A=
+ #include <linux/acpi.h>=0A=
+ #include <linux/apple-gmux.h>=0A=
+diff --git a/drivers/acpi/video_internal.h b/drivers/acpi/video_internal.h=
+=0A=
+new file mode 100644=0A=
+index 000000000000..7968ee4f6a23=0A=
+--- /dev/null=0A=
++++ b/drivers/acpi/video_internal.h=0A=
+@@ -0,0 +1,14 @@=0A=
++/* SPDX-License-Identifier: GPL-2.0-only */=0A=
++/*=0A=
++ * Shared header between acpi/acpi_video.c and acpi/video_detect.c, which =
+both=0A=
++ * get compiled into video.o/ko=0A=
++ *=0A=
++ * Copyright (c) 2026, NVIDIA CORPORATION.  All rights reserved.=0A=
++ */=0A=
++=0A=
++#ifndef _ACPI_VIDEO_INTERNAL_H_=0A=
++#define _ACPI_VIDEO_INTERNAL_H_=0A=
++=0A=
++#define pr_fmt(fmt) "ACPI: video: " fmt=0A=
++=0A=
++#endif=0A=
+-- =0A=
+2.55.0=0A=
+=0A=
