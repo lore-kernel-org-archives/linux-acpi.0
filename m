@@ -1,62 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344080;
-	b=cPcf/rmHVNFbykcWTniXWHZcdDrrno9MkuV5lgu4Yp2BRw3jhzdv4RjvZsWaSDOlK/Ls
-	 0u5twadernBgKOpNyDdwigRDLJh2xUawjJjNepHwcmjj/pZHIgXIk8BlCKPm++HPLviEe
-	 AQxSWnrN3YAhm4ouvzRxOO4d4KUt6S4MIs5nfivAWn1sHh0nzhpfPSU0kH0vvefdTEAWk
-	 l483TN6DGEtXtMbSI9CXQqt02M7cSiXcX4L1i8pIiuD8jL8KKm9O/iDxBnhISeW757Bvr
-	 BjTxO3cqQFCU2RaQRrNSZO52Y3JaJq1BKCOlaSDMlH9TWL33SwsdTQaVmWqZBjR87Mw==
+	t=1797348495;
+	b=mk9VmwEeXQXna5dCKH2uMYkM0M3T+FU7OWQvG1j47q9ov+D787eHqpfbfpDlSVaFiH34
+	 ZtFacAIe6qv4RfjxDSGFfcTw/E01D8BKdduXbfKh3dAM7tbgJnHpHZ09kfWYZIbCiSheG
+	 yWyicfS/L7MJ9Y3JVuZHxfkk+yVfvq0tEgdP6BxF2ls1ORvZg8EZAOORSiF6plkcNLwnQ
+	 bmclzVyCdv3vf9KjYTBhjbk9dLbGf8Qxd0vdLHo9/f8GjYKsiLeFb3JZBLTXeG2FC8J7Z
+	 AEV9KqKV8GjWijPleRT6UwqyK46WizPvVZkvyVlbb4a1ZfkNDZjJSAXPw0AmiN4412A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344080;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 Organization:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=tn8gZO/ZBnQoSd9I1HK5d/nekAQc/auQ4mpdAVnQsfg=;
-	b=T4BnC2xzfVDCly9TL0qn8J55+G4KSyYuvRsxCGIcmZqAFssFMD7Kq/+T8iPPN065Y0fp
-	 EfA7WlKEPoF0x6TxWn4PppTESCnd7CDMpdn/Ky1zcahJ7g6MHVzSKoe7pzrnzUXQNRFYw
-	 jqVafjNC3xSpcZ74tJZHjOyFtc5bCSgH/Zk5yYwcWx9gSvPuxYr/oKGRwHoRSXh833GhB
-	 hNwmsxeDtqBUdLdTEviQanJe8aRjGIGEgBWgQeU9iibFIqMpB2EcL6nnEeRvtAvfflFG4
-	 sqTy2of/NjUkRkwYF6aTUvWwUaR+ZbtX8SBuX7ZFqgpXhMhU83di60T6phQiHdzEexw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348495;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=EKo5xd4PGVzo4MYlGWbp4XgZ83FJJ/7BJPg4y2Gi3Vo=;
+	b=i9KQdOZrL3EYJRyaFM1KmJT4tG0c0OejsXpK/7WkYumY1pjRDEYQWTph7mO+rRw1wgm+
+	 2M0Ra/JPJ01M+9bagaxqHn1CeWopTeV5Rh+jpDSclLnm48XF7AxJnWHNXyZgEfMP3r4uJ
+	 l3nhYDJIJAGthBVn3x74fFsDxtBxIc04TyyCJc17WgrFtltimAZgH/jq/8NvbzLwophwh
+	 NS3OVnFQNbXXVfszqotZdCZt+OFcyL5ETELujpcRylH77WT7L95fpEOw9EeL017G5Nndx
+	 ZV781yxxouRJRyvE0hRaES7ooby//yrQ5779j9fCiT2ZFb3fkZD1cisSmwiRKuq70qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PDLf9KT2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNTBY6pL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 345A0606A31D;
-	Tue, 15 Dec 2026 14:14:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2437606A31D;
+	Tue, 15 Dec 2026 15:28:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PDLf9KT2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 760061F00936;
-	Tue, 15 Dec 2026 14:14:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNTBY6pL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDA471F01566;
+	Tue, 15 Dec 2026 15:28:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797344080;
-	bh=tn8gZO/ZBnQoSd9I1HK5d/nekAQc/auQ4mpdAVnQsfg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PDLf9KT25wkk+3O1KQLccFmDLEQDQGeHQfVW1JdS9XHsiGwNtK3PcOcOuGPV/UXWX
-	 12fOZu9SnZudkG0yeEuHPAz2h8ER8+YXLTLwuuoC+n8+fw0BAh3EJFgOHgphIbLUNf
-	 xC0EbK3P00MxIb8Na42pCenNyvW/UBbAXjJewupizkM7vtUU/qj0/dFnd1ebqT66EZ
-	 ZS6c1nc1iFt2zhMemeV+/g/vspIn4x70eOLKDG+WH3ula1ZSkxbxuMGeZTKBnqRXvx
-	 d6E/F9tUSSiy15sudboXWM1RGq/OFyYBrYx9Iv9gTCHY4zcXT27qxdlQLFVJ9yAETJ
-	 mZtIU1orePIVQ==
-From: "Rafael J. Wysocki" <rafael@kernel.org>
-To: Linux ACPI <linux-acpi@vger.kernel.org>
-Cc: Hans de Goede <hansg@kernel.org>,
- Ilpo =?UTF-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
- Maximilian Luz <luzmaximilian@gmail.com>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- Benjamin Tissoires <bentiss@kernel.org>,
- x86 Platform Driver <platform-driver-x86@vger.kernel.org>,
- Bjorn Helgaas <bhelgaas@google.com>, Linux PCI <linux-pci@vger.kernel.org>
-Subject:
- [PATCH v1 1/2] platform/surface: surface3-wmi: Do not call
- acpi_bus_scan/trim()
-Date: Tue, 15 Dec 2026 15:12:37 +0100
-Message-ID: <3989450.kQq0lBPeGt@rafael.j.wysocki>
-Organization: Linux Kernel Development - Intel
-In-Reply-To: <23346337.EfDdHjke4D@rafael.j.wysocki>
-References: <23346337.EfDdHjke4D@rafael.j.wysocki>
+	s=k20260515; t=1797348494;
+	bh=EKo5xd4PGVzo4MYlGWbp4XgZ83FJJ/7BJPg4y2Gi3Vo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hNTBY6pLtRbXMeFH8gs2FyrtJZZNnZZn7OTZcxO/m8mgmdWzbVPAqOh0HfVb34sMb
+	 iiRmfJ1ixpnJgqNiMB06s+Q+lHj8BWsw3MoajPUzDHGLCpdCoFER+cmpLjjTrqDI9/
+	 Hy50ClCdrBDzCH/KEJ2VteZrxBGfhlZAXFfuDDe8MCeSbP/rh31UahSKxsNbBieP8w
+	 SaqCspLzuTcr/fcsP86Bv2bsP+KbC1+Ate+3wSUmQhG0CmZDdKnxhXI+H+y0tbxJNJ
+	 jqDvsBQ98IpcWQmf9MczSrcTNbi9S9odWmkROgrmKEm+4jedws1436F26MSwDBvJVG
+	 E8PKs4VCPItOg==
+Date: Tue, 15 Dec 2026 15:28:06 +0000
+From: Lee Jones <lee@kernel.org>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Heiko Stuebner <heiko@sntech.de>, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
+	"Software, Inc" <source@mvista.com>,
+	Alex Marginean <alexandru.marginean@nxp.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Arnd Bergmann <arnd@arndb.de>, Asmaa Mnebhi <asmaa@nvidia.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Breathitt Gray <vilhelm.gray@gmail.com>,
+	Grygorii Strashko <grygorii.strashko@ti.com>,
+	Jan Kotas <jank@cadence.com>,
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+	Jason Cooper <jason@lakedaemon.net>,
+	Jianqun Xu <jay.xu@rock-chips.com>, Keerthy <j-keerthy@ti.com>,
+	Laurentiu Tudor <Laurentiu.Tudor@nxp.com>,
+	Linus Walleij <linusw@kernel.org>, linux-acpi@vger.kernel.org,
+	linux-gpio@vger.kernel.org, Mary Strodl <mstrodl@csh.rit.edu>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Michael Walle <michael@walle.cc>,
+	Mika Westerberg <westeri@kernel.org>,
+	Peter Korsgaard <jacmet@sunsite.dk>, Rosen Penev <rosenp@gmail.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Song Hui <hui.song_1@nxp.com>,
+	Thomas Petazzoni <thomas.petazzoni@free-electrons.com>,
+	William Breathitt Gray <wbg@kernel.org>
+Subject: Re: (subset) [PATCH v3 0/9] gpio: Fix lifetime, bounds, DMA buffer,
+ and IRQ teardown bugs
+Message-ID: <20261215152806.GA83243@kernel.org>
+References: <20261213164134.3360665-1-lee@kernel.org>
+ <179734157526.45613.8511539072248806619.b4-ty@oss.qualcomm.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -66,101 +81,46 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179734157526.45613.8511539072248806619.b4-ty@oss.qualcomm.com>
 
-From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+On Tue, 15 Dec 2026, Bartosz Golaszewski wrote:
 
-Most probably, s3_wmi_probe() calls acpi_bus_trim() to get rid of the
-generic PNP0C0D lid driver and it calls acpi_bus_scan() to restore
-that driver on errors.  Similarly, acpi_bus_scan() is called by
-s3_wmi_remove() to restore the generic lid driver.
+> 
+> On Sun, 13 Dec 2026 16:40:27 +0000, Lee Jones wrote:
+> > These issues were reported by Sashiko.
+> > 
+> > This series addresses nine Critical and High severity reports across
+> > gpiolib and GPIO drivers, rebased onto linux-next.  The fixes cover
+> > bank-count validation in davinci, gpio_device refcounting in
+> > gpiolib-acpi, chained IRQ teardown in mvebu, pin-range error unwind in
+> > rockchip, fastpath bitmap sizing in gpiolib, suspend context embedding
+> > in mlxbf2, IRQ masking on remove in mpc8xxx, DMA-safe write buffers in
+> > mpsse, and COS_ENABLE_RISING bit definition in pcie-idio-24.
+> > 
+> > [...]
+> 
+> I'm queuing the ones that were reviewed and cleared sashiko. I'll let you
+> address remaining clanker comments in a follow-up or just respond to sashiko
+> emails if they're bogus.
+> 
+> [1/9] gpio: davinci: Validate ngpio against MAX_REGS_BANKS in davinci_gpio_probe()
+>       https://git.kernel.org/brgl/c/05a86b7a2153f94da495e48f5c57fa67c8a0039a
+> [2/9] gpiolib: acpi: Hold gpio_device reference in acpi_dev_gpio_irq_wake_get_by()
+>       https://git.kernel.org/brgl/c/e0559bc121228b6b7265cbf0a7749589cbe2b6b6
+> [4/9] gpio: rockchip: Unregister gpiochip on pin-range lookup errors
+>       https://git.kernel.org/brgl/c/fac1f0836597cb01e19d061df455af23b647429d
+> [5/9] gpiolib: Avoid undersized array bitmap in set fastpath
+>       https://git.kernel.org/brgl/c/90c87ac3faf17ce336bc6cde1da63409877113a3
+> [8/9] gpio: mpsse: Allocate DMA-safe buffer in mpsse_write()
+>       https://git.kernel.org/brgl/c/5d46fbd62334e90251ba94cde5c0032f06f6750c
+> [9/9] gpio: pcie-idio-24: Fix COS_ENABLE_RISING bit definition
+>       https://git.kernel.org/brgl/c/9c028d8718fce795bfb9299bb040179a8b135af5
 
-However, the above is done by both s3_wmi_probe() and s3_wmi_remove()
-without requisite locking.
+*fist-bump*
 
-Moreover, after commit 52d864019636 ("ACPI: button: Convert the driver
-to a platform one"), the ACPI button driver that binds to PNP0C0D lids
-by default does not bind directly to an ACPI device any more, so
-calling acpi_bus_trim() to get rid of it is pointless.  It is similarly
-pointless to call acpi_bus_scan() to restore that driver.
+Thanks bud.  Wilco.
 
-To address this, make s3_wmi_probe() call device_release_driver() to
-get rid of the PNP0C0D lid platform driver and make s3_wmi_probe()
-and s3_wmi_remove() call device_attach() to restore it.
-
-While at it, fix the misspelled PNPC0C0D device ID in a comment.
-
-Fixes: 52d864019636 ("ACPI: button: Convert the driver to a platform one")
-Fixes: 3dda3b3798f9 ("platform/x86: Add custom surface3 platform device for controlling LID")
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
----
- drivers/platform/surface/surface3-wmi.c |   19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
-
---- a/drivers/platform/surface/surface3-wmi.c
-+++ b/drivers/platform/surface/surface3-wmi.c
-@@ -43,7 +43,7 @@ static const struct dmi_system_id surfac
- 
- struct surface3_wmi {
- 	struct acpi_device *touchscreen_adev;
--	struct acpi_device *pnp0c0d_adev;
-+	struct device *pnp0c0d_dev;
- 	struct acpi_hotplug_context hp;
- 	struct input_dev *input;
- };
-@@ -145,7 +145,7 @@ static int s3_wmi_check_platform_device(
- 
- 	/* check for LID ACPI switch */
- 	if (!strcmp(ACPI_BUTTON_HID_LID, acpi_device_hid(adev))) {
--		s3_wmi.pnp0c0d_adev = adev;
-+		s3_wmi.pnp0c0d_dev = dev;
- 		return 0;
- 	}
- 
-@@ -193,6 +193,12 @@ static int s3_wmi_create_and_register_in
- 	return 0;
- }
- 
-+static void s3_wmi_pnp0c0d_lid_device_attach(void)
-+{
-+	if (device_attach(s3_wmi.pnp0c0d_dev))
-+		dev_info(s3_wmi.pnp0c0d_dev, "No driver\n");
-+}
-+
- static int __init s3_wmi_probe(struct platform_device *pdev)
- {
- 	int error;
-@@ -208,7 +214,8 @@ static int __init s3_wmi_probe(struct pl
- 	if (!s3_wmi.touchscreen_adev)
- 		return -ENODEV;
- 
--	acpi_bus_trim(s3_wmi.pnp0c0d_adev);
-+	/* detach the generic PNP0C0D LID driver */
-+	device_release_driver(s3_wmi.pnp0c0d_dev);
- 
- 	error = s3_wmi_create_and_register_input(pdev);
- 	if (error)
-@@ -222,7 +229,7 @@ static int __init s3_wmi_probe(struct pl
- 	return 0;
- 
-  restore_acpi_lid:
--	acpi_bus_scan(s3_wmi.pnp0c0d_adev->handle);
-+	s3_wmi_pnp0c0d_lid_device_attach();
- 	return error;
- }
- 
-@@ -231,8 +238,8 @@ static void s3_wmi_remove(struct platfor
- 	/* remove the hotplug context from the acpi device */
- 	s3_wmi.touchscreen_adev->hp = NULL;
- 
--	/* reinstall the actual PNPC0C0D LID default handle */
--	acpi_bus_scan(s3_wmi.pnp0c0d_adev->handle);
-+	/* restore the generic PNP0C0D LID driver */
-+	s3_wmi_pnp0c0d_lid_device_attach();
- }
- 
- static int __maybe_unused s3_wmi_resume(struct device *dev)
-
-
-
+-- 
+Lee Jones
