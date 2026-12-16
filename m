@@ -1,87 +1,99 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426818;
-	b=P4aE4RanDTqIvMJBEtmkCKIii1rT1jXp/jeXzFeiT1Bq1ZHWMvypUwVmjAT8iiH7chD2
-	 xgwkBqtGPxzF/3sGt4UVDdLAXVRNMdxufacakDMeBPNZguTPRBGBnmLKEpDRhPSXqdW/f
-	 o9H8oScXUNRCbtZH2Cz0X7V70Q0Yjd8v0Xp//zaUSiLtWvZt8M5PKwNDL0mlNWf1vyngz
-	 54NCuPDznzdzGOsd4vWQXgJWRWt3YO19cKkksxfDVtmBeHxTP0EftSlGawrJhTT1OVHiL
-	 lchH5mRl8traF2ieiPmIEMgtmXsyB5qraL7T1+eqPHAbqmHktyU5nQ0BLaBcKD9vQxA==
+	t=1797429820;
+	b=R6/XjCiRn1ecSj0VO0JMvQDN+4p4nfDeAfIgG+61BcuMk1d0+MJmrmpAJ+djLVBffT4f
+	 Z703tkaNZOU8IahjNNswx5VeNAXDvQ4ja5CKS9qrKuGtInqgM4pWSRw0Exy6uV25ecHTY
+	 CUN1tdJZCBLdYaC+Z3OZJNm8XATc1lDNQ/vOiqKCS3von/zywulPgLbi0ROuU+dFLGZEa
+	 Z04CUmxLjOKWEr20ArHeCMPe9iP3Qif81m/RuKoo9wffAk6/4+bYQZ8pfx6s8xduPQeOH
+	 1o8/RJHUWAxF0yUHTsFdfxWMg5MD0IjEER+pdKDTuOjX0mk/wEIeoCE/paPVQdroQAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429820;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=y4R3366U6w1cISQI12zi+/Vp+mSr9ffpFYFXDJqzqgk=;
-	b=g2xDhMxyH5+7o8bhG9XDrD3Y3qL2undP9H9oo+4kAj0dqejghfLyBrq85P+tPCRSkjl9
-	 FWP4Dl2eHOwormTLBO1w2Di8UGee89BLAq+2hjs2geIh9GjWu4Ad+hZoS8JR4Ji1O0/Rr
-	 ZgirScYLTPgWUhyVp4n0p3Z8Iz0/6szA+BwdSWi3Ppx/7O9iaiF2Uoz9FheGsTQwWu6Ho
-	 ET/njc0SHiYyM5HA3ue5rE370A4JICoT0Ec87Oqhm1h49zzldn5uKb15IkiyvhBKJf5Mq
-	 S0cDovKh6EykDPtLUSl2kr4DvaCWqXKovJjaca6c0FnjJZtp7vaUtRncy20vDSsaNAg==
+	bh=efHXiQHs6JqrgGNzdpOLT1t8O8tamlQmB7BZ7cVoOZE=;
+	b=SLzQYqb+kqeXH77Lw+hyHu3354pJo2GafTX2ZW74J17YMya23JGJpy6bYFkRN4nmL22X
+	 2f0QkJ86x720Gcj7pYFbmhJYFfHYYgGJyAnLWoE0gWF7tB4TK4gB3RhR8PZIhRsIRYESa
+	 PSU0S2ZBKjHxuHCkl6EsoS0HDMpseYvsowBngpnK7fWMLOkTSflgACFxvB4P+iTq60u77
+	 mEm3R/N9mf8RdwIOr+fI1eAv1cPG3yeJKnLN6r1ywW8R8gJQzcH7gJD4dUp7wZxBGqY0D
+	 JehfND00dx/wCLeyCO66gGlfGDU2MR+EPT3UNjyLbrjrdJpbm2C7TUheIaQeTiyfFgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcuZJfot;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQKRRKip;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64122606A32D;
-	Wed, 16 Dec 2026 13:13:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A598E606A32D;
+	Wed, 16 Dec 2026 14:03:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HcuZJfot
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97FAA1F00936;
-	Wed, 16 Dec 2026 13:13:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQKRRKip
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B868B1F01562;
+	Wed, 16 Dec 2026 14:03:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797426817;
-	bh=y4R3366U6w1cISQI12zi+/Vp+mSr9ffpFYFXDJqzqgk=;
+	s=k20260515; t=1797429820;
+	bh=efHXiQHs6JqrgGNzdpOLT1t8O8tamlQmB7BZ7cVoOZE=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HcuZJfotq3W6EGNafS3kXEu4Ztj4OqYkBIOleB6WAoOwMN9e2n39Y1K9fqIrb74w4
-	 Iao0UAYLBY28Z8CA84A5GsbeBCBdHYrsxhjEvfRHrvBNnHBnjM4G9FAw3DyaPPW2b1
-	 Gi/iPUz3/dWqaoVZE+fWKbv5GjS2Gsr9KI0K187/5IxyxhSJkXkQn+qaw4GqMIi7wy
-	 wa2Cj735hzW8SWiVJGiMCvS15NrOq6UHXXaeCE6RfUn5gBH4jo+3bOFXTDwfuFw9uB
-	 Goy8KF/kawnQe2chTb/K7RJZYO1jFCJ8cEwg777WCRAzMUbOoTnVWHmkArDIrbRV6Z
-	 C4WUBfEOxvIPQ==
-Date: Wed, 16 Dec 2026 13:13:25 +0000
-From: Lee Jones <lee@kernel.org>
-To: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-Cc: Ihor Odainyi <pv4k@odayny.com>, Antoine Sidem <sidemantoine@gmail.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
+	b=SQKRRKipfhq0xaemVLWJGI2k8WLsSLnKop2PVgFNS/3kXLskFROjnZudl6e7GM/QK
+	 xdXQ3VqRaX+1sEmUv8vuyB2Lx/eYrNlRzQqBUomrjs4pbVVS+nzKZY9tFTyRp8LGUC
+	 SCUs5AMeCBdoheNI4v3DRNodMiixmv800Ot5C77/iXeTEl6cAEkOdq5CnWHG9UrN8j
+	 y4xlsV0p2mn/IrnC3wUg9t5I47EccTrwYC4D9MmZqzQ+ZlnIpcgvnYHv3sk5kvKNz5
+	 Jd4eKliIcrxglBuigkxBG+DowXDyiAJVH9RtucdJxl65vfo4IQuID/Doox++jfBK9O
+	 YHjAXUPPNiZig==
+Date: Wed, 16 Dec 2026 16:03:35 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>, Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Sebastian Reichel <sre@kernel.org>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-kernel@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-gpio@vger.kernel.org, asahi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-hwmon@vger.kernel.org,
-	linux-iio@vger.kernel.org, linux-leds@vger.kernel.org,
-	mfd@lists.linux.dev, platform-driver-x86@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-rtc@vger.kernel.org,
-	linux-watchdog@vger.kernel.org, linux-integrity@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-security-module@vger.kernel.org
-Subject: Re: [PATCH 06/14] leds: add support for macsmc kbl
-Message-ID: <179681566585.43862.9041056175331497097@kernel.org>
-References: <20261204131619.5059-1-atharvatiwarilinuxdev@gmail.com>
- <20261204131619.5059-7-atharvatiwarilinuxdev@gmail.com>
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v5 04/33] USB: serial: Register USB drivers with their
+ owning module
+Message-ID: <20261216140335.GJ32164@unreal>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <20261203-device-trust-core-v5-4-485cc6eddd46@nvidia.com>
+ <axZqQY8bMV_-exyY@hovoldconsulting.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -93,228 +105,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261204131619.5059-7-atharvatiwarilinuxdev@gmail.com>
+In-Reply-To: <axZqQY8bMV_-exyY@hovoldconsulting.com>
 
-Please review, explain or fix the Sashiko review(s).
-If this is a set, this request includes the other patches too.
+On Mon, Dec 07, 2026 at 09:11:45AM +0100, Johan Hovold wrote:
+> On Thu, Dec 03, 2026 at 02:03:26PM +0200, Leon Romanovsky wrote:
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> > 
+> > The USB-serial core allocates each USB driver on behalf of its serial
+> > module, which deregisters and frees it during module exit. Registering
+> > through usb_register() instead identifies the USB-serial core as its
+> > owner, so a module reference does not retain the driver's allocation.
+> 
+> The change itself is fine (and restores the original intent) but there's
+> no mention of this patch in the change log and not clear from this
+> commit message why you want to fix it now (e.g. as nothing takes a
+> module reference until later in this series).
 
-> Add a LED class driver to control the keyboard backlight.
->
-> This replaces the keyboard backlight support in applesmc.
->
-> Tested-by: Ihor Odainyi <pv4k@odayny.com>
-> Tested-by: Antoine Sidem <sidemantoine@gmail.com>
-> Signed-off-by: Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-> ---
->  drivers/leds/Kconfig       | 11 +++++
->  drivers/leds/Makefile      |  1 +
->  drivers/leds/leds-macsmc.c | 91 ++++++++++++++++++++++++++++++++++++++
->  drivers/mfd/macsmc-core.c  | 11 +++++
->  4 files changed, 114 insertions(+)
->  create mode 100644 drivers/leds/leds-macsmc.c
->
-> diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
-> index 7ec2c8d78..30cd64d41 100644
-> --- a/drivers/leds/Kconfig
-> +++ b/drivers/leds/Kconfig
-> @@ -729,6 +729,17 @@ config LEDS_ADP5520
->  	  To compile this driver as a module, choose M here: the module will
->  	  be called leds-adp5520.
->
-> +config LEDS_MACSMC
-> +	tristate "Keyboard Backlight support for Intel-Macs"
-> +	depends on LEDS_CLASS
-> +	depends on MACSMC_ACPI
-> +	help
-> +	  This option enables support for the Keyboard backlight in
-> +	  Intel-Macs using macsmc.
-> +
-> +	  To compile this driver as a module, choose M here: the module will
-> +	  be called leds-macsmc.
-> +
->  config LEDS_MAX5970
->  	tristate "LED Support for Maxim 5970"
->  	depends on LEDS_CLASS
-> diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
-> index 4d4b08915..1ef8b970d 100644
-> --- a/drivers/leds/Makefile
-> +++ b/drivers/leds/Makefile
-> @@ -63,6 +63,7 @@ obj-$(CONFIG_LEDS_LP8864)		+= leds-lp8864.o
->  obj-$(CONFIG_LEDS_LT3593)		+= leds-lt3593.o
->  obj-$(CONFIG_LEDS_LTC3208)		+= leds-ltc3208.o
->  obj-$(CONFIG_LEDS_LTC3220)		+= leds-ltc3220.o
-> +obj-$(CONFIG_LEDS_MACSMC)		+= leds-macsmc.o
->  obj-$(CONFIG_LEDS_MAX5970)		+= leds-max5970.o
->  obj-$(CONFIG_LEDS_MAX77650)		+= leds-max77650.o
->  obj-$(CONFIG_LEDS_MAX77705)		+= leds-max77705.o
-> diff --git a/drivers/leds/leds-macsmc.c b/drivers/leds/leds-macsmc.c
-> new file mode 100644
-> index 000000000..095653765
-> --- /dev/null
-> +++ b/drivers/leds/leds-macsmc.c
-> @@ -0,0 +1,91 @@
-> +// SPDX-License-Identifier: GPL-2.0 OR MIT
-> +/*
-> + * Apple SMC Keyboard backlight driver
-> + *
-> + * Copyright (C) 2026 Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>
-> + *
-> + * Based on drivers/hwmon/applesmc.c
-> + * Copyright (C) 2007 Nicolas Boichat <nicolas@boichat.ch>
-> + * Copyright (C) 2010 Henrik Rydberg <rydberg@euromail.se>
+The series is structured as follows: it begins with fixes needed to ensure the
+remaining patches are error-free. This is why they are grouped together.
 
-Most new drivers have origins in others.
+> 
+> Note that this will also affect the async_probe module parameter which
+> will now control both the USB driver and the USB serial driver.
+> 
+> Also it seems most of the findings in this series are LLM-assisted but I
+> couldn't find any mention of how you used LLMs or links to Sashiko
+> reports etc.
 
-This is not generally required.
+sashiko.dev, which runs gemini AI, is full of these reports.
+v1: https://sashiko.dev/#/patchset/20261105-device-trust-core-v1-0-1e536825b4eb%40nvidia.com
+v2: https://sashiko.dev/#/patchset/20261109-device-trust-core-v2-0-3b12d9a9f861%40nvidia.com
+v3: https://sashiko.dev/#/patchset/20261118-device-trust-core-v3-0-d655875c4bfb%40nvidia.com
+v4: https://sashiko.dev/#/patchset/20261124-device-trust-core-v4-0-037eb0d17b1f%40nvidia.com
 
-> + */
-> +
-> +#include <linux/leds.h>
-> +#include <linux/mfd/macsmc.h>
-> +#include <linux/platform_device.h>
-> +
-> +struct macsmc_led {
-> +	struct led_classdev cdev;
-> +	struct apple_smc *smc;
-> +	u8 brightness;
-> +};
+In addition, I used local version of sashiko with two models: sol and opus-1m.
 
-The LED core already maintains 'cdev->brightness' and uses it as the
-default when 'brightness_get' is not provided.  Can we drop this field
-and macsmc_led_get_brightness() completely?
+> 
+> > Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
+> > Keep the module name separate from the USB driver name so built-in drivers
+> > also link to the correct module.
+> > 
+> > Fixes: 68e24113457e ("USB: serial: rework usb_serial_register/deregister_drivers()")
+> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+> > ---
+> >  drivers/usb/serial/usb-serial.c | 4 +++-
+> >  include/linux/usb/serial.h      | 4 +++-
+> >  2 files changed, 6 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/drivers/usb/serial/usb-serial.c b/drivers/usb/serial/usb-serial.c
+> > index 4a19621f08ba..ccbd0875339a 100644
+> > --- a/drivers/usb/serial/usb-serial.c
+> > +++ b/drivers/usb/serial/usb-serial.c
+> > @@ -1513,6 +1513,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
+> >   * @serial_drivers: NULL-terminated array of pointers to drivers to be registered
+> >   * @owner: owning module
+> >   * @name: name of the usb_driver for this set of @serial_drivers
+> > + * @mod_name: name of the module containing the serial drivers
+> >   * @id_table: list of all devices this @serial_drivers set binds to
+> >   *
+> >   * Registers all the drivers in the @serial_drivers array, and dynamically
+> > @@ -1520,6 +1521,7 @@ static void usb_serial_deregister(struct usb_serial_driver *device)
+> >   */
+> >  int __usb_serial_register_drivers(struct usb_serial_driver *const serial_drivers[],
+> >  				  struct module *owner, const char *name,
+> > +				  const char *mod_name,
+> 
+> Please keep owner and mod_name together here.
 
-> +
-> +static enum led_brightness macsmc_led_get_brightness(struct led_classdev *cdev)
-> +{
-> +	struct macsmc_led *drv = container_of(cdev, struct macsmc_led, cdev);
-> +
-> +	return drv->brightness;
-> +}
-> +
-> +static int macsmc_led_set_brightness(struct led_classdev *cdev, enum led_brightness value)
-> +{
-> +	struct macsmc_led *drv = container_of(cdev, struct macsmc_led, cdev);
-> +	int ret;
-> +
-> +	ret = apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), (u16) (value & 0xFF));
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	drv->brightness = value & 0xFF;
-> +
-> +	return 0;
-> +}
+No problem.
 
-Since 'max_brightness' is 255, 'value' will never exceed 0xFF.  With
-'drv->brightness' removed, this can simply be:
+Thanks
 
-    return apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), value);
-
-> +
-> +static int macsmc_led_probe(struct platform_device *pdev)
-> +{
-> +	struct macsmc_led *drv;
-
-This should be called ddata or led everywhere, depending on what it is.
-
-It looks like it's per-led to me, so 'led' is fine.
-
-> +	drv = devm_kzalloc(&pdev->dev, sizeof(*drv), GFP_KERNEL);
-> +	if (!drv)
-> +		return -ENOMEM;
-> +
-> +	drv->smc = dev_get_drvdata(pdev->dev.parent);
-> +
-> +	drv->cdev.name = "smc::kbd_backlight";
-> +	drv->cdev.max_brightness = 255;
-> +	drv->cdev.brightness_get = macsmc_led_get_brightness;
-> +	drv->cdev.brightness_set_blocking = macsmc_led_set_brightness;
-> +	drv->cdev.dev = &pdev->dev;
-
-devm_led_classdev_register() allocates and sets 'cdev.dev' internally.
-Setting it here will just be overwritten.  Also, could you set
-'LED_CORE_SUSPENDRESUME' in 'cdev.flags' so the LED core handles suspend
-and resume for you, allowing you to drop macsmc_led_resume() and
-'macsmc_led_pm'?
-
-> +
-> +	platform_set_drvdata(pdev, drv);
-
-Ah so 'drv' isn't per-led?  In which case it should be ddata.
-
-> +
-> +	return devm_led_classdev_register(&pdev->dev, &drv->cdev);
-> +}
-> +
-> +static int macsmc_led_resume(struct device *dev)
-> +{
-> +	struct macsmc_led *drv = dev_get_drvdata(dev);
-> +	int ret;
-> +
-> +	ret = apple_smc_write_u16(drv->smc, SMC_KEY(LKSB), (u16) (drv->brightness));
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	return 0;
-> +}
-> +
-> +static DEFINE_SIMPLE_DEV_PM_OPS(macsmc_led_pm, NULL, macsmc_led_resume);
-> +
-> +static struct platform_driver macsmc_led_driver = {
-> +	.probe = macsmc_led_probe,
-> +	.driver = {
-> +		.name = "macsmc-led",
-> +		.pm = pm_sleep_ptr(&macsmc_led_pm),
-> +	},
-> +};
-> +module_platform_driver(macsmc_led_driver);
-> +
-> +MODULE_AUTHOR("Atharva Tiwari <atharvatiwarilinuxdev@gmail.com>");
-> +MODULE_DESCRIPTION("LED keyboard backlight driver for Intel-macs using macsmc");
-> +MODULE_LICENSE("Dual MIT/GPL");
-> +MODULE_ALIAS("platform:macsmc-led");
-> diff --git a/drivers/mfd/macsmc-core.c b/drivers/mfd/macsmc-core.c
-> index 6567d2f1f..bc4200f57 100644
-> --- a/drivers/mfd/macsmc-core.c
-> +++ b/drivers/mfd/macsmc-core.c
-
-This does not belong in this patch. Please break it out.
-
-> @@ -33,6 +33,10 @@ static const struct mfd_cell apple_smc_acpi_common[] = {
->  	MFD_CELL_NAME("macsmc-power"),
->  };
->
-> +static const struct mfd_cell apple_smc_acpi_led[] = {
-> +	MFD_CELL_NAME("macsmc-led"),
-> +};
-> +
->  static const struct mfd_cell apple_smc_acpi_light[] = {
->  	MFD_CELL_NAME("macsmc-light"),
->  };
-> @@ -179,6 +183,13 @@ int apple_smc_probe(struct device *dev, const struct apple_smc_backend_ops *ops,
->  			if (ret < 0)
->  				return ret;
->  		}
-> +
-> +		if (apple_smc_key_exists(smc, SMC_KEY(LKSB))) {
-> +			ret = devm_mfd_add_devices(dev, -1, apple_smc_acpi_led,
-> +				ARRAY_SIZE(apple_smc_acpi_led), NULL, 0, NULL);
-
-Please use 'PLATFORM_DEVID_NONE' instead of magic '-1'.
-
-> +			if (ret < 0)
-
-if (ret)
-
-> +				return ret;
-> +		}
->  	} else
->  		ret = devm_mfd_add_devices(dev, -1, apple_smc_rtkit_devs,
->  			ARRAY_SIZE(apple_smc_rtkit_devs), NULL, 0, NULL);
-> -- 
-> 2.55.0
->
->
-
--- 
-Lee Jones
+> 
+> >  				  const struct usb_device_id *id_table)
+> >  {
+> >  	int rc;
+> 
+> Johan
