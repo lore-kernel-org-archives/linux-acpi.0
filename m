@@ -1,98 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434600;
-	b=qnkx/RAHlZgo5ySX9m+mL+KVHn3H5sivc5EGG8TV7/BN1sW38EdIC257iknjApLIS/Uf
-	 SCY35/+6xsIJazVBRjRFNCXVTe6VcQ8LXa8uEcFgHfDdo1dHIiC/dle7HT+5yZLTa+SzT
-	 1uvIay3GR7XjZvGJnM6pYpaL5qszxhr5xKlm2thgHoBRONTNRN9x0jDnrg2ovSa4PqACW
-	 CZL3HT6OimDnquGryBFRIbMb9QWHEfzkN7+EcjRlg/d7znZe7gy7uMzcE5rIZpi/UGzWB
-	 Ytw73kVTTwi9ffQxV+AVrchD4y3CO5SgRqX2WmhX08Fk5aG2QSj7NODLeIW/4GyXh+A==
+	t=1797437761;
+	b=PLNhIbZhXdISrnpRgx8UwaopmJtFbDlPwmnlEVWgY4ENk2jD/KCacUANyVO5kfKyI5/m
+	 xEYK7gncDeWo2Fn+Z+vZ1xzIZQLWhaEQRdI+HfG0yrubFWA9dR9MNnTFST4YWrqRgN6CU
+	 IRJg7xLpzXlpA1VxBg9MO/Hjj772KAuNTzhkfT1pMXHC34TdpFQNgaHwzEJcZKFOwD6aW
+	 wna+Y9EkD4wrwZevPVgYK4z/8zot5BzJcVYoCzgmDvwE1PocMOCbAAReAHvlbeZAN29LO
+	 oM11hSbzjsgd9DPu0YfLTnCY59yKLiTH8O6kBlztsAqjdgxfBamATAhqW6RHuv/2ppQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434600;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437761;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sNudzAP3VrDlfUPiB71X2BBJBW+xkI4IN5pPkrg0eMo=;
-	b=KMQM/FKhRu2q8TK3R7XZST9a4miGN2Px6CXTgvKSOzGUuq5gGJunrPM1RX7QbUI5h0wh
-	 sZ5aAkHcrhA6MgZ58CtmNoMhi2G0tjFcfOiz9FltNYfOLssgJk517FwlOjGiMmGHrkjPj
-	 KCvTkMeQYmkXJHcw/EOMjvzG9/ZbJ4IuTnQFTg7GqbjI7zUVHqKOYX/itdhCLQw6D7VKT
-	 nLnFwlzZSscY7IBbeL1LT7IyAgnl2PI2NkYIkyIwnBkS8l/9gRCIPZWdddoJfSrwtMBnZ
-	 2wvch4HDsdsDmQ4H4VDW+c4EDo5wonJv5Nq10wiw/4cNG5AxDaZYNvDlTUUsKb9Qe+w==
+	bh=acn7dxYnGHJlLzW/IYMz26fy8u0jj1pc8DChX1oerpI=;
+	b=nuZnx8aWM2fJrAPLYUpgnSiSZ7Cr/ybRRP5ZmIES1bJpqxXyKru/LCc0Y5afWl6/XEfr
+	 0H8x8ffCj2fZvYg4CgnTQF38N45XYuBa6XbrhjeweYKmFwtuXofW+stLUiKtr7ZUmM2fS
+	 9+ZQYUPpRr1xWz/cFqFYBE7Q3W+J0BHuI+9ze0rYuejxerxp+SC9T6LEKtkSRbXsoHugq
+	 fzZ3ccgIYPvq65fGGVNW/3vXDxWgp0kT9ys1NXdCrZPRdiw/mqAHgyFev1pNkUrV8CWL7
+	 2yhdGcA6yz3HQVNod9VCj7tr53C+07pG9CHq4PZm9HLxn1Ap2JwwQzxjp7ZHbjG7IqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbcoeae4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViWDKWHE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED52E606A321;
-	Wed, 16 Dec 2026 15:23:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D4AD6606A329;
+	Wed, 16 Dec 2026 16:16:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbcoeae4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0B981F00936;
-	Wed, 16 Dec 2026 15:23:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViWDKWHE
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0E4461F01565;
+	Wed, 16 Dec 2026 16:16:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797434599;
-	bh=sNudzAP3VrDlfUPiB71X2BBJBW+xkI4IN5pPkrg0eMo=;
+	s=k20260515; t=1797437761;
+	bh=acn7dxYnGHJlLzW/IYMz26fy8u0jj1pc8DChX1oerpI=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=bbcoeae4dwNRImsGdhxN6dqpFl1KDjLUpzOG6+ZE5WR4x+G5pzSRHg+33pxSU5OI0
-	 j8iO5rU5lXynJ8NTnBldogLy6X+XJUWhDspvW6p1kqEDpLJHB5Uij5Vdz0nu7zqoj8
-	 i0OWBK3b2qQTW8W4nacVeBJIt4WfW318Cr904XRiQLEGh1y8++UiOWrYWeI7iv7fMJ
-	 rQmKVzQdS1QVZR5RwT5eXfCQQ2NFqtcUjZx38X1gEC1skogtlW8/Vqjgm6avqMwgn4
-	 vhzg29+fS6Cf+xjaeKPMIl3jK4twdz4lW9HfqWYiH8DcUQxFHWbopJxzYvV2stg25/
-	 ooGJFRQ6sErIg==
-Date: Wed, 16 Dec 2026 17:23:15 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Alexey Kardashevskiy <aik@amd.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andrew Lunn <andrew@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	David Woodhouse <dwmw2@infradead.org>,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
-	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-input@vger.kernel.org, netdev@vger.kernel.org,
-	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
-	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
-	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: Re: [PATCH v5 22/33] driver core: Expose device trust authorization
- interfaces
-Message-ID: <20261216152315.GL32164@unreal>
-References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
- <20261203-device-trust-core-v5-22-485cc6eddd46@nvidia.com>
- <09caaddd-19a2-4422-9cfd-fb51cc3e6621@amd.com>
+	b=ViWDKWHEKNiTkfuFLrtjF67z/q2adrdW//ykgMZG9tS0H0BxDNmy8VAz9VNOCrRee
+	 VWSPB2D/9rxO4My1+Jgo/778AD8bE87foh0DPqPV3gUsH1DAApHZq6MFbsvpj0auX4
+	 Kc0CT2QMMnchaAbtpmKhaPtuRjyUbaZafLsDCXl3bgrLDbKqAzbU8QPCalSB9mYxY3
+	 iRp5apMLxlFysEhsWCDeBe6M6A/LFupyE63AZI0EydCVxThELPwgapXPF84dk52itS
+	 BNAU+Iegc1h03hpMy07RET2Ho8BLhLZki8B6k1XQX1tZUQvD6i23BYb5nyrl8Lakra
+	 8K/waIXS/IW4g==
+Date: Wed, 16 Dec 2026 18:15:57 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Snider Calvo Quiros <sniderquiros5@gmail.com>
+Cc: rafael@kernel.org, lenb@kernel.org, linux-acpi@vger.kernel.org,
+	linux-integrity@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] ACPI: PNP: Do not claim MSFT0101 CRB TPM devices
+Message-ID: <ayK5PVyuKlDWNtwE@kernel.org>
+References: <20261216021414.9895-1-sniderquiros5@gmail.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -104,67 +58,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <09caaddd-19a2-4422-9cfd-fb51cc3e6621@amd.com>
+In-Reply-To: <20261216021414.9895-1-sniderquiros5@gmail.com>
 
-On Fri, Dec 11, 2026 at 11:55:00PM +1100, Alexey Kardashevskiy wrote:
-> On 3/12/26 23:03, Leon Romanovsky wrote:
-> > From: Leon Romanovsky <leonro@nvidia.com>
-> > 
-> > An initrd must be able to authorize a blocked device after attestation and
-> > distinguish that permission from a successful driver binding. Existing bus
-> > authorization interfaces also need a way to grant access without bypassing
-> > the common policy.
-> > 
-> > Expose policy and active trust through sysfs, with shared authorization
-> > rules for bus callers. Authorizing a blocked device fixes the choice for
-> > its lifetime, so a failed probe cannot reopen the decision. Require boot
-> > opt-in for the new writable interface to preserve legacy attachment
-> > assumptions.
-> > 
-> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
-> > ---
-> >   Documentation/ABI/testing/sysfs-devices-trust |  32 +++++++
-> >   MAINTAINERS                                   |   1 +
-> >   drivers/base/base.h                           |   2 +
-> >   drivers/base/core.c                           |  15 ++-
-> >   drivers/base/trust.c                          | 129 ++++++++++++++++++++++++++
-> >   include/linux/device.h                        |   5 +
-> >   include/linux/device/trust.h                  |   3 +
-> >   7 files changed, 186 insertions(+), 1 deletion(-)
-
-<...>
-
-> > +/**
-> > + * device_trust_set_policy_locked - Request policy with the device locked
-> > + * @dev: registered device
-> > + * @policy: requested policy
-> > + *
-> > + * Apply the admission rules while the caller holds the device lock.
-> > + *
-> > + * Return: 0 on success, -EBUSY if the policy can no longer change, or
-> > + * -ENODEV if the device is being removed outside explicit unrestricted mode.
-> > + */
-> > +int device_trust_set_policy_locked(struct device *dev,
-> > +				   enum device_trust_policy policy)
-> > +{
-> > +	device_lock_assert(dev);
-> > +	if (device_trust_policy_frozen())
+On Tue, Dec 15, 2026 at 08:14:14PM -0600, Snider Calvo Quiros wrote:
+> Commit 48fe2cddc85c ("tpm_crb: Convert ACPI driver to a platform one")
+> made tpm_crb bind to the platform device created by
+> acpi_default_enumeration() instead of to the ACPI device directly.
+> Some firmware, such as the Gigabyte GA-H110M-H (Intel PTT, BIOS F28b),
+> describes the TPM with _HID MSFT0101 and _CID PNP0C31.
 > 
-> a nit: "frozen" confused me, sounds more like "immutable" or "explicit_unrestricted".
-
-Let's change to "immutable".
-
+> PNP0C31 is listed in acpi_pnp_device_ids[], so acpi_pnp_attach() claims
+> the device and acpi_bus_attach() skips acpi_default_enumeration(). No
+> platform device is created, tpm_crb never probes and /dev/tpm0 does not
+> exist. The same machine has a working TPM 2.0 on 6.18 and none on 7.3.x.
 > 
-> > +		return policy == dev->trust_policy ? 0 : -EBUSY;
+> Do not attach the PNP handler to MSFT0101 devices unless the TPM2 table
+> selects ACPI_TPM2_MEMORY_MAPPED, the only start method that tpm_crb
+> rejects and leaves to the FIFO driver.
 > 
-> a nit: EBUSY gives some hope that it is going to allow things some time later but this is not the case here. EPERM?
+> Tested on a GA-H110M-H (i7-7700) with downstream CachyOS 7.3.8 and
+> 7.3.9 trees. Without the patch /sys/class/tpm is empty and MSFT0101:00
+> stays on the PNP bus with no driver bound. With the patch tpm_crb_acpi
+> binds it, /dev/tpm0 and /dev/tpmrm0 appear, tpm_version_major is 2 and
+> tpm2_getrandom works across 11 boots (cold boots and reboots).
+> drivers/acpi/acpi_pnp.o builds without warnings with W=1 on mainline.
+> Not tested: the FIFO path (no hardware; behaviour unchanged by
+> construction) and suspend/resume (the out-of-tree NVIDIA driver aborts
+> suspend on this machine).
+> 
+> Tool use: the root-cause analysis, the acpi_pnp_tpm_is_crb() helper and
+> this changelog were developed with AI coding assistants: Antigravity
+> (model: Gemini 4 Hydrogen) and Claude (Claude Sonnet 5.5). Antigravity
+> read the kernel tree and produced the patch, starting from a helper
+> outline proposed by Claude, which only saw the dmesg/sysfs output and
+> code fragments I pasted. I asked them to trace why the device stays on
+> the PNP bus and to propose a narrowly scoped fix. I reviewed the patch
+> myself, built and booted it and ran the tests above.
 
-I agree that -EPERM will be cleaner.
+This should not matter as your understanding should be equal regardless
+of tool. I.e., as good as you had made with 'ed'.
+
+I have minor distrust that this is the case because the amount of test
+environment information i.e., what LLM bots write to pub's toilet wall.
+They use documentation as a messaging board and these type of commit
+messages make you a mechanical part of that process.
+
+If there is issue or problem, which of your bots I should address
+complains?
+
+Also, keep in mind that git log itself is a tool for maintainers so
+the quality of it, is more important than the code change itself.
+This type of commits will destroy that purpose.
+
+Thus, nack. Come back with a better formed commit, and we'll revisit.
 
 > 
+> Fixes: 48fe2cddc85c ("tpm_crb: Convert ACPI driver to a platform one")
+> Cc: stable@vger.kernel.org # v7.1+
+> Link: https://github.com/CachyOS/linux-cachyos/issues/1200
+> Signed-off-by: Snider Calvo Quiros <sniderquiros5@gmail.com>
+> ---
+>  drivers/acpi/acpi_pnp.c | 23 +++++++++++++++++++++++
+>  1 file changed, 23 insertions(+)
 > 
+> diff --git a/drivers/acpi/acpi_pnp.c b/drivers/acpi/acpi_pnp.c
+> index da886923b008..f3d5a4e8be4a 100644
+> --- a/drivers/acpi/acpi_pnp.c
+> +++ b/drivers/acpi/acpi_pnp.c
+> @@ -339,9 +339,32 @@ static bool acpi_pnp_match(const char *idstr, const struct acpi_device_id **matc
+>  	return false;
+>  }
+>  
+> +static bool acpi_pnp_tpm_is_crb(struct acpi_device *adev)
+> +{
+> +	struct acpi_table_tpm2 *tbl;
+> +	acpi_status status;
+> +	bool is_crb;
+> +
+> +	if (strcmp(acpi_device_hid(adev), "MSFT0101"))
+> +		return false;
+> +
+> +	status = acpi_get_table(ACPI_SIG_TPM2, 0,
+> +				(struct acpi_table_header **)&tbl);
+> +	if (ACPI_FAILURE(status) || tbl->header.length < sizeof(*tbl))
+> +		return false;
+> +
+> +	is_crb = tbl->start_method != ACPI_TPM2_MEMORY_MAPPED;
+> +	acpi_put_table((struct acpi_table_header *)tbl);
+> +
+> +	return is_crb;
+> +}
+> +
+>  static int acpi_pnp_attach(struct acpi_device *adev,
+>  			   const struct acpi_device_id *id)
+>  {
+> +	if (acpi_pnp_tpm_is_crb(adev))
+> +		return 0;
+> +
+>  	return true;
+>  }
+>  
+> -- 
+> 2.56.1
 > 
-> Tested-by: Alexey Kardashevskiy <aik@amd.com>
-> Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
 
-Thanks
+Br, Jarkko
