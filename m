@@ -1,55 +1,98 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432603;
-	b=JcEjtV2jgPtjPxyklcgcYeEjfUNg70NpUwSX5WwPKUSOxmNYWKDZE8EzJwtN/qCTEY6i
-	 l12C+iG/fHCHo/lv81rnB7gl7CaTwjudVOhZTqz9lROjKIF0c8G6CQq2gjNhrDr3PKJb0
-	 /9iymn7T8LE2iXa1ZfTQkbss5bgHubZ0I5MJmj5eHKx2lP2ArIu6VO3g83txWXCqE7QVR
-	 8DzlfrFYWFOOYfL8ZzETPZGZyMBKGRdBuQ7FNSOahUUH7GWJ8YidFn0hpsjXZAF82mJiT
-	 IPPLtKXEJ+35mpIrdlAuis/EwMFNGsVnWWohviidg6xrGCOuJy52j0stkP6jrRAT0+w==
+	t=1797434600;
+	b=qnkx/RAHlZgo5ySX9m+mL+KVHn3H5sivc5EGG8TV7/BN1sW38EdIC257iknjApLIS/Uf
+	 SCY35/+6xsIJazVBRjRFNCXVTe6VcQ8LXa8uEcFgHfDdo1dHIiC/dle7HT+5yZLTa+SzT
+	 1uvIay3GR7XjZvGJnM6pYpaL5qszxhr5xKlm2thgHoBRONTNRN9x0jDnrg2ovSa4PqACW
+	 CZL3HT6OimDnquGryBFRIbMb9QWHEfzkN7+EcjRlg/d7znZe7gy7uMzcE5rIZpi/UGzWB
+	 Ytw73kVTTwi9ffQxV+AVrchD4y3CO5SgRqX2WmhX08Fk5aG2QSj7NODLeIW/4GyXh+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432603;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fDR8kv+NJHw2kUCODfUk2VDMinJzxsqQxV03985KnzI=;
-	b=rpOvnfguHxmzhmH1M6GrgZVoKsY7V9SFxK/pHpT++YVkz7EEBq9tql5BrkmxAofHnfPG
-	 Afbmmd7ZZAs5PjRSryqXrr9VkzKI4wUL7BsvFKkG1qtmqUjoFZUooepWBLnR7p/wbRUat
-	 2Exz+I6oT33O9X/9HxrjdBxr3XO3egPMluTe21z7aJoDhrQ72CMoJLy4+l7GXLWdIdNJS
-	 VSbu4QbE49kcSHrt6PgLZOyTDP2/UaAWc4AJYT80rOH3Y12LvW934/setA9CzxMBWuZJE
-	 rKmeDaGd5IG5n/v7nT8+t+nN10BTtQc/7Thy7nJt18hEgTfE0rMPzw8FodDEJRgLcMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434600;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sNudzAP3VrDlfUPiB71X2BBJBW+xkI4IN5pPkrg0eMo=;
+	b=KMQM/FKhRu2q8TK3R7XZST9a4miGN2Px6CXTgvKSOzGUuq5gGJunrPM1RX7QbUI5h0wh
+	 sZ5aAkHcrhA6MgZ58CtmNoMhi2G0tjFcfOiz9FltNYfOLssgJk517FwlOjGiMmGHrkjPj
+	 KCvTkMeQYmkXJHcw/EOMjvzG9/ZbJ4IuTnQFTg7GqbjI7zUVHqKOYX/itdhCLQw6D7VKT
+	 nLnFwlzZSscY7IBbeL1LT7IyAgnl2PI2NkYIkyIwnBkS8l/9gRCIPZWdddoJfSrwtMBnZ
+	 2wvch4HDsdsDmQ4H4VDW+c4EDo5wonJv5Nq10wiw/4cNG5AxDaZYNvDlTUUsKb9Qe+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGm5AoSB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbcoeae4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EACD3606A320
-	for <linux-acpi@vger.kernel.org>; Wed, 16 Dec 2026 14:50:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED52E606A321;
+	Wed, 16 Dec 2026 15:23:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZGm5AoSB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7CF11F01565
-	for <linux-acpi@vger.kernel.org>; Wed, 16 Dec 2026 14:50:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbcoeae4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0B981F00936;
+	Wed, 16 Dec 2026 15:23:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797432602;
-	bh=fDR8kv+NJHw2kUCODfUk2VDMinJzxsqQxV03985KnzI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ZGm5AoSBjNtNKX71rwyluntkcoMAKxMyRB4OBKLoKaCf0+cr8eHYWg4n5RHN+0mxe
-	 rAxIVTEqRdf2KBkptQcqe9vTC8heufhuEQwmMW5otk56zuS8O2LjQtD6XfzeKAZeKZ
-	 2T05eOIKQjCMTGzNqR+tXKPMeZQlSFvUSeQU9dAhGju7nUbSp0T0vhAjAAVq0myvgF
-	 TxhSJ7wCxr1ZlI0hL0C8a70HXUEKYWZwHgUwSHQzDc6wux3UEJ7rtRafkB7wixqW1c
-	 f/L02hmoxv+tnNRCfImT2lMR6XtzV1v1BHRth0pVXtXa2I+7P/okRcbCnMGszEXRyv
-	 Ddx56AQEm2bbg==
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3b04c79c9b6so1160511fa.0
-        for <linux-acpi@vger.kernel.org>; Wed, 16 Dec 2026 06:50:02 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHl/2SGnpbJ8UNCcQO1f1YNG2chOIiakNZqflDuFlC87W64SqqOzwYj39MeRcsD6p38dZXlg89kxeGZ@vger.kernel.org
-X-Gm-Message-State: AB4q+uExPruoDZvkgl/8hwK6TODvJMlDRVgS+Iqomgnl5inVScJw22Z4
-	bpCvRGaBS4lxsuWaujVxkLkHGGPBqgtiPDAYWIGh4jcaXmIlI3IGoJz1gSqnkW9jOhTMKa+RMML
-	h9ScLbD0mrlrpmpXLgZ6HTELvuNgLw3o=
-X-Received: by 2002:a05:6512:31ca:b0:5c1:a96d:911e with SMTP id
- 2adb3069b0e04-5c5554ffd37mr74810e87.5.1797432601203; Wed, 16 Dec 2026
- 06:50:01 -0800 (PST)
+	s=k20260515; t=1797434599;
+	bh=sNudzAP3VrDlfUPiB71X2BBJBW+xkI4IN5pPkrg0eMo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bbcoeae4dwNRImsGdhxN6dqpFl1KDjLUpzOG6+ZE5WR4x+G5pzSRHg+33pxSU5OI0
+	 j8iO5rU5lXynJ8NTnBldogLy6X+XJUWhDspvW6p1kqEDpLJHB5Uij5Vdz0nu7zqoj8
+	 i0OWBK3b2qQTW8W4nacVeBJIt4WfW318Cr904XRiQLEGh1y8++UiOWrYWeI7iv7fMJ
+	 rQmKVzQdS1QVZR5RwT5eXfCQQ2NFqtcUjZx38X1gEC1skogtlW8/Vqjgm6avqMwgn4
+	 vhzg29+fS6Cf+xjaeKPMIl3jK4twdz4lW9HfqWYiH8DcUQxFHWbopJxzYvV2stg25/
+	 ooGJFRQ6sErIg==
+Date: Wed, 16 Dec 2026 17:23:15 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Alexey Kardashevskiy <aik@amd.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	David Woodhouse <dwmw2@infradead.org>,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	Johan Hovold <johan@kernel.org>, Eric Dumazet <edumazet@kernel.org>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Chris Lu <chris.lu@mediatek.com>, Mans Rullgard <mans@mansr.com>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Dan Williams <djbw@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-input@vger.kernel.org, netdev@vger.kernel.org,
+	linux-wireless@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-bluetooth@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-pci@vger.kernel.org,
+	iommu@lists.linux.dev, linux-coco@lists.linux.dev,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	Jason Gunthorpe <jgg@ziepe.ca>
+Subject: Re: [PATCH v5 22/33] driver core: Expose device trust authorization
+ interfaces
+Message-ID: <20261216152315.GL32164@unreal>
+References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
+ <20261203-device-trust-core-v5-22-485cc6eddd46@nvidia.com>
+ <09caaddd-19a2-4422-9cfd-fb51cc3e6621@amd.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -59,94 +102,69 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <6061971.DvuYhMxLoT@rafael.j.wysocki> <sashiko-outbox-273021@kernel.org>
-In-Reply-To: <sashiko-outbox-273021@kernel.org>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Wed, 16 Dec 2026 15:49:48 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gTEVbzWRBKbWNa5sShsGO3rNntu5=gEwJUmhU4CkSv8g@mail.gmail.com>
-X-Gm-Features: Aa3M54r218ns4A_HMGAGX5reBkgEcL92JUB5dgfYTJFfUeGsKDT4ZQ9JMvI350k
-Message-ID: <CAJZ5v0gTEVbzWRBKbWNa5sShsGO3rNntu5=gEwJUmhU4CkSv8g@mail.gmail.com>
-Subject: Re: [PATCH v2] PCI: acpiphp: Add requisite locking to acpiphp_enable_slot()
-To: Bjorn Helgaas <bhelgaas@google.com>
-Cc: Linux PCI <linux-pci@vger.kernel.org>, sashiko-reviews@lists.linux.dev, 
-	ACPI Devel Maling List <linux-acpi@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <09caaddd-19a2-4422-9cfd-fb51cc3e6621@amd.com>
 
-On Wed, Dec 16, 2026 at 1:38=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] PCI: acpiphp: AB-BA deadlock between sysfs kn->active and
->   acpi_scan_lock
-> --
->
-> commit 26dd6834230f5881fbf0563a4ed5e6fb644636f3
-> Author: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
->
-> PCI: acpiphp: Add requisite locking to acpiphp_enable_slot()
->
-> This commit acquires acpi_scan_lock around the slot enable path in
-> acpiphp_enable_slot() so that acpi_bus_scan() is called with
-> acpi_scan_lock held.
->
-> > diff --git a/drivers/pci/hotplug/acpiphp_glue.c b/drivers/pci/hotplug/a=
-cpiphp_glue.c
-> > index fc95d5814ecb0..95fb75bf576ba 100644
-> > --- a/drivers/pci/hotplug/acpiphp_glue.c
-> > +++ b/drivers/pci/hotplug/acpiphp_glue.c
-> > @@ -978,19 +978,28 @@ void acpiphp_remove_slots(struct pci_bus *bus)
-> >   */
-> >  int acpiphp_enable_slot(struct acpiphp_slot *slot)
-> >  {
-> > +     int ret =3D 0;
-> > +
-> > +     /*
-> > +      * Ensure proper synchronization with ACPI device enumeration and
-> > +      * system suspend-resume.
-> > +      */
-> > +     acpi_scan_lock_acquire();
-> >       pci_lock_rescan_remove();
->
-> [Severity: Medium]
-> Can acquiring acpi_scan_lock here cause an ABBA deadlock with sysfs
-> kn->active?
+On Fri, Dec 11, 2026 at 11:55:00PM +1100, Alexey Kardashevskiy wrote:
+> On 3/12/26 23:03, Leon Romanovsky wrote:
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> > 
+> > An initrd must be able to authorize a blocked device after attestation and
+> > distinguish that permission from a successful driver binding. Existing bus
+> > authorization interfaces also need a way to grant access without bypassing
+> > the common policy.
+> > 
+> > Expose policy and active trust through sysfs, with shared authorization
+> > rules for bus callers. Authorizing a blocked device fixes the choice for
+> > its lifetime, so a failed probe cannot reopen the decision. Require boot
+> > opt-in for the new writable interface to preserve legacy attachment
+> > assumptions.
+> > 
+> > Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
+> > ---
+> >   Documentation/ABI/testing/sysfs-devices-trust |  32 +++++++
+> >   MAINTAINERS                                   |   1 +
+> >   drivers/base/base.h                           |   2 +
+> >   drivers/base/core.c                           |  15 ++-
+> >   drivers/base/trust.c                          | 129 ++++++++++++++++++++++++++
+> >   include/linux/device.h                        |   5 +
+> >   include/linux/device/trust.h                  |   3 +
+> >   7 files changed, 186 insertions(+), 1 deletion(-)
 
-It would have been too easy.
+<...>
 
-The simplest way to avoid this deadlock I can think about would be to
-use mutex_trylock() on acpi_scan_lock and return -EBUSY to user space
-if the lock is not available.
+> > +/**
+> > + * device_trust_set_policy_locked - Request policy with the device locked
+> > + * @dev: registered device
+> > + * @policy: requested policy
+> > + *
+> > + * Apply the admission rules while the caller holds the device lock.
+> > + *
+> > + * Return: 0 on success, -EBUSY if the policy can no longer change, or
+> > + * -ENODEV if the device is being removed outside explicit unrestricted mode.
+> > + */
+> > +int device_trust_set_policy_locked(struct device *dev,
+> > +				   enum device_trust_policy policy)
+> > +{
+> > +	device_lock_assert(dev);
+> > +	if (device_trust_policy_frozen())
+> 
+> a nit: "frozen" confused me, sounds more like "immutable" or "explicit_unrestricted".
 
-This should not happen very often, so maybe it is acceptable.
+Let's change to "immutable".
 
-All of the alternatives I thought about so far look quite invasive to
-me, so please let me know what you think.
+> 
+> > +		return policy == dev->trust_policy ? 0 : -EBUSY;
+> 
+> a nit: EBUSY gives some hope that it is going to allow things some time later but this is not the case here. EPERM?
 
-> Writing to /sys/bus/pci/slots/<sun>/power invokes acpiphp_enable_slot()
-> under the attribute's kernfs active reference.  In the reverse order,
-> PCI root bridge hot-remove holds acpi_scan_lock across cleanup_bridge(),
-> which removes the power attribute and waits in kernfs_drain():
->
-> CPU0                              CPU1
-> ----                              ----
-> lock(kn->active)
->                                   lock(&acpi_scan_lock)
-> lock(&acpi_scan_lock)
->                                   lock(kn->active)
->
->  *** DEADLOCK ***
->
-> CPU0: power_write_file() -> enable_slot() -> acpiphp_enable_slot()
-> CPU1: acpi_device_hotplug() -> acpi_pci_root_remove() -> ... ->
->       cleanup_bridge() -> acpiphp_unregister_hotplug_slot() ->
->       kernfs_drain()
->
-> The SLOT_IS_GOING_AWAY check runs only after acpi_scan_lock_acquire(),
-> so it cannot break the deadlock.  This wedges both the sysfs writer and
-> acpi_scan_lock, blocking later ACPI hotplug, PCI rescan/remove, and
-> system suspend/resume, and triggers a lockdep splat under CONFIG_LOCKDEP.
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/6061971.DvuYhMxLo=
-T@rafael.j.wysocki?part=3D1
+I agree that -EPERM will be cleaner.
+
+> 
+> 
+> 
+> Tested-by: Alexey Kardashevskiy <aik@amd.com>
+> Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
+
+Thanks
