@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797411755;
-	b=5o5GNhvfa0TOKuLxbY6eSMhnfpDvyciVDLUZQBif+/Wki7xJtREvHsC2q1UhigmzQwus
-	 TlZl7LjMZs3Z29mvWj4beVOEmcJl6AdtuH69K4cwyPESRX0/IpeJkltrczhyjL5+9IBBn
-	 AF9OMMHfLTn6seACcaLPTCX1fnynIUxo91t/+T99o1izX9nD0PQUZ3qtFg7RHbQa5MGVq
-	 5KY4ejDK90GS6Zcm/gGXdLemqH5N9QdHzSIANdOMNNvW6QS85+MUnXm52VAJUeTXcOz6+
-	 SttT1MFt8RRZuYIsCukT6a0IB8S8uHotIdacJLUDAQ7X+NIg/S9Ym6e8J3q50hL3tQw==
+	t=1797411996;
+	b=IEhoEurpczOp/4zBJ3Xqgzjw+15Uo+Wia8IJR1Tbg5gI1bkeGqLXHXrjKY5jI+blZAoU
+	 K8C3hadZmJfYNHVoyoGE4tQeLESYZ++F5yOtR9uZf6IMctKa4tUQl3dfx+OZII3JzgPjr
+	 jzfZ5mT9bZPUJTJ6Cj2s7/5NDxK3jubQyISNrdcZjSPIQrsZrIczjaZ3rVr7CdYpnH1np
+	 rRt0lOzeq0QCStJR0tVKBp5nNS6Z5BfTmtrFyF5HLsARcmHx5prCQvHfdKAgt/89Y3BJK
+	 FIuV+4pqR7wnahXJ9aXV6fra4uerMPUkoCOeWFnUGeld6sdFlP+f9uJGUjytrtSAwJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411755;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=LLcdrpWVWinmNn1CFdggf4SOAQRXtTefiKHhhlBxUDs=;
-	b=LvT8eBVgQcACCIpgQJ3/geBhlHej57wVbu/XOHqSRHzKzi7M4GIJFER35BINfajXWJu0
-	 7IDluc+8GcEQOyWElGT2zp0GK4B9Gc5W+Q0NUNU1FWBXoZPYSsRg+pWjou82ZgjYSEv7X
-	 qXFS9Ida0OVbumw8bdy0hYwqroBtRb0i5MTIWLgBFcgtj2OR2UxtQzekI/dW7B1W8IP8J
-	 eFyWThXU7EMNA3DXRScuvxcvIgmlvT0owa84v4MLsontwwQVAqbh2ntAOF2sO7qZ60qln
-	 17pI/rg73/WJ0yxFDMTuF3STfo+pi/vCV5zyM0ZRvDImKxAknshgVALNDR7OR80D0zA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411996;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:
+	 Organization:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=l9E5AXk+GWcOA7nCD8RsXFcXZA+t01RvCFCX0mmODgg=;
+	b=y2bg5gjxZjtZOYgltNntwyvIZJBvbzOtdILGL7m68WrWX2m9/vSa4HiuG90k0+mdfL+K
+	 ZA0iHE4T9VdCHpeq96X/hlj47J6wHElpFytv8DghxdDhm1FQGNHdSLbgYVoV8PxBifhxQ
+	 mq0CgmAzcUUtBlDPad90+3JdDh7fpFnvUMgnvd+YJ3A2WB3HHQqu+IJNY7wP0SQxijn0C
+	 3eDE4IB9yDM/98ZT1qSOkQz049bcCMUmhW/yNEfqhCV8+0HwdvGqMr42YrsoHTp2UHfGR
+	 MhgHUcjJquALSFC14cj9/TqMO2BlWnkFJv4wqt33z4H3TpH2q4lNRCMv/qmTdBlbdRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGeuD7nh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DsHgJMU2;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B069606A321
-	for <linux-acpi@vger.kernel.org>; Wed, 16 Dec 2026 09:02:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA68E606A31F
+	for <linux-acpi@vger.kernel.org>; Wed, 16 Dec 2026 09:06:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA68E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NGeuD7nh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EF311F01568
-	for <linux-acpi@vger.kernel.org>; Wed, 16 Dec 2026 09:02:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797411755;
-	bh=LLcdrpWVWinmNn1CFdggf4SOAQRXtTefiKHhhlBxUDs=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=NGeuD7nhXeWbjzIPHCdDokqRqQRc8uEjQAEl/G77mbB8YowUio+yqYnOCPTNFdve2
-	 BEAuRaCtku4KkIq4uqxJ1ixrpK2IYCWmAUsuvVj76kIzyJcrBSqRuYz5dLS7fBcOa2
-	 M3bWTcbZPntV601tyoaAsnn9A85CF807nCWLKUkqwP+7cmQKpaqW9Ww19iPUFco6Tk
-	 cBzlO2JLbxyt/8y3U/+1vHTMOM+cfyeYzVVxxjnby3ppQm0Pzt3dYX+PccsPZWBFHW
-	 4/gIcR8uQ3uoJ2kYu7Ak28u9ap4GyaK1eo4F7effhX2nOxwIxpn5FMqJ0Z1QZcZWUQ
-	 ylxaH800GhJVg==
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c3a343c47bso1170130e87.1
-        for <linux-acpi@vger.kernel.org>; Wed, 16 Dec 2026 01:02:35 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH/ghDHH+GMTMnqzc/OUGHdiAGK4YxZVqd1vEBDcO4lpU7+WyoSRm4mwPwLTcCg6WjBEgg+LDeg88kC@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEaqgHkkzhZX5TG/1XBVlC+qi1WWQgu8A/pmsgPIwRVryuaq3b
-	Y55DnkWtYSQy1DLsKfR3tb7l3e29MTjp4ddRex7LI1W/AcrQ1mmRmL+EqRGuCHl3+fZYOL152yz
-	wYA1C118eNA2DQusey4mg6tVqZIYW3GI=
-X-Received: by 2002:a05:6512:608a:b0:5c1:ac31:b13b with SMTP id
- 2adb3069b0e04-5c54dd338b0mr373485e87.32.1797411753464; Wed, 16 Dec 2026
- 01:02:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DsHgJMU2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797411996; x=1828947996;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=l9E5AXk+GWcOA7nCD8RsXFcXZA+t01RvCFCX0mmODgg=;
+  b=DsHgJMU2o8VYGXex8i7lneroGlXXHPHt1L4t5iiNtpDOBJNhA46SNDG7
+   y5jJr8wljYRfuPiytsjIAobaH1Wb0K/cezR63T25EfqQsZ9Gufi4dnZMA
+   UwYUdhxLFZzNmNQLHY4LkVU5WXYNeSkI6IRiwI6V3KiBWyWhEjceLg6UG
+   Q1YCM0Ou21CsZ/KMi40nrZx54xxYiXYni5ODyDGpUFg0zNKLU99bTZmBw
+   +clfxoAYYNmfPbxfgG2wNEoNythzX3fjEg4lLaP5UW3+RmykLgaD2NYYg
+   QD32FdP/53RM7UORYgqGSWriojghA4VgGzGzF5v5LgdCgY/0Pt/kfW9uf
+   g==;
+X-CSE-ConnectionGUID: hxr2hMCSSGC5yMlkTuSaKA==
+X-CSE-MsgGUID: NL2Nfqi+TfOJB0W1L5WFZQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6514339"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6514339"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 01:06:36 -0800
+X-CSE-ConnectionGUID: skFnBxXnR0K97F1+7Htr4A==
+X-CSE-MsgGUID: Qfik73XZSVOw3GfK0SuwBg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="17503212"
+Received: from ettammin-mobl2.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.244.238])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 01:06:35 -0800
+Received: from kekkonen.localdomain (localhost [IPv6:::1])
+	by kekkonen.fi.intel.com (Postfix) with SMTP id 98B7111F934;
+	Wed, 16 Dec 2026 11:06:31 +0200 (EET)
+Date: Wed, 16 Dec 2026 11:06:31 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Linux ACPI <linux-acpi@vger.kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Subject: Re: [PATCH v1] ACPI: property: Only extract _DSD properties for
+ device objects
+Message-ID: <ayJUl-clHCC0x3fJ@kekkonen.localdomain>
+References: <1952499.atdPhlSkOF@rafael.j.wysocki>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -59,120 +83,27 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <9719582.CDJkKcVGEf@rafael.j.wysocki> <20261215224440.GA2620561@bhelgaas>
-In-Reply-To: <20261215224440.GA2620561@bhelgaas>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Wed, 16 Dec 2026 10:02:21 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0gDHiMq_tDbQOVSQ0DbBNixxs9VWoFcpLwp6qwFDCNoQg@mail.gmail.com>
-X-Gm-Features: Aa3M54pZsPgSGynPSGHg0c-WprrUGYf2_DKKgOSWIZcvPlAu8hX3xzOtFOHBzmE
-Message-ID: <CAJZ5v0gDHiMq_tDbQOVSQ0DbBNixxs9VWoFcpLwp6qwFDCNoQg@mail.gmail.com>
-Subject: Re: [PATCH v1 2/2] PCI: acpiphp/ACPI: scan: Add requisite locking to acpiphp_enable_slot()
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Linux ACPI <linux-acpi@vger.kernel.org>, 
-	Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	Maximilian Luz <luzmaximilian@gmail.com>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Benjamin Tissoires <bentiss@kernel.org>, 
-	x86 Platform Driver <platform-driver-x86@vger.kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Linux PCI <linux-pci@vger.kernel.org>, Mika Westerberg <westeri@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1952499.atdPhlSkOF@rafael.j.wysocki>
 
-On Tue, Dec 15, 2026 at 11:44=E2=80=AFPM Bjorn Helgaas <helgaas@kernel.org>=
- wrote:
->
-> On Tue, Dec 15, 2026 at 03:14:22PM +0100, Rafael J. Wysocki wrote:
-> > From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-> >
-> > Even though acpi_bus_scan() is required to be called under
-> > acpi_scan_lock, acpiphp_enable_slot() calls it without that
-> > lock by mistake.
-> >
-> > Add the requisite locking to acpiphp_enable_slot().  To avoid similar
-> > mistakes in the future, also add lockdep assertions regarding
-> > acpi_scan_lock to both acpi_bus_scan() and acpi_bus_trim().
-> >
-> > Fixes: 3757b94802fb ("ACPI / hotplug: Fix concurrency issues and memory=
- leaks")
-> > Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-> > ---
-> >  drivers/acpi/scan.c                |    4 ++++
-> >  drivers/pci/hotplug/acpiphp_glue.c |   15 ++++++++++++---
-> >  2 files changed, 16 insertions(+), 3 deletions(-)
-> >
-> > --- a/drivers/acpi/scan.c
-> > +++ b/drivers/acpi/scan.c
-> > @@ -2797,6 +2797,8 @@ int acpi_bus_scan(acpi_handle handle)
-> >  {
-> >       struct acpi_device *device =3D NULL;
-> >
-> > +     lockdep_assert_held(&acpi_scan_lock);
->
-> I'd be happy to apply this patch only via the PCI tree, as long as
-> adding the lockdep assertions wouldn't break surface3-wmi if this
-> patch gets to mainline before the surface3-wmi patch does.  Let me
-> know what you prefer.
+Hi Rafael,
 
-Sashiko found problems in the surface3-wmi patch which need to be
-sorted out, so let me send a v2 of the $subject one without the
-lockdep assertions.
+On Tue, Dec 15, 2026 at 08:48:10PM +0100, Rafael J. Wysocki wrote:
+> From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
+> 
+> _DSD properties are only meaningful for ACPI namespace objects that
+> represent devices, but they are currently also extracted for power
+> resource objects, for example, in which case they may be leaked
+> because acpi_release_power_resource() does not free them.
+> 
+> Add a device_type check to acpi_init_properties() to prevent it from
+> extracting _DSD properties for objects that do not represent devices.
+> 
+> Fixes: ffdcd955c307 ("ACPI: Add support for device specific properties")
+> Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 
-I think that fixing the ACPIPHP locking is far more important than
-anything else in this patch series.
+Reviewed-by: Sakari Ailus <sakari.ailus@linux.intel.com>
 
-> If you want to take both via ACPI, that's fine too.  Previous
-> acpiphp_glue.c commits have used subject lines like this:
->
->   PCI: acpiphp: Add requisite locking to acpiphp_enable_slot()
->
-> Acked-by: Bjorn Helgaas <bhelgaas@google.com>
->
-> >       /* Pass 1: Avoid enumerating devices with missing dependencies. *=
-/
-> >
-> >       if (ACPI_SUCCESS(acpi_bus_check_add(handle, true, &device)))
-> > @@ -2837,6 +2839,8 @@ void acpi_bus_trim(struct acpi_device *a
-> >  {
-> >       uintptr_t flags =3D 0;
-> >
-> > +     lockdep_assert_held(&acpi_scan_lock);
-> > +
-> >       acpi_scan_check_and_detach(adev, (void *)flags);
-> >  }
-> >  EXPORT_SYMBOL_GPL(acpi_bus_trim);
-> > --- a/drivers/pci/hotplug/acpiphp_glue.c
-> > +++ b/drivers/pci/hotplug/acpiphp_glue.c
-> > @@ -982,19 +982,28 @@ void acpiphp_remove_slots(struct pci_bus
-> >   */
-> >  int acpiphp_enable_slot(struct acpiphp_slot *slot)
-> >  {
-> > +     int ret =3D 0;
-> > +
-> > +     /*
-> > +      * Ensure proper synchronization with ACPI device enumeration and
-> > +      * system suspend-resume.
-> > +      */
-> > +     acpi_scan_lock_acquire();
-> >       pci_lock_rescan_remove();
-> >
-> >       if (slot->flags & SLOT_IS_GOING_AWAY) {
-> > -             pci_unlock_rescan_remove();
-> > -             return -ENODEV;
-> > +             ret =3D -ENODEV;
-> > +             goto unlock;
-> >       }
-> >
-> >       /* configure all functions */
-> >       if (!(slot->flags & SLOT_ENABLED))
-> >               enable_slot(slot, false);
-> >
-> > +unlock:
-> >       pci_unlock_rescan_remove();
-> > -     return 0;
-> > +     acpi_scan_lock_release();
-> > +     return ret;
-> >  }
-> >
-> >  /**
-> >
-> >
-> >
+-- 
+Sakari Ailus
