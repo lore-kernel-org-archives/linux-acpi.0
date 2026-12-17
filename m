@@ -1,93 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797502654;
-	b=3t5il0cvtNPfmDgt6ndjC75yg3NhuOCiJQFWpGtM8INcLQDRqmEO8BDG1IGj+z1xhW/U
-	 nhGJmxI18u49TUtRdFA6pIYaA9Ef4i4NcwReBEyRFgipoqgZZurHdKz4B/AqXJb6ANQie
-	 K09MGE4qMpRvNpnB7CJqblplMrTI9iHWywF04/F0Q2lHKyVTPJcFXIMCdAvp9cQ0KhE8/
-	 m2tyh6+5VpURYR9n9WKJTw6emOxb0GofOmdABCez/JloSIOyXDGcXFPXNst79EJdQPF+y
-	 FXPE6trpyKTj5yk51mFL4MFUO2sKQjb8gDKiClkeQF8bwdrcAIpO0sNwJyMkwvZwvKw==
+	t=1797503667;
+	b=PRizPbQByh9808h8xH67KUP+jZevQBAcWLo2MbeKgLSax1eRS2CwtGAWhEAx2EsB+phf
+	 79ZUn1dVl/JVnEQ/RoT1lz8ki4OONnG2nXkcJyxTyDt1Q80Ndjq8dUAzrVEvr2RovjRc7
+	 xq0rVAPNLdC0RDJVZrU1i0+cEcebOJtr3pIkD0zIG9fDr48TnZtBC5IUTp7PezB5eHwOF
+	 iSTAbvxVSGD9qdbSNXKH1BYPgCcQnaWs1Y8oM4ZHvsszudeSqUItRrco116ZZWtC/D5JZ
+	 eOMEeXLoKYMAmyp7Eb5tBRYBFvBsCkW00D2l0LNu8aMzv+ocri0dF0xCxPoSFw9LSDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797502654;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=Vx/687+ddza6xx8YWazrYTtsItHYtpke8CmRfnA4AOI=;
-	b=YSws1TQr69UiiT3QZz1+PaDMznOGmRHnYS1QB42ZctX4vHjt2pV7wuLB47OumBpcbFMT
-	 sKS2Lr0qGiiuc9VqjhmyXexfEW2Kc8Jkg1/Dk/bB56KX/0UZtOrp24tkfLjGfphxdzBbd
-	 RTydCe/pMHLJ2YHizvfZpPvVNb0FFgHFiZczyyWNMLl9RWGRQM4E9IYgLqRh2EfRldV6u
-	 xzaM58jmVhBxDVTlcdggXo7R5k60VJF37+nxzZf3gMJ7lmnqRQ1/YAJStlDaQ5YZ9lFAC
-	 hTIY+XX6T7qYnqIQ36RiG+szwnuZMT/9iMdCFlmvX/mDjZm8lkeRG5Tmx4ESlLZBwvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797503667;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=UaI07kDCOE56kWD4lZqE54KALYNXfs0CIpU48fC8sGY=;
+	b=wN3Qbmp1li90JrKD5H4vEqzrNbeHr5TWLtFmjYfRF+No5FJS6Urp1UkkSSPrfps2SCew
+	 xPi1AmYbdqaXS2T0pbcbVi2PF0EdLJMS2G3NuwHCxSjWIMX3b7IHv8Aq+0I9qRi9CJih9
+	 wTEjX4urGtvmbmMS4G1MZKsvstC1yn73kFGIEFgumR9CghHadi/HISpGN3u3L15Qw+ELb
+	 agB3Bp7ncBPmEhQJH/0nRKxFclS91qGCf1ZQ6gL+9MD0VevvzgbNqm7XxpZDmgC4EHdcC
+	 +LP17lURvfyXpV4IltBzQgWCTITTdkawEWxXH0Rk5UnXX6+k3dDyrGGlhlHIswiogwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=cUz65jbx;
-	arc=none smtp.remote-ip=54.254.200.92
-Received: from smtpbgsg1.qq.com (smtpbgsg1.qq.com [54.254.200.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8uEYQ3M;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE36606A31D;
-	Thu, 17 Dec 2026 10:17:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FE36606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3263D606A32E
+	for <linux-acpi@vger.kernel.org>; Thu, 17 Dec 2026 10:34:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=cUz65jbx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1797502596;
-	bh=Vx/687+ddza6xx8YWazrYTtsItHYtpke8CmRfnA4AOI=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=cUz65jbxW20wYlJ6H86o0zPAJtutgbxp51FwIipRHkeNCEFBm8TWFK9L4Hxy2dSXX
-	 AX8IdLm6PJvTd9COlMTkrZhVsasYslJindlIMTIO7AtvfYOhMRaGAhuklQ4rN5lPGi
-	 vvhCSUIv7EHTY40NA/mXjKcLJRQY5L+V5gj+nciY=
-X-QQ-mid: esmtpgz14t1797502589t94c673e5
-X-QQ-Originating-IP: eRTCE7qA7LkPFsm3zhN1rspBUfDg9qAvkQHcphXx5VY=
-Received: from work.tailfc8e48.ts.net ( [120.237.158.181])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 17 Dec 2026 18:16:25 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 10438083604493038623
-EX-QQ-RecipientCnt: 31
-From: Gou Min <goumin@linux.spacemit.com>
-To: Krishnamoorthi M <krishnamoorthi.m@amd.com>,
-	Greg KH <gregkh@linuxfoundation.org>,
-	Mark Brown <broonie@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>
-Cc: Gou Min <goumin@linux.spacemit.com>,
-	linux-kernel@vger.kernel.org,
-	linux-spi@vger.kernel.org,
-	chrome-platform@lists.linux.dev,
-	linux-acpi@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-aspeed@lists.ozlabs.org,
-	openbmc@lists.ozlabs.org,
-	spacemit@lists.linux.dev,
-	Benson Leung <bleung@chromium.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor@kernel.org>,
-	Aurelien Jarno <aurelien@aurel32.net>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	YC Hsieh <yc_hsieh@aspeedtech.com>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Akshata MukundShetty <akshata.mukundshetty@amd.com>,
-	Maciej Lawniczak <maciej.lawniczak@intel.com>,
-	Wang Yang <yang.wang@deepcomputing.io>,
-	Yixun Lan <dlan@kernel.org>,
-	Chunyan Zhang <zhang.lyra@gmail.com>,
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Subject: Re: [RFC PATCH 0/4] espi: introduce eSPI bus framework
-Date: Thu, 17 Dec 2026 18:16:25 +0800
-Message-ID: <E70E1778B3DBAA62+20261217101625.2492362-1-goumin@linux.spacemit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <fc08b0f9-feba-4635-b029-f1d865f0112d@amd.com>
-References: <20260804115259.4065638-1-krishnamoorthi.m@amd.com> <9FBAA501C911673B+20261209141920.770591-1-goumin@linux.spacemit.com> <fc08b0f9-feba-4635-b029-f1d865f0112d@amd.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8uEYQ3M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 089F91F0156D
+	for <linux-acpi@vger.kernel.org>; Thu, 17 Dec 2026 10:34:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797503667;
+	bh=UaI07kDCOE56kWD4lZqE54KALYNXfs0CIpU48fC8sGY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=N8uEYQ3Mq0y8yVcpqUl/SUrHE70Mtdsh/VJyqaEdROiPvpx4CKEF7ajy7NKiGKEpM
+	 qsnsmdSrNTA9mEjmuGpc8MN0KAe4pp9AqvzkzL1Wlt5xGNrS2mHf65lW4J1O2vW+nQ
+	 JnKyicYsOIBPl3O8SEXXELm2Hk364AK/T446jnXQoEAlyP4Xq0d+qKoV5ANv40sTzu
+	 BzVsjQrr5atTWA4VBVkeUAlvDLnL7Q1fBndS6dsJ/MFlcWR6zA5Z57cnEZJyorjxML
+	 aCiLHM6v53wxT68VPt6dk0bMDsBNW1x6S5fdsIM08BlnX2wd7Kh89BIUhd9pRNjJSj
+	 8EOVeYc29SftA==
+Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3b03082c3d9so6592431fa.0
+        for <linux-acpi@vger.kernel.org>; Thu, 17 Dec 2026 02:34:26 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGbWoTGfCbwCN+Waoa1UcpGUn0HoN8DgP/Xha24TWdJ8vhwsQhZI5qrPN6Boza+Zg3Vk1zQ6PyvkDMx@vger.kernel.org
+X-Gm-Message-State: AB4q+uGn2+A0sroMixdfjvFW0TjmZ0x7k31IrIp3+NwvKQ/DRj3G13vq
+	eP9lHwoZIc2G7VPzS2WVpgSl5bozKJI1Z6MKpVgCMqTPHiovD67LueeEtE4oF1kYuAYHXcA9tvh
+	4UMLyZ3+x7iVA1ny9AAFe/xe8evjWWOY=
+X-Received: by 2002:ac2:4f0a:0:b0:5c3:3b2f:dc6c with SMTP id
+ 2adb3069b0e04-5c55ad89d1dmr432065e87.16.1797503665423; Thu, 17 Dec 2026
+ 02:34:25 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -97,42 +59,114 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:linux.spacemit.com:qybglogicsvrsz:qybglogicsvrsz4b-0
-X-QQ-XMAILINFO: OQU/7PlyeDUPMQPx8qUs+dBP9nZluWWQKBwbkkxAat/QM9/VL7akZzfE
-	uBa72+X19pmLSh3bPnQ6RAnjLEWL4u1HPaIOlNLJUEG84dIqOiyetlBSSW0IHWs1ChW4T02
-	CEbQVSqvLqtKijWL0u8KTUrGga30KS3wAHgrWpcby+te6Wtnqzgv1ryABHjDBsl4zR0wAFI
-	h5ZkybvlnRL/0XSqzN/kZcZuQtKxcN8PsIUXPGVTeShbjpbyx+91bQ1X1JWIEbEe/40iD/z
-	pjV0l8gU9tnNTa5z4GldK8iMXZP6LCsmaNLK2eiAmXRPI7qSXSjsKWjX/H2Kky1Ee4K6Klx
-	wu295DAAdGwpRLnU6iKnH0lEh/hhhpNKs7Ub5WIp+6MOiexmXR1fj2p1N7+hJSTai9r9L/s
-	RYFP//vYvN4dWaC+pNE2CbkM2gPb8sNrUQZQZ1BqKukXlplNKjU0sIf1jlSsVmiLafw3Sew
-	cZtH88625zDh+/rQXnPsh24mAT/ANEjq/geInaeBtLyplVeM3q+bbwJFEEF/YGPHjlvrROX
-	iLKrV5wd8QVDgGbVswCpErF8rjCf3vWW52swt67DUoesTvLAyRKKJn3OFjhbaXoYRrhb1zh
-	TyLFpaQDt2vUuE/zbhlktOvYn8EXG5sneYG0D7cdISJoQHpUbsdWXkioODB0xVrT4KzbeFr
-	9BhKAqYifOLT73fCai25Y5LqOi3wkYdqHDpWQB6lAJ2xGQu7wOJDAuxGx5FF0dJ24l7qhYo
-	pBf9+81c9x/9r6V4Q8e0hMFbVF6iLj3LApqPV3MtUKke+JSdQgfyWDtIUVQyWB3Yz9GyDvw
-	mWV4udyT9s3KHcnJvSGnHlWTqiW7m0M4ugbecFYeXPxdq86UDkNVn/5PiCsJezvmJ5oS9wc
-	rpD+oAj4trXLOf2VFGI4LaHyz2ewba5h52IZDAOx8IvoKUVZEObxGkyEes+MpUNGrMxmzPT
-	tncwlj5QVTF9a/w2aHWpht17eF4ouUFcwu+AiQygcuyXv10Wg57HukT4Pz+AKV0f7pLoBFx
-	z0iv4udnAuL/QMrDzbrFvZ07YLlteKpC9BVjrudGfnhzxRfrTyfL9Pp7I+k9/kDSRYSVnVl
-	H4OJ8TJnbFYk5lYf0KCupQ=
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-X-QQ-RECHKSPAM: 0
+References: <20260724122054.36162-1-kaihengf@nvidia.com> <20260804122318.88193-1-kaihengf@nvidia.com>
+ <DLTA3UZV3REO.38GIFKJFC8B58@nvidia.com> <DNMJ6O0MFON4.325I7Q723VELZ@nvidia.com>
+In-Reply-To: <DNMJ6O0MFON4.325I7Q723VELZ@nvidia.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Thu, 17 Dec 2026 11:34:12 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0jYirp7AoEkdPWJNGs2bGmsuBbTUeacL7mKbu0Hj97AUQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rjicqQ5l4BJwdbjFKaxN4CJ52IX0KA-vTcZsxXJmhtY5FgwzdqyhqULZk
+Message-ID: <CAJZ5v0jYirp7AoEkdPWJNGs2bGmsuBbTUeacL7mKbu0Hj97AUQ@mail.gmail.com>
+Subject: Re: [PATCH v3 0/3] ACPI: APEI: GHES: Add NVIDIA Vera CPER decoding
+To: Kai-Heng Feng <kaihengf@nvidia.com>
+Cc: rafael@kernel.org, linux-acpi@vger.kernel.org, tony.luck@intel.com, 
+	bp@alien8.de, guohanjun@huawei.com, mchehab@kernel.org, 
+	xueshuai@linux.alibaba.com, lenb@kernel.org, kees@kernel.org, 
+	gustavoars@kernel.org, linux-hardening@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, ashok.raj@oss.qualcomm.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Krishna,
+On Thu, Dec 17, 2026 at 12:04=E2=80=AFAM Kai-Heng Feng <kaihengf@nvidia.com=
+> wrote:
+>
+> On Thu Oct 1, 2026 at 2:13 PM CST, Kai-Heng Feng wrote:
+> > On Tue Aug 4, 2026 at 8:23 PM CST, Kai-Heng Feng wrote:
+> >> The NVIDIA GHES driver currently decodes the vendor CPER section used =
+by
+> >> Grace systems. Vera uses a different section GUID and event layout.
+> >>
+> >> Refactor the Grace path into testable decode and print helpers, add th=
+e Vera
+> >> event decoder, and cover both formats with KUnit. The Vera parser foll=
+ows
+> >> the extensible CPU information and event-context wire contracts: it ac=
+cepts
+> >> new minor versions and extended information headers, validates every o=
+ne of
+> >> the wire format's 0 to 255 contexts without allocation, and retains a =
+valid
+> >> prefix when a later context is malformed.
+> >>
+> >> Printing walks the validated raw context span a second time. It limits
+> >> verbose output to 16 contexts and 32 key/value entries per section whi=
+le
+> >> still validating the complete record. Existing one-context output rema=
+ins
+> >> unchanged.
+> >>
+> >> The companion ras-tools series adds a fail-closed NVIDIA EINJ validato=
+r for
+> >> the non-fatal Grace CMET-INFO and Vera CMET-NULL samples.
+> >>
+> >> Changes since v2:
+> >>  - Move EINJ tooling out of the kernel series and into ras-tools.
+> >>  - Follow the Vera CtxSize padding and alignment contract while retain=
+ing
+> >>    the legacy opaque-context encoding.
+> >>  - Accept compatible CPU information extensions and validate the compl=
+ete
+> >>    8-bit context count with an allocation-free cursor.
+> >>  - Bound verbose context and entry output independently, while reporti=
+ng
+> >>    omitted contexts and entries.
+> >>  - Add wire-layout assertions, partial-context handling, severity-awar=
+e
+> >>    diagnostics, and 52 Grace/Vera KUnit cases.
+> >>
+> >> Verification:
+> >>  - x86_64 KUnit: 52/52 passed.
+> >>  - ARM64 KASAN+UBSAN KUnit under QEMU/HVF: 52/52 passed.
+> >>  - ARM64 GCC and Clang, built-in and module configurations, W=3D1: pas=
+sed.
+> >>  - ARM64 GCC full Image link: passed.
+> >>  - ARM64 sparse C=3D2 with __CHECK_ENDIAN__: passed (one unrelated exi=
+sting
+> >>    arm64 vDSO declaration warning).
+> >>  - Strict source checkpatch and git diff --check: passed.
+> >>  - The raw live sections were decoded independently by libcper at comm=
+it
+> >>    b83878a4aca9: Vera as an 80-byte CPU CMET-NULL event with one empty
+> >>    type-1 context, and Grace as a 544-byte CMET-INFO section with 32
+> >>    registers.
+> >>  - Vera live EINJ: a real 80-byte CMET-NULL CPER from GHES source 8193=
+,
+> >>    event type/subtype 0, one 16-byte context, and zero entries (not th=
+e
+> >>    firmware-rejection record seen with the old selector).
+> >>  - Grace live EINJ: a real 544-byte CMET-INFO CPER from GHES source 89=
+6,
+> >>    severity 3, with all 32 register addresses decoded in order.
+> >>  - Both live runs reached the runner's PASS gate with empty tool stder=
+r,
+> >>    captured the raw tracepoint record, and restored every EINJ control
+> >>    byte-for-byte.
+> >>
+> >> Kai-Heng Feng (3):
+> >>   ACPI: APEI: GHES: Refactor Grace decoder helpers
+> >>   ACPI: APEI: GHES: Add NVIDIA Vera decoder
+> >>   ACPI: APEI: GHES: Add Grace and Vera KUnit coverage
+> >
+> > A gentle ping on this series...
+>
+> Another gentle ping. I hope this can get into v7.5...
 
-On Thu, Dec 17, 2026 at 02:58:45PM +0530, M, Krishnamoorthi wrote:
-> Yes. RFC v2 will be posted shortly and I will Cc you. It reworks the
-> series based on the v1 feedback: a per-Chip Select# target with one
-> device per channel, a per-channel tx() boundary with channel semantics
-> in the core, and a direct ->event() callback in place of the notifier
-> chain. Collaborating on top of v2 for window accessor APIs would be very
-> welcome.
+Nope.
 
-Sounds good, thanks for the update. Looking forward to RFC v2. Once it
-is posted, I will review and test it on SpacemiT K3 and help follow up
-on the window accessor APIs on top of v2.
+For ACPI APEI there is this rule that you need to have a tag from one
+of the designated reviewers (listed in MAINTAINERS) for the patches to
+go anywhere and you have none.
 
-Best regards,
-Gou Min
+There are no tags from anyone at all on this series if I'm not mistaken.
+
+Thanks!
