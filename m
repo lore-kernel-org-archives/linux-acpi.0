@@ -1,55 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535474;
-	b=TcbVYPSHdkQBxwU4g0tjv73TK5cVUXIZ9Ogq2EIHTLsS58QGqG7pn0mXCzap8n6vstYZ
-	 DLl14nYqm+5lPAM9HMvSWgnog3Jk6LdZGnIjkQqUVXQeJaRnIrbQSW2VX6cmE6hB0A69U
-	 t9uqIblgmf58XikRYtBqYJJIRiwAGzSBu/hx7/+hVb8ndlSjJywx/BAuzdilhK2K/GPgP
-	 aLB8oA5rVzW1n97uzYfqV5wKJByK4CfJlYM2+jH8JINPhPa/FDkCF6/lAkuiQL/DYp8oN
-	 oO/kuZZhKskAs4bT9/GWnhxkuagl4vsktEety/0LavZj/eLJbXV4acaCAZoMV+JwryQ==
+	t=1797537473;
+	b=qSm6V1SbV4V3bYkzmVxJjW586daPSTClvZOVe6MlaSXGv+SkkYYbSbS0Ch3s0nggCJ6B
+	 TgcHOOwPejgYsniZnOrz0V2uZFaHZSdHNRRh63B07e0tv+FP9e0EZpiT2k0FfEmmuu+RI
+	 S1GTPI0WCbeITQZuKrSBqs0b+tNFYZMM+IWa52qzOndpPHoNnRJMK7CzQAKrmdZLmz1Cr
+	 JBeozDYeZypG0BF2kk4LkFMT6zMXiEEY8Nw88bFj3JAMon/RfFd2109fUVI/xymvzajn2
+	 dX9d1s4NHVy0+2Ee4mXMst6lTeq7uvtloLA4hqn4LBD6TWMJe3dLIm3cKhj1fsom4aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535474;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IjujnWmP00qF51NvF4yMOCBKrb+3TKn5XcgptVBc3lQ=;
-	b=EmKWw+0x3ItAHeNV54W7nQrjjo4sLBPY4qXgbro5UOw7ysb1Upze0zOCv7y6osFoVM08
-	 aPtOUae05tHixlZ1il4K6kQVxQXLncm+mU8o41G1qmqfj1xSZAN2wZawPcGkLn9In3lI0
-	 jRlT+oZ0WuYB7Y2A9aCBUukPod/ipYPpWuf+3RUqKVoScmi/OMgY4R2DdL6aNvC10o1e7
-	 DKHFj6w1JWA3JjT2RFESyASFa97IsOS02dr9QWZtdTBjhPUcxEOIzFxZnOWd+Z++MGFuY
-	 Igi6LchXmbWG1/sTmDsF40a96OZAsMry34Hk+jnOf4xld7YRBB35xGNCGXl4l500gfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797537473;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1n4FTMExyvnfb0o3l679uGXg5+Rv7zs5mVpf48T+4E8=;
+	b=pEqIbS00WQAJQJDgw6w0rb1SHM0pk3cZ4JceEIit4RNN52XFJVufhHemKoGdw8lA/jb6
+	 6nsfMrZKpuRcT0K/xfwfSbkZ6AOHojc9/hCfp5WOJeiD09/iP/WSizfSqZkBW4UMp2pMr
+	 U58TWaE7xplFdJali6KgP4qfbOc5cZq7SXlYxmi1HalDOR2VS4u//A0RKRc/JOSoc5Ne0
+	 SgIjSZ80uDtBM9OQxywaI4hCcMsC7YSLD/edOb8iE1fo3twpKnVqyB2lneRgoPSY6yVIL
+	 ObXrW11FLURGl4FDHLrsf/9OQ8jf2ptXZZVtbX+KrW3jWjYU+l5XO6IhIfiwFEL/Wyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ITFqOeeO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vQcg26Tn;
+	arc=none smtp.remote-ip=74.125.231.139
+Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C779F606A329
-	for <linux-acpi@vger.kernel.org>; Thu, 17 Dec 2026 19:24:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B48C606A31D
+	for <linux-acpi@vger.kernel.org>; Thu, 17 Dec 2026 19:57:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B48C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ITFqOeeO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DB271F000E4
-	for <linux-acpi@vger.kernel.org>; Thu, 17 Dec 2026 19:24:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797535474;
-	bh=IjujnWmP00qF51NvF4yMOCBKrb+3TKn5XcgptVBc3lQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ITFqOeeOLFm6gZZf9j6zMlVOS2Didj64vy7jPZyiiom+3aFwIlPsw2Sj7xMQeOwDA
-	 EnkiS7oivW1dt/QvEnGiZAgm1Oag3NKHtL/Wz1DlYNiao4PspFCjNN92DvyoJI8GBd
-	 vfinthZGg7ucSCuS6Y07ix3ZcXw3w3QIgRt5f5kBHITEQJqc7/8kExVcsb61arBwUW
-	 04zFkVtqr0EGZMzA5i8r39jwcQlGGx9/BTUOlMoiOPNj+RCNcpNDot8WLe55qeQn/A
-	 w0GuP+5eqjSm/uLEO/mKZOgof/dYoxrt2dLSMLu7JwMbQmyBwoshIDoepgioDkCp6U
-	 /TI9wki5Lt6QQ==
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3b22635df33so10759761fa.1
-        for <linux-acpi@vger.kernel.org>; Thu, 17 Dec 2026 11:24:34 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGo48ZPAPA+xiMDWWTKmGYhhm2Ie576IKzpa4fR0tsCHXPO5MipA+XASVDnRYcRTMpK/eIm8Hbim2ox@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEyR1V7/f+cSh8ONNmGKvan2fLAKVYmXfUpbYJYdIChoVPcKv0
-	5+5EhrzG8jcbnKXodcgmQxD7N/Qmnlean1ZeNmSSlkXlKLUAAhybis0D4i3pLwB5A2+D3Ew4gG/
-	F8eu1V1Kxwznf5Oq3BmpS0QbtClkV7kQ=
-X-Received: by 2002:a05:6512:31cf:b0:5c5:5249:1807 with SMTP id
- 2adb3069b0e04-5c55af17aafmr739682e87.38.1797535472793; Thu, 17 Dec 2026
- 11:24:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vQcg26Tn
+Received: by mail-oo2-f11.google.com with SMTP id 46e09a7af769-863208c7496so344596a34.0
+        for <linux-acpi@vger.kernel.org>; Thu, 17 Dec 2026 11:57:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797537472; x=1798142272; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1n4FTMExyvnfb0o3l679uGXg5+Rv7zs5mVpf48T+4E8=;
+        b=vQcg26Tn5r93AzolL5glO6xa2zr4kynr/GGwltj4f07tRjMqwdqm/SiLEmxCmTtnuq
+         QTwl3m7SZ5f1leTzAP0s3m81XnQ9XPdh3vQY2j3borR04wAytC3IZe3pZP2hf8OzycC9
+         MPNfpCYmG2CPf8t2me7HXRIAckIeVd2vDiaVzE0xcQN5mmBoVHK3Ybb0EFJw2weaphZe
+         eSve/uWObyWh2oB8VYfR2scCYdjmoqgaAHCUqUmr6ptUU7RFGd1hwW+mEml17RPgPeC4
+         pvDQAbytwawd0syS+cRBVEz+i0avQ5KEUOwOHh71TY2YkW/8tId8v/nhCPuEgKlogaiR
+         h0zg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797537472; x=1798142272;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1n4FTMExyvnfb0o3l679uGXg5+Rv7zs5mVpf48T+4E8=;
+        b=OBemyAjJADZFVMUzQSjlC9d5n3PX7mo8GE4SYGs9Nt4QeZULXUrFv39TbYEmXb8zl6
+         wbT4dyVEAtrTOCfp1+wHU7Kj6rSaQgNv6zKVwawk2fOVmWbU51tVPKqxNW6B7XGi/A5N
+         D5SI3GjJsRMBBm0VNjRimSZ6HkEoAZ/qSp2IqSzM3/LCJzOIXh/dZmAaCuO4KOU32cLB
+         gZ03OW8NmoPb/JceFALDLpTtpLTJZwCKPd2xhcBNf6tONNtb9kbD9p23LP1IjW37b9EX
+         7OMawkHqm6gNu9W7RRFljZ6aE7Rph9QC8DUWW0SrEJENkA6VMUWlxmE8T2f4l0KhY5SJ
+         AiaA==
+X-Forwarded-Encrypted: i=1; AL+hErF8PtuBYkL/uuRDOxxY63RFHODSs0Cj9baJWjBbjiR/BabueWwk5RS7Aejv1p1+ZVKp5RcvYJlWtDXh@vger.kernel.org
+X-Gm-Message-State: AB4q+uH6ZTX9aUYy1rP8Auz6Y8iKDA5auluORwatgX+wOzIRl4Kqt4n5
+	jbU+smZos/5lO1hvXZWij31pdDn/aORqHxWY2DkVi9KXe/mlJ2h3MUgy
+X-Gm-Gg: AZFdTZdw2f5Rh5pAyMG4YFuqTmj2sZGsEaD9eUr3gZredInl8PYW6hHOIIbKzY799qq
+	rEUCdTEnOgJDRpBpf2jJIRHuc/rCYbdBLDpGyX+X2PoGaGlIlQ2200c0kQUr7cU62wY4EnCAfAS
+	lI2VnFo3n0m8fxh6wwRSh3S+uvGhweRUlvzsvBOu8N+DFccCi3ymDFXj5f+YDJ7SCwRp8ikMjez
+	EzBqrU7svNl2wVZas2F/LAnDeNJ+EKGgK7cpNNimg2UpNDukItv0S/ERgL5H04AklerSZYEBkKo
+	9WnZNNw4w3KCduWWq5eL5qav7i+XaOLAbZdcQmAEwJGNh1RK5fdeLIwipWR/hzqU43C+wsn3lhG
+	roTsIwDYsmII7tT6D9m2e2/f8gAeVMsNgNwCx4UmsG1ewS2QxEEk6PtWmYYG5pCjmZslmUKM4Sd
+	B/1OTHnLKhexZ1s7VQUDRLwKSs0uRaHBuYdNMPC9+Ci9zR4g7jR1lQj3FD9Gk2qT24YF0ggXRyb
+	NzuJ/lsH6W9b4t2bDHOYIlGMWOeBF2eccI20vzrvGG6GRqSct9nvivQLZnLoAH09kcCtpkcwvuO
+	aFGt6WGW74tuBi3v3vaYFH9DJkf6Ev9ox8MsbwBrJoS1//JCTgYOlwFTtjTu6aWw1Os=
+X-Received: by 2002:a05:6830:4127:b0:866:fc1:58ae with SMTP id 46e09a7af769-866304aa5dfmr2407678a34.12.1797537472066;
+        Thu, 17 Dec 2026 11:57:52 -0800 (PST)
+Received: from ?IPV6:2600:8804:5716:d800::591a? ([2600:8804:5716:d800::591a])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865920d896esm9555012a34.1.2026.12.17.11.57.50
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 11:57:51 -0800 (PST)
+Message-ID: <b7f82a7b-d37a-476a-a822-e520f4aff31c@gmail.com>
+Date: Thu, 17 Dec 2026 13:57:49 -0600
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -59,147 +92,64 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
- <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
- <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
- <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
- <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com> <ayQyh-CFDAVJEjTz@black.igk.intel.com>
-In-Reply-To: <ayQyh-CFDAVJEjTz@black.igk.intel.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Thu, 17 Dec 2026 20:24:20 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
-X-Gm-Features: Aa3M54rDJpNnQZ0uqhfyVI2PxkKillcFJtkFtrrx_ZpAmuZnBSbshFCDwRO9Hl8
-Message-ID: <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org, 
-	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com, 
-	sashal@kernel.org, linux-pm@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	stable@vger.kernel.org, regressions@lists.linux.dev, 
-	Brian Norris <briannorris@chromium.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Andi Shyti <andi.shyti@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime
+ resume
+To: Priyank Rathod <rathodpriyank@google.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+ Mika Westerberg <westeri@kernel.org>, Lyude Paul <lyude.paul@maintainer.cc>,
+ "Derek J. Clark" <derekjohn.clark@gmail.com>,
+ Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>,
+ John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ nouveau@lists.freedesktop.org, stable@vger.kernel.org
+References: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
+ <sashiko-outbox-274606@kernel.org>
+ <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
+ <20261217180611.1137866-1-rathodpriyank@google.com>
+Content-Language: en-US
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+In-Reply-To: <20261217180611.1137866-1-rathodpriyank@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 8:05=E2=80=AFPM Heikki Krogerus
-<heikki.krogerus@linux.intel.com> wrote:
+Hi Priyank, thanks for looking.
+
+On 12/17/26 12:06 PM, Priyank Rathod wrote:
+> Instead of scheduling data->work and downgrading the spurious-interrupt
+> pci_info() globally, clearing PCI_EXP_RTSTA_PME synchronously in
+> pcie_pme_runtime_resume() under data->lock (with spin_lock_irq) might
+> be cleaner.
 >
-> On Thu, Dec 17, 2026 at 04:21:55PM +0100, Rafael J. Wysocki (Intel) wrote=
-:
-> > On Wed, Dec 16, 2026 at 8:33=E2=80=AFPM Rafael J. Wysocki (Intel)
-> > <rafael@kernel.org> wrote:
-> > >
-> > > On Wed, Dec 16, 2026 at 5:48=E2=80=AFPM Rafael J. Wysocki (Intel)
-> > > <rafael@kernel.org> wrote:
-> > > >
-> > > > On Mon, Dec 14, 2026 at 1:56=E2=80=AFPM Rafael J. Wysocki (Intel)
-> > > > <rafael@kernel.org> wrote:
-> > > > >
-> > > > > On Mon, Dec 14, 2026 at 4:56=E2=80=AFAM Augusto Caringi <acaringi=
-@redhat.com> wrote:
-> > > > > >
-> > > > > > On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
-> > > > > > > Can you please ask the reporter to simply revert 29f3bb41bb31=
- and retest?
-> > > > > >
-> > > > > > Following up on the SYNA3602 touchpad regression (BZ#2592640):
-> > > > > >
-> > > > > > The revert of 29f3bb41bb31 did not fix the issue as you expecte=
-d.
-> > > > > > Further testing identified the actual culprit:
-> > > > > >
-> > > > > >   bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() fo=
-r active devices
-> > > > > >                [ Upstream commit 55b2b8af704f ]
-> > > > > >
-> > > > > > A revert of this commit on 7.3.8 was tested by the reporter acr=
-oss
-> > > > > > 4 consecutive boots, with the touchpad working correctly every =
-time and
-> > > > > > no "irq 27: nobody cared" events in any of the logs.
-> > > > > >
-> > > > > > Our analysis suggests the i2c_designware controller (LPSS I2C0)=
- goes
-> > > > > > through a D3cold transition during initialization after this co=
-mmit,
-> > > > > > at a point where i2c_dw_isr is already registered.
-> > > > >
-> > > > > So have you figured out why it did not happen before commit 55b2b=
-8af704f?
-> > > > >
-> > > > > It is unclear to me why updating last_busy would cause an unwante=
-d
-> > > > > suspend to occur.
-> > > > >
-> > > > > > The D3cold=E2=86=92D0 resume appears to generate a spurious int=
-errupt that the driver cannot
-> > > > > > handle,
-> > > > >
-> > > > > Which indicates a driver problem.
-> > > > >
-> > > > > > resulting in IRQ 27 being permanently disabled and the
-> > > > > > subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
-> > > > > > autosuspend delay set by the driver and the ~1 second gap obser=
-ved
-> > > > > > between LPSS initialization and the "nobody cared" event in the=
- boot
-> > > > > > logs are consistent with this theory.
-> > > >
-> > > > Is the i2c_designware controller a platform device or a PCI device?
-> > >
-> > > I gather from the logs attached to
-> > > https://bugzilla.redhat.com/show_bug.cgi?id=3D2592640 that it is a
-> > > platform device.
-> > >
-> > > In that case, the reason why it works without commit bb77d679bdf6 is
-> > > probably because dw_i2c_plat_probe() doesn't update last_busy (and th=
-e
-> > > driver never updates last_busy directly at all AFAICS).  Since
-> > > last_busy is zero and the device is active to start with, the
-> > > PM_RUNTIME_ACQUIRE() in i2c_dw_probe() doesn't cause an autosuspend
-> > > timer to be started and the device remains active till the first
-> > > transfer.
-> > >
-> > > With that commit in place, PM_RUNTIME_ACQUIRE() itself updates
-> > > last_busy which allows an autosuspend timer to start, so the device
-> > > gets suspended and receives an interrupt while suspended.
-> > >
-> > > If I'm not mistaken, the attached (untested) patch should make the
-> > > symptom go away.
-> > >
-> > > The expectation in the driver seems to be that the device will not be
-> > > suspended if it was active to start with and last_busy was never
-> > > updated, but if user space flips power/control auto -> on -> auto in
-> > > the meantime, it will cause the device to suspend, so the expectation
-> > > has never been actually correct.
-> > >
-> > > If the driver wants the device to never suspend before the first
-> > > transfer, it needs to ensure that explicitly.
-> >
-> > AFAICS, there's no proper synchronization between i2c_dw_isr_master()
-> > (in particular) and i2c_dw_runtime_suspend().  The
-> > pm_runtime_suspended() check in i2c_dw_isr_master() is racy and the
-> > driver uses autosuspend, which means that an autosuspend timer may
-> > trigger when interrupt processing is in progress.
-> >
-> > I think that i2c_dw_probe() should just leave the device's runtime PM
-> > counter at 1 until the above is addressed properly.
+> pci_pm_default_resume() has already cleared the port's PMCSR.PME_Status
+> and pci_pm_bridge_power_up_actions() has already resumed subordinate, so
+> pcie_pme_handle_request() ends up walking an active bus for nothing and
+> still shouldn't clear port->pme_poll when no IRQ fired. Clearing
+> RTSTA_PME directly avoids the pcie_pme_suspend()/D3cold races, keeps
+> pme_poll intact, and lets hardware raise any PME Pending event via a
+> normal IRQ.
 >
-> I only started looking at this issue, so no answers yet, but git-blame
-> gives me a problematic commit beec6b0a30da ("i2c: designware: Use
-> PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
->
-> I don't yet know if it has any effect to this issue, maybe not, but it
-> changes the behaviour, and IMO should be just reverted.
+> Thanks,
+> Priyank
 
-Indeed, reverting commit beec6b0a30da would address the observed
-symptom if I'm not mistaken, although replacing it with
 
-guard(pm_runtime_noresume)(dev->dev);
+That's a lot simpler, and after testing that approach it indeed works on 
+my 16APH8 :) I will change v2 to use that approach.
 
-would be even better.
+I did have to clear it in a small bounded loop, because the pending PME 
+doesn't raise an interrupt here. If Root Status is 00030009 on resume, 
+clearing it once gives 00010009, the port's interrupt count doesn't 
+change, and the port keeps waking up. Clearing it again fixes that.
 
-However, it would not address the general interrupt handler vs runtime
-suspend callback synchronization issue, which might still occur if
-events did not line up properly.
+
+One question though: pci_pm_bridge_power_up_actions() only runs when 
+resuming from D3cold. From D3hot, could this lose a PME that the port 
+reports on behalf of a conventional PCI device? If that matters, would 
+you limit this to D3cold if it were you?
+
+Best regards,
+
+Ryan Brue
+
