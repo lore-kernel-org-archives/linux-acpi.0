@@ -1,76 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530773;
-	b=4cYd1mE6prWQAwFFq/rpXu1HSnnqNYYLpoagyQxS5Qa/NPw0FL7TgbMBK22eOFSkZ9id
-	 948gVx7JBZzUZjZ9JL2axBeexV0m+582ewbRvgf6qJBDBWIOzm4r+uRIe45Q9v+9BLZv4
-	 8iCx0cibNGV6aMpQPHc1+/7RRZzo53STxHRNKyCmphgQAs7AqYrdoosWQphDn0XsMQNQX
-	 QM4mhYhvf1PZiFSJJOVE8qLjynVE2tG7w/XddV9ldmIcSV/i15rHi/3OlQp3yhT5ujcyZ
-	 2ZFONp+jq6/VbTpv/pPxZs82MkDiL1oPEeaXUdk9YGob7sJzzoENFUIA+NC0oquFIsQ==
+	t=1797533297;
+	b=3BV95/icEj+MDFqrq50PvX+xC7qG38tp65ThwKtNUOAVzeL8E1y4UK89WFm+mxCCIfXg
+	 11omJrRUgAiqr1jhV2tAxzc6xxO0mm6thxcMk93HnEYE+RTNUeY/gK3+eRndx10mmqNZg
+	 xKtdJx27rhEzTauk9YbvbMpeMSwHJ7Ubxy8KuQdd4JXFX+az0bDSqYlOP9tRpsap8A91l
+	 Oy5jq/cHt8ykw89eBk9uusZ1ba0bYHvYnjKLn3/4TnA0mjcaOqKa3cQEeZja18+beWTZ1
+	 kSb8Cz3lhdm/M8s+FkU1eRLUbaqf/Caxafgny3PVCvNbUUyQfFDpyNE3rgqcaf3nHgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530773;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=kln0q9PUxjL5rFj/10mw+8JBvE21nQLhmeWb0Q2FffY=;
-	b=u63lqZYYfvgMPmDSpdWfqQN1JjyxiBcRyVvYNrsEyneE0Vb9E0EfgOvmznM2cCQHR5uE
-	 1Hb3v1GPShG10PK6FNZzYdmo7ESBp/fiNjkRhMCsR1rK6Z6ibv8+3ARhsmaFK32H2CCVL
-	 iDt6JCMb3oD5z7Z2J9pJv0zIQvpyPaG2/SG9yWAbDgXV21DylUPyksj44ASgfk7vrKJjR
-	 lbPqrmF6vp+SDHqeWWv/DamPYcakZaGfik8rcfa503BFyQUOY5LNp9VEgFT9zaREtloJi
-	 pKC48AlPNGEVmWvcJdPFWtCQRrM/O8fewdvPfqzylMxSe2WZ80wU1JrvOs0brgDMkog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533297;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=4AWjrMb+jivNVT/2+xrtjJ5oUbBHnI2lJkCqfS/Bd3I=;
+	b=oDNSntxf42G074PYLidRtNzoA5LjzFvW1QGqt5N09FJBRTs9lnGQhdNXdVIEQqXO7uNO
+	 SYlXfUqkqn21ccMyrmJi2qJoTkC1rESOt0xdrHCRKdoWSU/wyHzdwxcDXATTaWj7AHllC
+	 JP5KmUl6JEHk05naZ7vfT3StGEbRh2gxCwucA8v/lDfZZ5gkXO/MYewjwNNJOZbfKM3Yi
+	 /gSN7tx4OBEfYC3NhUK8QDCsbodSGzfxpOJdSb9Qc53qB9hlbQMPMHmpUMcUsU0CXcEwP
+	 VQ/47xG3zAH7G/Z1AlQG5yD6HPjlNhgCFDj/eKqifQO4wzlrel+v7kOBLIp6v3H1Rtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OOMaMBZO;
-	arc=none smtp.remote-ip=209.85.215.197
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WhJpOb5Q;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01AE6606A32D
-	for <linux-acpi@vger.kernel.org>; Thu, 17 Dec 2026 18:06:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01AE6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA543606A6AF;
+	Thu, 17 Dec 2026 18:48:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA543606A6AF
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OOMaMBZO
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-ce131c6d29dso1115150a12.1
-        for <linux-acpi@vger.kernel.org>; Thu, 17 Dec 2026 10:06:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797530772; x=1798135572; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=kln0q9PUxjL5rFj/10mw+8JBvE21nQLhmeWb0Q2FffY=;
-        b=OOMaMBZOPSxngmLPFHumfBSpSli+wfNwBv11AlRygJoCtfQMZyAARWeqK++72VrBwH
-         mX5ysuyrHirD/2zOhWGo7UEJFKvd6UuvZClZRLedhZEt2aXANMo2KJOoGtN/q6IKwGpk
-         NM7Vy39jHG9QPXwrYUd6S8QvYb2FEIjkNpklw+GqTrLWsRw0km2xxVhEI8meTmoKCcxg
-         xTcVCHycAjC7fLLvCtPyfrLoHpxu0h2qXy0n0PTdAgDSJ44mov1H6oalBRqy/GnlYaaW
-         CEy2duoYaGOjANejmzZ/sK5qYgZAHKkmIFG6f1klAbtcRkOExGse9YI6QszkI6FJsbDq
-         gRcA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797530772; x=1798135572;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kln0q9PUxjL5rFj/10mw+8JBvE21nQLhmeWb0Q2FffY=;
-        b=e2UTly15vnG7+1sg+M3v1PwWCfzYe3w5+/5okpWZCZ/Ix3XJ3YvAXsPgzWZ56DbUf+
-         sdfZSjLBqGYBqs9qNYntxWiFYS8/UVHw8au5aZUTcmHnKNR+tPOHzlJRj7FSlDRdt0pO
-         9nOa8DVdBrkA+5xOWoTC/wjKg8jgKDwmVSc8SvPom4u6+GRazmlCHfLsQ45f+z9aRgek
-         /u6Mw99hr36I8GBVltd7ZtfRQnx6ON3tlmKOzv9fV805cW5pnOrWIASN644zmkOH02C0
-         o8WxtnDTY8qhMnm1vxj7V1qlLmRyQcoR1bzJI5UzB5jG7evefxOKR9WKAnDX4h68Xr+w
-         3fPA==
-X-Forwarded-Encrypted: i=1; AL+hErGLH5IQSO/wlbxvMtbG1EpGwXvFLkO+lNbXzF7G3rOxdFBvEAsvFb7bJ3akb0q6HPqDqt/Z3UyFT/Oz@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxrWSFJMXC/pzNUWrKhI/nWrRG51sleeYaIg1APJ/y99aY1JWx
-	8BftO3VE4Tlj23ikCUWlxHqdW17yIf+7ZOXnSqGwaiCDVMGCU2YYj+QeULolZ3jSti+9PBlVQ7j
-	BtN8qSpdV+UReRAq9jIStG3Ql68ZQp0RwGQ==
-X-Received: from pgcle14-n1.prod.google.com ([2002:a05:6a02:8b8e:10b0:ce1:47f7:7b69])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a20:10d1:b0:42a:1e17:e659 with SMTP id adf61e73a8af0-42a1e17e71amr2814917637.44.1797530772229;
- Thu, 17 Dec 2026 10:06:12 -0800 (PST)
-Date: Thu, 17 Dec 2026 18:06:11 +0000
-In-Reply-To: <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WhJpOb5Q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797533297; x=1829069297;
+  h=message-id:subject:from:to:cc:date:in-reply-to:
+   references:content-transfer-encoding:mime-version;
+  bh=4AWjrMb+jivNVT/2+xrtjJ5oUbBHnI2lJkCqfS/Bd3I=;
+  b=WhJpOb5Qh0mOhRD8D2V4pQbQS+PXTF/v4jYE2Up9FP+aVpqCysRkba/k
+   FCn+/3pZLkBm5t+EGGsbXmWZ7AvFCqdHsUOoj9TIqj6ZfIw2/sL+Eo0jK
+   6XAf9AN+OsXe70C4LeaWDYZmDljOTHa6nLQ/+EX5HIXqYv/ui33fkLBwB
+   suyjzDFGXScVAMZDmLM4AV+u3vrzNdga57AKUDGPzjvl/ahfM8N1HNWW2
+   is2U2o38cZ6XJ1I4QyY9ZhGesV1ZVuuOGSsYFw0nR4H4aENV5Ruf9W7yi
+   0qN7yr90JWzhEALKjp8w+wQwjEgxcTW7EjIPSois7xTANFrLTG+xkiSAs
+   Q==;
+X-CSE-ConnectionGUID: 6zJUcl1GR/mP3EhRytOdbw==
+X-CSE-MsgGUID: dZc6hYzxQ1Gq3mNaHXYgIg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="808409"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="808409"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 10:48:16 -0800
+X-CSE-ConnectionGUID: uYasOKqrRjukzzvSEPGWeg==
+X-CSE-MsgGUID: X8zjHV4VTWOf+8SjL/OwIw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17749120"
+Received: from aborzesz-mobl3.igk.intel.com ([10.237.140.42])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 10:48:14 -0800
+Message-ID: <665a283a5516217a16ece64849aa05908e276d12.camel@linux.intel.com>
+Subject: Re: [BUG] ACPI: Persistent GPE 0x6F interrupt storm on ASUS N6506MJ
+ (Meteor Lake), two pending GPIO SCI sources
+From: Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
+To: Theodore Winterbottom <TheodoreWinterbottom20661@outlook.com>, Andy
+ Shevchenko <andriy.shevchenko@intel.com>
+Cc: Andy Shevchenko <andy.shevchenko@gmail.com>,
+ "linux-acpi@vger.kernel.org"	 <linux-acpi@vger.kernel.org>,
+ "linux-gpio@vger.kernel.org"	 <linux-gpio@vger.kernel.org>,
+ "rafael@kernel.org" <rafael@kernel.org>,  "lenb@kernel.org"	
+ <lenb@kernel.org>, "mika.westerberg@linux.intel.com"	
+ <mika.westerberg@linux.intel.com>, "andy@kernel.org" <andy@kernel.org>
+Date: Thu, 17 Dec 2026 19:48:11 +0100
+In-Reply-To: <BY5PR12MB5511B1195A42117233A2CBAEF95F2@BY5PR12MB5511.namprd12.prod.outlook.com>
+References:
+			 	<BY5PR12MB5511DCDA81590EB57E7F9F40F9512@BY5PR12MB5511.namprd12.prod.outlook.com>
+				 <ax6sDfTWg6xmFj29@ashevche-desk.local>
+				 <CAHp75VdUwPzTNmL7_+7JxZzuMi1WS+0RcPti0Yjm9eg75aHr7Q@mail.gmail.com>
+				 <BY5PR12MB551130360898CD468C689067F9502@BY5PR12MB5511.namprd12.prod.outlook.com>
+				 <ax_ff6gjLQy88GgA@ashevche-desk.local>
+				 <BY5PR12MB55111AE82D3AA69EB7ACBA72F9502@BY5PR12MB5511.namprd12.prod.outlook.com>
+				 <BY5PR12MB5511B1195A42117233A2CBAEF95F2@BY5PR12MB5511.namprd12.prod.outlook.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -79,44 +94,80 @@ List-Subscribe: <mailto:linux-acpi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
- <sashiko-outbox-274606@kernel.org> <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217180611.1137866-1-rathodpriyank@google.com>
-Subject: Re: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime resume
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Ryan Brue <ryanbrue.dev@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
-	Lyude Paul <lyude.paul@maintainer.cc>, "Derek J. Clark" <derekjohn.clark@gmail.com>, 
-	Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
-	John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 
-Hey Ryan,
+Hi Theodore,
 
-On Thu, 17 Dec 2026 09:01:55 -0600, Ryan Brue wrote:
-> Both are valid, thanks. v2 will hold a runtime PM reference until the=20
-> work item has run, flush it in pcie_pme_suspend(), and only clear=20
-> port->pme_poll if the port=E2=80=99s own PME Status was set.
+Thank you for the extensive report, this really helps in diagnosing
+issues.
 
-Instead of scheduling data->work and downgrading the spurious-interrupt
-pci_info() globally, clearing PCI_EXP_RTSTA_PME synchronously in
-pcie_pme_runtime_resume() under data->lock (with spin_lock_irq) might
-be cleaner.
+Based on your evidence, it looks like wrong firmware configuration, at
+least for Linux. The GPP_B_20, GPP_D_23 pads are always pending and
+look like they belong in tier-2 GPEs, so they end up triggering SCI
+once the 0x6F GPE is enabled but firmware offers essentially empty
+control method (_L06F). This causes interrupt storm because pads are
+not really serviced and OS only clears the 'aggregate' GPE status.
 
-pci_pm_default_resume() has already cleared the port's PMCSR.PME_Status
-and pci_pm_bridge_power_up_actions() has already resumed subordinate, so
-pcie_pme_handle_request() ends up walking an active bus for nothing and
-still shouldn't clear port->pme_poll when no IRQ fired. Clearing
-RTSTA_PME directly avoids the pcie_pme_suspend()/D3cold races, keeps
-pme_poll intact, and lets hardware raise any PME Pending event via a
-normal IRQ.
+The runtime-suspend of RP12 only triggers this storm because kernel
+enables specified 0x6F GPE during transition.
+
+This begs the question if 0x6F GPE should be enabled at all, or is the
+proper control method missing. Checking Windows behavior would give us
+another perspective, although I'm inclined to think its not an issue
+there.
+
+Also I found related issue but on Lenovo laptops. Might be worth a
+look:
+https://github.com/NVIDIA/open-gpu-kernel-modules/issues/905
+
+Regardless of the cause, I would like to look into ACPI tables. Can you
+provide full ACPI dump?
+
+
+On Tue, 2026-12-15 at 10:59 +0000, Theodore Winterbottom wrote:
+> Hi Andy and Alan,
+>=20
+> I have some additional experimental results to share following Andy's
+> suggestions.
+
+[...]
+
+>=20
+> **5. Questions and further investigation**
+>=20
+> Alan, I would particularly appreciate your perspective on the
+> following:
+>=20
+> - What would be the preferred method of directly identifying the GPE
+> responsible for the non-EC ACPI wakeup during s2idle?
+
+Usually checking /sys/firmware/acpi/interrupts is enough. But I think
+your test already proves its 0x6F.=C2=A0If I understand correctly, disablin=
+g
+RP12 wakeup makes 0x6F GPE EN bit not set during suspend which prevents
+instant resume, regardless of pads config.
+
+> - Could the shared GPE mapping between GPP_B_20, GPP_D_22 and
+> GPP_D_23 explain why enabling RP12 system wakeup results in immediate
+> resume?
+
+yes as above
+
+> - Given that selectively disabling the GPE routing of GPP_B_20 and
+> GPP_D_23 eliminates the runtime interrupt storm while retaining
+> GPP_D_22, would a platform-specific workaround be appropriate, or
+> should this be handled differently?
+
+I would check with ASUS folks first. And check behavior on Windows.
+
+> - Are there additional ACPI or PMC diagnostics that would help
+> distinguish the remaining S0ix failure from the GPE-related problems?
+
+The S0ix issue you mention is unrelated IMO. I would investigate it
+separately.
+
+[...]
+>=20
 
 Thanks,
-Priyank
+Alan
