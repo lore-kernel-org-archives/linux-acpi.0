@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504278;
-	b=oypJyGEyrYpJLko6DgU1cP2SnJUvo84TlQpnRMuN0aCrWl9Jw86I8vTtBEgeTr4secGV
-	 jN25efzk6YpjyctNNnix0I+Ba2N3pndDZNS3SXS/2BRSWL5lw9y22UekVF+E61C3GRNiJ
-	 ZPyKxVl8khlWTTWci7grSUJr7WIm06l+Ud8l5e3PFi33RAatg3d1L/10GYuHOF9kSQ6ZB
-	 8qBm0cpWh2hfenZG8Im1xKecumUwKanBECQY3Ua+8hvj6ubQZoA7w6GS3GaB5x12sQT7b
-	 7DOVzT/1R8HpuFEEKqkpOEnMWLDWZjw4CRvQ44naVDm5nmMFzLP8etqVZ7rdMBowLwQ==
+	t=1797504275;
+	b=KzKWFOUarnk9e3ZQjIsJfcbXS/bIE/pnKiMd3mavwvvfd4H9g9FMtxV4LXPoTvgJ5VGj
+	 6D3mLLp2pytP7SLjCOvRghGV/xbedCZrtW4hy7OxuAdW5Jor54p9/VyOrfwnJiLghh9da
+	 orMEA3AyOM9nOxheU8WRRobLC/wjRs/Ak66vhWn1vDes58yWU5IcRBF0LO5fYL28JXoWq
+	 iHFCsXBYCc3AJilv5F3ZhV9W96dEa+ok1c2EN5hn6RK7jSavx2/dmDV1wUWpdlHv9z75G
+	 vlbU6D1CyxzmX8WWytKFddOAZD5V9wCOj/lJ+4GXxtGtclHw/XU+ZlJib8/vtd9soeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504275;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MCTtRRLMJnIfir02Fmc0qLNbfHesYAgRX9Q9LISIDPA=;
-	b=ToD3sXzHMpUZ3baOBL4b54FojSZFtYDXqxJ8COyE29y4JCvh67Ml1xj8ApshAfQVrE9l
-	 t5ToscgfQYOUXO3ru7FTJeT34ETftrjwTcA4LhqL0dIMRvUo7TEcnCAancFIeGHfJgp0L
-	 ryQvJ9QGJoKIrhzJRdkhA/ts4VzW86UdxoQQzrbXy3wtkVlCS3HO+rUFa2Amgz2/VnY9T
-	 bW4iesAdR8u2nyXIKujIkv591notTL20YbCUxRSi41byk59VT2rP4dpCE7wUj/LEJmKBd
-	 F6ENANYjtOLCBaXeizjllKtivyztts9HO0Ra1K8qagVRWtPzfe0y11WXCfMpN/ogSMQ==
+	bh=G541RvswvF/wHQ7AulMoJi3uTty/67VN27u99M4Pce0=;
+	b=0nmSpOsPODYkNgQJcR9uDb1ecwqRWqlWobl+2Nh4pIBQOqUCYMyge52U+H0ubCJDkMsO
+	 WVUyC2s1j1c6kogAxzRrRAaem4cpv6JAEfHlGWwn7YT1K5hHMX7BsC8jjZ6R85f3JzGkM
+	 xXKtIrvjazpa3YyO5BtMF4c8ubg0i6qz7c05lo7Lt0W1r047qY/XR4Lzvdcoirx5WAmFN
+	 J2ARtn+AHZKKtFrWQ8qgfEhlkE45maUtmdiPs1VqklEML8Cz2eRb53asCYunY8D9dg16u
+	 TtS7IFK+pwgR0111ziATcz/kOpDPKNjuQraF83fP7Z7SqHPaIegc5vza7aITjvt81QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="wSgw5k/Y";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jI7SWSv6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650CE60A2626;
-	Thu, 17 Dec 2026 10:44:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D7B2606A6BB;
+	Thu, 17 Dec 2026 10:44:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wSgw5k/Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7797B1F01570;
-	Thu, 17 Dec 2026 10:44:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jI7SWSv6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC0D91F01803;
+	Thu, 17 Dec 2026 10:44:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797504278;
-	bh=MCTtRRLMJnIfir02Fmc0qLNbfHesYAgRX9Q9LISIDPA=;
+	s=korg; t=1797504275;
+	bh=G541RvswvF/wHQ7AulMoJi3uTty/67VN27u99M4Pce0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=wSgw5k/Y2Pp+EUMejXal0S3812U+XfYca46ABIF2P957NaOKJluqYTRL32eSeez/R
-	 6gtZEvFQf1BZsBo9w0HO3OLEeXSBoSuzItamkgSBF6rPscdBpQAYQJr8yzfsgA7PsL
-	 tTa+udPOGLA5wLRPQFvytPDeiNZtTF4fujQcELNQ=
-Date: Thu, 17 Dec 2026 11:44:17 +0100
+	b=jI7SWSv6dtYDOWSuI6/FOl7zSfqKp/6Hai9R1wID5TTd2yMQ7WHkOnZl6Om0OkCI0
+	 zlBYD0Cl6fosqSWmZUHhjm2GpkNfG1tCX0yFhTo+bJt8Nfk8Y4iRO3lf6OkAZmKPOp
+	 qlclGnv+rimXnyp8g88qIG6z4DTZgq5OLSMxIEy0=
+Date: Thu, 17 Dec 2026 11:44:00 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: Leon Romanovsky <leon@kernel.org>
 Cc: Johannes Berg <johannes@sipsolutions.net>,
@@ -64,13 +64,12 @@ Cc: Johannes Berg <johannes@sipsolutions.net>,
 	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
 	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
 	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-input@vger.kernel.org,
-	Takashi Iwai <tiwai@suse.de>
-Subject: Re: [PATCH v2 00/19] USB and other fixes from device trust series
-Message-ID: <2026121701-random-unwrapped-2f0a@gregkh>
+	driver-core@lists.linux.dev, linux-input@vger.kernel.org
+Subject: Re: [PATCH v2 16/19] driver core: Add a compatibility API for manual
+ driver attachment
+Message-ID: <2026121705-math-reptilian-ef20@gregkh>
 References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
- <2026121743-estimator-selected-a209@gregkh>
- <20261217093727.GO32164@unreal>
+ <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -82,47 +81,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217093727.GO32164@unreal>
+In-Reply-To: <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
 
-On Thu, Dec 17, 2026 at 11:37:27AM +0200, Leon Romanovsky wrote:
-> On Thu, Dec 17, 2026 at 10:27:10AM +0100, Greg Kroah-Hartman wrote:
-> > On Wed, Dec 16, 2026 at 06:55:20PM +0200, Leon Romanovsky wrote:
-> > > This is subset of the fixes collected and two changes
-> > > during development of driver trust functionality in
-> > > driver core [1].
-> > 
-> > Ok, I took 13 of these patches:
-> > 
-> > f68fa45f3168 (HEAD -> work-testing, usb-testing) USB: Drain usbfs when a device is unregistered
-> > 1b07ebb7ad33 USB: Unwind interface claims after registration or binding failure
-> > ddd257237420 USB: Add helpers to release unpublished interface claims
-> > 63d12322789a USB: Pin modules for unregistered interface claims
-> > caec44c0ae36 ALSA: usb-audio: Release interface claims when probe fails
-> > 7f4755776330 USB: Reject claims after interface registration failure
-> > b7dcea1144fc USB: Release interface claims according to binding state
-> > 9bd702824701 USB: Reject usbfs connect requests for unregistered interfaces
-> > aeefc872a5b2 USB: Reject claims of DT-disabled interfaces
-> > b88bb9ec35ce USB: serial: Register USB drivers with their owning module
-> > 7dc5d8849a38 USB: Lock interfaces during manual driver binding
-> > f07e00eb6dba Bluetooth: btusb: Fix MediaTek ISO claim locking
-> > fb16986a2eec wifi: mac80211_hwsim: lock device for manual driver binding
-> > 
-> > into my usb-testing branch for now.  Given the lateness of the
-> > development cycle, odds are a tagged branch isn't needed, let's just get
-> > these into 7.5-rc1 and then you can build the rest of the work on top of
-> > that (and take the remaining patches through the driver core tree then.)
+On Wed, Dec 16, 2026 at 06:55:36PM +0200, Leon Romanovsky wrote:
+> From: Leon Romanovsky <leonro@nvidia.com>
 > 
-> Thanks, Greg.
+> Manual attachment can race normal probing and removal, releasing another
+> probe's resources. Callers cannot always acquire the device mutex under
+> subsystem locks.
 > 
-> Could you please consider taking these two patches as well?
->       driver core: Report deferred probes through sysfs drivers_probe
->       driver core: Add a compatibility API for manual driver attachment
+> Add device_driver_attach_unrestricted() with a binding mutex shared by
+> attachment, removal and deletion. Trylock it to reject competing
+> transactions. Supplier-status reads must avoid sysfs lock inversion and
+> private-state access after registration failure.
 > 
-> It will allow me to send phy (for netdev CI) and input patches separately
-> in next cycle.
+> This compatibility API must not be used in any new code: it prevents use
+> of the device trust authorization infrastructure. New code must use
+> device_driver_attach().
 
-I've responded to the second patch above for why I don't think that's a
-good idea.
+I'm loath to add a compat function that will end up being used in
+places, as we will get new users and we should not have multiple ways of
+doing the same thing.  Why not just move all existing users of this to
+device_driver_attach() instead, preventing the need for this at all?
 
 thanks,
 
