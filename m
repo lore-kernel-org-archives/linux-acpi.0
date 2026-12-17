@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.228.49.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507578;
-	b=y6aLnLlQAX7C2X1iN9Ps5nZWM3PGjIKKGjclL+ZohajpHOAzEvmOGqt1/1tl7ag9yBkQ
-	 Ox3RAkCV2KxmxOIwYCrIxNiGbJ70T98WuI37Xh63DHpSRVutFK3QkGhaLLJ9+QMNf3EGV
-	 aCAC1fvOY6U6ASFrx41qOUuGRWQwyfu4oIHKrgkReQm0tGr/EZg+tDpm1goNhNn+QdXng
-	 RGNSHz6U6jgIuYXQqe1PIfvHmIY+1u1Ndb2zhyY4EYb0Zr5c6kEzMr1/SlVRxAR9wmVaz
-	 ZfhJ3vnMVNU+Exih93932A9RIkdn3guLum+8aPsuCCr06zcrFk/iKRsZ6k2oOxoq5mA==
+	t=1797507761;
+	b=k7PlS1lW3npm5TOjPSQewB9uJPCg8X4RBtIjJgdglQ7sj967YUdU+ETfI3FVuclUrHFL
+	 3f385UGYv5oY0SyFLOtAAVTTSrdMeXTBBpw/W870cvQkyuU3oMWD+8b/bwPsuKLbkQds9
+	 gY0jS3XVUJpdDJP8TZHEvrUzsYsR1ap/e0BVquwwD58b97e7oJZxzBczPyNRaAWJpDKDX
+	 dk00UdZ+Pkg4B5mkanw1gcneWaQweXKB2JidqrCz6RVs86iu5CNAn2Ydwv1DOfHwTwiym
+	 OngSUflzCD/ZFuxxSZBMHR2JtiCyb1ON9l2afz/jnr4WJPt/XylKxuMJtW/93E0j40w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507578;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=VdvXjYy8C17LcYyRvqwr6ZuCPBI8CQf4qDM2K/AblG0=;
-	b=2YLTkqEokPKBTMHxLomWALi3/oUPyggegN3ti12pB5QxnUktUEMRCHVsYC4NZWVyLL/I
-	 FSug0sRUsPqu0kY9o86eGs0joTm+dUk4xukJB8vL/SdYoAqm+tzBlcXuPYp5rEd+t7H7m
-	 fZnFCPK5DHWr1ykLu/jpH4ixJJYHuYbA15Z/WRgthHaYU3AuqkdkSkNsvQgAgb7uee0hm
-	 aTJ991oMQlOAI7roUu+s8AguNpcg5RpMxh8ZB53fLU9Cu7MJEL3gZWqKnbgjnZ8yfNqCJ
-	 eIGnYKq/QNnnewZVcGalpkxAOBYR+2rP95r4NaoYy8qU5h01xLZUplFeh8PXD3lAABA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507761;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=6jd5htYeNaPyxBUQ3Ex9GUGOZSsfNyXFyWPGBMQ3c9s=;
+	b=N4Qct2vIrsSnuk2pdSgz1dXTYSYy8mQF2edjsFEUsqmv9jTzBRY85Jx+A2bwJgxi5Zpu
+	 YyBZPNb+OFmGFO8L0fonZ7k8qc7rPRwEPPGa/DQcQhUZBkfKaCtE/t6BgKJ7/Khm7+Kjf
+	 Jt7xfGg0ELc8SizeNTxVS6CbWGZV+Ra8dQ0PREuryruzgEB9sxr86tPncJG0/BoFieU+N
+	 hpZaxQ+iRZlsxnh07ytIW1BMJ2LNwdsuHNmx4E2omS4IQmOdLQG97ovcjSkgPDylC/H0d
+	 kh7VfEe399R++EVIDg5NrU0tBVHziprOhowxPNVjH218aoP3eY4vWOaFvY4+Rw4wFjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=6bit.com;
-	spf=pass smtp.mailfrom=6bit.com;
-	dkim=pass header.d=6bit.com header.i=@6bit.com header.a=rsa-sha256 header.s=dkim header.b=rlqAuuOz;
-	arc=none smtp.remote-ip=66.228.49.9
-Received: from mail.6bit.com (www.6bit.com [66.228.49.9])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7xoJAIy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D2C0606A329;
-	Thu, 17 Dec 2026 11:39:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D2C0606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6bit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6bit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758F4606A329;
+	Thu, 17 Dec 2026 11:42:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=6bit.com header.i=@6bit.com header.a=rsa-sha256 header.s=dkim header.b=rlqAuuOz
-Received: from signi.lan (unknown [129.222.131.204])
-	by mail.6bit.com (Postfix) with ESMTPSA id 9DC978002A;
-	Thu, 17 Dec 2026 04:39:30 -0700 (MST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=6bit.com; s=dkim;
-	t=1797507571; bh=0hopiKyT1m9NA9+04NyrLu9GWoYJ3+n9TwFisyu0gTc=;
-	h=From:To:Cc:Subject:Date;
-	b=rlqAuuOzRn17PFDAUcGlS4ylIas2s3uxzJxdzZDcRKJBrn5DTHVHF4ltw07Zup513
-	 2sMz61IC8P42LD5ZSLw9GmORczuuLy333TtpzLcezRBMR4EA0JfW5sqF+sJxhJzaio
-	 s+5dNyhn9LBKsKhJwKn6Hsvdn6LSl4rAVTvOL6PE=
-From: Joshua Perry <josh@6bit.com>
-To: rafael@kernel.org
-Cc: lenb@kernel.org,
-	dmitry.torokhov@gmail.com,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Joshua Perry <josh@6bit.com>
-Subject: [PATCH] ACPI: button: Send lid events via netlink
-Date: Thu, 17 Dec 2026 04:38:09 -0700
-Message-ID: <20261217113809.20630-1-josh@6bit.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j7xoJAIy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46CF51F01565;
+	Thu, 17 Dec 2026 11:42:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797507761;
+	bh=6jd5htYeNaPyxBUQ3Ex9GUGOZSsfNyXFyWPGBMQ3c9s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=j7xoJAIywwD3lK9xmldJzIhTQAuA38+Q+LzDDIC2qkFH7z8BPY5TwZgC5lVLVT/oO
+	 ckDwOUu63N5FqEPYNLM1Wofx18V4XxsZyDGDV1rpeQTpYj445VtITY/ULg4n+1Mej4
+	 0oRwqDcnzXgtSlD9qDpCcSxwgq+J0DekZ0FDultQodXnGgropLUODZThBDkSWsxao7
+	 IXpELOtZP0Zaw0DW0Q+S1ra85A/AiOr+CoJnRNZ1J2R/Q2dXKvbxbrr+TM4NEHuTqk
+	 7K0sPR+GYZIyhUz4ip+Zz4NzyZapFsYVExwC4e3dFfnd7v8FNNOd1YiADdyoQnfIOg
+	 pi6QDnCC+Pqrg==
+Date: Thu, 17 Dec 2026 13:42:36 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Johannes Berg <johannes@sipsolutions.net>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
+	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Lukas Wunner <lukas@wunner.de>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Cornelia Huck <cornelia.huck@de.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
+	Nipun Gupta <nipun.gupta@amd.com>,
+	Nikhil Agarwal <nikhil.agarwal@amd.com>,
+	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-wireless@vger.kernel.org,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	driver-core@lists.linux.dev, linux-input@vger.kernel.org
+Subject: Re: [PATCH v2 16/19] driver core: Add a compatibility API for manual
+ driver attachment
+Message-ID: <20261217114236.GR32164@unreal>
+References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
+ <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
+ <2026121705-math-reptilian-ef20@gregkh>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -61,106 +83,53 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2026121705-math-reptilian-ef20@gregkh>
 
-Lid changes are reported only through the SW_LID input switch, so any
-process that wants to follow the lid has to open the lid's evdev node.
-That needs root or membership in the input group, and the group grants
-the same access to every keyboard. The power and sleep buttons, by
-contrast, also send an ACPI genetlink event. The acpi_mc_group multicast
-group has no GENL_MCAST_CAP_* flags, so any local user can listen.
+On Thu, Dec 17, 2026 at 11:44:00AM +0100, Greg Kroah-Hartman wrote:
+> On Wed, Dec 16, 2026 at 06:55:36PM +0200, Leon Romanovsky wrote:
+> > From: Leon Romanovsky <leonro@nvidia.com>
+> > 
+> > Manual attachment can race normal probing and removal, releasing another
+> > probe's resources. Callers cannot always acquire the device mutex under
+> > subsystem locks.
+> > 
+> > Add device_driver_attach_unrestricted() with a binding mutex shared by
+> > attachment, removal and deletion. Trylock it to reject competing
+> > transactions. Supplier-status reads must avoid sysfs lock inversion and
+> > private-state access after registration failure.
+> > 
+> > This compatibility API must not be used in any new code: it prevents use
+> > of the device trust authorization infrastructure. New code must use
+> > device_driver_attach().
+> 
+> I'm loath to add a compat function that will end up being used in
+> places, as we will get new users and we should not have multiple ways of
+> doing the same thing.  Why not just move all existing users of this to
+> device_driver_attach() instead, preventing the need for this at all?
 
-The lid had a channel like that until /proc/acpi/event was dropped by
-commit 1696d9dc57e0 ("ACPI: Remove the old /proc/acpi/event interface").
-After that, a netlink event came back for the power and sleep buttons
-only, in
-commit 0bf6368ee8f2 ("ACPI / button: Add ACPI Button event via netlink routine").
-That fixed a reported shutdown regression (bug 71721). The lid was not
-mentioned in that bug or on the list, and has had no event outside the
-input layer since.
+I tried that approach, moving to a generic, common interface, in v1, but
+the maintainers responsible for the code objected.
 
-Send a "button/lid" netlink event whenever the lid state reported to
-the input layer changes. The event type is ACPI_BUTTON_NOTIFY_STATUS
-(0x80) and the data is the new state as returned by _LID: 1 for open,
-0 for closed. This matches how ac_adapter reports its state.
+My proposal to change the input:serio code:
+https://lore.kernel.org/all/20261105-device-trust-core-v1-2-1e536825b4eb@nvidia.com/
+And the response:
+https://lore.kernel.org/all/auzno3uoL5Pfojfl@google.com/
 
-Firmware may notify the lid device several times for one change; a Dell
-laptop here sends three. The input layer drops the repeated SW_LID
-values, so record the last state sent via netlink and send only
-changes. The record is set without sending when the input device is
-opened, so initializing the lid state sends nothing. Changes found on
-resume are sent, as they are for SW_LID.
+My proposal to change the PHY code:
+https://lore.kernel.org/all/20261105-device-trust-core-v1-3-1e536825b4eb@nvidia.com/
+And the response:
+https://lore.kernel.org/all/9866a873-e71d-48cd-9153-be1bfce51eda@lunn.ch/
 
-acpid already listens on both the input layer and netlink, so rules
-matching "button/lid.*" will now fire twice per lid change: once for
-"button/lid LID open|close" from the input layer and once for
-"button/lid PNP0C0D:00 00000080 0000000x" from netlink. The power
-button already behaves this way.
+I'm not in a position to overrule their decision, but I'm happy to proceed :).
+If you ask me to use a single interface, device_driver_attach(), and
+convert them, I will do so. However, I need to know that someone will merge
+the changes.
 
-This patch was written with an AI coding assistant from a description of
-the problem. The assistant traced the history above, checked genl_bind()
-and the group flags for unprivileged subscription, and wrote the code and
-this changelog.
+Thanks
 
-Signed-off-by: Joshua Perry <josh@6bit.com>
----
-Why not reuse button->last_state: acpi_button_resume() and
-acpi_lid_input_open() reset it to the current _LID value before
-re-initializing (13e962140be6), so a lid change across suspend would
-not be seen. The reset looks redundant now that last_time is reset
-with it, but removing it changes lid_init_state=ignore behaviour, so
-I've left it alone. Happy to do that as a separate patch if preferred.
-
-Tested on a Dell laptop (firmware notifies the lid 3 times per change)
-with 6.18.67 plus a backport of this patch: an unprivileged listener
-(no input group, no capabilities) receives exactly one
-"button/lid PNP0C0D:00 00000080 0000000{0,1}" event per lid change,
-including a single "open" after resuming from a suspend entered with
-the lid closed and woken by opening it.
-
- drivers/acpi/button.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
-
-diff --git a/drivers/acpi/button.c b/drivers/acpi/button.c
-index 91a4e96..58e0406 100644
---- a/drivers/acpi/button.c
-+++ b/drivers/acpi/button.c
-@@ -201,6 +201,7 @@ struct acpi_button {
- 	char phys[32];			/* for input device */
- 	unsigned long pushed;
- 	bool last_state;
-+	bool netlink_state;		/* lid state last sent via netlink */
- 	ktime_t last_time;
- 	bool suspended;
- 	bool lid_state_initialized;
-@@ -302,6 +303,19 @@ static void acpi_lid_notify_state(struct acpi_button *button, bool state)
- 		input_sync(button->input);
- 		button->last_state = state;
- 		button->last_time = ktime_get();
-+
-+		/*
-+		 * Firmware may notify more than once per lid change. The input
-+		 * layer drops repeated SW_LID values, so report only changes
-+		 * via netlink as well.
-+		 */
-+		if (button->netlink_state != state) {
-+			button->netlink_state = state;
-+			acpi_bus_generate_netlink_event(button->class,
-+							dev_name(&device->dev),
-+							ACPI_BUTTON_NOTIFY_STATUS,
-+							state);
-+		}
- 	}
- }
- 
-@@ -551,6 +565,7 @@ static int acpi_lid_input_open(struct input_dev *input)
- 	struct acpi_button *button = input_get_drvdata(input);
- 
- 	button->last_state = !!acpi_lid_evaluate_state(button->adev->handle);
-+	button->netlink_state = button->last_state;
- 	button->last_time = ktime_get();
- 	acpi_lid_initialize_state(button);
- 
--- 
-2.56.1
-
+> 
+> thanks,
+> 
+> greg k-h
