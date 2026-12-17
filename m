@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504270;
-	b=ExhVYfX/84SYLxqVvjUD8ZKVMP8jinnJcofJVF3ryGuni4xQDYWyZvCGYUpSWXTTF8dw
-	 Hpji1d2tzfLLa2kzc1DYSO3PSzHpOEE97gGWB2r7wn4vbq/XTvyMOG6Jfv4S7uCUI++BL
-	 i1j/CH9irTl8hW/B2PlLM/1K2962dm+fyVzsKbavfSRBClhJYuAiQGYV8/kwB5KgdN3SD
-	 j6gFei2JiEEn9aM45xAeLjqGontaq25FaWsBK/UOwVIJslypDEH57q1efN8vuXfASQF1g
-	 iIFUp6ws1f1XLZUk6bguTwtCCTof4ShL0SCg3H5YF0+O/THArUTXiIiraF3AHORy1pQ==
+	t=1797504273;
+	b=mpo5nxlhGuBD+t2+PfLWs4k2XXQoJtXcY3Xj8ZSE3PQyCq7lxBjWgoZApUi7OwEY86IQ
+	 xz+KDoVpbtlUwjQ7lVQ4F9L+oEI93Q0rQcASc014jcjhycBDmiUcd2VtaypWc+BK2Xq+4
+	 JvvFk4C8I+CE+Rm21xajCR7n5XVIjqGtM5VSYrd69xX+OpdHB+5OSYqEn49q9UnBfB4Pt
+	 XH0wYiVBFYmqIN7Lno1cxKSzUlJ0hkv8hY9MMEXwgXj8cr8S6tawrzxdTQDDtK4+5JATy
+	 M1rDBqs9YdryRb0rFkwjGMtEID3xbKwwhkWBWUxZzdTu8fvbbq61xtbzUZZubs9gRcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504273;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=z+/SAaLgaOTGkeA+r0Q38Fwhv9RJIGRtvB9GcObEs/M=;
-	b=RauZ4XBVpRXu+DnBnszrqE6oE7pUkq9qfGTzZiHtk73vWiN47jBmnnQtuw2MYlpNuij1
-	 54xgX1luxVIUjgwCyWwwuU2DvyGGFn5WCYAlHtXEjn5r/eDaNrh0U4DA/a1s9nklu7hD7
-	 Nvau0IF++oxPtaXapgIgFWcxUDaqXKzreiFLjYw9+sNJ9dbvExWBU+l6JbG+npTivyEQz
-	 WlpDV8q4zfZCzPlPjS4h7n+Df++2vy6FtjYoKSo/yPTDkL7FYWFZeCVrezXsQ9ly3kgXP
-	 A1jfH7krWn7KcN0cMZ6QwUMHQW822OW10APtlCTnuIABvKyHGz/TheNGeg/WT4KcDyg==
+	bh=zJZH1EAObXogIGkgmBc/DvYn723UEh+FImPkQiEZCDk=;
+	b=e2deHLIvKitOODD03nkPC2bEV73yYg32i6VSpI3rqycxnvNe9Ay2GOm2guDhjYsq1mOr
+	 L0zOYsny0itRcicLu2Wlbuf6PallCcpK1XyNgTzrI+oFxxikrm/YX7g4ifwtkXq0xJNox
+	 OEmNrWuLRLnFpJiRAh9u8/nESeUzIps8jf6oJWqgptpa/784aP9rWqcDrpZBbZAt1PrlT
+	 bBU9nkUhKd3YYg2zAbBcfSdLBEb+5RSiaR2XncrKdERw56XnUl+/zwbW2HsV2gxcKVLLu
+	 4v5YohtX+KCjJhvyQ3UkgUNTc8CR4DdzsHE6ZcdrvgEa00kva/loQdTKgpiLM9V2zvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p5p9a+ac;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YrQldhsB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FA1C606A333;
-	Thu, 17 Dec 2026 10:44:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC3D606A688;
+	Thu, 17 Dec 2026 10:44:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p5p9a+ac
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 224D91F00936;
-	Thu, 17 Dec 2026 10:44:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YrQldhsB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E56481F01567;
+	Thu, 17 Dec 2026 10:44:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797504269;
-	bh=z+/SAaLgaOTGkeA+r0Q38Fwhv9RJIGRtvB9GcObEs/M=;
+	s=korg; t=1797504272;
+	bh=zJZH1EAObXogIGkgmBc/DvYn723UEh+FImPkQiEZCDk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=p5p9a+acsqt0WaF4pPlCpZjTbbEsylXwF1HZkUidpW+TDcaOmbztZo7b0Mw6mVjKe
-	 J7+ifqQSsVB5ekoKwNxE2vb94nd6Sb4EY9X8re7b/HYBreJ/kV3rWHahraM/Ts4ZTo
-	 IUGEavRYvenEXDhQKMgiNJwgLDq4/wN3HTJq+bxE=
-Date: Thu, 17 Dec 2026 11:36:35 +0100
+	b=YrQldhsBy2073Q1fo8d+U3NyrnFsp57gH5oBuUDaegBw48URS9IENd+KTSJyXzK0d
+	 epr4HPw9Z07ii20WWxVVkMF0hJIgsa/4fnAN9TfxIzNEeC5a813VS5w1LISFeK7nzI
+	 iNKGSeyJ566Ch1f4U8p54IsQw7uytl1B9aOh+sDQ=
+Date: Thu, 17 Dec 2026 11:41:05 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: Johan Hovold <johan@kernel.org>
 Cc: Leon Romanovsky <leon@kernel.org>,
@@ -68,11 +68,12 @@ Cc: Leon Romanovsky <leon@kernel.org>,
 	driver-core@lists.linux.dev, linux-input@vger.kernel.org
 Subject: Re: [PATCH v2 04/19] USB: serial: Register USB drivers with their
  owning module
-Message-ID: <2026121704-handmade-blunderer-96ba@gregkh>
+Message-ID: <2026121743-prorate-desktop-b8d6@gregkh>
 References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
  <20261216-usb-fixes-v2-4-a9e33604eecc@nvidia.com>
  <ayOuBBTcI6lHeOFy@hovoldconsulting.com>
  <2026121733-smooth-enclosure-b9cf@gregkh>
+ <2026121704-handmade-blunderer-96ba@gregkh>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -84,30 +85,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <2026121733-smooth-enclosure-b9cf@gregkh>
+In-Reply-To: <2026121704-handmade-blunderer-96ba@gregkh>
 
-On Thu, Dec 17, 2026 at 11:33:25AM +0100, Greg Kroah-Hartman wrote:
-> On Thu, Dec 17, 2026 at 10:40:20AM +0100, Johan Hovold wrote:
-> > On Wed, Dec 16, 2026 at 06:55:24PM +0200, Leon Romanovsky wrote:
-> > > From: Leon Romanovsky <leonro@nvidia.com>
+On Thu, Dec 17, 2026 at 11:36:35AM +0100, Greg Kroah-Hartman wrote:
+> On Thu, Dec 17, 2026 at 11:33:25AM +0100, Greg Kroah-Hartman wrote:
+> > On Thu, Dec 17, 2026 at 10:40:20AM +0100, Johan Hovold wrote:
+> > > On Wed, Dec 16, 2026 at 06:55:24PM +0200, Leon Romanovsky wrote:
+> > > > From: Leon Romanovsky <leonro@nvidia.com>
+> > > > 
+> > > > The USB-serial core allocates each USB driver on behalf of its serial
+> > > > module, which deregisters and frees it during module exit. Registering
+> > > > through usb_register() instead identifies the USB-serial core as its
+> > > > owner, so a module reference does not retain the driver's allocation.
+> > > > 
+> > > > Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
+> > > > Keep the module name separate from the USB driver name so built-in drivers
+> > > > also link to the correct module.
 > > > 
-> > > The USB-serial core allocates each USB driver on behalf of its serial
-> > > module, which deregisters and frees it during module exit. Registering
-> > > through usb_register() instead identifies the USB-serial core as its
-> > > owner, so a module reference does not retain the driver's allocation.
-> > > 
-> > > Pass the serial module's owner and KBUILD_MODNAME to usb_register_driver().
-> > > Keep the module name separate from the USB driver name so built-in drivers
-> > > also link to the correct module.
+> > > I'd still prefer a mention somewhere that this is not an issue today as
+> > > nothing takes a reference to the usb driver owner currently.
 > > 
-> > I'd still prefer a mention somewhere that this is not an issue today as
-> > nothing takes a reference to the usb driver owner currently.
+> > Yeah, and nothing should as it's kind of pointless here.  Which makes me
+> > wonder why it's needed at all?  What did I miss here?
 > 
-> Yeah, and nothing should as it's kind of pointless here.  Which makes me
-> wonder why it's needed at all?  What did I miss here?
+> Ok, I see why it's here now, so it makes sense, but anything attempting
+> to do module reference counting is going to be crazy, let me look at the
+> later patches for that...
 
-Ok, I see why it's here now, so it makes sense, but anything attempting
-to do module reference counting is going to be crazy, let me look at the
-later patches for that...
+Ok, it's due to the crazy interface grabbing stuff, so yeah, it's ok.  A
+mess, but seems ok, ugh...
 
 greg k-h
