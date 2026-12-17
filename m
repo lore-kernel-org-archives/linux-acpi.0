@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520136;
-	b=IWqCYU14eOQx0kJ/Nj9Gu1j4cqM1zWzX4v91U/n8S+T3XZgvcf2Mw+1RdWLsqEkupwf+
-	 +5aG6T6apalLRLiN6GFhMIq0M6vtKt4yOwLEVzuLmD08s89Nv3UA2vGr/KlyzIUFEmTvN
-	 Jn7EkxGqTL2ye8EIqoetoej8wFlS+IfocWqXGvN6sHI/9mnQFx2abT15aJMfmkP1gdKGb
-	 aWGhPLouNjz3Z8J9bTRo5Z7noaNmB9x/RgY4hTFuPCbdn0WmcfiS95XdOkbop97OsNo3u
-	 cwAGSt+zJnS2gsFYHEmF1KQlSsOyvlZuPYIx1Cj/z8JpecZlUhFBLf8hxxQZ+B5ZzMw==
+	t=1797520929;
+	b=wZUeRWdExwsP9JgsxqXFWxmjhoSh5QetB/vh3DFoqo1VaxrX6kfuigJ1xHzIws7gFyOg
+	 yLy7oImpVXV2Vsozgpzm7ihfbyJQclqJpKprjrqylA/ng5s23Pglywe+Owca3JmZyVhP4
+	 QP5TdJdOYCseLyyAOhFZBS2woXRRpjOs4W4QmkUK71Jdo5CeYWTkIG/R7FLe5RExQjxZd
+	 SuND0o4S7P0QmTYZO33ozdUSjdvKj3OJZhZr2ZCfXmS/Gu5YSlsnA4l4MGwCVW2FtuURz
+	 lCOOZ44YTUvn/SV9jBTj73ytmiYYKmAWHEOeH5YSn0Xum1ImAT+tBMJaefRkWA2NaoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520136;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HeHK19tGsq8yTAzCXxn0lAO2XttYdGaD48C20dsbr0Q=;
-	b=wOF/EFK1LpmNz0tMhCaRKd3ut2EUHirzHNQixXwbfxiy0MjePMAZb/08BeY3ryhKYYxT
-	 8xQfd10QnoDkoSSiGs2RF0rF6fzBXPoG2T9sMuiArUjlQpbDhN5r3PAft3F2fsa7XtpFk
-	 U5mKH4+k8hSjJ4ZJreL+E8nzceI/PqMVL12Uv0aRtim6jFD/3BXJeMukj9pa0PpPtZ3NQ
-	 bVGRqRDUKAM2Eb3b9os4WRLyUQ1odGTunpJV7gESoZI8PFfu5ju8CGiuaV8xq7dggyokx
-	 LJEnbzB9MZSLpBWw3i1NYPEIUnkYFpT3JifV/i4TLX3I8p8ZcmOklcX5iyMNfu/vfLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520929;
+	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=aCuVkBwUgPEfUc6RzrQAU19AA6NwYS1qLecQcABXHAQ=;
+	b=eRMNGXnGvtPU4Yzuq3SwQHW1WBpc9riw8zP/aCH8u7luRT8OIEeENNMLAtLMSXF2bTWc
+	 i6t2p8nF9EBxTv/q6xh2YH1ieheQhH7bZeYxMYhDAtYdDZfmF5DZFn6Hj7BxlWKh/QT2W
+	 MheWgDyljZd4c/YGym38Xpxz/xR9zrcBnIiIWs39qBfLFCa4G9gSfBCiP5J4jYEdcGYFi
+	 yREKGfFiunf0yuPFluTxhoNNbyIClNzcx5QiMOax3eXRCg0r/nqX9GxsKaStssFOdBkv5
+	 zIlQW6om35RffOcNoJ9ZdvlACBhTtQ7XlxLEAZAae5c+JbY2Afs5WjCjgIIERLDm1mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWWa1i27;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFn8SMK4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97273606A31D;
-	Thu, 17 Dec 2026 15:08:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6711606A323
+	for <linux-acpi@vger.kernel.org>; Thu, 17 Dec 2026 15:22:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mWWa1i27
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A2791F01564;
-	Thu, 17 Dec 2026 15:08:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFn8SMK4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3A7E1F000DE
+	for <linux-acpi@vger.kernel.org>; Thu, 17 Dec 2026 15:22:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797520136;
-	bh=HeHK19tGsq8yTAzCXxn0lAO2XttYdGaD48C20dsbr0Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mWWa1i27+EXp4TfO+ctLiJnKvMvqJLJQumd3lpOsyP57gu33Pr1fu7/IJ1k5lTkqg
-	 Tr6lBCtxm0n5zp+4gLWEE6gDEGkFwXK6D6th7ChL8S1byn/ryYbzob8+d1a0vCMVhk
-	 0jjgFqN1273lDyVPgjAi0A4rNvz4UWMkrpLHwuLrAeOtSEUgyH1nM390d+Z37qj8R1
-	 BW1MEhBBV/LoyOjG7dwm3la6Kly17T9OEGRiDSar9LckFaejkoRgm3JJrd0FZlZnJS
-	 lpuZ3cuOIN90zIZikaukGTMllKWrdAz53IQ125zpHvVETawC9k09RzGkkIve4L6Tcz
-	 2a1D0U7/fCo0w==
-Date: Thu, 17 Dec 2026 15:08:52 +0000
-From: Sudeep Holla <sudeep.holla@kernel.org>
-To: Mark Brown <broonie@kernel.org>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>,
-	Pawel Chmielewski <pawel.chmielewski@intel.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>, Len Brown <lenb@kernel.org>,
-	Jassi Brar <jaswinder.singh@linaro.org>, linux-acpi@vger.kernel.org,
-	acpica-devel@lists.linux.dev
-Subject: Re: [PATCH] mailbox: pcc: Preserve 32-bit minimum turnaround time
-Message-ID: <20261217-succinct-lime-mushroom-9e7eea@sudeepholla>
-References: <20261217-mailbox-pcc-32-bit-v1-1-90cb82a1e96e@kernel.org>
+	s=k20260515; t=1797520929;
+	bh=aCuVkBwUgPEfUc6RzrQAU19AA6NwYS1qLecQcABXHAQ=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=mFn8SMK4CW7KS8MaBhJDPf4p4kO0KD/gU1KE/7tMO5k3/eNFcqckdhUac0PlwcIiv
+	 1rJLDz+D8VLIUF0uxeoF3JjdrwQuwYZyt0GCbBzmW3kop9IEyHZbImWiQKRBDTvVbr
+	 jx8YOAC3KUIh6H1dZJZqvoMcaWNztF+cOAODB+Huf+tdCZz/fW22xSo1ffMHvDkIt7
+	 IZdxzlno/jX/VCir318BZOtKSENb2HFPBbrk5GYaxHxRc4yw9P/8N+K0smv/9SOLPT
+	 WXT0MzXhSjww9+TNcvb/F9fDsQOPU+gGpe0A+Pcxcxi/jC4LQSGsSom4CUFZtJeS/W
+	 f7DkOtx4Ok3Og==
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3b02426c82cso8609221fa.3
+        for <linux-acpi@vger.kernel.org>; Thu, 17 Dec 2026 07:22:09 -0800 (PST)
+X-Gm-Message-State: AB4q+uG/4WgMrXVOdVAnJ/TSHGOzfRdkhs70ICqyiKiEO05ILj0HN//s
+	zii7poqEbGMnBhNTiHDp/Na7T7ThuwKbmEQEDK4INpn6cJpLAdirnlim9xejCIEK6cmKTZ+1QuO
+	9CyQfw/1eHsO/x44F01LmQtuM4nPOew8=
+X-Received: by 2002:a05:6512:3e0f:b0:5c3:bbf6:48bb with SMTP id
+ 2adb3069b0e04-5c55aef59d8mr583608e87.11.1797520928089; Thu, 17 Dec 2026
+ 07:22:08 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -60,24 +58,119 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-mailbox-pcc-32-bit-v1-1-90cb82a1e96e@kernel.org>
+References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
+ <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
+ <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com> <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
+In-Reply-To: <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Thu, 17 Dec 2026 16:21:55 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
+X-Gm-Features: Aa3M54pSmUmzxLipZYLIk4NoMXc_8v_6Nn72ZwBzvd_Eo5VyJy52XluK6XK3Go0
+Message-ID: <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+To: Augusto Caringi <acaringi@redhat.com>
+Cc: linux-acpi@vger.kernel.org, christian.poetzsch@kernkonzept.com, 
+	mika.westerberg@linux.intel.com, sashal@kernel.org, linux-pm@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, stable@vger.kernel.org, 
+	regressions@lists.linux.dev, Brian Norris <briannorris@chromium.org>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Andi Shyti <andi.shyti@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 17, 2026 at 02:49:24PM +0000, Mark Brown wrote:
-> PCCT type 3, 4 and 5 subspaces encode Minimum Request Turnaround Time in
-> 32 bits, but pcc_mbox_chan stores only 16 bits as used by type 0. Values
-> above 65535 microseconds are truncated before PCC clients can use them.
-> 
-> Widen the channel field so clients receive the value provided by the
-> platform.
-> 
-> Fixes: c45ded7e1135 ("mailbox: pcc: Add support for PCCT extended PCC subspaces(type 3/4)")
+On Wed, Dec 16, 2026 at 8:33=E2=80=AFPM Rafael J. Wysocki (Intel)
+<rafael@kernel.org> wrote:
+>
+> On Wed, Dec 16, 2026 at 5:48=E2=80=AFPM Rafael J. Wysocki (Intel)
+> <rafael@kernel.org> wrote:
+> >
+> > On Mon, Dec 14, 2026 at 1:56=E2=80=AFPM Rafael J. Wysocki (Intel)
+> > <rafael@kernel.org> wrote:
+> > >
+> > > On Mon, Dec 14, 2026 at 4:56=E2=80=AFAM Augusto Caringi <acaringi@red=
+hat.com> wrote:
+> > > >
+> > > > On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
+> > > > > Can you please ask the reporter to simply revert 29f3bb41bb31 and=
+ retest?
+> > > >
+> > > > Following up on the SYNA3602 touchpad regression (BZ#2592640):
+> > > >
+> > > > The revert of 29f3bb41bb31 did not fix the issue as you expected.
+> > > > Further testing identified the actual culprit:
+> > > >
+> > > >   bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() for ac=
+tive devices
+> > > >                [ Upstream commit 55b2b8af704f ]
+> > > >
+> > > > A revert of this commit on 7.3.8 was tested by the reporter across
+> > > > 4 consecutive boots, with the touchpad working correctly every time=
+ and
+> > > > no "irq 27: nobody cared" events in any of the logs.
+> > > >
+> > > > Our analysis suggests the i2c_designware controller (LPSS I2C0) goe=
+s
+> > > > through a D3cold transition during initialization after this commit=
+,
+> > > > at a point where i2c_dw_isr is already registered.
+> > >
+> > > So have you figured out why it did not happen before commit 55b2b8af7=
+04f?
+> > >
+> > > It is unclear to me why updating last_busy would cause an unwanted
+> > > suspend to occur.
+> > >
+> > > > The D3cold=E2=86=92D0 resume appears to generate a spurious interru=
+pt that the driver cannot
+> > > > handle,
+> > >
+> > > Which indicates a driver problem.
+> > >
+> > > > resulting in IRQ 27 being permanently disabled and the
+> > > > subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
+> > > > autosuspend delay set by the driver and the ~1 second gap observed
+> > > > between LPSS initialization and the "nobody cared" event in the boo=
+t
+> > > > logs are consistent with this theory.
+> >
+> > Is the i2c_designware controller a platform device or a PCI device?
+>
+> I gather from the logs attached to
+> https://bugzilla.redhat.com/show_bug.cgi?id=3D2592640 that it is a
+> platform device.
+>
+> In that case, the reason why it works without commit bb77d679bdf6 is
+> probably because dw_i2c_plat_probe() doesn't update last_busy (and the
+> driver never updates last_busy directly at all AFAICS).  Since
+> last_busy is zero and the device is active to start with, the
+> PM_RUNTIME_ACQUIRE() in i2c_dw_probe() doesn't cause an autosuspend
+> timer to be started and the device remains active till the first
+> transfer.
+>
+> With that commit in place, PM_RUNTIME_ACQUIRE() itself updates
+> last_busy which allows an autosuspend timer to start, so the device
+> gets suspended and receives an interrupt while suspended.
+>
+> If I'm not mistaken, the attached (untested) patch should make the
+> symptom go away.
+>
+> The expectation in the driver seems to be that the device will not be
+> suspended if it was active to start with and last_busy was never
+> updated, but if user space flips power/control auto -> on -> auto in
+> the meantime, it will cause the device to suspend, so the expectation
+> has never been actually correct.
+>
+> If the driver wants the device to never suspend before the first
+> transfer, it needs to ensure that explicitly.
 
-Good catch,
+AFAICS, there's no proper synchronization between i2c_dw_isr_master()
+(in particular) and i2c_dw_runtime_suspend().  The
+pm_runtime_suspended() check in i2c_dw_isr_master() is racy and the
+driver uses autosuspend, which means that an autosuspend timer may
+trigger when interrupt processing is in progress.
 
-Reviewed-by: Sudeep Holla <sudeep.holla@kernel.org>
+I think that i2c_dw_probe() should just leave the device's runtime PM
+counter at 1 until the above is addressed properly.
 
--- 
-Regards,
-Sudeep
+Thanks!
