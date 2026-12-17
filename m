@@ -1,91 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533297;
-	b=3BV95/icEj+MDFqrq50PvX+xC7qG38tp65ThwKtNUOAVzeL8E1y4UK89WFm+mxCCIfXg
-	 11omJrRUgAiqr1jhV2tAxzc6xxO0mm6thxcMk93HnEYE+RTNUeY/gK3+eRndx10mmqNZg
-	 xKtdJx27rhEzTauk9YbvbMpeMSwHJ7Ubxy8KuQdd4JXFX+az0bDSqYlOP9tRpsap8A91l
-	 Oy5jq/cHt8ykw89eBk9uusZ1ba0bYHvYnjKLn3/4TnA0mjcaOqKa3cQEeZja18+beWTZ1
-	 kSb8Cz3lhdm/M8s+FkU1eRLUbaqf/Caxafgny3PVCvNbUUyQfFDpyNE3rgqcaf3nHgw==
+	t=1797534349;
+	b=3Daw/3JJjPXBD8YAWcwWWr3ocjfoF5YCJpDhhfo/9r+2IfEUfX9SatLj6lsdTQbxDd30
+	 xvFIvjaDJtpp1eOP1aUL+ydOlnp9j9yWAHsTh+232pB+9HxdPptBOANVyLmhWi9xzRV/O
+	 0tly1YQUSluo/EKsGZsPbr2bg/vDn8KaCbLxF6bLfBUGowhpB2LYdWQgtIsaP7pcAy/cD
+	 dctt7HsypJWMAadKxdyLHVFz4AsOd78Z/7FQoNyVDTp3GWSzFPba3LO7+8GOdY/q629iw
+	 7J/W8zX8TolbuxCsFcqB5n7vDIs0P5wkreOj/K2+t4+R/qkYuNTy+HTcyjuvy6zbWvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533297;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534349;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=4AWjrMb+jivNVT/2+xrtjJ5oUbBHnI2lJkCqfS/Bd3I=;
-	b=oDNSntxf42G074PYLidRtNzoA5LjzFvW1QGqt5N09FJBRTs9lnGQhdNXdVIEQqXO7uNO
-	 SYlXfUqkqn21ccMyrmJi2qJoTkC1rESOt0xdrHCRKdoWSU/wyHzdwxcDXATTaWj7AHllC
-	 JP5KmUl6JEHk05naZ7vfT3StGEbRh2gxCwucA8v/lDfZZ5gkXO/MYewjwNNJOZbfKM3Yi
-	 /gSN7tx4OBEfYC3NhUK8QDCsbodSGzfxpOJdSb9Qc53qB9hlbQMPMHmpUMcUsU0CXcEwP
-	 VQ/47xG3zAH7G/Z1AlQG5yD6HPjlNhgCFDj/eKqifQO4wzlrel+v7kOBLIp6v3H1Rtw==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=N9DwBpHD7WnKAv/xHZOWXCynI5cv1BNqrKZKRZ0TpBs=;
+	b=m8eGuohSR7EM0eusBMbCNGPlcOTB/z8YfcM3pnnS79z0DZDQ+hyLMcSxfT3JDEq1aaXI
+	 ygn1jxCVUX3kHwBpdz5XwSyeqlwtmi7G1V0a6Z9DTHo5VQ/o109T8GtprjjyfPTPWHvlk
+	 TgVS0L9cUwdbl44CNvBJAoeDmKSJN5NMOFcamQlOCAEFYjHSwobshzh6j54eIdrPk2jPm
+	 4lp+XTtCxAskZifsNyWJnABqRpJYmLwcdpdL04Fcb1NitgJkmnFav0mgwKYAanmeWiHUE
+	 +rVgKn/kNuN+GRdsSLgAGDfSGD5q/LdGMZ/zNCKr7d8mkigK+czuGSM1cN4UQaTt+Vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WhJpOb5Q;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h2EGgLB3;
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA543606A6AF;
-	Thu, 17 Dec 2026 18:48:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA543606A6AF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AA23606A31D;
+	Thu, 17 Dec 2026 19:05:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AA23606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=WhJpOb5Q
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h2EGgLB3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797533297; x=1829069297;
-  h=message-id:subject:from:to:cc:date:in-reply-to:
-   references:content-transfer-encoding:mime-version;
-  bh=4AWjrMb+jivNVT/2+xrtjJ5oUbBHnI2lJkCqfS/Bd3I=;
-  b=WhJpOb5Qh0mOhRD8D2V4pQbQS+PXTF/v4jYE2Up9FP+aVpqCysRkba/k
-   FCn+/3pZLkBm5t+EGGsbXmWZ7AvFCqdHsUOoj9TIqj6ZfIw2/sL+Eo0jK
-   6XAf9AN+OsXe70C4LeaWDYZmDljOTHa6nLQ/+EX5HIXqYv/ui33fkLBwB
-   suyjzDFGXScVAMZDmLM4AV+u3vrzNdga57AKUDGPzjvl/ahfM8N1HNWW2
-   is2U2o38cZ6XJ1I4QyY9ZhGesV1ZVuuOGSsYFw0nR4H4aENV5Ruf9W7yi
-   0qN7yr90JWzhEALKjp8w+wQwjEgxcTW7EjIPSois7xTANFrLTG+xkiSAs
-   Q==;
-X-CSE-ConnectionGUID: 6zJUcl1GR/mP3EhRytOdbw==
-X-CSE-MsgGUID: dZc6hYzxQ1Gq3mNaHXYgIg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="808409"
+  t=1797534349; x=1829070349;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=N9DwBpHD7WnKAv/xHZOWXCynI5cv1BNqrKZKRZ0TpBs=;
+  b=h2EGgLB3NnRHHT+bJCphc4o1oVPHsAIdGo2X9fxKtVRviP0qKZ30Cg0r
+   ArFDq4atYP2EB0mJ8iFgsUPGKmwWzahJdNcweCq3yEm9nXaSi+Nt+oRWS
+   qXnpMwAa5Xf6GwQcn9Vg7Ql4oK73sobTPqQvVYBnQ+hY5wCp2qBz7053T
+   r96lD1nnvPrYBt6+JIMWHjaiUs2mR2Ml5HpHdV/Az9lSnA66FV4f1tz90
+   0uqf1GHg3zA8TqoF5aPzlKhgyLosmKrbF5d7nkJ4c6e8zU8oPpTwO6mPp
+   2u+hgxzXwb2z5vjW9rfNsW5ZkTRs2QUKQFRwW3lUG3J4ESnIQ9lcYtxT7
+   A==;
+X-CSE-ConnectionGUID: Sup3kdgiSbqyhP4xiVvkqg==
+X-CSE-MsgGUID: 4uvjCumPQAOf9XjfuKsHEA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6619529"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="808409"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 10:48:16 -0800
-X-CSE-ConnectionGUID: uYasOKqrRjukzzvSEPGWeg==
-X-CSE-MsgGUID: X8zjHV4VTWOf+8SjL/OwIw==
+   d="scan'208";a="6619529"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 11:05:48 -0800
+X-CSE-ConnectionGUID: OBour34cSuWiWLKSZTyFww==
+X-CSE-MsgGUID: fP4zg3PqSXye/h5ovOUdbg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17749120"
-Received: from aborzesz-mobl3.igk.intel.com ([10.237.140.42])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 10:48:14 -0800
-Message-ID: <665a283a5516217a16ece64849aa05908e276d12.camel@linux.intel.com>
-Subject: Re: [BUG] ACPI: Persistent GPE 0x6F interrupt storm on ASUS N6506MJ
- (Meteor Lake), two pending GPIO SCI sources
-From: Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
-To: Theodore Winterbottom <TheodoreWinterbottom20661@outlook.com>, Andy
- Shevchenko <andriy.shevchenko@intel.com>
-Cc: Andy Shevchenko <andy.shevchenko@gmail.com>,
- "linux-acpi@vger.kernel.org"	 <linux-acpi@vger.kernel.org>,
- "linux-gpio@vger.kernel.org"	 <linux-gpio@vger.kernel.org>,
- "rafael@kernel.org" <rafael@kernel.org>,  "lenb@kernel.org"	
- <lenb@kernel.org>, "mika.westerberg@linux.intel.com"	
- <mika.westerberg@linux.intel.com>, "andy@kernel.org" <andy@kernel.org>
-Date: Thu, 17 Dec 2026 19:48:11 +0100
-In-Reply-To: <BY5PR12MB5511B1195A42117233A2CBAEF95F2@BY5PR12MB5511.namprd12.prod.outlook.com>
-References:
-			 	<BY5PR12MB5511DCDA81590EB57E7F9F40F9512@BY5PR12MB5511.namprd12.prod.outlook.com>
-				 <ax6sDfTWg6xmFj29@ashevche-desk.local>
-				 <CAHp75VdUwPzTNmL7_+7JxZzuMi1WS+0RcPti0Yjm9eg75aHr7Q@mail.gmail.com>
-				 <BY5PR12MB551130360898CD468C689067F9502@BY5PR12MB5511.namprd12.prod.outlook.com>
-				 <ax_ff6gjLQy88GgA@ashevche-desk.local>
-				 <BY5PR12MB55111AE82D3AA69EB7ACBA72F9502@BY5PR12MB5511.namprd12.prod.outlook.com>
-				 <BY5PR12MB5511B1195A42117233A2CBAEF95F2@BY5PR12MB5511.namprd12.prod.outlook.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+   d="scan'208";a="19405760"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa012.fm.intel.com with ESMTP; 17 Dec 2026 11:05:45 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id D5D2A9B; Thu, 17 Dec 2026 20:05:43 +0100 (CET)
+Date: Thu, 17 Dec 2026 20:05:43 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org,
+	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com,
+	sashal@kernel.org, linux-pm@vger.kernel.org,
+	linux-i2c@vger.kernel.org, stable@vger.kernel.org,
+	regressions@lists.linux.dev,
+	Brian Norris <briannorris@chromium.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Andi Shyti <andi.shyti@kernel.org>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+Message-ID: <ayQyh-CFDAVJEjTz@black.igk.intel.com>
+References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
+ <20261214035628.2306816-1-acaringi@redhat.com>
+ <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
+ <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
+ <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
+ <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -95,79 +92,105 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
 
-Hi Theodore,
+On Thu, Dec 17, 2026 at 04:21:55PM +0100, Rafael J. Wysocki (Intel) wrote:
+> On Wed, Dec 16, 2026 at 8:33 PM Rafael J. Wysocki (Intel)
+> <rafael@kernel.org> wrote:
+> >
+> > On Wed, Dec 16, 2026 at 5:48 PM Rafael J. Wysocki (Intel)
+> > <rafael@kernel.org> wrote:
+> > >
+> > > On Mon, Dec 14, 2026 at 1:56 PM Rafael J. Wysocki (Intel)
+> > > <rafael@kernel.org> wrote:
+> > > >
+> > > > On Mon, Dec 14, 2026 at 4:56 AM Augusto Caringi <acaringi@redhat.com> wrote:
+> > > > >
+> > > > > On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
+> > > > > > Can you please ask the reporter to simply revert 29f3bb41bb31 and retest?
+> > > > >
+> > > > > Following up on the SYNA3602 touchpad regression (BZ#2592640):
+> > > > >
+> > > > > The revert of 29f3bb41bb31 did not fix the issue as you expected.
+> > > > > Further testing identified the actual culprit:
+> > > > >
+> > > > >   bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() for active devices
+> > > > >                [ Upstream commit 55b2b8af704f ]
+> > > > >
+> > > > > A revert of this commit on 7.3.8 was tested by the reporter across
+> > > > > 4 consecutive boots, with the touchpad working correctly every time and
+> > > > > no "irq 27: nobody cared" events in any of the logs.
+> > > > >
+> > > > > Our analysis suggests the i2c_designware controller (LPSS I2C0) goes
+> > > > > through a D3cold transition during initialization after this commit,
+> > > > > at a point where i2c_dw_isr is already registered.
+> > > >
+> > > > So have you figured out why it did not happen before commit 55b2b8af704f?
+> > > >
+> > > > It is unclear to me why updating last_busy would cause an unwanted
+> > > > suspend to occur.
+> > > >
+> > > > > The D3cold→D0 resume appears to generate a spurious interrupt that the driver cannot
+> > > > > handle,
+> > > >
+> > > > Which indicates a driver problem.
+> > > >
+> > > > > resulting in IRQ 27 being permanently disabled and the
+> > > > > subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
+> > > > > autosuspend delay set by the driver and the ~1 second gap observed
+> > > > > between LPSS initialization and the "nobody cared" event in the boot
+> > > > > logs are consistent with this theory.
+> > >
+> > > Is the i2c_designware controller a platform device or a PCI device?
+> >
+> > I gather from the logs attached to
+> > https://bugzilla.redhat.com/show_bug.cgi?id=2592640 that it is a
+> > platform device.
+> >
+> > In that case, the reason why it works without commit bb77d679bdf6 is
+> > probably because dw_i2c_plat_probe() doesn't update last_busy (and the
+> > driver never updates last_busy directly at all AFAICS).  Since
+> > last_busy is zero and the device is active to start with, the
+> > PM_RUNTIME_ACQUIRE() in i2c_dw_probe() doesn't cause an autosuspend
+> > timer to be started and the device remains active till the first
+> > transfer.
+> >
+> > With that commit in place, PM_RUNTIME_ACQUIRE() itself updates
+> > last_busy which allows an autosuspend timer to start, so the device
+> > gets suspended and receives an interrupt while suspended.
+> >
+> > If I'm not mistaken, the attached (untested) patch should make the
+> > symptom go away.
+> >
+> > The expectation in the driver seems to be that the device will not be
+> > suspended if it was active to start with and last_busy was never
+> > updated, but if user space flips power/control auto -> on -> auto in
+> > the meantime, it will cause the device to suspend, so the expectation
+> > has never been actually correct.
+> >
+> > If the driver wants the device to never suspend before the first
+> > transfer, it needs to ensure that explicitly.
+> 
+> AFAICS, there's no proper synchronization between i2c_dw_isr_master()
+> (in particular) and i2c_dw_runtime_suspend().  The
+> pm_runtime_suspended() check in i2c_dw_isr_master() is racy and the
+> driver uses autosuspend, which means that an autosuspend timer may
+> trigger when interrupt processing is in progress.
+> 
+> I think that i2c_dw_probe() should just leave the device's runtime PM
+> counter at 1 until the above is addressed properly.
 
-Thank you for the extensive report, this really helps in diagnosing
-issues.
+I only started looking at this issue, so no answers yet, but git-blame
+gives me a problematic commit beec6b0a30da ("i2c: designware: Use
+PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
 
-Based on your evidence, it looks like wrong firmware configuration, at
-least for Linux. The GPP_B_20, GPP_D_23 pads are always pending and
-look like they belong in tier-2 GPEs, so they end up triggering SCI
-once the 0x6F GPE is enabled but firmware offers essentially empty
-control method (_L06F). This causes interrupt storm because pads are
-not really serviced and OS only clears the 'aggregate' GPE status.
-
-The runtime-suspend of RP12 only triggers this storm because kernel
-enables specified 0x6F GPE during transition.
-
-This begs the question if 0x6F GPE should be enabled at all, or is the
-proper control method missing. Checking Windows behavior would give us
-another perspective, although I'm inclined to think its not an issue
-there.
-
-Also I found related issue but on Lenovo laptops. Might be worth a
-look:
-https://github.com/NVIDIA/open-gpu-kernel-modules/issues/905
-
-Regardless of the cause, I would like to look into ACPI tables. Can you
-provide full ACPI dump?
-
-
-On Tue, 2026-12-15 at 10:59 +0000, Theodore Winterbottom wrote:
-> Hi Andy and Alan,
->=20
-> I have some additional experimental results to share following Andy's
-> suggestions.
-
-[...]
-
->=20
-> **5. Questions and further investigation**
->=20
-> Alan, I would particularly appreciate your perspective on the
-> following:
->=20
-> - What would be the preferred method of directly identifying the GPE
-> responsible for the non-EC ACPI wakeup during s2idle?
-
-Usually checking /sys/firmware/acpi/interrupts is enough. But I think
-your test already proves its 0x6F.=C2=A0If I understand correctly, disablin=
-g
-RP12 wakeup makes 0x6F GPE EN bit not set during suspend which prevents
-instant resume, regardless of pads config.
-
-> - Could the shared GPE mapping between GPP_B_20, GPP_D_22 and
-> GPP_D_23 explain why enabling RP12 system wakeup results in immediate
-> resume?
-
-yes as above
-
-> - Given that selectively disabling the GPE routing of GPP_B_20 and
-> GPP_D_23 eliminates the runtime interrupt storm while retaining
-> GPP_D_22, would a platform-specific workaround be appropriate, or
-> should this be handled differently?
-
-I would check with ASUS folks first. And check behavior on Windows.
-
-> - Are there additional ACPI or PMC diagnostics that would help
-> distinguish the remaining S0ix failure from the GPE-related problems?
-
-The S0ix issue you mention is unrelated IMO. I would investigate it
-separately.
-
-[...]
->=20
+I don't yet know if it has any effect to this issue, maybe not, but it
+changes the behaviour, and IMO should be just reverted.
 
 Thanks,
-Alan
+
+-- 
+heikki
