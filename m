@@ -1,113 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519591;
-	b=UPZwOTRcrzPhn1HtNJRnwhefbDzY3YWeAxCAPgp8BaFDSHN3rT9wuxZTfAXVMAx1B3kj
-	 fqfChgDhg0P+ijt6Ie/PEwgp4ENQBruoYqsjvZf45jl71cGileqaHo/JHqPzVwO7ZvVfP
-	 wCMRNtSujYxRn2j6SgCoAV2oXaT1m2WhUb5VNZLi8StA6uzKJUvWFBybjGeIQTtRkKWdR
-	 wkVrh7foTpQR3WHFTzX3GYvRxtozwSvvQGVO77EOiiiGazcy3LbZMiBhh8DN1AeWB4cRi
-	 JnY7BCkdo+CvZskY+i3LouLBb9kEBbwnqaomtcFV/ju2E3ap8MRyIqb9csVgvRi8E9w==
+	t=1797519787;
+	b=Tc4ux+z5U2ChHo5oj9fpYGhXyO427UBibjq/+46tjuKx5YC9HUvwYjpsfEDFImIr/iB2
+	 Sobt05k3cMnOsDaMLX5jBbHGKNfdNTvwGxsaQQrzV+1rXJ9Fl6wxP64XhqEJ+1RxgE/Bq
+	 Jc5yOPi3xRvi1rndnhnP5fLi/iTpMEU5F9/6c56P2hhS4R5DoM4bKh7HKQvAwmqQHl1eH
+	 5cIL7k1ez08yKx/hgTfnDJCSwhq+R0oSQQL/52RsMz1E+iC4bOiM/uEFspBlnkfrLBKaY
+	 pX/g9Dnqayavw+iiA+r6do3kClYLPkmjSnTIV80nZGAebJbL14idwCNE42ZeOmki9gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519591;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Disposition;
-	bh=e+MqWiPcH8XUj2+ww1wg5WEmPk9RB4Sphh7JzIJvdmg=;
-	b=QSWbvuYb7j/qaBMYkUs8+FAbbtPrHBICp7FhRNGqdeLTpwYk/vxztfYSk/VvR5qC3XUy
-	 CAZLUBkBtmpXcgLght7fQBNnWo8nZQFNWJOq1NeVgX2MFdReOeL8IN/wmlEzPsIiXsDI4
-	 UUZgwxSRsXFvogZx6ACBd07fGpae1Ag6BisLu1CyXGUSUTF1q60ZKKuu71pW/50Nc+nHN
-	 lQ68FrZW9QwwDxm7V9GF8MQ95G3+j6pZMkM2QhxYYrtI3dNBq4av40HiTdTQXNcb82PMe
-	 T11F5WWU/BnrAImtmLLmpkhz63cZxlch9dKXQEXoFHRCJwoGiNo1XCwOWiJKKpdXamg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519787;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=JOW+7K7+445PAngByQOIV/RBAogTwJC8svQtwoXBsOY=;
+	b=o9y+9vsL6xCQL5tt46mEdEt/iFMBG73dHH5akdDnljZxbzrbFJ1CFsBn9Ovb7KD7N7pb
+	 eIPvPgzXPCCpr6zOmtZsR2TwG0U2QWYJyGRPnh8vL7DYmTT/bcglc1Focg8n/hqUonaxX
+	 bkr6K1webKQRgGD1WyFJfNBFKaQoR8aSc+nAGiozKhIclAqvKEAtELtx0thojjpOX9jtT
+	 SqsbiNV3q5mHdq1uzTlv7EJ5WxH0K+7XXAWLeacnYtAOIeTp/kPw9Aex46d+iYBizJx0P
+	 Gpc4Lz5NjjYSTozGo91XNObuX3BvuBpsS7OVo/dnQWFNy9LsMIQWjQhDtcDgKeh0SDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=htDdlsNg;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Vd9n2ern;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CISG2otr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F2A606A32D
-	for <linux-acpi@vger.kernel.org>; Thu, 17 Dec 2026 14:59:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29F2A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66D2B606A329;
+	Thu, 17 Dec 2026 15:03:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=htDdlsNg;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Vd9n2ern
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797519590;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
-	bh=e+MqWiPcH8XUj2+ww1wg5WEmPk9RB4Sphh7JzIJvdmg=;
-	b=htDdlsNga8RuJIsH4bJ29SoZU4nosuhAZSFIGjs9g8A8upbh/jjrKunQAHU8XA1QhQZWY1
-	yDIRHCwyhX7Ct2hewv8pR2qY/rJZn9gY8iPRxUijQe0jIXOzlTfcL3B2VpL4icHazx/vH6
-	VUeVN83P48R61obkVba1tyhodvQok/8=
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-138-mLrXa2wAMcePoTtVsVK56w-1; Thu, 17 Dec 2026 14:59:48 +0000
-X-MC-Unique: mLrXa2wAMcePoTtVsVK56w-1
-X-Mimecast-MFC-AGG-ID: mLrXa2wAMcePoTtVsVK56w_1797519587
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bc0743d26bso7766815e9.3
-        for <linux-acpi@vger.kernel.org>; Thu, 17 Dec 2026 06:59:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797519587; x=1798124387; darn=vger.kernel.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e+MqWiPcH8XUj2+ww1wg5WEmPk9RB4Sphh7JzIJvdmg=;
-        b=Vd9n2ernASK/I4zQMxYNWC4R800jP+9tRnVkgsYTYUnGbOKLfx0Udiuc/QHFy9oWAe
-         p9WI1SfxpprF5Xnv2l5uU5v6mcBPhHPpvIxs03ZFllhGuVd/iiF0VIsPA+9e2SpWt/Qp
-         r53EYXcYkkLFvH7D/SaVbRmOlk+V9Qq7TXJmCYET3fUxPSh2N0X43jCWz40hyj6r9Xb7
-         HRRm+dZ2m7lX7IhVM3CNs7fMidmJ3e5+LdQUSdNkZxfr6bhTDxZjtRKRVJzmjg/Btn3D
-         gcFfENrIAlM65wX2q/A7cnpoxo8AoEHaMknK+CrDl/QYS2wqSJgaOWcRCLXavbyd7j8i
-         RtQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797519587; x=1798124387;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=e+MqWiPcH8XUj2+ww1wg5WEmPk9RB4Sphh7JzIJvdmg=;
-        b=Y8E7DyCVm7YYEDfZXHZZYy/AL4ElKwsrFT3qHBSNFpBoDboLSxAGYX6JHONAryYPeW
-         eAIP6uuqUn5OmtIZ9hG4rSFwKpozTmA6q9zfrgnAEhq4EAINsEGA1ui36oSBX22VFOGc
-         GrSozp8psPw4E9WKl9+jZFHpjxYs1kgDvMic2Qhz67yExznbNsW57W54tXhpATNrz+ha
-         +y3GdgN9uAbfJ5z+k5qvBc1kgcreFdZRjak7e9n9U83oA0qPSqhC82I4PHJYD120sj2H
-         uixRMzJ3Wv7mbPSl7b28YW1r361a1fGMRAOgvf92wIXKjur+7kmBQ9Whq98rMzU0FUi9
-         xwlA==
-X-Forwarded-Encrypted: i=1; AL+hErEu+ZLAuZbRcpIQ6czxoY2PpDvq7jH2QMJay+UsJp3RGqKn9LHT3uizU/ffS77yTQbyyv1DOMQwaob1@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+COpkv2jWlQU8ndWV2vxZmWgKF+PLNkgZRu9cGBhIdzPnRq/L
-	DSAU4CyTGvf10I9kY8ETmJkd9zb4k2XJZNch1aaNVqTDoLwPi8j63T4Zha+QixsOTpXIM5Quvo+
-	dFYfWdVJIjOsc+5qmz/3IHUB3Aqi32l+bRs3sHfCgg0SRSjbeKCtnaQbSXgn43Jw=
-X-Gm-Gg: AZFdTZeFOBtqylk8AFei5lBuCiGsnCzpNGRaf4cfurBKaB62drqSRs5Kc6OCCBjKB03
-	IbmVC23ivoQpnZdvwuifqcUc1mSyIz3guV2FlBOLhsaecOyj6QfGBzHhsqkLOOPL+8BPTtS50wI
-	Db1arMPVG/INKYz1x/zbTBpVhaHyHjAgdts8X8RSPSeoTTpagkc6GWpAiTiQcUKouRBBi8i0pzc
-	l63besKSmwRA4MPqlvMiTHIDClJOdkygNLUTFCvOC5V3cTxanVmsbFM0pyFe1r13zyI2x1LwSt/
-	4xxcUVfFtlM5ukTv5ZbwPD0RPvKZ+zf9IfJ1WJmdgkf30lhuc6aO+Ftvifd8Bdv4cB/HmTUHmw6
-	87xKkvb3jhkjqgA/Ykd6z5kO0e+dJszDY+pPL2UxwFg5pgQEnMCr7FTNrsmUfC3tdmRW5kB/1r4
-	V08fnHShrX8P2ORw==
-X-Received: by 2002:a05:600c:e551:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bd9e0dabf2mr29582295e9.28.1797519586689;
-        Thu, 17 Dec 2026 06:59:46 -0800 (PST)
-X-Received: by 2002:a05:600c:e551:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bd9e0dabf2mr29582035e9.28.1797519586265;
-        Thu, 17 Dec 2026 06:59:46 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327ac1sm14587258f8f.36.2026.12.17.06.59.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:59:45 -0800 (PST)
-Date: Thu, 17 Dec 2026 15:59:43 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org,
-	linux-pci@vger.kernel.org, linux-rt-users@vger.kernel.org,
-	LKML <linux-kernel@vger.kernel.org>
-Cc: Tommaso Cucinotta <tommaso.cucinotta@santannapisa.it>,
-	Paolo Valente <paolo.valente@unimore.it>,
-	Andrea Righi <arighi@nvidia.com>, Phil Auld <pauld@redhat.com>,
-	Juri Lelli <juri.lelli@redhat.com>
-Subject: [ANNOUNCE] Power Management and Scheduling in the Linux Kernel IX
- edition (OSPM-summit 2027) - save the date
-Message-ID: <ayP434R9t1GiSUGS@jlelli-thinkpadt14gen4.remote.csb>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CISG2otr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49BA01F01564;
+	Thu, 17 Dec 2026 15:03:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797519787;
+	bh=JOW+7K7+445PAngByQOIV/RBAogTwJC8svQtwoXBsOY=;
+	h=From:Date:Subject:To:Cc;
+	b=CISG2otrwGb/wE1djpuaseeYxIEyqBxWflO5BkCJEnkKQh7xfKW/QtJZCxahUbO5F
+	 94/WFR0O5q9tJltL45ax1juvqQMi4zqy4ZNU50KayKs2Nn2Vbiqy/2PX6fkPZM8aAh
+	 THAbd9p28EVsN7iATRVYWDr/zwo6uqD2xo5R4KWxpOYs9/SwTRRezGtgrp97FTcNtg
+	 EcIMkOI3HfT4M1nfDXYLED2KxFvSY2wqNlDfe4VClLr2/bXdQbZKH9v7katjgFpjvo
+	 9moHOkggIeFO8NX85MF1zdSQmm2cAO0zWkxTHsbSxJKrWQlObwvMk88gTA9AeRyzVW
+	 ZDkFKwN/qJaVw==
+From: Mark Brown <broonie@kernel.org>
+Date: Thu, 17 Dec 2026 14:49:24 +0000
+Subject: [PATCH] mailbox: pcc: Preserve 32-bit minimum turnaround time
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -117,87 +52,63 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-mailbox-pcc-32-bit-v1-1-90cb82a1e96e@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAHT2I2sC/yXMTQ7CIBBA4auQWTtJGZL6cxXTBeCoY1oggKYJ6
+ d3FuvwW7zUonIULXFSDzB8pEkOHPijwTxsejHLrBhpo1KRHXKzMLq6YvEdD6KTiic2ZjoOxzjL
+ 0MGW+y7pPr9Pf5e1e7OvvBNv2BdpLRWt2AAAA
+X-Change-ID: 20261216-mailbox-pcc-32-bit-8e392703abae
+To: "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Maciej Wieczor-Retman <maciej.wieczor-retman@intel.com>, 
+ Pawel Chmielewski <pawel.chmielewski@intel.com>, 
+ Len Brown <lenb@kernel.org>, Jassi Brar <jaswinder.singh@linaro.org>, 
+ Sudeep Holla <sudeep.holla@kernel.org>
+Cc: linux-acpi@vger.kernel.org, acpica-devel@lists.linux.dev, 
+ Mark Brown <broonie@kernel.org>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1154; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=wkbhWy+IYbEuoT/1uF2JJiTfcKaPNuEcbV0eEpaYa3M=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKVfy53+K1xlPvN4Q0nnVVulRVsfXC6f3XKO7E/R8zk/
+ 4Us9NKQ6ShlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBENvoz/I9c8kBJWE7dZmu/
+ l9HleKZ93scVGf8lhPCtZf91z+VrtiQjwx1p4e47hekv+adcWH1087Gq23/ZecNPmBjwPJnyv5j
+ RhxkA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Power Management and Scheduling in the Linux Kernel (OSPM-summit) IX
-edition - save the date
+PCCT type 3, 4 and 5 subspaces encode Minimum Request Turnaround Time in
+32 bits, but pcc_mbox_chan stores only 16 bits as used by type 0. Values
+above 65535 microseconds are truncated before PCC clients can use them.
 
-May 3-5, 2027 - UNIMORE, Modena (Italy)
+Widen the channel field so clients receive the value provided by the
+platform.
 
-.:: SAVE THE DATE
+Fixes: c45ded7e1135 ("mailbox: pcc: Add support for PCCT extended PCC subspaces(type 3/4)")
+Signed-off-by: Mark Brown <broonie@kernel.org>
+---
+ include/acpi/pcc.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-OSPM is coming back to Italy!
+diff --git a/include/acpi/pcc.h b/include/acpi/pcc.h
+index 840bfc95bae3..8b8f088b3236 100644
+--- a/include/acpi/pcc.h
++++ b/include/acpi/pcc.h
+@@ -16,7 +16,7 @@ struct pcc_mbox_chan {
+ 	u64 shmem_size;
+ 	u32 latency;
+ 	u32 max_access_rate;
+-	u16 min_turnaround_time;
++	u32 min_turnaround_time;
+ };
+ 
+ /* Generic Communications Channel Shared Memory Region */
 
-Please note that this is a "save the date" announcement only. The call
-for topics and registrations will open in early 2027. More details will
-follow. Stay tuned!
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm master
+change-id: 20261216-mailbox-pcc-32-bit-8e392703abae
 
-.:: FOCUS
+Best regards,
+--  
+Mark Brown <broonie@kernel.org>
 
-The IX edition of the Power Management and Scheduling in the Linux
-Kernel (OSPM) summit aims at fostering discussions on power management
-and (real-time) scheduling techniques. The summit will be held at the
-University of Modena and Reggio Emilia (UNIMORE), in Modena (Italy), on
-May 3-5, 2027.
-
-We welcome anybody interested in having discussions on the broad scope
-of scheduler techniques for reducing energy consumption while meeting
-performance and latency requirements, real-time systems, real-time and
-non-real-time scheduling, tooling, debugging and tracing.
-
-Feel free to take a look at the reports from last year's edition:
-
-https://lwn.net/Articles/1078697/
-
-.:: FORMAT
-
-The summit is organized to cover three days of discussions and talks.
-
-The list of topics of interest includes (but it is not limited to):
-
-- Power management techniques
-- Scheduling techniques (real-time and non-real-time)
-- Energy consumption and CPU capacity aware scheduling
-- Real-time virtualization
-- Mobile/Server power management real-world use cases (successes and
-  failures)
-- Power management and scheduling tooling (configuration, integration,
-  testing, etc.)
-- Tracing
-- Recap/lightning talks
-
-Presentations (50 min) can cover recently developed technologies,
-ongoing work and new ideas. Please understand that this workshop is not
-intended for presenting sales and marketing pitches.
-
-.:: SUBMIT A TOPIC/PRESENTATION
-
-Important dates and instructions on how to submit topics will be
-announced with the call for topics in early 2027.
-
-.:: ATTENDING
-
-Registration to the event is mandatory and is scheduled to open in early
-2027. As in previous editions, we aim to keep attendance free of charge.
-However, a small registration fee might be necessary to help cover the
-costs of organizing the event. Further details will be provided when
-registrations open.
-
-.:: VENUE
-
-OSPM27 is hosted by the University of Modena and Reggio Emilia (UNIMORE)
-in Modena, Italy. We appreciate UNIMORE's generous support in providing
-the venue. Further details about the venue and logistics will be
-provided in subsequent announcements.
-
-The summit is organized by and for the open-source community, and
-everyone is welcome to take part in an open, collaborative environment.
-
-.:: ORGANIZERS
-
-Juri Lelli (Red Hat)
-Tommaso Cucinotta (SSSA)
-Paolo Valente (UNIMORE)
-Andrea Righi (NVIDIA)
-Phil Auld (Red Hat)
