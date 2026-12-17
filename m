@@ -1,82 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518783;
-	b=4TLQbs6q6VK9cD/L872QpTbWwLC5XEIj/QDvgJdqARdrJSmLPK/ySVAq+X+FaYuKDnjA
-	 vAJzFTMZXMs5Kxr0fKisgRJeGAdtcFbD1Z48mQNfWhhxXTgnQqZZO1xaVpVmXaOoVtLVY
-	 Sg3tZQ8LeNVmKoh3PplIdybEIXQzDAAPfBBj2eomcJQ0HuD5EDP4ltOqFj7IRXEdeZs8p
-	 ihlflfWGYpwpzbqoO+xZXJj9cM0mhIW8C2h6x58mFhzEiK7Kl1v4MJnTwqKR10S3wQpW4
-	 VBysvQW6mSkiQ4VHwg5OVJjuJTMiEDZ6DSAY0uRy1/kX9I5InUDSNrsEhVoZbS4KJ0g==
+	t=1797519591;
+	b=UPZwOTRcrzPhn1HtNJRnwhefbDzY3YWeAxCAPgp8BaFDSHN3rT9wuxZTfAXVMAx1B3kj
+	 fqfChgDhg0P+ijt6Ie/PEwgp4ENQBruoYqsjvZf45jl71cGileqaHo/JHqPzVwO7ZvVfP
+	 wCMRNtSujYxRn2j6SgCoAV2oXaT1m2WhUb5VNZLi8StA6uzKJUvWFBybjGeIQTtRkKWdR
+	 wkVrh7foTpQR3WHFTzX3GYvRxtozwSvvQGVO77EOiiiGazcy3LbZMiBhh8DN1AeWB4cRi
+	 JnY7BCkdo+CvZskY+i3LouLBb9kEBbwnqaomtcFV/ju2E3ap8MRyIqb9csVgvRi8E9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518783;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=tLWLxyZfxSawPaMKHlM77A5Jdzs+CZ8Mj92Tq5xn7TM=;
-	b=oC/IB28mSKbmUA7LjTSHEdGYCIaF+BjlIb3A7bLe3GiEop7QtiESsRbrM7qq+6Q+UXAW
-	 eKsKWFXOdmXJF8cWVTIgyGba9Hds1dcH1b7/+pDAtalfwPAD5DMet9lIf75LxV9OlWLJg
-	 WkY57aC3/NC0gqdoMyj4lBhDciqox6uF4/LmnILWnZ+WPYSjAC7W2tm+SnyhKVZKw5ytV
-	 I5TQIdlNoLsaVr51oVFGwabMnUc99xL4G3Jtndkw6SSDrQRMwjGyGshS+mHiJdO1e14iL
-	 VJkWifcQyNyHdIRb1CLIyJrQhI//o7ei9IXztz2MR2PNZ8dF/xq2Sv+jzaiyY+GAv4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519591;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Disposition;
+	bh=e+MqWiPcH8XUj2+ww1wg5WEmPk9RB4Sphh7JzIJvdmg=;
+	b=QSWbvuYb7j/qaBMYkUs8+FAbbtPrHBICp7FhRNGqdeLTpwYk/vxztfYSk/VvR5qC3XUy
+	 CAZLUBkBtmpXcgLght7fQBNnWo8nZQFNWJOq1NeVgX2MFdReOeL8IN/wmlEzPsIiXsDI4
+	 UUZgwxSRsXFvogZx6ACBd07fGpae1Ag6BisLu1CyXGUSUTF1q60ZKKuu71pW/50Nc+nHN
+	 lQ68FrZW9QwwDxm7V9GF8MQ95G3+j6pZMkM2QhxYYrtI3dNBq4av40HiTdTQXNcb82PMe
+	 T11F5WWU/BnrAImtmLLmpkhz63cZxlch9dKXQEXoFHRCJwoGiNo1XCwOWiJKKpdXamg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbJn4B0o;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=htDdlsNg;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Vd9n2ern;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E98606A31D;
-	Thu, 17 Dec 2026 14:46:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F2A606A32D
+	for <linux-acpi@vger.kernel.org>; Thu, 17 Dec 2026 14:59:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29F2A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GbJn4B0o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D49241F00936;
-	Thu, 17 Dec 2026 14:46:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518782;
-	bh=tLWLxyZfxSawPaMKHlM77A5Jdzs+CZ8Mj92Tq5xn7TM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GbJn4B0oyvmjP42c4u+zT8WSk9l/B4N16Jdn0vU0WUQD/BJ8DdETe/Dd/KV3V0+wu
-	 Are8EPTI4GaOGZRbik2mo+foK/HyziwFmiqLA5lF7k2VN6eqkzrQTzgJC7LpTDs2mb
-	 eM0zZ94Mw/TtU1EO2QZ7EeqL7FU9ruF9oowrIRweIX8dRbPDT3RVGD0fcvtA1HWcrz
-	 sfV491Jv+hTS1XjDCCTWQshKiQhEAFyzGWspTHlhpLwpp0LB5MYeKuXXseo/UaoYxj
-	 bSSzTK2/BM1gkmL8fAOBYI0pl6wpkrZ5/dpJAqofcm2AfZ3pfOqPJRliBeo0Myzaz1
-	 nY6bQBUvcaVzg==
-Date: Thu, 17 Dec 2026 16:46:18 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Johannes Berg <johannes@sipsolutions.net>,
-	Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Chris Lu <chris.lu@mediatek.com>, Johan Hovold <johan@kernel.org>,
-	Mans Rullgard <mans@mansr.com>, Dan Williams <djbw@kernel.org>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Alexander Duyck <alexander.h.duyck@linux.intel.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Lukas Wunner <lukas@wunner.de>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Cornelia Huck <cornelia.huck@de.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Andrew Morton <akpm@osdl.org>, Jeff Garzik <jeff@garzik.org>,
-	Nipun Gupta <nipun.gupta@amd.com>,
-	Nikhil Agarwal <nikhil.agarwal@amd.com>,
-	Pieter Jansen van Vuuren <pieter.jansen-van-vuuren@amd.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	linux-bluetooth@vger.kernel.org, linux-usb@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@suse.de>, linux-sound@vger.kernel.org,
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-input@vger.kernel.org
-Subject: Re: [PATCH v2 16/19] driver core: Add a compatibility API for manual
- driver attachment
-Message-ID: <20261217144618.GB32164@unreal>
-References: <20261216-usb-fixes-v2-0-a9e33604eecc@nvidia.com>
- <20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com>
- <2026121705-math-reptilian-ef20@gregkh>
- <20261217114236.GR32164@unreal>
- <2026121707-cotton-shopping-d28e@gregkh>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=htDdlsNg;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Vd9n2ern
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797519590;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
+	bh=e+MqWiPcH8XUj2+ww1wg5WEmPk9RB4Sphh7JzIJvdmg=;
+	b=htDdlsNga8RuJIsH4bJ29SoZU4nosuhAZSFIGjs9g8A8upbh/jjrKunQAHU8XA1QhQZWY1
+	yDIRHCwyhX7Ct2hewv8pR2qY/rJZn9gY8iPRxUijQe0jIXOzlTfcL3B2VpL4icHazx/vH6
+	VUeVN83P48R61obkVba1tyhodvQok/8=
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-138-mLrXa2wAMcePoTtVsVK56w-1; Thu, 17 Dec 2026 14:59:48 +0000
+X-MC-Unique: mLrXa2wAMcePoTtVsVK56w-1
+X-Mimecast-MFC-AGG-ID: mLrXa2wAMcePoTtVsVK56w_1797519587
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bc0743d26bso7766815e9.3
+        for <linux-acpi@vger.kernel.org>; Thu, 17 Dec 2026 06:59:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797519587; x=1798124387; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=e+MqWiPcH8XUj2+ww1wg5WEmPk9RB4Sphh7JzIJvdmg=;
+        b=Vd9n2ernASK/I4zQMxYNWC4R800jP+9tRnVkgsYTYUnGbOKLfx0Udiuc/QHFy9oWAe
+         p9WI1SfxpprF5Xnv2l5uU5v6mcBPhHPpvIxs03ZFllhGuVd/iiF0VIsPA+9e2SpWt/Qp
+         r53EYXcYkkLFvH7D/SaVbRmOlk+V9Qq7TXJmCYET3fUxPSh2N0X43jCWz40hyj6r9Xb7
+         HRRm+dZ2m7lX7IhVM3CNs7fMidmJ3e5+LdQUSdNkZxfr6bhTDxZjtRKRVJzmjg/Btn3D
+         gcFfENrIAlM65wX2q/A7cnpoxo8AoEHaMknK+CrDl/QYS2wqSJgaOWcRCLXavbyd7j8i
+         RtQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797519587; x=1798124387;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e+MqWiPcH8XUj2+ww1wg5WEmPk9RB4Sphh7JzIJvdmg=;
+        b=Y8E7DyCVm7YYEDfZXHZZYy/AL4ElKwsrFT3qHBSNFpBoDboLSxAGYX6JHONAryYPeW
+         eAIP6uuqUn5OmtIZ9hG4rSFwKpozTmA6q9zfrgnAEhq4EAINsEGA1ui36oSBX22VFOGc
+         GrSozp8psPw4E9WKl9+jZFHpjxYs1kgDvMic2Qhz67yExznbNsW57W54tXhpATNrz+ha
+         +y3GdgN9uAbfJ5z+k5qvBc1kgcreFdZRjak7e9n9U83oA0qPSqhC82I4PHJYD120sj2H
+         uixRMzJ3Wv7mbPSl7b28YW1r361a1fGMRAOgvf92wIXKjur+7kmBQ9Whq98rMzU0FUi9
+         xwlA==
+X-Forwarded-Encrypted: i=1; AL+hErEu+ZLAuZbRcpIQ6czxoY2PpDvq7jH2QMJay+UsJp3RGqKn9LHT3uizU/ffS77yTQbyyv1DOMQwaob1@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+COpkv2jWlQU8ndWV2vxZmWgKF+PLNkgZRu9cGBhIdzPnRq/L
+	DSAU4CyTGvf10I9kY8ETmJkd9zb4k2XJZNch1aaNVqTDoLwPi8j63T4Zha+QixsOTpXIM5Quvo+
+	dFYfWdVJIjOsc+5qmz/3IHUB3Aqi32l+bRs3sHfCgg0SRSjbeKCtnaQbSXgn43Jw=
+X-Gm-Gg: AZFdTZeFOBtqylk8AFei5lBuCiGsnCzpNGRaf4cfurBKaB62drqSRs5Kc6OCCBjKB03
+	IbmVC23ivoQpnZdvwuifqcUc1mSyIz3guV2FlBOLhsaecOyj6QfGBzHhsqkLOOPL+8BPTtS50wI
+	Db1arMPVG/INKYz1x/zbTBpVhaHyHjAgdts8X8RSPSeoTTpagkc6GWpAiTiQcUKouRBBi8i0pzc
+	l63besKSmwRA4MPqlvMiTHIDClJOdkygNLUTFCvOC5V3cTxanVmsbFM0pyFe1r13zyI2x1LwSt/
+	4xxcUVfFtlM5ukTv5ZbwPD0RPvKZ+zf9IfJ1WJmdgkf30lhuc6aO+Ftvifd8Bdv4cB/HmTUHmw6
+	87xKkvb3jhkjqgA/Ykd6z5kO0e+dJszDY+pPL2UxwFg5pgQEnMCr7FTNrsmUfC3tdmRW5kB/1r4
+	V08fnHShrX8P2ORw==
+X-Received: by 2002:a05:600c:e551:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bd9e0dabf2mr29582295e9.28.1797519586689;
+        Thu, 17 Dec 2026 06:59:46 -0800 (PST)
+X-Received: by 2002:a05:600c:e551:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bd9e0dabf2mr29582035e9.28.1797519586265;
+        Thu, 17 Dec 2026 06:59:46 -0800 (PST)
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327ac1sm14587258f8f.36.2026.12.17.06.59.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 06:59:45 -0800 (PST)
+Date: Thu, 17 Dec 2026 15:59:43 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org,
+	linux-pci@vger.kernel.org, linux-rt-users@vger.kernel.org,
+	LKML <linux-kernel@vger.kernel.org>
+Cc: Tommaso Cucinotta <tommaso.cucinotta@santannapisa.it>,
+	Paolo Valente <paolo.valente@unimore.it>,
+	Andrea Righi <arighi@nvidia.com>, Phil Auld <pauld@redhat.com>,
+	Juri Lelli <juri.lelli@redhat.com>
+Subject: [ANNOUNCE] Power Management and Scheduling in the Linux Kernel IX
+ edition (OSPM-summit 2027) - save the date
+Message-ID: <ayP434R9t1GiSUGS@jlelli-thinkpadt14gen4.remote.csb>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -86,81 +117,87 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <2026121707-cotton-shopping-d28e@gregkh>
 
-On Thu, Dec 17, 2026 at 03:13:24PM +0100, Greg Kroah-Hartman wrote:
-> On Thu, Dec 17, 2026 at 01:42:36PM +0200, Leon Romanovsky wrote:
-> > On Thu, Dec 17, 2026 at 11:44:00AM +0100, Greg Kroah-Hartman wrote:
-> > > On Wed, Dec 16, 2026 at 06:55:36PM +0200, Leon Romanovsky wrote:
-> > > > From: Leon Romanovsky <leonro@nvidia.com>
-> > > > 
-> > > > Manual attachment can race normal probing and removal, releasing another
-> > > > probe's resources. Callers cannot always acquire the device mutex under
-> > > > subsystem locks.
-> > > > 
-> > > > Add device_driver_attach_unrestricted() with a binding mutex shared by
-> > > > attachment, removal and deletion. Trylock it to reject competing
-> > > > transactions. Supplier-status reads must avoid sysfs lock inversion and
-> > > > private-state access after registration failure.
-> > > > 
-> > > > This compatibility API must not be used in any new code: it prevents use
-> > > > of the device trust authorization infrastructure. New code must use
-> > > > device_driver_attach().
-> > > 
-> > > I'm loath to add a compat function that will end up being used in
-> > > places, as we will get new users and we should not have multiple ways of
-> > > doing the same thing.  Why not just move all existing users of this to
-> > > device_driver_attach() instead, preventing the need for this at all?
-> > 
-> > I tried that approach, moving to a generic, common interface, in v1, but
-> > the maintainers responsible for the code objected.
-> > 
-> > My proposal to change the input:serio code:
-> > https://lore.kernel.org/all/20261105-device-trust-core-v1-2-1e536825b4eb@nvidia.com/
-> > And the response:
-> > https://lore.kernel.org/all/auzno3uoL5Pfojfl@google.com/
-> > 
-> > My proposal to change the PHY code:
-> > https://lore.kernel.org/all/20261105-device-trust-core-v1-3-1e536825b4eb@nvidia.com/
-> > And the response:
-> > https://lore.kernel.org/all/9866a873-e71d-48cd-9153-be1bfce51eda@lunn.ch/
-> > 
-> > I'm not in a position to overrule their decision, but I'm happy to proceed :).
-> > If you ask me to use a single interface, device_driver_attach(), and
-> > convert them, I will do so. However, I need to know that someone will merge
-> > the changes.
-> 
-> Ok, the maintainers are right there, those are "tricky" things.
-> 
-> So, for your "compat" api, mark it as such, only export it under a
-> namespace that is horrid (i.e.
-> "DRIVER_CORE_THIS_IS_LEGACY_CODE_NEVER_CALL_THIS_IN_ANY_NEW_CODE_THIS_MEANS_YOU")
-> or something like that, and then I'll be glad to consider it :)
+Power Management and Scheduling in the Linux Kernel (OSPM-summit) IX
+edition - save the date
 
-I expect all code to be reviewed and/or written by AI at some point,
-so I added the following lines to the kernel-doc section to flag any new user:
+May 3-5, 2027 - UNIMORE, Modena (Italy)
 
-+ * This compatibility API must not be used in any new code. It prevents
-+ * devices from using the device trust authorization infrastructure.
-+ * New code must use device_driver_attach().
-https://lore.kernel.org/all/20261216-usb-fixes-v2-16-a9e33604eecc@nvidia.com/
+.:: SAVE THE DATE
 
-However, let's be more precise and use
-EXPORT_SYMBOL_NS_GPL() instead of EXPORT_SYMBOL_GPL() limited to three
-users:
-➜  kernel git:(b4/device-trust-core) git grep device_driver_attach_unrestricted
-...
-drivers/input/gameport/gameport.c:      error = device_driver_attach_unrestricted(&drv->driver, &gameport->dev);
-drivers/input/serio/serio.c:    error = device_driver_attach_unrestricted(&drv->driver, &serio->dev);
-drivers/net/phy/phy_device.c:           err = device_driver_attach_unrestricted(drv, d);
-...
+OSPM is coming back to Italy!
 
-Thanks
+Please note that this is a "save the date" announcement only. The call
+for topics and registrations will open in early 2027. More details will
+follow. Stay tuned!
 
-> 
-> thanks,
-> 
-> greg k-h
+.:: FOCUS
+
+The IX edition of the Power Management and Scheduling in the Linux
+Kernel (OSPM) summit aims at fostering discussions on power management
+and (real-time) scheduling techniques. The summit will be held at the
+University of Modena and Reggio Emilia (UNIMORE), in Modena (Italy), on
+May 3-5, 2027.
+
+We welcome anybody interested in having discussions on the broad scope
+of scheduler techniques for reducing energy consumption while meeting
+performance and latency requirements, real-time systems, real-time and
+non-real-time scheduling, tooling, debugging and tracing.
+
+Feel free to take a look at the reports from last year's edition:
+
+https://lwn.net/Articles/1078697/
+
+.:: FORMAT
+
+The summit is organized to cover three days of discussions and talks.
+
+The list of topics of interest includes (but it is not limited to):
+
+- Power management techniques
+- Scheduling techniques (real-time and non-real-time)
+- Energy consumption and CPU capacity aware scheduling
+- Real-time virtualization
+- Mobile/Server power management real-world use cases (successes and
+  failures)
+- Power management and scheduling tooling (configuration, integration,
+  testing, etc.)
+- Tracing
+- Recap/lightning talks
+
+Presentations (50 min) can cover recently developed technologies,
+ongoing work and new ideas. Please understand that this workshop is not
+intended for presenting sales and marketing pitches.
+
+.:: SUBMIT A TOPIC/PRESENTATION
+
+Important dates and instructions on how to submit topics will be
+announced with the call for topics in early 2027.
+
+.:: ATTENDING
+
+Registration to the event is mandatory and is scheduled to open in early
+2027. As in previous editions, we aim to keep attendance free of charge.
+However, a small registration fee might be necessary to help cover the
+costs of organizing the event. Further details will be provided when
+registrations open.
+
+.:: VENUE
+
+OSPM27 is hosted by the University of Modena and Reggio Emilia (UNIMORE)
+in Modena, Italy. We appreciate UNIMORE's generous support in providing
+the venue. Further details about the venue and logistics will be
+provided in subsequent announcements.
+
+The summit is organized by and for the open-source community, and
+everyone is welcome to take part in an open, collaborative environment.
+
+.:: ORGANIZERS
+
+Juri Lelli (Red Hat)
+Tommaso Cucinotta (SSSA)
+Paolo Valente (UNIMORE)
+Andrea Righi (NVIDIA)
+Phil Auld (Red Hat)
