@@ -1,91 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797629942;
-	b=RVa/IsSb2AfvJBpLr6oeTvWQyiGc2CT6D+18HZ/fEcTA3or05dkS6YVTxcGtPmyiew0Z
-	 flQTFQtFav86A3CeRV7H3mhUz1bfOFblEEA/xaxUcqaaVgnmB3ovk8cEmwZSR/P43FmWs
-	 WddrqL82dqi8yqHXrNUyjLlBa6CihNIp2cO5+iGzgol6NTHEzbZS5xE4A5mOaYGcgxe/U
-	 SriI3sC9AdgTrs/WV+1as5Yq4XsZRzJnGetZ9StteTlcEuztO0HeFQrrm+ydKE7lQo+Cv
-	 oStJtHsmrCpJaUamUtzx3NmfH19q7x9F5PlZjtQcaHAnWps3oex5DODjIpfPXvJQu3g==
+	t=1797637612;
+	b=iGf7nbQJTOkFjTvLwlHb5L7XSinfg36QT6fyojAMPS6WHsJgD7XcCnzhG/cgMtWwqyFy
+	 fwihE7GTaJPj92I3yBL6CtX1FOfu5roWcHzMWpEsaUdw73FBr0coB9cKWm4u1ABJwl+5O
+	 y2LQihCq65XscgjBmIZjjLhO78szm0XKb8SAdr4/sWarYmJGzcs84XAhhlyNoL05Pus+m
+	 J/htqA0xoZMj66G2kprbI04VLJ5f4VpC5W4JEvPC0AsLr96RBeR1yIbbtPC43YZUacHau
+	 6Oq1e11auiE6R80OE/i/K+z4Cg7KGe+wAb6S4N+ki/C+5yCLi86VwMtLvnLl1WPuCMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797629942;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=g+5m79BmrVdLYtdaO4TA26fUupNl5RzpSV1HALTg958=;
-	b=LxmukjYal/3R7EdsW8CmQVwX3tOqy+ppP3aMxEH+/k1uOMpzIsHQA3/hr9AmWOVE2nVE
-	 DKaE0ccgiJrRJa/k/dWDOxs5DASuSX5oJNZD/kYRNJcyg4iem3Xx4BwrjwY7OzeAteRK+
-	 C8yO/o0AO16yZ4Z0tUCt8eKVX4owZXN9SdaNuTr5+kTXUnATftni4p9Xf7ADfaunG8hlS
-	 1aluWDx2mgf13KYLSbcq1y9dLcwluwI1HQ8PHFNHFo5Z3ZP1PpJv2omj3aW2mZGRALr2y
-	 cLakM8EZ81QOgD8ThNwD8j3O34vhpRC+l27bGC/xs9JLyq0Xi3MbpHkjADseE8AEowQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797637612;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Jk+E4ZMt7kqYN9ADqeGC1+TwYKIDzyDowB1FATc7mTs=;
+	b=iA0JLzUQHBQ65sOskBV6ZtiWsdSUBT4h2adFEKrulCrUwqpeka9HZu1sel0jGTfKcBk6
+	 S47cv/5ZcM2OoQvq37MH2/JgTpqBTdbPrbN6ETK8xVQksoRu7EPhiesILp31vI30GUb16
+	 7YUnjRYa6k6g/3cAFv2PtwE9KTuwWGQO8zVgPMBFphFjV05w8ncOxCoiYLfH7VCvdS1GA
+	 ecU0EjE0kKI4vWzrlcbDvQn2QGZu7hAgBogG058hfS2oy5cfd5oS/iAuuyn5QEKJb63+O
+	 VdgWgWUb9O8nlkY+xObWBMuP9Y29SkIcvzR5Dn6xt5LwJ0NkO9QEDIZ1R+4gWcORooA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nzcX8OrQ;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I/GSU3XZ";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC0CE606A686;
-	Fri, 18 Dec 2026 21:39:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC0CE606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD478606A331
+	for <linux-acpi@vger.kernel.org>; Fri, 18 Dec 2026 23:46:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nzcX8OrQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797629942; x=1829165942;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=g+5m79BmrVdLYtdaO4TA26fUupNl5RzpSV1HALTg958=;
-  b=nzcX8OrQZ6H23rkn4rcRRD2uLAgR9GyKoAj2VA545GPchReO38xN4dC8
-   7jN06JtnmRDhun5kcI50CHX66wLnJ0HcwhXiyYmmym3v8Y2gwe/hTOnEM
-   OPAva1v5FVP/lybaNabZXgmPEBYKBYch6BBQdXCeP7mqHzFZ22w0cZxJi
-   +xwi7wRBXSjNmYpMi1vx1kAOYX/ryUoHaGtpb8SiFWiekJMgWHQkbku7L
-   G8gy2E4fEEQ7lyWB8uudjPSagQ0x/32YcOg1aXltQkhUVVrjTGA2Q43HZ
-   NQuKciGd60L7CisGd/ssfNzXhiFVg1B3B0jihrjGCuowy3sAzmrtRzCd9
-   w==;
-X-CSE-ConnectionGUID: oa6yDTIQTKCxBe7QRP1iHg==
-X-CSE-MsgGUID: 0yfaSVYnSGa3K6xr5Nv2WA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6684594"
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="6684594"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:39:01 -0800
-X-CSE-ConnectionGUID: 5sZ3/NmsQS+WoqIqISKBmg==
-X-CSE-MsgGUID: 1Bsl3HY4R6mcwXk7VxLg5w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
-   d="scan'208";a="18856224"
-Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:38:58 -0800
-Date: Fri, 18 Dec 2026 23:38:55 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org,
-	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com,
-	sashal@kernel.org, linux-pm@vger.kernel.org,
-	linux-i2c@vger.kernel.org, stable@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Brian Norris <briannorris@chromium.org>,
-	Andi Shyti <andi.shyti@kernel.org>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-Message-ID: <ayWn7_bArOoex6ez@ashevche-desk.local>
-References: <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
- <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
- <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
- <ayQyh-CFDAVJEjTz@black.igk.intel.com>
- <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
- <ayUqP3pmUdgm1eWk@black.igk.intel.com>
- <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
- <ayVYHNIcaa5gXYgH@black.igk.intel.com>
- <CAJZ5v0hfZ4w9mjSViHGLbWa4waBQ1jYBbXfDBVTAj1KcWpV5Vg@mail.gmail.com>
- <CAJZ5v0ht-V132bM1kXhRd4WW40iAC_QTvkFks0Mr6u_a69z6+w@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I/GSU3XZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57F471F000E4
+	for <linux-acpi@vger.kernel.org>; Fri, 18 Dec 2026 23:46:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797637612;
+	bh=Jk+E4ZMt7kqYN9ADqeGC1+TwYKIDzyDowB1FATc7mTs=;
+	h=From:Date:Subject:To:Cc;
+	b=I/GSU3XZv01wZ98VnS2Op+P0oRdMQ9JjnR8m1G7kE8UGIU9S/RAObNxzmLcSu8Gms
+	 7xVyhd5vvqbDlNUkS4BUgcfKcvarxGVK6tnovX9DsL5IubdND0fGQUsUwHmJW1y8uL
+	 yrRF2AiI/8sFDBl/UzpX51RDz2hyCPUNJNOLSxA8ogER6r/iM455o7uwUqpLadG9Un
+	 orFA9w+fZR4nd0/t8fznDNqmie4NWmisu12mGBaAkyLHOlOb1K3NFayKlQ8k+xxrFj
+	 0PNmsiRGDLQDANXuWwyZn6oJD6UitDdNEWft7PbkksKmJeeIE4cshGqwXg+s0frQCI
+	 NlEVkUtcU3HpA==
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3bc6a51ef9cso14828901fa.3
+        for <linux-acpi@vger.kernel.org>; Fri, 18 Dec 2026 15:46:52 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEAg/X12kokdGQv+HS8mkfA+ktFmry5gMbBJJudEymwq/P+77tAVjTMViuM+cuODpD2L7jlg+WvA5Kg@vger.kernel.org
+X-Gm-Message-State: AB4q+uEHsoGux6ndPujL8OV3GGC7mJbmbNhUwyzRe797Yp2cUEYrKemS
+	IhLXbzvz2KKhySIVu7g16PSmo3WRFTgvQAj46WIyH+NZozOWyhL5ElqO5XWaXVv06o+z/WvxJ+P
+	ccH6sa2JJa+acJObO1qETgvLwqz8iH30=
+X-Received: by 2002:a05:6512:33c8:b0:5c5:7894:edea with SMTP id
+ 2adb3069b0e04-5c57894eec5mr376021e87.49.1797637610649; Fri, 18 Dec 2026
+ 15:46:50 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -95,178 +59,668 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAJZ5v0ht-V132bM1kXhRd4WW40iAC_QTvkFks0Mr6u_a69z6+w@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Sat, 19 Dec 2026 00:46:37 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0j=O9PQ6hoGuan0XKVGPFP6dYZteuApVxPd8a5-RLomKg@mail.gmail.com>
+X-Gm-Features: Aa3M54q65MSFjTHCKCVgjPgGl0OZZxRzq4Xoz-71ZoM_hjXaiG6Lizp1ITa2_JU
+Message-ID: <CAJZ5v0j=O9PQ6hoGuan0XKVGPFP6dYZteuApVxPd8a5-RLomKg@mail.gmail.com>
+Subject: [GIT PULL] Power management updates for 7.5-rc1
+To: Linus Torvalds <torvalds@linux-foundation.org>
+Cc: Linux PM <linux-pm@vger.kernel.org>, 
+	ACPI Devel Maling List <linux-acpi@vger.kernel.org>, 
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, Viresh Kumar <viresh.kumar@linaro.org>, 
+	Christian Loehle <christian.loehle@arm.com>, Mario Limonciello <superm1@kernel.org>, 
+	Shuah Khan <shuah@kernel.org>, "Chanwoo Choi (samsung.com)" <chanwoo@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 08:39:36PM +0100, Rafael J. Wysocki (Intel) wrote:
-> On Fri, Dec 18, 2026 at 7:24 PM Rafael J. Wysocki (Intel)
-> <rafael@kernel.org> wrote:
-> > On Fri, Dec 18, 2026 at 4:58 PM Heikki Krogerus
-> > <heikki.krogerus@linux.intel.com> wrote:
-> > >
-> > > On Fri, Dec 18, 2026 at 02:22:39PM +0100, Rafael J. Wysocki (Intel) wrote:
-> > > > On Fri, Dec 18, 2026 at 1:42 PM Heikki Krogerus
-> > > > <heikki.krogerus@linux.intel.com> wrote:
-> > > > >
-> > > > > > > I only started looking at this issue, so no answers yet, but git-blame
-> > > > > > > gives me a problematic commit beec6b0a30da ("i2c: designware: Use
-> > > > > > > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
-> > > > > > >
-> > > > > > > I don't yet know if it has any effect to this issue, maybe not, but it
-> > > > > > > changes the behaviour, and IMO should be just reverted.
-> > > > > >
-> > > > > > Indeed, reverting commit beec6b0a30da would address the observed
-> > > > > > symptom if I'm not mistaken, although replacing it with
-> > > > > >
-> > > > > > guard(pm_runtime_noresume)(dev->dev);
-> > > > > >
-> > > > > > would be even better.
-> > > > >
-> > > > > I agree.
-> > > >
-> > > > OK, do you want me to send a patch doing that?
-> > >
-> > > Hold on. I'm still not sure I understand everything. :)
-> > >
-> > > That hack was originally introduced in commit cd998ded5c12 ("i2c:
-> > > designware: Prevent runtime suspend during adapter registration"), and
-> > > it appears to be just an optimisation. So do we need it at all,
-> > > especially if it hides issues like this?
-> >
-> > I'd say not necessarily if the suspend vs interrupts issue is addressed.
-> >
-> > It is also a questionable optimization because it may cause a
-> > controller that is never in use to never suspend.
-> >
-> > I think that commit beec6b0a30da ("i2c: designware: Use
-> > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()") was an improvement in
-> > that respect, but by allowing the controller to autosuspend after
-> > probe it uncovered the suspend vs interrupts issue.
-> >
-> > > > > > However, it would not address the general interrupt handler vs runtime
-> > > > > > suspend callback synchronization issue, which might still occur if
-> > > > > > events did not line up properly.
-> > > > >
-> > > > > I'm not sure I understand? The interrupts are enabled only when there
-> > > > > is a transfer after the PM counter has been incremented. When the
-> > > > > transfer completes, the interrupts are disabled, and the PM counter
-> > > > > should get decremented.
-> > > >
-> > > > OK, I missed that part.
-> > > >
-> > > > However, it looks like the probe leaves interrupts enabled.  Otherwise
-> > > > the issue at hand (dropping an interrupt on the floor after probe)
-> > > > would not have been observed.
-> > >
-> > > No, the driver is unconditionally masking all the interrupts in
-> > > probe. If the interrupt is still firing, it's because a i2c child
-> > > device driver has started a transfer, or it's a spurious interrupt.
-> >
-> > I think it is because an i2c child device driver has started a
-> > transfer, but I'm not sure what the exact sequence of events is.
-> >
-> > Suspend disables the controller AFAICS, so what happens when a
-> > transfer is started while it is suspended?
-> >
-> > > > > i2c_dw_xfer()
-> > > > >         # Increment the PM counter
-> > > > >         PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
-> > > > >
-> > > > >         # Enable interrupts
-> > > > >         __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
-> > > > >
-> > > > >                 # Process interrupts
-> > > > >                 i2c_dw_isr_master()
-> > > > >                 ...
-> > > > >                 i2c_dw_isr_master
-> > > > >                 ...
-> > > > >
-> > > > >         # Disable interrupts
-> > > > >         __i2c_dw_write_irq_mask(0)
-> > > > >
-> > > > >         # Done, the PM counter is decremented
-> > > > >
-> > > > > The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
-> > > > > there to cover shared interrupts, but I'm not sure it works like that,
-> > > > > so that probable needs to be fixed. However, the normal flow looks
-> > > > > correct to me. Maybe I'm missing something?
-> > > >
-> > > > The pm_runtime_suspended() call in i2c_dw_isr_master() most likely
-> > > > causes an interrupt is dropped, for example in
-> > > >
-> > > > https://bugzilla-attachments.redhat.com/attachment.cgi?id=2165085
-> > > >
-> > > > Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
-> > > > "irqpoll" option)
-> > > >
-> > > > as the following messages:
-> > > >
-> > > > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3hot -> D0
-> > > > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D0
-> > > >
-> > > > indicate a transition of the controller to D0 and it previously went to D3hot:
-> > > >
-> > > > Dec 08 16:35:37 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D3hot
-> > > >
-> > > > So it looks like an interrupt triggers more or less at resume time,
-> > > > but before pm_runtime_suspended() in i2c_dw_isr_master() can see the
-> > > > change of the runtime PM status, so IRQ_NONE is returned.
-> > >
-> > > I would like to get a confirmation that a transfer has really been
-> > > started when this happens. Otherwise there should be no interrupts
-> > > coming to the driver.
-> >
-> > Let me paste the relevant log snippet without the call trace:
-> 
-> But the call trace really is interesting:
-> 
-> Dec 08 16:35:38 kernel:  ? arch_exit_to_user_mode_prepare.isra.0+0x84/0xa0
-> Dec 08 16:35:38 kernel:  ? do_syscall_64+0xff/0x4a0
-> Dec 08 16:35:38 kernel:  ? move_addr_to_user+0xd6/0x120
-> Dec 08 16:35:38 kernel:  ? ____sys_recvmsg+0x10e/0x200
-> Dec 08 16:35:38 kernel:  ? ___sys_recvmsg+0xd8/0x110
-> Dec 08 16:35:38 kernel:  ? __sys_recvmsg+0xa1/0x100
-> 
-> So it looks like i2c_dw_isr_master() didn't even reach the
-> pm_runtime_suspended() check.  It returned IRQ_NONE after the
-> regmap_read() calls which may very well be because the device was in a
-> low-power state at that point.
-> 
-> Dec 08 16:35:38 kernel:  ? _regmap_read+0x60/0x140
-> Dec 08 16:35:38 kernel:  ? regmap_read+0x59/0x80
-> Dec 08 16:35:38 kernel:  ? i2c_dw_isr_master+0x54/0x120
-> Dec 08 16:35:38 kernel:  ? eoi_ioapic_pin+0x29/0x140
-> Dec 08 16:35:38 kernel:  ? sched_clock+0x11/0x30
-> Dec 08 16:35:38 kernel:  ? sched_clock_cpu+0xf/0x230
-> Dec 08 16:35:38 kernel:  ? handle_fasteoi_irq+0xea/0x1f0
-> Dec 08 16:35:38 kernel:  ? sched_clock_cpu+0xf/0x230
-> Dec 08 16:35:38 kernel:  ? irqentry_exit+0x45/0x740
-> Dec 08 16:35:38 kernel:  ? do_syscall_64+0x37/0x4a0
-> Dec 08 16:35:38 kernel:  entry_SYSCALL_64_after_hwframe+0x76/0x7e
-> 
-> So it looks like the interrupt occurred when the controller was really
-> off with interrupts masked, so it really looks spurious to me.
-> 
-> But this means that the controller generates those spurious interrupts
-> when it is runtime-suspended after probe in 3 boots out of 4.
-> 
-> What can we do about that?
+Hi Linus,
 
-Many of the symptoms ring a bell of a misconfigured PAD (firmware bug),
-here is the thread about it (with the last few messages showing the root cause.
+This is sent early because I will be mostly offline for the next two
+weeks.
 
-https://lore.kernel.org/r/51388859-bf5f-484c-9937-8f6883393b4d@app.fastmail.com
+Please pull from the tag
 
-Can owner of the problematic HW try to revert
-9140ce47872b ("idma64: Don't try to serve interrupts when device is powered off")
-and see if it helps.
+ git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git \
+ pm-7.5-rc1
 
--- 
-With Best Regards,
-Andy Shevchenko
+with top-most commit 62ffe2e4356a124332dc9a8abbab08a5b1459c04
+
+ Merge branch 'acpi-cppc'
+
+on top of commit 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+
+ Linux 7.4-rc7
+
+to receive power management updates for 7.5-rc1.
+
+Once again, cpufreq updates are dominant, even without the ACPI CPPC
+updates that are mostly related to cpufreq.  They include new hardware
+support (Qualcomm SM6125, Qualcomm Halliday, Tegra264), fixes in the
+core and drivers, cpufreq rust updates, assorted cleanups, and updates
+of cpufreq selftests.
+
+The ACPI CPPC updates are mostly related to adding support for the new
+OSPM Nominal Performance register, both in the CPPC library and in the
+CPPC cpufreq driver, but they also include some fixes.
+
+By the number of new non-merge commits, the second largest group are
+devfreq updates.  They also include new hardware support (Rockchip
+RK3576) and a DT bindings update (Rockchip RK3588) as well as multiple
+fixes and cleanups.
+
+Next in line are the updates related to the device runtime PM framework
+that, among other things, rework the handling of suspend delays for
+devices that use autosuspend and make the documentation reflect these
+changes.  The runtime PM documentation also gets a new Example Driver
+Patterns section and some fixes are included for a good measure.
+
+The power capping updates include support for registering a full
+powercap zone hierarchy in one go that is used for the Rockchip
+RK3588 powercap zone hierarchy registration, an idle_injnect driver
+change to make it create per-CPU threads when it is actually in use,
+and a usual bunch of fixes and cleanups.
+
+The updates related to system sleep are mostly hibernation fixes this
+time, plus a fix related to wake IRQs and a freezer optimization.
+
+The cpuidle updates include core fixes, an optimization related to
+using cpumasks, and an intel_idle driver update related to ACPI
+support.
+
+The rest is some assorted fixes and cleanups in various places
+including the cpupower utility.
+
+Specifics:
+
+ - Avoid regarding CPUs as continuously busy in the schedutil cpufreq
+   governor if NOHZ is disabled or fails to activate (Avi Weiss)
+
+ - Prevent the acpi-cpufreq driver from using an incorrect P-state index
+   if some entries in the ACPI _PSS return package are skipped due to
+   ordering issues (Li RongQing)
+
+ - Mark the irq_work in the schedutil governor as IRQ_WORK_HARD_IRQ so
+   that it runs in hardirq context on PREEMPT_RT to prevent RT or DL
+   tasks from delaying frequency updates (Zhongqiu Han)
+
+ - Fix global boost knob handling in the cpufreq core (Jiangtian Feng)
+
+ - Add support for Intel Coral Rapids in out-of-band (OOB) mode to the
+   intel_pstate driver (Kuppuswamy Sathyanarayanan)
+
+ - Fix error code paths in the gx-suspmod, speedstep, and e_powersaver
+   cpufreq drivers (Haoxiang Li)
+
+ - Add Zhongqiu Han to MAINTAINERS as cpufreq reviewer (Zhongqiu Han)
+
+ - Generic cpufreq rust cleanups and improvements (Bilal Hashim, Priya
+   Bala Govindasamy, and Poil Zero)
+
+ - Miscellaneous cpufreq driver cleaups / fixes (Haoxiang Li, Junlin Li,
+   Krzysztof Kozlowski, Majid Hajiheidari, Manuel Ebner, Rajan Yadav,
+   Stanislav Aleksandrov, Suyuan Wang, and Tian Xuechen)
+
+ - Add support for Tegra264 and other cleanups (Sumit Gupta)
+
+ - EPP handling updates for amd-pstate: preserve named EPP preference
+   names for aliased values (Zen6), restore original EPP state in the
+   unit test, fix shmem_get_epp() extracting the wrong bits, and require
+   exact mode string matches (Mario Limonciello)
+
+ - Limit/perf consistency updates for amd-pstate: snapshot policy limits
+   when updating min/max, clamp desired perf on resume, keep minimum
+   requests within policy limits, fix a frequency unit mismatch in init,
+   and guard a NULL deref in amd_prefcore_param() (Mario Limonciello,
+   Christian Loehle)
+
+ - Improve cpufreq selftests (Lo=C3=AFc Minier, Gyokhan Kochmarla, xiong
+   yining)
+
+ - Update ACPI support in the intel_idle driver to allow it to prefer
+   ACPI _CST idle states to ACPI _LPI idle states and to disregard
+   ACPI _CST evaluation returning no states (Rafael Wysocki)
+
+ - Prevent hibernation from locking up the system in some cases if the
+   cpuidle pause started by the PM core before taking secondary CPUs
+   offline is undone by calling cpuidle_register_device(),
+   cpuidle_switch_governor(), or cpuidle_resume_and_unlock() in the
+   meantime (Wondertan)
+
+ - Use cpumask_intersects_and() where applicable in cpuidle to reduce
+   overhead (Shrikanth Hegde)
+
+ - Respect latency constraints when accounting below misses and skip
+   miss accounting for timer broadcast fallbacks in cpuidle (Christian
+   Loehle)
+
+ - Fix performance-domain dump pagination in the energy model management
+   netlink interface (Shubhang Kaushik)
+
+ - Add Example Driver Patterns section to the runtime PM framework
+   documentation (Brian Norris)
+
+ - Make the suspend deferral usage for devices enabling autosuspend more
+   consistent and predictable, and fix some concurrency issues related
+   to it (Rafael Wysocki)
+
+ - Check refcount value in pm_runtime_release_supplier() to prevent it
+   from draining the supplier's runtime PM usage counter in some corner
+   cases (Rafael Wysocki)
+
+ - Eliminate the __pm_runtime_put_autosuspend() helper (Rafael Wysocki)
+
+ - Update runtime PM documentation to make it reflect the behavior after
+   changes related to autosuspend more accurately (Brian Norris)
+
+ - Fix runtime PM helper stubs for !CONFIG_PM (Frank Li)
+
+ - Make device_unbind_cleanup() clear wake IRQs set up by a drivers
+   with dev_pm_set_wake_irq() to prevent driver rebinding from failing
+   due to existing wake IRQs (Prasanth R)
+
+ - Invoke PM notifiers with PM_POST_RESTORE on failures to open
+   /dev/snapshot for writing to undo PM_RESTORE_PREPARE changes (Haowen
+   Tu)
+
+ - Exclude unusable free pages from image preallocation to prevent
+   aborting hibernation due to insufficient image memory (Nhat-Trieu
+   Huynh-Pham)
+
+ - Flush icache for restored pages from task context to prevent a
+   WARN_ON_ONCE(!in_task()) from triggering on ARM64 (Xiong Xin)
+
+ - Prevent hibernation image memory from being freed on failures to
+   read the image when some restore I/O may still be in flight and
+   reset clean_pages_on_read after load_image() (Xiong Xin)
+
+ - Check frozen() before freezing() in freeze_task() to short circuit
+   the more expensive freezing_slow_path() calls, while retaining
+   identical return semantics (Samuel Wu)
+
+ - Fix partial reads in snapshot_read() (Avi Weiss)
+
+ - Remove duplicate extern declarations from a local header file in the
+   core system suspend support code (Safocl Stollmannovic)
+
+ - Log the hibernation mode on entry to allow it to be identified on
+   failures (Yongxin Yang)
+
+ - Wait for in-flight reads before freeing the read-ahead ring in
+   load_compressed_image() (Andrea Parri)
+
+ - Report clock enable failures from pm_clk_resume() (Abel Vesa)
+
+ - Fix governor handling when the device has no current governor in
+   the devfreq core (Yaxiong Tian)
+
+ - Fix frequency handling in the devfreq core (Bean Huo, Arun Iyengar)
+
+ - Fix memory leak in userspace_init() when sysfs_create_group() fails
+   in the devfreq core (Malaya Kumar Rout)
+
+ - Use trace_call__##name() at guarded tracepoint call sites in the
+   devfreq core (Vineeth Pillai)
+
+ - Add RK3576 support and fix issues in the rockchip-dfi devfreq-event
+   driver (Sebastian Reichel, Nicolas Frattarolii, Anas Iqbal)
+
+ - Update rockchip,dfi dt-binding document (Nicolas Frattaroli)
+
+ - Clean up devfreq drivers (Pan Chuang, Triet Hoang, Sumeet Pawnikar)
+
+ - Use package scope for MSR RAPL on all chips except for CLX-AP in the
+   intel_rapl power capping driver (Srinivas Pandruvada)
+
+ - Restore power limits in the intel_rapl power capping driver after
+   hibernation (Sebastien WALD)
+
+ - Fix possible overflow in duration calculations in the idle_inject
+   power capping driver (Sumeet Pawnikar)
+
+ - Create idle injection threads when a device registers instead of
+   creating them unconditionally during early initialization in the
+   idle_inject power capping driver (Daniel Lezcano)
+
+ - Hold control_type->lock when removing a zone ID in the powercap core
+   to address a possible zone ID allocation race (Changyul Lee)
+
+ - Add support for creating powercap zone hierarchies in one go along
+   with a selftest, make the DTPM power capping framework use it, and
+   add Rockchip RK3588 zone hierarchy to DTPM (Daniel Lezcano)
+
+ - Remove duplicate RK3399 CPU hierarchy nodes from the power capping
+   DTPM framework (Daniel Lezcano)
+
+ - Avoid releasing powercap zones that fail to register to avoid
+   use-after-free (Yuqiang Sun)
+
+ - Constify some structures in the powercap DTPM framework (Christophe
+   JAILLET)
+
+ - Fixes to build failure using musl by including stdint.h for int64_t
+   in the CPPC helper and a use-after-free and stale limits in
+   frequency-set code path in cpupower (Florian Fainelli, Lukas
+   Beckmann)
+
+ - Order performance-control updates in the ACPI CPPC library to
+   preserve the ordering of values required by ACPI (Christian Loehle)
+
+ - Add lightweight offline and online callbacks to the CPPC cpufreq
+   driver to make the cpufreq core reuse the driver's cpu_data across
+   CPU hotplug (Sumit Gupta)
+
+ - Preserve OSPM-set CPPC registers across hotplug and unload and across
+   system suspend and resume in the CPPC cpufreq driver (Sumit Gupta)
+
+ - Add support for the OSPM Nominal Performance register, introduced in
+   ACPI 6.6, to the ACPI CPPC library and the CPPC cpufreq driver (Sumit
+   Gupta)
+
+ - Program policy limits during CPU initialization in the CPPC cpufreq
+   driver to prevent them from being missed if the first governor target
+   equals policy->cur (Christian Loehle)
+
+ - Add autonomous mode boot parameter support to the CPPC cpufreq driver
+   to allow autonomous selection and Energy Performance Preference to be
+   configured without per-policy sysfs writes (Sumit Gupta)
+
+ - Enable boost by default in the CPPC cpufreq driver (Pengjie Zhang)
+
+ - Tolerate a zero Guaranteed Performance value in the ACPI CPPC library
+   to prevent the CPPC cpufreq driver from failing to initialize on some
+   platforms (Pengjie Zhang)
+
+ - Operating performance points (OPP) Rust cleanups (Bilal Hashim and
+   Maurice Hieronymus).
+
+ - Improve OPP DT bindings (Rob Herring (Arm)
+
+ - Minor fixup in OPP core (Ziheng Wei)
+
+Thanks!
 
 
+---------------
+
+Abel Vesa (1):
+      PM: clk: Report clock enable failures from pm_clk_resume()
+
+Anas Iqbal (1):
+      PM / devfreq: event: rockchip-dfi: Fix missing
+clk_disable_unprepare() on error
+
+Andrea Parri (1):
+      PM: hibernate: Wait for in-flight reads before freeing the read-ahead=
+ ring
+
+Arun Iyengar (1):
+      PM / devfreq: Resume at the frequency from before suspend
+
+Avi Weiss (2):
+      cpufreq: schedutil: Skip busy-CPU hold when NOHZ is inactive
+      PM: hibernate: Fix partial snapshot reads
+
+Bean Huo (2):
+      PM / devfreq: Fall back to previous_freq when get_cur_freq() fails
+      PM / devfreq: Add more details to the get_cur_freq() comment
+
+Bilal Hashim (2):
+      rust: cpufreq: mark Policy::data() as unsafe
+      rust: opp: clone cpumask before adding OF table in from_of_cpumask()
+
+Brian Norris (6):
+      PM: runtime: Add Example Driver Patterns section
+      PM: runtime: Drop excess last_busy update from docs
+      PM: runtime: Document automatic last_busy updates for idle/put helper=
+s
+      PM: runtime: Deprecate *_autosuspend() put and guard helpers in
+pm_runtime.h
+      PM: runtime: Update autosuspend helper recommendations in docs
+      PM: runtime: Reduce *_autosuspend() choices in doc Examples
+
+Changyul Lee (1):
+      powercap: Hold control_type->lock when removing a zone ID
+
+Christian Loehle (6):
+      ACPI: CPPC: Order performance-control updates
+      cpufreq: CPPC: Program policy limits during initialization
+      cpuidle: Skip miss accounting for timer broadcast fallbacks
+      cpuidle: Respect latency constraints when accounting below misses
+      cpufreq/amd-pstate: Keep minimum requests within policy limits
+      cpufreq/amd-pstate: Clamp desired perf on resume
+
+Christophe JAILLET (1):
+      powercap: dtpm: Constify some structures
+
+Daniel Lezcano (8):
+      powercap: Add generic zone hierarchy creation helpers
+      selftests/powercap: Add powercap hierarchy creation API tests
+      powercap: dtpm: Remove duplicate RK3399 CPU hierarchy nodes
+      powercap: dtpm: Use generic powercap hierarchy helpers
+      powercap: dtpm: Rename Rockchip virtual node descriptor
+      powercap: dtpm: Add RK3588 hierarchy
+      smpboot: Allow restricting per-CPU threads to a CPU mask
+      powercap: idle_inject: Create per-CPU threads on registration
+
+Florian Fainelli (1):
+      cpupower: Include stdint.h for int64_t in the CPPC helper
+
+Frank Li (2):
+      PM: runtime: fix stub pm_runtime_get_if_active() for !CONFIG_PM
+      PM: runtime: fix stub pm_runtime_get_if_in_use() for !CONFIG_PM
+
+Gyokhan Kochmarla (1):
+      selftests: cpufreq: Disable the runner timeout
+
+Haowen Tu (1):
+      PM: hibernate: Restore PM notifiers on snapshot open failure
+
+Haoxiang Li (6):
+      cpufreq: mediatek-hw: Release resources when hardware enable fails
+      cpufreq: mediatek-hw: Clean up on frequency table creation failure
+      cpufreq: spear: Fix clock reference leak in spear_cpufreq_target()
+      cpufreq: gx-suspmod: Drop the PCI device reference on init failure
+      cpufreq: speedstep: Drop the chipset device reference on failure
+      cpufreq: e_powersaver: Release ACPI data when BIOS limit lookup fails
+
+Jiangtian Feng (2):
+      cpufreq: Allow global boost updates without active capable policies
+      cpufreq: Keep global boost enabled after partial enable
+
+Junlin Li (1):
+      cpufreq: apple-soc: release args.np after of_iomap()
+
+Krzysztof Kozlowski (1):
+      dt-bindings: cpufreq: qcom-cpufreq-nvmem: Simplify bindings
+
+Kuppuswamy Sathyanarayanan (1):
+      cpufreq: intel_pstate: Add Coral Rapids OOB mode support
+
+Li RongQing (2):
+      cpufreq: acpi-cpufreq: fix P-state index mismatch in get_cur_freq_on_=
+cpu()
+      cpufreq: acpi-cpufreq: report filtered-out P-states in extract_msr()
+
+Lo=C3=AFc Minier (1):
+      selftests: cpufreq: Propagate do_test() exit status
+
+Lukas Beckmann (1):
+      cpupower: fix use-after-free and stale limits in frequency-set
+
+Majid Hajiheidari (1):
+      dt-bindings: cpufreq: cpufreq-qcom-hw: Add SM6125 compatible
+
+Malaya Kumar Rout (1):
+      PM / devfreq: userspace: Fix memory leak in userspace_init()
+
+Manuel Ebner (2):
+      cpufreq: longrun: fix typo in kernel-doc
+      cpufreq: longrun: fix kernel-doc warning
+
+Mario Limonciello (7):
+      cpufreq: amd-pstate: Fix NULL dereference in amd_prefcore_param()
+      cpufreq/amd-pstate: Fix EPP extraction in shmem_get_epp()
+      cpufreq/amd-pstate: Fix unit mismatch in amd_pstate_init_freq()
+      cpufreq: amd-pstate: Require exact mode string match
+      cpufreq/amd-pstate-ut: Restore EPP state at end of amd_pstate_ut_epp(=
+)
+      cpufreq/amd-pstate: Snapshot policy limits in
+amd_pstate_update_min_max_limit()
+      cpufreq: amd-pstate: Preserve names for aliased EPP values
+
+Maurice Hieronymus (1):
+      rust: opp: Handle NULL OPP in `config_clks` callback
+
+Nhat-Trieu Huynh-Pham (1):
+      PM: hibernate: exclude unusable free pages from image preallocation
+
+Nicolas Frattaroli (6):
+      dt-bindings: devfreq: event: rockchip,dfi: add clocks to rk3588
+      dt-bindings: devfreq: event: rockchip,dfi: add rk3576
+      PM / devfreq: rockchip-dfi: move to per-variant const structs
+      PM / devfreq: rockchip-dfi: add NO_INTERRUPT perf capability
+      PM / devfreq: rockchip-dfi: use bulk clock APIs
+      PM / devfreq: rockchip-dfi: make RK3588 use its clocks
+
+Pan Chuang (1):
+      PM / devfreq: tegra30: Remove redundant dev_err()
+
+Pengjie Zhang (2):
+      cpufreq: CPPC: Enable boost by default
+      ACPI: CPPC: Tolerate a zero Guaranteed Performance value
+
+Poil Zero (1):
+      cpufreq: rcpufreq_dt: implement software boost support
+
+Prasanth R (1):
+      PM: wakeirq: Clear driver wake IRQs on unbind
+
+Priya Bala Govindasamy (2):
+      rust: rcpufreq_dt: Remove unused `CpumaskVar` from `CPUFreqDTDevice`
+      rust: cpufreq: Add `Send` and `Sync` bounds for `Driver::PData`
+
+Rafael J. Wysocki (12):
+      PM: runtime: Update last_busy before calling rpm_suspend() in rpm_idl=
+e()
+      PM: runtime: Eliminate __pm_runtime_put_autosuspend()
+      intel_idle: Update no_acpi and use_acpi module parameter descriptions
+      intel_idle: Disregard ACPI _CST evaluation returning no states
+      intel_idle: Allow ACPI _CST to be preferred to ACPI _LPI
+      PM: runtime: Add memory barrier before reading last_busy
+      PM: runtime: Avoid suspends without respecting autosuspend delay
+      PM: runtime: Update last_busy in all rpm_idle() paths
+      PM: runtime: Update stale pm_runtime_put_sync() kerneldoc comment
+      PM: runtime: Drop redundant last_busy update from rpm_resume()
+      PM: runtime: Call rpm_idle() in rpm_resume() for active devices
+      PM: runtime: Check refcount value in pm_runtime_release_supplier()
+
+Rajan Yadav (1):
+      cpufreq: sun50i: Handle boards with the allwinner,sun50i-a133 compati=
+ble
+
+Rob Herring (Arm) (1):
+      dt-bindings: opp: Allow 'clock-latency' with dynamically populated OP=
+Ps
+
+Safocl Stollmannovic (1):
+      PM: suspend: fix duplicate extern declarations
+
+Samuel Wu (1):
+      freezer: Check frozen() before freezing() in freeze_task()
+
+Sebastian Reichel (5):
+      PM / devfreq: rockchip-dfi: drop incorrect shift of LP5 bank mode
+      PM / devfreq: rockchip-dfi: initialize dmc_count structs
+      PM / devfreq: rockchip-dfi: move register offsets to variant struct
+      PM / devfreq: rockchip-dfi: prepare support for v4 DDRMON
+      PM / devfreq: rockchip-dfi: add RK3576 support
+
+Sebastien WALD (1):
+      powercap: intel_rapl: Restore power limits after hibernation
+
+Shrikanth Hegde (1):
+      cpuidle: Use cpumask_intersects_and() where applicable
+
+Shubhang Kaushik (1):
+      PM: EM: Fix netlink performance-domain dump pagination
+
+Srinivas Pandruvada (1):
+      powercap: intel_rapl: Use package scope for MSR RAPL on Intel
+except CLX-AP
+
+Stanislav Aleksandrov (2):
+      dt-bindings: cpufreq: qcom-hw: Document Halliday CPUFREQ hardware
+      cpufreq: dt-platdev: Add Halliday to blocklist
+
+Sumeet Pawnikar (2):
+      PM / devfreq: Use %pe to print error pointers symbolically
+      powercap: idle_inject: Fix overflow in duration calculations
+
+Sumit Gupta (17):
+      cpufreq: CPPC: Keep the policy across CPU hotplug
+      ACPI: CPPC: Make autonomous selection helpers take a u64
+      cpufreq: CPPC: Preserve OSPM-set registers across hotplug and unload
+      cpufreq: CPPC: Preserve OSPM-set registers across suspend/resume
+      ACPI: CPPC: Add ospm_nominal_perf support
+      cpufreq: CPPC: Add ospm_nominal_freq attribute
+      cpufreq: CPPC: Reflect the OSPM nominal in boost and limits
+      cpufreq: CPPC: Add autonomous mode boot parameter support
+      cpufreq: tegra194: move MPIDR read to CPU hotplug callback
+      cpufreq: tegra194: remove duplicate counter sampling loops
+      cpufreq: tegra194: add tegra_counter_delta helper
+      cpufreq: tegra194: add per-SoC counter mask
+      cpufreq: tegra194: split MMIO mapping from ACTMON offset
+      dt-bindings: arm: nvidia: Document the Tegra264 CCPLEX cluster
+      cpufreq: tegra194: derive frequency domain from device tree
+      cpufreq: tegra194: Add support for Tegra264
+      arm64: tegra: Add CCPLEX cluster node for Tegra264
+
+Suyuan Wang (3):
+      cpufreq: highbank: Put cpu clock if clk notifier registration fails
+      cpufreq: kirkwood: Put clocks on error and in remove
+      cpufreq: s5pv210: Fix resource leaks on probe error paths
+
+Tian Xuechen (1):
+      cpufreq: s5pv210: Release clock references on policy exit
+
+Triet Hoang (1):
+      PM / devfreq: Convert to DEFINE_SIMPLE_DEV_PM_OPS()
+
+Vineeth Pillai (1):
+      PM / devfreq: Use trace_call__##name() at guarded tracepoint call sit=
+es
+
+Wondertan (1):
+      cpuidle: Do not reinstall the idle handler while paused
+
+Xiong Xin (3):
+      PM: hibernate: reset clean_pages_on_read after load_image()
+      PM: hibernate: do not free the image in place while restore I/O
+is in flight
+      PM: hibernate: flush icache for restored pages from task context
+
+Yaxiong Tian (4):
+      PM / devfreq: Fix possible null pointer issue in devfreq_add_governor=
+()
+      PM / devfreq: Fix available_governors_show() when no governor is set
+      PM / devfreq: Optimize error return value of governor_show()
+      PM / devfreq: Fix governor_store() failing when device has no
+current governor
+
+Yongxin Yang (1):
+      PM: hibernate: Log the hibernation mode on entry
+
+Yuqiang Sun (1):
+      powercap: Do not release the zone when device_register() fails
+
+Zhongqiu Han (2):
+      cpufreq: schedutil: Run irq_work in hardirq context on PREEMPT_RT
+      MAINTAINERS: Add Zhongqiu Han as cpufreq reviewer
+
+Ziheng Wei (1):
+      OPP: unlink opp_table from lazy_opp_tables before freeing
+required_opp_tables
+
+xiong yining (1):
+      selftests: cpufreq: stop CPU hotplug loop after cpufreq update test
+
+---------------
+
+ Documentation/ABI/testing/sysfs-devices-system-cpu |  31 +
+ Documentation/admin-guide/kernel-parameters.txt    |  26 +
+ Documentation/admin-guide/pm/intel_idle.rst        |  16 +-
+ .../arm/tegra/nvidia,tegra-ccplex-cluster.yaml     |  27 +-
+ .../bindings/cpufreq/cpufreq-qcom-hw.yaml          |   4 +
+ .../bindings/cpufreq/qcom-cpufreq-nvmem.yaml       |  78 +-
+ .../bindings/devfreq/event/rockchip,dfi.yaml       |  89 ++-
+ Documentation/devicetree/bindings/opp/opp-v1.yaml  |   4 +-
+ Documentation/driver-api/pm/cpuidle.rst            |  13 +-
+ Documentation/power/pci.rst                        |   4 +-
+ Documentation/power/runtime_pm.rst                 | 584 ++++++++++++++-
+ MAINTAINERS                                        |   1 +
+ arch/arm64/boot/dts/nvidia/tegra264.dtsi           |  21 +
+ drivers/acpi/cppc_acpi.c                           | 377 +++++++---
+ drivers/base/dd.c                                  |   1 +
+ drivers/base/power/clock_ops.c                     |  56 +-
+ drivers/base/power/power.h                         |   3 +
+ drivers/base/power/runtime.c                       |  94 ++-
+ drivers/base/power/wakeirq.c                       |  22 +-
+ drivers/cpufreq/Kconfig.arm                        |   4 +-
+ drivers/cpufreq/acpi-cpufreq.c                     |  13 +-
+ drivers/cpufreq/amd-pstate-ut.c                    |  63 +-
+ drivers/cpufreq/amd-pstate.c                       |  61 +-
+ drivers/cpufreq/amd-pstate.h                       |   4 +-
+ drivers/cpufreq/apple-soc-cpufreq.c                |   6 +-
+ drivers/cpufreq/cppc_cpufreq.c                     | 802 +++++++++++++++++=
+++--
+ drivers/cpufreq/cpufreq-dt-platdev.c               |   2 +
+ drivers/cpufreq/cpufreq.c                          |  15 +-
+ drivers/cpufreq/e_powersaver.c                     |   7 +-
+ drivers/cpufreq/gx-suspmod.c                       |  18 +-
+ drivers/cpufreq/highbank-cpufreq.c                 |   1 +
+ drivers/cpufreq/intel_pstate.c                     |   1 +
+ drivers/cpufreq/kirkwood-cpufreq.c                 |  15 +-
+ drivers/cpufreq/longrun.c                          |   4 +-
+ drivers/cpufreq/mediatek-cpufreq-hw.c              |  31 +-
+ drivers/cpufreq/rcpufreq_dt.rs                     |  13 +-
+ drivers/cpufreq/s5pv210-cpufreq.c                  |  20 +-
+ drivers/cpufreq/spear-cpufreq.c                    |   6 +-
+ drivers/cpufreq/speedstep-ich.c                    |  24 +-
+ drivers/cpufreq/sun50i-cpufreq-nvmem.c             |   1 +
+ drivers/cpufreq/tegra194-cpufreq.c                 | 456 +++++++++---
+ drivers/cpuidle/coupled.c                          |   4 +-
+ drivers/cpuidle/cpuidle.c                          |  28 +-
+ drivers/cpuidle/cpuidle.h                          |   1 +
+ drivers/cpuidle/governors/haltpoll.c               |   2 +-
+ drivers/cpuidle/governors/ladder.c                 |   2 +-
+ drivers/cpuidle/governors/menu.c                   |   2 +-
+ drivers/cpuidle/governors/teo.c                    |   2 +-
+ drivers/devfreq/devfreq.c                          |  68 +-
+ drivers/devfreq/event/rockchip-dfi.c               | 299 +++++---
+ drivers/devfreq/governor_userspace.c               |  13 +-
+ drivers/devfreq/imx-bus.c                          |   4 +-
+ drivers/devfreq/imx8m-ddrc.c                       |   3 +-
+ drivers/devfreq/rk3399_dmc.c                       |   8 +-
+ drivers/devfreq/sun8i-a33-mbus.c                   |   8 +-
+ drivers/devfreq/tegra30-devfreq.c                  |   4 +-
+ drivers/idle/intel_idle.c                          |  22 +-
+ drivers/iommu/arm/arm-smmu/arm-smmu.c              |   7 +-
+ drivers/opp/of.c                                   |   6 +-
+ drivers/powercap/dtpm.c                            | 184 +++--
+ drivers/powercap/dtpm_cpu.c                        |  62 +-
+ drivers/powercap/dtpm_devfreq.c                    |  22 +-
+ drivers/powercap/idle_inject.c                     |  81 ++-
+ drivers/powercap/intel_rapl_common.c               |  15 +-
+ drivers/powercap/powercap_sys.c                    | 218 +++++-
+ drivers/soc/rockchip/dtpm.c                        | 129 +++-
+ include/acpi/cppc_acpi.h                           |  21 +-
+ include/linux/cpuidle.h                            |   2 +-
+ include/linux/devfreq.h                            |   7 +-
+ include/linux/dtpm.h                               |   6 +-
+ include/linux/pm_runtime.h                         | 140 ++--
+ include/linux/powercap.h                           | 205 ++++++
+ include/linux/smpboot.h                            |   6 +
+ include/linux/suspend.h                            |   4 +-
+ kernel/freezer.c                                   |   2 +-
+ kernel/power/em_netlink.c                          |  22 +-
+ kernel/power/hibernate.c                           |  24 +-
+ kernel/power/snapshot.c                            |  35 +-
+ kernel/power/swap.c                                |  58 +-
+ kernel/power/user.c                                |   5 +-
+ kernel/sched/cpufreq_schedutil.c                   |   5 +-
+ kernel/smpboot.c                                   |  45 +-
+ rust/kernel/cpufreq.rs                             |  35 +-
+ rust/kernel/opp.rs                                 |  40 +-
+ tools/power/cpupower/utils/cpufreq-set.c           |  15 +-
+ tools/power/cpupower/utils/helpers/cppc.c          |   1 +
+ tools/testing/selftests/Makefile                   |   1 +
+ tools/testing/selftests/cpufreq/main.sh            |   5 +-
+ tools/testing/selftests/cpufreq/settings           |   5 +
+ tools/testing/selftests/cpufreq/special-tests.sh   |  30 +-
+ tools/testing/selftests/powercap/Kbuild            |   5 +
+ tools/testing/selftests/powercap/Makefile          |  46 ++
+ tools/testing/selftests/powercap/config            |   3 +
+ .../selftests/powercap/powercap_hierarchy.c        | 314 ++++++++
+ .../selftests/powercap/powercap_hierarchy.sh       | 128 ++++
+ 95 files changed, 4390 insertions(+), 1037 deletions(-)
