@@ -1,95 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.65
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797629033;
-	b=u05V1cO/nlC1aac3IWJWwjW6T6VjriJok5ct2S+EI5cdnupupo5Jfdb8QCenr8C71XiA
-	 GbirhXSRATbxjl2uGJGjHeltvwevqHTJ3UxA907tKGFpwKj0Pwv9jlVhsylPbx16yW4lz
-	 YJLjkrr5Bz5jfltwtnd1l0VJekHmWrhBuaJThbmk0V97Fig+/ltIX4AcRYMymVuFRmEz6
-	 yvdnE7P3ZwCSUL+XM9R2MIcp9LqsafWLhaWyhOSQ23Vith9BRGvWcB4DAU7UwR3gK+QkG
-	 W3E2792RnIEFjz+97mZCPdw8iId7Wxqky6P40kSIQF03uLnVr4z/mWN4A6XmGstVzOw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797629033;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Rud94ZyRFhtLQduRqDwSaXf3p1rQpx82l8zxaVYKpH0=;
-	b=Im6dM8aDd/5+qLLPkmQdCZxsUG3K6gld/vHvjsEf7eedJafZ7r4zG1MVsRghhv0JYMbY
-	 f7FrgG4JjFOJKwh4IdiJow6bTsvkIV50gU1fXh3CoB/Wx4yRR4fHJnt7x/VsPaEP1KaXZ
-	 crJmrioXkSCiGA7ePTG675X55yO8f4CsdR4d1V38735K320IbBthldwUZ+3r/eAjOEn7t
-	 ItkW6KVVALtD9OGrlW9u65WrH31eoVJherplgCUVETh5eUxtdyrRq8YB1qtmu+CON0IPo
-	 +WxShtzFosZE/uIDpNCW6DBIismLZX+ConCKGT1uPfT/68AbzwawIeLxkywl1ZBfM8Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=XHoBSBIE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.62.65
-Received: from DM5PR21CU001.outbound.protection.outlook.com (mail-centralusazon11011065.outbound.protection.outlook.com [52.101.62.65])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797629942;
+	b=RVa/IsSb2AfvJBpLr6oeTvWQyiGc2CT6D+18HZ/fEcTA3or05dkS6YVTxcGtPmyiew0Z
+	 flQTFQtFav86A3CeRV7H3mhUz1bfOFblEEA/xaxUcqaaVgnmB3ovk8cEmwZSR/P43FmWs
+	 WddrqL82dqi8yqHXrNUyjLlBa6CihNIp2cO5+iGzgol6NTHEzbZS5xE4A5mOaYGcgxe/U
+	 SriI3sC9AdgTrs/WV+1as5Yq4XsZRzJnGetZ9StteTlcEuztO0HeFQrrm+ydKE7lQo+Cv
+	 oStJtHsmrCpJaUamUtzx3NmfH19q7x9F5PlZjtQcaHAnWps3oex5DODjIpfPXvJQu3g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797629942;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=g+5m79BmrVdLYtdaO4TA26fUupNl5RzpSV1HALTg958=;
+	b=LxmukjYal/3R7EdsW8CmQVwX3tOqy+ppP3aMxEH+/k1uOMpzIsHQA3/hr9AmWOVE2nVE
+	 DKaE0ccgiJrRJa/k/dWDOxs5DASuSX5oJNZD/kYRNJcyg4iem3Xx4BwrjwY7OzeAteRK+
+	 C8yO/o0AO16yZ4Z0tUCt8eKVX4owZXN9SdaNuTr5+kTXUnATftni4p9Xf7ADfaunG8hlS
+	 1aluWDx2mgf13KYLSbcq1y9dLcwluwI1HQ8PHFNHFo5Z3ZP1PpJv2omj3aW2mZGRALr2y
+	 cLakM8EZ81QOgD8ThNwD8j3O34vhpRC+l27bGC/xs9JLyq0Xi3MbpHkjADseE8AEowQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nzcX8OrQ;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D85D606A32D;
-	Fri, 18 Dec 2026 21:23:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D85D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC0CE606A686;
+	Fri, 18 Dec 2026 21:39:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC0CE606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=XHoBSBIE
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=V+sHkyeXOj2SNSoFhrlTJlO6IJSPPNp+9wSrZq6mQddQVTh3AQHtMGQob6V2RCloOoffxEGhvFPTHNIgCjRtfLcENe1flPZxH97uM1b7g9eu+t1rE8HopGRVNY7BC9Ooeh52zpYAq9fF5i6dgwEkrt97KP1ZprCJvsyRSVDYDjUszpVVvU/gKcQst/Kvc9XWqx7AqAeWnBYVbjhzEV3LY+hsEgJw7taFjMtfto8HmUAch5RDBkmNYI8FhmkIMtrfRmIKiZibfY5l1j2eO405bMrlEA6hTkQXht00ImzxhgNCb6BTl1bTUpBxre0y0LACIKa3q/AQw/EfOvIVohlK3A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Rud94ZyRFhtLQduRqDwSaXf3p1rQpx82l8zxaVYKpH0=;
- b=yefhFmg1E+vZmh2kgvxX/g6PpX2JZbIc2HUe4w8xTz/bDGj6OZSiK8q3BssO1SzyQEiYbPOPUmzr8MR2TwZrVFhPMujwH2dORTer7vxAhJtUa+U8B4oj6DZslLG+xh4nP6liE6BLQrmPzD82OOyJldmxVv4qgD+fTE0TGDycsnF+DUOtrSnVFP/gDa3oJzpM1gtorbfc4TGuSdUTOJwDop0hgJ3vGT8SLZm0EhmWGV6I690fw76OhB26SYzNWU0sXvlXg57wbwoQi495eyDigv35f299exqb6YGJdPkm8XKec7lAolEtD3LZgx0p3ucGcprukYNgQ7e+TR9RROjdJg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Rud94ZyRFhtLQduRqDwSaXf3p1rQpx82l8zxaVYKpH0=;
- b=XHoBSBIEzSjHygrU0D+Vh3OjJDrpvVvok6RoiAIbz/MRTczeSaWyezjjhucP3tfABCI1YMlvP/vEwvXSRXT027rMz5zU88dtWv7v2qjxbEPjI/hNGTvSfD9LNxesUIDI9mvDXA9qr8Qe993Ev4JjSMda1UTu0WsdJZk2Rlg509meYQfzu8r0aTDBXY5UUeKhq0qszT6HGjvREBi8pbFAsZljk+KITkSWhthW2YxFmHfyG64cs5wT5Eqp+PteCUKEXUC0CB8zIKrTv2LVTl8Nb8OVsa0kR1/74ewbwleHh99/8aBPA6HdS02uRTFYiWPvR9UfSeWMW/F1XcqneLAvsg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CH0PR12MB5089.namprd12.prod.outlook.com (2603:10b6:610:bc::8)
- by CH3PR12MB8212.namprd12.prod.outlook.com (2603:10b6:610:120::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 21:23:49 +0000
-Received: from CH0PR12MB5089.namprd12.prod.outlook.com
- ([fe80::cb31:7ebf:51e3:d9f6]) by CH0PR12MB5089.namprd12.prod.outlook.com
- ([fe80::cb31:7ebf:51e3:d9f6%4]) with mapi id 15.21.0688.013; Fri, 18 Dec 2026
- 21:23:49 +0000
-From: David Cemin <dcemin@nvidia.com>
-To: Priyank Rathod <rathodpriyank@google.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ACPI: TAD: Check for a missing _GRT return object
-Date: Fri, 18 Dec 2026 13:23:43 -0800
-Message-ID: <20261218212345.1998996-1-dcemin@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218182809.2255707-1-rathodpriyank@google.com>
-References: <20261208000205.1191421-1-dcemin@nvidia.com> <20261218182809.2255707-1-rathodpriyank@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SJ0PR05CA0116.namprd05.prod.outlook.com
- (2603:10b6:a03:334::31) To CH0PR12MB5089.namprd12.prod.outlook.com
- (2603:10b6:610:bc::8)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nzcX8OrQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797629942; x=1829165942;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=g+5m79BmrVdLYtdaO4TA26fUupNl5RzpSV1HALTg958=;
+  b=nzcX8OrQZ6H23rkn4rcRRD2uLAgR9GyKoAj2VA545GPchReO38xN4dC8
+   7jN06JtnmRDhun5kcI50CHX66wLnJ0HcwhXiyYmmym3v8Y2gwe/hTOnEM
+   OPAva1v5FVP/lybaNabZXgmPEBYKBYch6BBQdXCeP7mqHzFZ22w0cZxJi
+   +xwi7wRBXSjNmYpMi1vx1kAOYX/ryUoHaGtpb8SiFWiekJMgWHQkbku7L
+   G8gy2E4fEEQ7lyWB8uudjPSagQ0x/32YcOg1aXltQkhUVVrjTGA2Q43HZ
+   NQuKciGd60L7CisGd/ssfNzXhiFVg1B3B0jihrjGCuowy3sAzmrtRzCd9
+   w==;
+X-CSE-ConnectionGUID: oa6yDTIQTKCxBe7QRP1iHg==
+X-CSE-MsgGUID: 0yfaSVYnSGa3K6xr5Nv2WA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6684594"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="6684594"
+Received: from fmviesa010.fm.intel.com ([10.60.135.150])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:39:01 -0800
+X-CSE-ConnectionGUID: 5sZ3/NmsQS+WoqIqISKBmg==
+X-CSE-MsgGUID: 1Bsl3HY4R6mcwXk7VxLg5w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="18856224"
+Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 13:38:58 -0800
+Date: Fri, 18 Dec 2026 23:38:55 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org,
+	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com,
+	sashal@kernel.org, linux-pm@vger.kernel.org,
+	linux-i2c@vger.kernel.org, stable@vger.kernel.org,
+	regressions@lists.linux.dev,
+	Brian Norris <briannorris@chromium.org>,
+	Andi Shyti <andi.shyti@kernel.org>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+Message-ID: <ayWn7_bArOoex6ez@ashevche-desk.local>
+References: <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
+ <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
+ <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
+ <ayQyh-CFDAVJEjTz@black.igk.intel.com>
+ <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
+ <ayUqP3pmUdgm1eWk@black.igk.intel.com>
+ <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
+ <ayVYHNIcaa5gXYgH@black.igk.intel.com>
+ <CAJZ5v0hfZ4w9mjSViHGLbWa4waBQ1jYBbXfDBVTAj1KcWpV5Vg@mail.gmail.com>
+ <CAJZ5v0ht-V132bM1kXhRd4WW40iAC_QTvkFks0Mr6u_a69z6+w@mail.gmail.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -99,83 +95,178 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH0PR12MB5089:EE_|CH3PR12MB8212:EE_
-X-MS-Office365-Filtering-Correlation-Id: 69b6ff4e-077a-4c23-05d1-08df5d4d34cf
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|23010399003|1800799024|366016|56012099006|4143699003|11063799006|18002099003|22082099003|261022075727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	GAnbdywtniGP1eEPXvdLSoxYiUy25CwC/FVg5CVn8J64W4r72zgHO4tBXkeXPUpLnWYNA875IvDHopkWTuMOjU4xilTIHnOwh+zuT1MYZ49UTNPUvBe5rhzhqoXiOLfmSRFDXSpkAYWXnrrTtOgFZO0mDjuizJfsMZtTF7qyJ0gXpO2eI/SM0BBGjGrISZamPAOxilv8leQrvMRPxWgwidB5TarjVkJum++8JfVlGSIPAAeHUlbT0zXY4AKTtYyoCtlqaZoSqJLjHU/WICVOGikjEHCfjENN0vzILlX1o+jB+heKyh1wTeRgPKRAlV8NlSwxH3t0VuwNT+WEXUkaYpzP4xfxRSBpFLuVXyW92v+CCr0c8IojS1cXaNX+FRnavPQU/WbTwGQaiM+zL6sGkWv6/22opVhwmhHeF3MyCRozyUjayRpfZnjIGHXaWx6uJMnQssRpn2sXCghbQnM8OFWufRTrV5A4M6JmRKiBq8njlQY17dUcvcpDdXbUN2vzboscizkpc+O3RXN/xSppeTuQeu/snvdiBCRvfwWiYneCWFqLH8NQaK4UXK2A2cmYTLLUVi8vlDcxFNd8Q/siRyL14f2RgsgOXwbLad8kDWxL72nT3XzL31D6MGrj09plFJDHIlO5vnBHxchafxjwu2E8h4mszwBF8XUn7wVuUNU=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR12MB5089.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(1800799024)(366016)(56012099006)(4143699003)(11063799006)(18002099003)(22082099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ZHNjaThzcHVxa01XUlNhbGlYWGg5U3pwTVgxQ1dYZFNHY1I5NDNqUlVDbXQ1?=
- =?utf-8?B?RVFHaWtTMWtFQ3N6M2F4RVhGWERobm1uTkhZUXpSRlB1TlY1NXJaTURRL0Zu?=
- =?utf-8?B?VnpXQ09iUUE2cEVZV21iOWVWcEtXRVlTQlh5TWdXNjdwZWtkOGN0MnBrL3pY?=
- =?utf-8?B?SGJRVzdNQzlzZUFoMFRnUGxDamYrY2t6OFRQSG5taW5DRWdWckY0dmdKZmZD?=
- =?utf-8?B?SkRvTXlpb3EveklNblNrOE9WOE9zZ2h4TU1SeWduUjdrRXZFVnZpUHZqeHEx?=
- =?utf-8?B?Nm9mS2pndzhtMllIVjhGVDdBZnRvNVpKMjNGdnRBWkhxVFcxMXFleTlIQm9q?=
- =?utf-8?B?ZWduRys2dmR4ZDNUSWlCbU5XalFNc1V1T1oxWGl0WFYvNERTWWNiNytqWWJO?=
- =?utf-8?B?ZFludHNVQkUvQ3VJU21KRzFpakdUdTM1NFk1NXRSdkpSTTRMR0RwSG96SGNx?=
- =?utf-8?B?ZXFpTm5DSWFhOXlsNWtOUDI1R2o2VXREZ2VJMkRGRzhMbEYwTiswNWNqTEdh?=
- =?utf-8?B?aEZxSlczVUFJNFl4MW9Ub29scWQyOWtjQ3hKU0RpaGtERkNTTnYrU0JiMXFS?=
- =?utf-8?B?OTd5Z3NQQ2tZcXoyUHJkSTdvaGQ3cWVVbFVEQU5FTXBiek5mMGdaajZDUWxw?=
- =?utf-8?B?cUJZc0QzTUZEVFZoY3g3bk0yUHpnblA1MEZaRExvVSthWExtWHZOS3grZTAr?=
- =?utf-8?B?bURUbzZBTlZkT1dOOHNnOHRJQ0UxcHZWV1I2ZTJNSzBUN2poTFJEc3VmM09Z?=
- =?utf-8?B?Vmk4Q1hOMDVhSXVrdXdMS1dwcGo2MGZZcDhMaUlUbjlsYWE1dWlLYjJSazJl?=
- =?utf-8?B?REtEQzFJTXlaR0dDSlBwNC9CU25rVVZORjA3UExPZTdtclduOXZCR0tQS3V3?=
- =?utf-8?B?WXMrZVoxU0VOYVdEcXhkVHIrQWNVcWJhVjZTMHFCNmlaN3FkTnJWM2pkSkVw?=
- =?utf-8?B?SU9yNWxsZ0RWMzlhYzgvR3ZFWER6TjE3N0kySXkrNU1RM3FFQjMvMkJUNHRp?=
- =?utf-8?B?M0xidGREV0FGRDBqSmM5REFDK3pUNit3ckkzVVVTMW1tTEIveFJVeFB1eFlM?=
- =?utf-8?B?Smt1Yko5TnNmRG43WVZ6d3FRbXFRanRyeFlpejZyVGhQMWRVMFNWeDhIdi9i?=
- =?utf-8?B?RG5JRmZGTG9DTGRiQ0loeTlsem1XaFFKSmRidU9qS1ZzNzl2Yy9WVWNsL2xJ?=
- =?utf-8?B?QTluM0tVVUIvMEF3bkdybUZoZ3Q1aGdXNzhxMkNwMm5CdkxucTM5VDdrMzhK?=
- =?utf-8?B?NmlWTTZuaWNXTUFwbi9VZUJyZTdjbGlTQU5maEY2R3VRbmtiNmljcEprTjlx?=
- =?utf-8?B?Um1Fd0U2K0pIUWE2aTZ6a0R3TnlGWGdDeUNLTnQ0Y3VmVXlhRGU4T3M3c2g4?=
- =?utf-8?B?QlFCYUxKZDdQOFc1K1ZMQTAxN1BpL2JwSVcvY0N5WmtTWkZQWFBIVzltY1E3?=
- =?utf-8?B?Slg5ZHBzelUxQzlsTkxmSTl4RWN3bFA4MWQ5Q0NQVHJqS2FQY1RjZ0R1Rm8x?=
- =?utf-8?B?dVduUllub1NqM25SVmQ5TzI4Q3hyZWhRSzM4di9nVnhMemZhekZFTDBsMWFR?=
- =?utf-8?B?emVFbTNON29LdjMrZjIyR1psU3krbFVlZVFIT041eUVvQ01QSXp6VG1YSlh2?=
- =?utf-8?B?Qm9ML0NhWTI5VzdvbmRNZ05pWitjSVdoOFdsMXIwaGRvU2xmZU4xcVNBb2k1?=
- =?utf-8?B?WHVNUzhiRWVFT3JDektkUnhHckhqN01QSGQ0MCtXOEtLZDBBTytBTm10bTQw?=
- =?utf-8?B?RVlVMk92OVBmRnVjTWU1RnBGNFMxRHo0b1lMT3VCL1J6R0sxNlhYY1N1ODlJ?=
- =?utf-8?B?MlpXNGd6a3ZXRUxYanYwNDZadGxJSEM4VThOZHdMZG02RE16Wi9XUGNWT25V?=
- =?utf-8?B?ZENGSDFrTXR6VVNnNURHdjg2K3VwcVN6MW11cTMvYTZ4ZVUrdUxzaHNNRTEz?=
- =?utf-8?B?YnNzOWw1SVI3RXFJdGY0N1pNWklqVEROdHVWeWhDdEE5MmlKb3RhMnplL3E0?=
- =?utf-8?B?K3FDdkRTYnllWS82T245SGxacWZzNElqQjYyTzliOUwycXJHTVFpUkhlSjRK?=
- =?utf-8?B?b3ozcTFkbHE4WXk1anRzQmQzYU5kNDJnSUJqbFptSWtZenZSVHF1NVFQWW8v?=
- =?utf-8?B?ejVWU0tKK0VWNi9OREZmcXlGeTlyY21yb1Qyc0JGL1RWOGZ5c3F4bWkwQnpa?=
- =?utf-8?B?RysrcWQ5VFVUaStRNXVoc3lJVWJmc3NaTEZXOUhvWEl1Q0Y0a3ZFNlFVWWdY?=
- =?utf-8?B?MXJGWVJ5eFZjQ2E3VlhER3BXZmpYdzdrdjF1L3lwUlFXVWFXcnNCR0NkYmlm?=
- =?utf-8?B?SUdsSnBDbFZ2Y3IyV2ltcVF0TDRzckxTZXQzaWxuMWpObHJvSUo1UT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 69b6ff4e-077a-4c23-05d1-08df5d4d34cf
-X-MS-Exchange-CrossTenant-AuthSource: CH0PR12MB5089.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 21:23:49.1744
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 9fgGOEmtjg18xYRxB7zH6eWBS2cm0uJNhtu67NPth4gdWADLOqw9dv7RZMVHF8ANUqG/yKCE+aB8clzvP5t/qA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8212
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAJZ5v0ht-V132bM1kXhRd4WW40iAC_QTvkFks0Mr6u_a69z6+w@mail.gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi Priyank,
+On Fri, Dec 18, 2026 at 08:39:36PM +0100, Rafael J. Wysocki (Intel) wrote:
+> On Fri, Dec 18, 2026 at 7:24 PM Rafael J. Wysocki (Intel)
+> <rafael@kernel.org> wrote:
+> > On Fri, Dec 18, 2026 at 4:58 PM Heikki Krogerus
+> > <heikki.krogerus@linux.intel.com> wrote:
+> > >
+> > > On Fri, Dec 18, 2026 at 02:22:39PM +0100, Rafael J. Wysocki (Intel) wrote:
+> > > > On Fri, Dec 18, 2026 at 1:42 PM Heikki Krogerus
+> > > > <heikki.krogerus@linux.intel.com> wrote:
+> > > > >
+> > > > > > > I only started looking at this issue, so no answers yet, but git-blame
+> > > > > > > gives me a problematic commit beec6b0a30da ("i2c: designware: Use
+> > > > > > > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
+> > > > > > >
+> > > > > > > I don't yet know if it has any effect to this issue, maybe not, but it
+> > > > > > > changes the behaviour, and IMO should be just reverted.
+> > > > > >
+> > > > > > Indeed, reverting commit beec6b0a30da would address the observed
+> > > > > > symptom if I'm not mistaken, although replacing it with
+> > > > > >
+> > > > > > guard(pm_runtime_noresume)(dev->dev);
+> > > > > >
+> > > > > > would be even better.
+> > > > >
+> > > > > I agree.
+> > > >
+> > > > OK, do you want me to send a patch doing that?
+> > >
+> > > Hold on. I'm still not sure I understand everything. :)
+> > >
+> > > That hack was originally introduced in commit cd998ded5c12 ("i2c:
+> > > designware: Prevent runtime suspend during adapter registration"), and
+> > > it appears to be just an optimisation. So do we need it at all,
+> > > especially if it hides issues like this?
+> >
+> > I'd say not necessarily if the suspend vs interrupts issue is addressed.
+> >
+> > It is also a questionable optimization because it may cause a
+> > controller that is never in use to never suspend.
+> >
+> > I think that commit beec6b0a30da ("i2c: designware: Use
+> > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()") was an improvement in
+> > that respect, but by allowing the controller to autosuspend after
+> > probe it uncovered the suspend vs interrupts issue.
+> >
+> > > > > > However, it would not address the general interrupt handler vs runtime
+> > > > > > suspend callback synchronization issue, which might still occur if
+> > > > > > events did not line up properly.
+> > > > >
+> > > > > I'm not sure I understand? The interrupts are enabled only when there
+> > > > > is a transfer after the PM counter has been incremented. When the
+> > > > > transfer completes, the interrupts are disabled, and the PM counter
+> > > > > should get decremented.
+> > > >
+> > > > OK, I missed that part.
+> > > >
+> > > > However, it looks like the probe leaves interrupts enabled.  Otherwise
+> > > > the issue at hand (dropping an interrupt on the floor after probe)
+> > > > would not have been observed.
+> > >
+> > > No, the driver is unconditionally masking all the interrupts in
+> > > probe. If the interrupt is still firing, it's because a i2c child
+> > > device driver has started a transfer, or it's a spurious interrupt.
+> >
+> > I think it is because an i2c child device driver has started a
+> > transfer, but I'm not sure what the exact sequence of events is.
+> >
+> > Suspend disables the controller AFAICS, so what happens when a
+> > transfer is started while it is suspended?
+> >
+> > > > > i2c_dw_xfer()
+> > > > >         # Increment the PM counter
+> > > > >         PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
+> > > > >
+> > > > >         # Enable interrupts
+> > > > >         __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
+> > > > >
+> > > > >                 # Process interrupts
+> > > > >                 i2c_dw_isr_master()
+> > > > >                 ...
+> > > > >                 i2c_dw_isr_master
+> > > > >                 ...
+> > > > >
+> > > > >         # Disable interrupts
+> > > > >         __i2c_dw_write_irq_mask(0)
+> > > > >
+> > > > >         # Done, the PM counter is decremented
+> > > > >
+> > > > > The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
+> > > > > there to cover shared interrupts, but I'm not sure it works like that,
+> > > > > so that probable needs to be fixed. However, the normal flow looks
+> > > > > correct to me. Maybe I'm missing something?
+> > > >
+> > > > The pm_runtime_suspended() call in i2c_dw_isr_master() most likely
+> > > > causes an interrupt is dropped, for example in
+> > > >
+> > > > https://bugzilla-attachments.redhat.com/attachment.cgi?id=2165085
+> > > >
+> > > > Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
+> > > > "irqpoll" option)
+> > > >
+> > > > as the following messages:
+> > > >
+> > > > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3hot -> D0
+> > > > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D0
+> > > >
+> > > > indicate a transition of the controller to D0 and it previously went to D3hot:
+> > > >
+> > > > Dec 08 16:35:37 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D3hot
+> > > >
+> > > > So it looks like an interrupt triggers more or less at resume time,
+> > > > but before pm_runtime_suspended() in i2c_dw_isr_master() can see the
+> > > > change of the runtime PM status, so IRQ_NONE is returned.
+> > >
+> > > I would like to get a confirmation that a transfer has really been
+> > > started when this happens. Otherwise there should be no interrupts
+> > > coming to the driver.
+> >
+> > Let me paste the relevant log snippet without the call trace:
+> 
+> But the call trace really is interesting:
+> 
+> Dec 08 16:35:38 kernel:  ? arch_exit_to_user_mode_prepare.isra.0+0x84/0xa0
+> Dec 08 16:35:38 kernel:  ? do_syscall_64+0xff/0x4a0
+> Dec 08 16:35:38 kernel:  ? move_addr_to_user+0xd6/0x120
+> Dec 08 16:35:38 kernel:  ? ____sys_recvmsg+0x10e/0x200
+> Dec 08 16:35:38 kernel:  ? ___sys_recvmsg+0xd8/0x110
+> Dec 08 16:35:38 kernel:  ? __sys_recvmsg+0xa1/0x100
+> 
+> So it looks like i2c_dw_isr_master() didn't even reach the
+> pm_runtime_suspended() check.  It returned IRQ_NONE after the
+> regmap_read() calls which may very well be because the device was in a
+> low-power state at that point.
+> 
+> Dec 08 16:35:38 kernel:  ? _regmap_read+0x60/0x140
+> Dec 08 16:35:38 kernel:  ? regmap_read+0x59/0x80
+> Dec 08 16:35:38 kernel:  ? i2c_dw_isr_master+0x54/0x120
+> Dec 08 16:35:38 kernel:  ? eoi_ioapic_pin+0x29/0x140
+> Dec 08 16:35:38 kernel:  ? sched_clock+0x11/0x30
+> Dec 08 16:35:38 kernel:  ? sched_clock_cpu+0xf/0x230
+> Dec 08 16:35:38 kernel:  ? handle_fasteoi_irq+0xea/0x1f0
+> Dec 08 16:35:38 kernel:  ? sched_clock_cpu+0xf/0x230
+> Dec 08 16:35:38 kernel:  ? irqentry_exit+0x45/0x740
+> Dec 08 16:35:38 kernel:  ? do_syscall_64+0x37/0x4a0
+> Dec 08 16:35:38 kernel:  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+> 
+> So it looks like the interrupt occurred when the controller was really
+> off with interrupts masked, so it really looks spurious to me.
+> 
+> But this means that the controller generates those spurious interrupts
+> when it is runtime-suspended after probe in 3 boots out of 4.
+> 
+> What can we do about that?
 
-On Fri, 18 Dec 2026 18:28:09 +0000, Priyank Rathod wrote:
-> The fix itself looks right to me, just one nit on the Fixes tag:
-> commit 95c513ec84f7 ("ACPI: Add Time and Alarm Device (TAD) driver")
-> didn't include _GRT yet — acpi_tad_evaluate_grt() was introduced in
-> commit 3230b2b3c1ab ("ACPI: TAD: Add low-level support for real time
-> capability").
+Many of the symptoms ring a bell of a misconfigured PAD (firmware bug),
+here is the thread about it (with the last few messages showing the root cause.
 
-Thanks for checking. You are right, and it is already fixed: v2 has the
-corrected tag (3230b2b3c1ab) and is the version Rafael applied.
+https://lore.kernel.org/r/51388859-bf5f-484c-9937-8f6883393b4d@app.fastmail.com
 
-v2: https://lore.kernel.org/r/20261208213637.147503-1-dcemin@nvidia.com
+Can owner of the problematic HW try to revert
+9140ce47872b ("idma64: Don't try to serve interrupts when device is powered off")
+and see if it helps.
 
-Thanks,
-David
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
