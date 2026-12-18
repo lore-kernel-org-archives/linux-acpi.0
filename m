@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.84
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797589026;
-	b=uz47T0RGaAjEfHHU6m/0H5bZjcrdOjN9WvOEcgB96nSfNqH/cTn1BPVSi9a//xPCV/sZ
-	 ta8N1tl7R/NghkMIHNZEmTPdXvr8QkAeC6fPStYSClwE3uYbyfwqaEfEpQDgDQEzoiiCt
-	 Z0oaKOoINEUpTNAL/R3TadMIIRdsg7ZjIURKMkG88f4o6Dp2ozuAN6svR7VLBEzKDfUZg
-	 zOuXuxkZ5uKim+vp5dE23n20s2hB8k1UUyNk1oyhCr8NhI6HWONL2zvWvruuv312iSOge
-	 dxcNE9QLPzXzSg8p+4z1SlnuAtXXc5jqoo8Sqc7xbCW1sP6h7QGxhgjEL4g3Bqx84Rg==
+	t=1797595727;
+	b=bb5Gq7+xgQn6wLbATLgkglOjy11QA/QiqNxZ/BLcXzxza6uZRspXuerodntXHcfZ2LHb
+	 dmyZTXLEAt70QwNYZmA7bPyCUx03ZJhYlL2cL9NuF5uIxp4GxwZxrdHlZGShdBzhJ625M
+	 WecWVjFe/ljrbk05VTMFvaxAqyqGnX3B4hQ7YESUYkqaibYW9JjMJg2boIvyyGKhT+Htb
+	 L2kEvQtYjW7FDyFfS/PJCYfLTt8HM3668m/9xxTA/MXPxL/TPIEG3qamHF2FG/6zwnQ+u
+	 JXV2E6g9sc0EwD3hHE0twH/bXcONSZZiu1AdcwupFRb1r0Un27VIl1DcQDO0jpgQUHg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589026;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=T7eEH93nE0np6MrjW8jhbD2lKZUp5rx6p32e7FIBzWA=;
-	b=XDhO2nnLFIkPJqcuFYcUzcExl+7WnLRmGv4UqcuLOHB6vl/MDXl1KCtKn1Hc0xSr3ake
-	 94d8rr/5R5FNQRTc5d0gcmhb9HSXOKX0U8kb/aDQAnkFtQhmZgR562ozpMx/j30nm1ski
-	 lH5kU1LbA8m/gG9hqk4Xq3daIl2PYhU30Ur3S0Y/YUp6XLlaV8cDrS6AwX1774U1jcZQh
-	 9PHHln3sY3ux8H1oy8mPvjS9ocS/0+0lutOv0oIkfnqTHBKWa1PnQYCwHczCWn5L+ZIsi
-	 TN1TBtXWOzcmp1NP26inJPL5Epm2zs4waW73Y/Cn8Y7ez2Ivba/nsdPBVfaj6e0yDdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595727;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=R77eG3KBWdjBdTQTdi1hRkviLOEMkpJSyIR9mu4+v+Y=;
+	b=RoL9PTEh1EZqUBh1vnlnrrI15yvtanpw6TZzRMFRO6eqvuR1WqZuGbmxzLBW6DZPM7No
+	 s34SmVh9QpiVEex0C+sIXST1BBXpKUZvB7nRsn2crbPN2OB5YkxWq0NUM2Voei5jkKA/2
+	 jl7b8jUpLc2PNGmqkUL3aFcBZfJEdTzfJkuLS7fJJ06uiQtyZk4vSIpvYVUOAD6ktlQpD
+	 i/40dG/WxkfPpDdmN4kuie0dxJk3d4hfYmUe/fwkq1J5gvd7Af9WpG2RENWGkdg2wMPw0
+	 +SPbjPww5Ws7bluJZzFIjf1zai9mn7jcCZMISwj2K5N/K5wmuVCp0IMazW+COFrB52g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfFYSCAF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b="K+/tIVa/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.84
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazolkn19013084.outbound.protection.outlook.com [52.103.14.84])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF019606A32D;
-	Fri, 18 Dec 2026 10:17:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36AF2606A32D;
+	Fri, 18 Dec 2026 12:08:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36AF2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfFYSCAF
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797589026;
-	b=po7X/W8PHUOzu+WldoZTh6W5Yx1uHy0tg5Xw/8ebHYpzY8tQZTaR8QgnJ8bYKNTz7QQF
-	 VGrbJertzwRXSuZLe848QLwg+uYexBHC9JK5GeUFJQDDReoIZr/ilx3MEUCOlFceWxC5r
-	 imzbfEAO1HyOluQE+PiWgcScbwnTBSM7TzhXAcsovrBevDICC6a3iP8cr0BeB92+jRB10
-	 j8l400Hu7HP+n8AD3g82hhN4GVPSyilNFqRxfZJoIocohorxc5L3pLL8eeMCqMNl9sk2S
-	 hEEdVZ7LKpVffekGwWoChVu5jYjRXYFwtrQq8JRfrgbUx6KIbOO/Eh4zKFpkb3P780Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797589026;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=T7eEH93nE0np6MrjW8jhbD2lKZUp5rx6p32e7FIBzWA=;
-	b=uGjuxMeuGAMFTzIEEi00FhEKWgCf1XDCwOE7CiGB2aK6yFLv+z1yV62WAJAWenR3ff8o
-	 RbkVQXQTsDTVE2fQRXTv4hb1+muFbYFWPPCJBblxZwWfeLfSazYvqSOYdFiIhSHE7QCtb
-	 N23JOR57qi96I7DJpPQwI3ZxHzh247B0FBTO8GxviJGcxFAPnAKlahVbk+zDHJOkNcHmM
-	 c5SxTaux0e5oPxCuoRHEcaFCfuzpsmDqD6Rl/DA535hPDCi5ijHpmbvLkTyQaq80tFj3T
-	 1hVgFXyx+3kttWxBf/yxh6Pm3Dqm59HBx4SVsSd9UM2tDanl0ThoI5BvS41FnQUhrAg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AB4D41F000D9;
-	Fri, 18 Dec 2026 10:17:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797589026;
-	bh=T7eEH93nE0np6MrjW8jhbD2lKZUp5rx6p32e7FIBzWA=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=IfFYSCAFs4mmm/4jHTGKEei0HTSQAVYdWcuMeE6TljJXo2oMs5M/fAcK/Tp6yUFGO
-	 bSQC9lPiMKOiExF97ssQynEpckWwxYSMwdc5bQq9nyZBMuCabAFRspgpucA6R4fLMJ
-	 Yj2Y3DzienFRPhVNNrh3hNr0sh2ls8fmqd/v6YVr/5Wtar51iUzQEr+xSFrqt3xpvZ
-	 KSc1I235zYoDmOO07X3u7sI/xXtNFSISbsOTApv0//3ShjO0bCrsw0Npa9/AptLOFZ
-	 VUGNfGNC90Yckv6rg/MoSUwQ4HFq1AvX4yJQPntp5xTNahoxseh4PHE21IQujNp21S
-	 Cp/lovgwLvd8Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 08BDF55211;
-	Fri, 18 Dec 2026 10:17:05 +0000 (UTC)
-From: Alexandru Marc Serdeliuc via B4 Relay <devnull+serdeliuk.yahoo.com@kernel.org>
-Subject: [PATCH 0/2] platform: Make platform_profile work without ACPI
-Date: Fri, 18 Dec 2026 11:18:08 +0100
-Message-Id: <20261218-platform-profile-generic-v1-0-5740bee32e4c@yahoo.com>
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=K+/tIVa/
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dWNxo04x/eY9kzhlv7z/2S5pZv+ygGRLfWHgtnnk4uqiSxLSG5H/6d8XCnqr0F7XLJYrVf21q8a7pnYeC8rvg//UOCJkSMOQ+ep3kJ3/dYvZMWKXp7zhP8BQn7PXF8NMhmg5qiXarWyVYhD5lbVhm7MnR53cQ2DsnccGMn5NYe5yjePbJOCDkQfsMxarz9Yj/brZ3A7/uNPq6r6zteJCrLYMzmWNFMSLbM13YuppY6xf4kjFXPSoCu2LI/VZJtGxWDG/Kut82I8DaMsVZSehwnVMSiClwN/f1VIfIwz0fc9Ke4m3km7ZFX9SXJ32BkmP7zqvCILb1UYynzxVwGF5JA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=R77eG3KBWdjBdTQTdi1hRkviLOEMkpJSyIR9mu4+v+Y=;
+ b=YDtfT9IMJiRdXWcuG4nvPDCFEXXRwvI3CXPj4L3K7rYETLR0l4jcBosQaJCTy3f36JAVUc4h0uB38UgpBOhubx61hAoGUOPToK3A6W7NKVuKGfKh+TlDOLOkcyWXQ9zvWLs7CNtIoP9w8Aui3DmEweoiJrm3if4wiWBPRU5aYl5JZknrc1lVwuXWafyvO6d3tEzIZ/7TOL7wui7/s1salsf6NIpQvJdJ/KGz3d1ro8Br9U8WTytlVMAaxLpte1X9id51WdXRmyN8CCWRbcucqHOMB/j4bqVxjwHrub11UuLAN9MIfDcWm6cZ7iAFMaya9p+tMx0Uy2svnt7A8WRh+g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=R77eG3KBWdjBdTQTdi1hRkviLOEMkpJSyIR9mu4+v+Y=;
+ b=K+/tIVa/dFoxfaVYDFUhQH1Vs48AM+b3qYjP2dZA8Bq7fwfkmJefHbBxqbRcEOYQBfmvXw2s8hhEz66R2SdJx2ERKrXmcSbtIj8pb+AviC890O11GVIIn2sNHOByyVWrhISh4yUzNXfcvnOvC837HcSqAXpz0hzQN/eq30Aoz6MfQg4uZQOBPkrXGVV9D+XnJontJp55qalrWRyhjluWctJ5eEGZkOjJ8YyLELOEWuOw53s4afJZ1Se/Cap+ZXeTIFjKq2ouIlZ1TH3rArzHVXWAclgpKmze8LtyssqeaLzV0cm9JSeB4oYJbUaTQrMR0v7ywpwnEpnDaRPEnhyqvQ==
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
+ by PH7PR12MB7305.namprd12.prod.outlook.com (2603:10b6:510:209::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Fri, 18 Dec
+ 2026 12:08:43 +0000
+Received: from SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
+ ([fe80::9875:58c0:928e:cf0a%3]) with mapi id 15.21.0688.018; Fri, 18 Dec 2026
+ 12:08:43 +0000
+From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
+To: Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Aaron Tomlin <atomlin@atomlin.com>
+Cc: linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>,
+	linux-acpi@vger.kernel.org,
+	Rob Herring <robh@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	devicetree@vger.kernel.org,
+	Victor Chernyakin <chernyakin.victor.j@outlook.com>
+Subject: [PATCH] module: make MODULE_DEVICE_TABLE({of,acpi}, ...) a no-op when CONFIG_{OF,ACPI}=n
+Date: Fri, 18 Dec 2026 06:08:32 -0600
+Message-ID:
+ <SN1PR12MB25280156A5E882AD220B9E63A55C2@SN1PR12MB2528.namprd12.prod.outlook.com>
+X-Mailer: git-send-email 2.53.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: CH0PR13CA0033.namprd13.prod.outlook.com
+ (2603:10b6:610:b2::8) To SN1PR12MB2528.namprd12.prod.outlook.com
+ (2603:10b6:802:28::33)
+X-Microsoft-Original-Message-ID:
+ <20261218120833.47228-1-chernyakin.victor.j@outlook.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -83,94 +104,120 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAGAIJWsC/x3MwQqEIBCA4VeJOe+ASkjtqywdRMcaKJUxlkB69
- 6Tjd/j/BpWEqcJ3aCD058o5dejPAH5zaSXk0A1GGauNnrDs7oxZDiySI++EK6W+8DjZcZ5t8Eo
- FBz0vQpGvd/1b7vsBxfPIsmoAAAA=
-X-Change-ID: 20261218-platform-profile-generic-864996dc00da
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Len Brown <lenb@kernel.org>, Armin Wolf <W_Armin@gmx.de>, 
- Mario Limonciello <superm1@kernel.org>, Janne Grunau <j@jannau.net>, 
- linux-acpi@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589088; l=3081;
- i=serdeliuk@yahoo.com; s=20240326; h=from:subject:message-id;
- bh=IXBe/CYPp95HqEispCK7ZhD/1avdx6HxgCeKcM+30W8=;
- b=OPtd3NyCEefK/J7PsymStQDJlnYk984dOjrI8hl12wWvYMWbOiyYPQ0T/Yf7q1do/II4qmi3a
- Aph2DaynSjFBevGRMkNWTIdQHa61xyaqBiBOVtA0ckCe4mmaP/kiRs7
-X-Developer-Key: i=serdeliuk@yahoo.com; a=ed25519;
- pk=aWyveUE11qfDOOlRIFayXukrNn39BvZ9k9uq94dAsgY=
-X-Endpoint-Received: by B4 Relay for serdeliuk@yahoo.com/20240326 with
- auth_id=147
-X-Original-From: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
-Reply-To: serdeliuk@yahoo.com
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|PH7PR12MB7305:EE_
+X-MS-Office365-Filtering-Correlation-Id: dd567b6f-30c1-41b6-7aa4-08df5cffa883
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|39105399006|24021099003|22091999003|25010399006|24121999003|5072599009|260925184616899003|8060799015|5062599005|4140399003|15080799012|23021999003|19110799012|40105399003|41105399003|26121999007|18071099003|440099028|3412199025|1710799026;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?3lLDTZjtCGfgOZs77iAN1m+bkzaXQJ+BbZ8SoXPekMKN5gNs/gV656OHz4sO?=
+ =?us-ascii?Q?Dgbj3unNs65/9xOaxQfrYUdNJ7yFf27GUy4yZDl028l6pKT31UYuGCbqnpeW?=
+ =?us-ascii?Q?zAz3IHHs6E6jSyq1A9+A8Zr5pImEGN6IadoqjH9nqR81EwlT+t1Z1Hb6U376?=
+ =?us-ascii?Q?n/nl/RBc5jMklny6/HmPE7iJYrwLiwIwRkP7sWEtVvVC2f424lpqXQqckjAZ?=
+ =?us-ascii?Q?OKBgcjOkBY47xk8Ej5MqxsFXYsuwhEtQu7CqirQ9+eLuH+WpN44mTZB8ef42?=
+ =?us-ascii?Q?/BhaOYhSN7RCTiQ0q1kOoCulbxSmLKOGnzXdDbw76+XBvSrQHMCVlaAldiKf?=
+ =?us-ascii?Q?yfhn/Y72jXNtcMPJW1CAPNkhhMoHYpGLSxuN4bfB0pxAMxYUtOm+eKvqYoXL?=
+ =?us-ascii?Q?zB3Yf63LQWsU57ED0JGRZKvghO+m6uhiaWO4z397CaxKe4TX5B+DbyEs+94e?=
+ =?us-ascii?Q?dI4BCWuHxiW4lKuMi8AVvSNqsp5FsnuCDcIrcICgrLWOCYAAIKe+/0/axvv7?=
+ =?us-ascii?Q?PlZcAD7X4WYEpoNiW6a7pG2pdBuHFnekylYcBa0cQCxII1A/T9IMpxXusH4y?=
+ =?us-ascii?Q?T9umk6NIDmp+MCczE7v5R9FY66wXcbw3DHBp4ja4ELL09Z0lb391SYrDybAE?=
+ =?us-ascii?Q?Viu3J7fLEtD0QJhb737Cbwu0W3I0FHkewV7fD5+RLJBK1R/agu4XRvl2F/lP?=
+ =?us-ascii?Q?b9zQTIcLo2q5dcZOvaIGtR8AMt1plo5WxbxzGsqgHzBslioJ+NvQJvJ2MSB1?=
+ =?us-ascii?Q?MuNeRqHohPOjwYdSaUo0aynojfv68hr6T5Q7O1+30twIujGc7JHmfaxNf497?=
+ =?us-ascii?Q?MEycOsbkpJkbiJ013pMGnpFeYI8wggMzPWF6ZDJaXUnebQaHk99gnMPNg2Iq?=
+ =?us-ascii?Q?ZnShGUh/cEPZcYKs2ieNOWwyUHEqhUlItmpxqlBl82z3hm/UV4npvjT6aqnf?=
+ =?us-ascii?Q?ZdNMXY2QXJQpwmNAdQeum/xEwDfIOaARYmVl5kseUxTgJsdvo7q0sckNU5aF?=
+ =?us-ascii?Q?pABd7AQPN6qPb3EUQUSHdhx3OE3fJv2okS2ReWa9g/gf0rniH8CcCFyw1axO?=
+ =?us-ascii?Q?HE9vf4v4pev4LShLjonAr5+7BrqEnhur42DolUNpGCyRnHgNWi74V82FCFVN?=
+ =?us-ascii?Q?sHqUb37sswbrSo5FPnvOgc7Ow/gJjHq5nQ=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Mk8MNDRKe7f1gTZiLyxsOq72wmCb/H5OeC4jYW3k+rRwMUBrOMkRHnr53pZG?=
+ =?us-ascii?Q?LbbyJf+5g6jNpoi+i4HVQDQneroZT/sB3m6fhj25eoEC5w6kAUaw3l9eTpzv?=
+ =?us-ascii?Q?LzW/w/K471zxFfPtsmjeDsOIl26SoIlMGCEuGLaoWMtLB2Rl8fd1DTrKWTr/?=
+ =?us-ascii?Q?520hyOe7TD/z8apSJuVi4UVvzyuM1P0pAMxsUyWTnrEJN3K/mO5jIsn59hie?=
+ =?us-ascii?Q?3guVFBdZAj/jPOPpD/ORXFTloTQdUsUbzYuuAzhvYFnA4td/WUQun/+sMwpk?=
+ =?us-ascii?Q?9mayUBjTMnHO9Xja6QnIRtcGb8lRwB9SzLXj923SGDr7dQ2RbbvB/wFN3JGi?=
+ =?us-ascii?Q?cDnoXpUsCtBU26ovY/yVlkwQKazcENsLBq3e6n6TBpU07XXYrpbzidGPRM9x?=
+ =?us-ascii?Q?Khaa9bwJ+g3MXvCLc+7Xrpl6vm4D5rpQYqps7Vu7TOh/MfxuYHLLl4rUxAqi?=
+ =?us-ascii?Q?cZAn37W7ovXxCxRbya4ZRfn91qOx6uPWuEMUzEMwWHKYOYOuz5gsi19t3fH+?=
+ =?us-ascii?Q?XOdkKHMBEsWEishgbkj23Poj+GyOztX0zpNIi30wmyuy1xrmEdE4H0hMn68w?=
+ =?us-ascii?Q?Ne1IaeSp736DHQW26Jkz/pB63QpUNXqHMmgu5ols79I9sfEveL6DTYuJlQwf?=
+ =?us-ascii?Q?WzpuTmJb+mkna4uhwnMpdv5KGNYkQBrABFRCvtiMXMkJs+JeC4+XD4rdu2uG?=
+ =?us-ascii?Q?y/lnx/UyNIUnaIN4dYR3b/e3p85cToUTjuDMQbuyMZJfpJEQG2nukJUWi5z4?=
+ =?us-ascii?Q?/FcQLaZE7egEmIq9vxF4a5QHgME+1bcQurdH9dC0v7dwi5a+u8RRpnHH9vI1?=
+ =?us-ascii?Q?Gs79qwssQYTVHBO8vud1HEemsT1LdzvivSbnv2HipHS2uYO/qNzeI6SXwRab?=
+ =?us-ascii?Q?MbSNzeeLUxY7C8LaudYU8JKzAj6E4QH4PA2s1oYqjzTCd6H5Si5n2C3bNkeT?=
+ =?us-ascii?Q?f/WpvPLgOttrrm59xaPuZM/hRRcs5ALYxxPA7lVtI0/O5qQDWbTw4H5BU3Fe?=
+ =?us-ascii?Q?VwMtIsZMSxk9+bzrgbyAM1ADesrpVZY5t5Y2bWCWJJrTDs7Op7uPKZZYbwc7?=
+ =?us-ascii?Q?3TBK95Nd6sJn7r7Y/6958iJw1KlpAQWQBqK7FheZ574ifXqQvIa3k+CQ7KM7?=
+ =?us-ascii?Q?Wd4ZSNo+OsvGUMsKWno24bsriz//EathGIyXiBNICpPnbZnSACsOwTopLHag?=
+ =?us-ascii?Q?jIOiBPopPc9jWZ5T93rn62ixgrdjU0Ub4LZomWv5hpWjqJqzBV347Dzw0HOg?=
+ =?us-ascii?Q?FcwQSHFf7D/m6fVxPnFZl+WuZVp6ZduuknsUcElTbuJzKxvg05wcFHhmxPKy?=
+ =?us-ascii?Q?/3EqmcSkWmsPmcHmnzNMgVD8hWjzooE5ALVUrGIs7MHmh2vPDQoW8DYurp3N?=
+ =?us-ascii?Q?GH1R30ymVPjPHbSzF2JwTLLRc5tL4y9PU85+EVkp8TyBwtcmBw=3D=3D?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: dd567b6f-30c1-41b6-7aa4-08df5cffa883
+X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 12:08:43.3134
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7305
 
-Arm laptops, like the ones with a Snapdragon X1, boot Linux with a
-devicetree and without ACPI. Their embedded controllers have fan or
-power profiles, and platform_profile is the interface that desktops
-use to show and change them. This series makes platform_profile work
-on these devices.
+MODULE_DEVICE_TABLE is currently not a zero-overhead abstraction;
+it emits a device table into the compiled object even when the
+config option necessary for using that device table is not set.
+Drivers are forced to either accept this overhead, or go out of
+their way to guard their device tables with #ifdef's. This
+patch makes making this choice unnecessary.
 
-platform_profile has a class interface in /sys/class/platform-profile/
-since 6.14, and it does not need ACPI. Only the legacy files in
-/sys/firmware/acpi/ do. Since commit dd133162c9cf ("ACPI:
-platform_profile: Avoid initializing on non-ACPI platforms") the module
-refuses to load without ACPI, so laptops that boot with a devicetree
-get no platform profiles at all.
+This patch limits itself to OF and ACPI tables because those two
+seem to be by far the most common types that drivers want to
+only conditionally compile. If there are other table types
+that could benefit, they can be easily added in a future patch.
 
-When a fix for this was sent in May 2025, the answer was to convert the
-driver into a generic one first:
-https://lore.kernel.org/all/CAJZ5v0icRdTSToaKbdf=MdRin4NyB2MstUVaQo8VR6-n7DkVMQ@mail.gmail.com/
-
-This series does that. Patch 1 moves the code to drivers/platform/
-under a new PLATFORM_PROFILE symbol. ACPI_PLATFORM_PROFILE stays and
-selects it, so the drivers that use it need no change. I can convert
-them and drop the old symbol in a follow-up if that is preferred.
-Patch 2 drops the ACPI dependency and creates the legacy files only
-when ACPI is there.
-
-My EC driver for the ASUS Zenbook A14 offers four fan profiles through
-platform_profile and is under review:
-https://lore.kernel.org/r/20261216-b4-asus-hamoa-ec-v1-0-54a0ac6944de@yahoo.com
-A downstream driver for the Apple silicon Macs carries its own fix for
-the same reason, and hid-lenovo moved to KEY_PERFORMANCE because of it
-in commit 8599049a9685 ("HID: lenovo: Use KEY_PERFORMANCE instead of
-ACPI's platform_profile").
-
-power-profiles-daemon reads the class devices directly since:
-https://gitlab.freedesktop.org/upower/power-profiles-daemon/-/commit/f218cdb7584d98ecfd44f3524041ea2d75ed5ae0
-
-Tested on my Zenbook A14 (UX3407QA, Snapdragon X1) booted with a
-devicetree. The class device shows up, power-profiles-daemon switches
-the profiles, and nothing is created in /sys/firmware/acpi/. Built with
-W=1 on arm64 with and without ACPI, and on x86_64 with platform_profile
-built in next to amd-pstate.
-
-Signed-off-by: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+Signed-off-by: Victor Chernyakin <chernyakin.victor.j@outlook.com>
 ---
-Alexandru Marc Serdeliuc (2):
-      platform: Move platform_profile out of drivers/acpi
-      platform: platform_profile: Work on systems without ACPI
+To test, I set CONFIG_OF=n, compiled a driver that uses
+MODULE_DEVICE_TABLE(of, ...), and saw "alias: of:..." in
+its modinfo and "__mod_device_table__..._of_..." in its symbol table.
+Then I applied this patch, recompiled, and both were gone.
 
- .../userspace-api/sysfs-platform_profile.rst       |  3 ++
- MAINTAINERS                                        |  2 +
- drivers/acpi/Kconfig                               |  2 +
- drivers/acpi/Makefile                              |  1 -
- drivers/platform/Kconfig                           |  3 ++
- drivers/platform/Makefile                          |  1 +
- drivers/{acpi => platform}/platform_profile.c      | 56 ++++++++++++++++------
- 7 files changed, 52 insertions(+), 16 deletions(-)
 ---
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261218-platform-profile-generic-864996dc00da
+ include/linux/module.h | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-Best regards,
+diff --git a/include/linux/module.h b/include/linux/module.h
+index 96cc98568eea..83d2426f163b 100644
+--- a/include/linux/module.h
++++ b/include/linux/module.h
+@@ -251,10 +251,20 @@ struct module_kobject *lookup_or_create_module_kobject(const char *name);
+ 	__PASTE(type,			\
+ 	__PASTE(__, name))))))
+ 
++/* Evaluates to __maybe_unused if cond evaluates to 0, __always_used otherwise.
++ * Modelled after the implementation of macros like __and() in kconfig.h.
++ */
++#define __used_if_placeholder_0 0,
++#define __used_if(cond) ___used_if(__PASTE(__used_if_placeholder_, cond))
++#define ___used_if(cond) __take_second_arg(cond __maybe_unused, __always_used)
++
++#define __is_device_table_enabled_acpi	IS_ENABLED(CONFIG_ACPI)
++#define __is_device_table_enabled_of	IS_ENABLED(CONFIG_OF)
++
+ /* Creates an alias so file2alias.c can find device table. */
+ #define MODULE_DEVICE_TABLE(type, name)					\
+ static typeof(name) __mod_device_table(type, name)			\
+-  __attribute__ ((used, alias(__stringify(name))))
++	__used_if(__PASTE(__is_device_table_enabled_, type)) __alias(name)
+ 
+ /* Version of form [<epoch>:]<version>[-<extra-version>].
+  * Or for CVS/RCS ID version, everything but the number is stripped.
 -- 
-Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
-
+2.53.0
 
