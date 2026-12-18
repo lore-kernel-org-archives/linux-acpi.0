@@ -1,102 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797572908;
-	b=pHlcfsuVG77WDnj8ZM3SdL8vRX0Oy+n60K45pQ4OFji2n2nOjCmo4pJvNFW/UtROjjth
-	 CcBt/3Xl6MzcVYXae08RZOmYZysKnRVwbaSa5N1y9rIiluvi4X+1xjni38AM5BkzUFM94
-	 k/Dq8ziMWa8k0TSsjYtKWaWwWvggL4uguOvEcNL0B5a0X6O+qc++jbIXYfzFbW1T/OOqo
-	 dLdW6umqLS98dMdYRVACaSuyDnAqapk7bEZcuYtHbX9qK/rt1LX3gqkpizvBhfJ3Gh6Rq
-	 udYs7KafGUS5zWzpb1byRsqBvUIv3wKZEMqP6aoXargSpiEQnLO0EhLZRf9Fci1+lDg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797572908;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=H0TgqZH/+AVq2gj9OuPhoxc58pXYk1JzOKgj1HWPBy4=;
-	b=0qhcdz/dk5P/9Y9t+yPwx3vEI3Vbdj0NOx2uRfOwo/RWGd4oT4e6jYocHM9/GtfruOx1
-	 6QGOKCp3ft2acGvbMuUNvxQIkxqcRYy+KiYz3fdBAC7CFmoZILVCXfWdTWRo32HFoWHXT
-	 9R2TsPkjvIEbECR3rfeeTV4Ks4rt58CJdn2gXTh9rIJfft+mKuT6DN/MO2gLk6Xh2DhWH
-	 dIg+uFnloy9VzFqI6X66kTdRsTZ5nFsfUeVMhRJS/gFXXx4Lw2qvTd+6fCskTTD7Vwdj6
-	 EfVEgaLssOSg2nd+G+Syu4ZawReG0NHPYDPbepfV1FBn+feGNMi5GwLvc3qVvxpEiWw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=brainfault.org;
-	spf=none smtp.mailfrom=brainfault.org;
-	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=mcH6x0Os;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797573100;
+	b=qDHawsxuuB5y9Y7kL3i/gja9yKTEDWLcoS8hIXpk1VHSTKclCuizmhHLCRo7cSK9kQLP
+	 kcNWYmu1MKZbufC/sJ4kppdNf0qaFXofBbKKKYGydgeE3BUvyd1XNc+fs4Jl+FafsNFHZ
+	 HYFGwkkaxajYPN082DqVQToF7C+SRBy2bzpkLO1NtXsv/01fG+WeB2PeFsnvViG0+q3Ao
+	 sFzwxqOqZnNMbKeMnFHDgxTKRt3sk19lYJq0XhaHp3RH4uJDf0MhnKrUt87QUwGgfkEMl
+	 FixvmZJebUc8r2KbjRK8tvtfOBUBYjUY+QvjFEOjBMUwCUWt9btL4d6NqFfMIneC/rQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797573100;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=pm0pQ5SMDfcqV2MkFJuV4xlEmY9ODqC6ta0qNA/L9zE=;
+	b=rbjIN6jhVY7jfbyNZJfbMAEoORt2pELmUCXJv+1oA/Ift9JQ0vDOPGEMMJrAS9kQNARK
+	 uRl7TIDQOMx0LnJybtzndfbzObzrJdSWAdcMexIkb35y+weRuBTP6HLxCbv37391e+4Lz
+	 uCJevYpwYfUn8KRKyjrNC7rysc7nr3bwnFAjWxMGwh92/RtOwGX4UWXQHm/CTFs/85i5U
+	 dasEI1PJd75W4nn2DhUqNgdJX4YKvY0hmPCN5z8pHiuYEIBmabFXXLh5QsiwOX7GdAYud
+	 lxthdXg2BfCjwP1y1fEqNoHsQ+RD+bLcBnSh/meoFNC45uD+u2NtVqaGCRdQMp3nLMQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=THFFPt+N;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eVSoDenQ;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2FCC606A32D
-	for <linux-acpi@vger.kernel.org>; Fri, 18 Dec 2026 05:48:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2FCC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DDA0606A32D
+	for <linux-acpi@vger.kernel.org>; Fri, 18 Dec 2026 05:51:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DDA0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=mcH6x0Os
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so12237625e9.2
-        for <linux-acpi@vger.kernel.org>; Thu, 17 Dec 2026 21:48:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797572906; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sBPCP/XEddCTjUjZ8q5vD/8IeQVA2FmlrnxCkhY2Cct8+2PFF5PMhf1NFsNisOFDbr
-         BZbPjz1iGCdJU2otkZDx4uemlOHbqhcNuBjgxkc331VHB59D4ofbJ+Pjy0e+KM5TafBr
-         VklC4Wpb/3wcMvVVvJQB/IAa6JeaXC0J7IuPErC4TKjp1pId0PKfce4ux24hBD3du/Be
-         wR/Zt3pgMMH7BIJ+rE9iMquBhoEdvTqMgMwRx7bp+DrAyTZ9P3eyrSkf+pcmsGPwNZsX
-         KhJhctKM63OivlOwo587hQzmCelhDoqc+qX8wiY3FZOYr74dLhonuh3yZZaozqlJOGRL
-         Vflw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=H0TgqZH/+AVq2gj9OuPhoxc58pXYk1JzOKgj1HWPBy4=;
-        fh=1sND5Rdf2h7zIWvpvxlyg3GLYHrIR7FOc+WQdAld8Sw=;
-        b=HpVDCVuVNYD4d2CYrMpY/59GKXBiLRa3fZKaxRrF+XzCYddgUuNAa0Dy+p0rt7ZaxG
-         VFoPFka8WJu56loUTmrXz/2im2JuExMlkVzPKC55nuo88mzbGgNzl89DYJ1Li3Acfja6
-         tNU9ec1luYW1K4V0bH7fh5JWEXRJapw8i1Np/dgldiOevH1taddnBmAk92CgPBOw0mi0
-         RQGJEtGP0I6G64mWr28IY8/l5gnA2ZiZ+Tjg0KknJtoYLXjT4S7yumenW5O3jtMGrHd+
-         frG09Z1+dSUZCwiIqAfuJCiIC2Sn8F1eyQJGrXn8n5vXSdXJARazbYfDz7RfiJ3sCb03
-         yfUw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=THFFPt+N;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eVSoDenQ
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI3boXk4144873
+	for <linux-acpi@vger.kernel.org>; Fri, 18 Dec 2026 05:51:38 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	pm0pQ5SMDfcqV2MkFJuV4xlEmY9ODqC6ta0qNA/L9zE=; b=THFFPt+N4kl5PUb9
+	7SeAhvgtoffHFMQ9sJKX+eDYPajYm7T+FcxWYmUPJkb6KeZpeCUHMBrc0YcqcNX9
+	FSUIPcyfOFW5Z81mR6HgzZSteP4xzn6bADvN4f33Gj3XuPpN66A3LRkcI2FiS/Iv
+	MbWh9L1WVj3LR81aoVf5YAlK7Noc16rLz6h+fIdgVYQ70PKRWZpilNOZEU6IcMqT
+	O9eVTwKYER6H7XWlQ7ezuJdyuyrGf+iU226UtrH8TWL5iVCDr/TK3i1lC8sLuPJz
+	9gr13rFzJJRzGSyGNmz5TAHRkWcnupRrdBZZmcuOfg2/+1sBkDk9qpQj8Xiq7c5R
+	VxRnxA==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7ha2h6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-acpi@vger.kernel.org>; Fri, 18 Dec 2026 05:51:38 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b40b011aa4so1923674a91.0
+        for <linux-acpi@vger.kernel.org>; Thu, 17 Dec 2026 21:51:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brainfault.org; s=google; t=1797572906; x=1798177706; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=H0TgqZH/+AVq2gj9OuPhoxc58pXYk1JzOKgj1HWPBy4=;
-        b=mcH6x0OspciUKkSlh6GWq/zQUjkkeC/kFa40lhTJxUp+NpmmgeZ2Zg4PfI3BpAiOWk
-         ZgSIbSZmcZz0h/snFphXrDycRb65J1M5QoLjrMqOieshKTTseVunF6if9OnDDKuGN1Cv
-         c6pzEMVBFbRCXVbViZV1J325zmHtHgXl9a/o4WHzaKcFzIUnk8vFh47cQx6j5y8xphM1
-         FK0ykyCNdFRUAyLC/f5yqP8DMcYrFwtAFjwAPlhVIViJjVcnqmmr8ddRSeHg90i2GlDq
-         Qgkwilm2i29MVa/31yvR8VUD3I0SBPRGQtyjkfrRxvXGPrsI3mpUUNVJFmNfM9vWlvQU
-         l6eA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797572906; x=1798177706;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797573097; x=1798177897; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=H0TgqZH/+AVq2gj9OuPhoxc58pXYk1JzOKgj1HWPBy4=;
-        b=ZgPj3AyfdDKIC0flcMXp698sutbU/YxlRH4ptwfDeo82JJ2Pzb+KbXcbHhfvjVyjT8
-         wHDJePny7m19W8JFiS3uq8woMGqNSNVgbK3cMD8y04r+JutPz7fHCw9uBFqYUkWoxUzE
-         GVRf3qz82znkp93lxoaCl2y6fJvsl48cM/YETG6NllQVUuNDAg/zXarWE506NJoAFdUg
-         9/vw1/kXTvtFFWi8l3Jf79ZRsZH5ujUROw2gnJmcl12LmQw0YXD18rw8sY+B2+S/uC6T
-         oMthfVswypDbzZWwFVxAyLwKLhh3zVlJUI/9LVdcnKBJ828e3RK+N4cBAh3JqDpwNGcE
-         OKJA==
-X-Forwarded-Encrypted: i=1; AL+hErHRID7j5e9w4xONCWLl8O3cZ9INwggnhvbe9IuyqHqKxd30kWo7TJBqqkAgdpYa25lV936Pb5xJ1Yfk@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6vWtJFT+0fc2lMUzpLR+sNilekq/J/TGtAJP2ACO5dWY1FfYz
-	35kgWMdGsv+p0oU8ejYK2YHott0cfilPNfuvwxTJw/VIJ6lw2eKuOXT/tJvaPxjn9DuXv7Lb7mj
-	fDc752oxgu9pxiE4E32MXfeocDILiKQDqAYzJ1sEfnw==
-X-Gm-Gg: AZFdTZdd6dgLTr/pAyZT6lHT3DF+MLxWnUjzOB5IuIWKZmd0ECoji6A3XwsBZVnmAHr
-	T7k2QbUnYo8oRssMJQKm/fEFDOojRKwnPE++6bC4cyBg/Dfw33PKBWmE/cUMUD7OIJBR3ykeJKW
-	voHZTkZmdNwx9LDCYUSs41ldoWCy1W47PtlsMVG4xTHYltpJeRkRtGDUXJh+0oZdufNwQuAwC61
-	Hz3hoRXVKNxQcV5mOvp8GYcijKBVsD9WXGrKX9W/lh7GNu/+9TB9CH2mRz6v0QxwqQXte4EXmGB
-	PVZu3sO9GpcFMNk3Wlny50VDRoVDXy+eX929qkFzkOwldrPK9iSSDF5OirrvqeLaaw03bP5QOUI
-	etpvGHFTBqu9cJG230h6VUbM61M50Kjb1LROdIYfXKDMrzkgSRsCqI+ao/0bEV+k7cqAESnQyuD
-	vArGlKJPU3E+4Ix8wE6WULNH0QLCPmw6fXUaTNXrKAIyw2YuVp1AH/2XrYrd5PNzvY2yCqz/UYQ
-	tA7CQ==
-X-Received: by 2002:a05:600c:3f16:b0:4a1:fa27:df7c with SMTP id
- 5b1f17b1804b1-4bd9e0fa802mr64974765e9.34.1797572906233; Thu, 17 Dec 2026
- 21:48:26 -0800 (PST)
+        bh=pm0pQ5SMDfcqV2MkFJuV4xlEmY9ODqC6ta0qNA/L9zE=;
+        b=eVSoDenQ/AzBiLjZI4UcE8eBQCG4EFjMizeWiewc8Vw+L7jOlnA9cEkN7o4JdnSDv5
+         xGYQJh+Q7GX8s2FlP3n2qBfL7jpqgNst93aIP5tCv2Li70eIxeGt/A5KDkUETaagQsE8
+         3yKPVIdAT61VIDOhxCJdM+SbI+oMqtB4QZa367H8UbK7S6vYIb/YCrHIA4h1tv/4PTce
+         1CddNqzPFa3OPJAuBB0k7WXUq9QasYAL0t8mfuEORv6ickvtuUs6DKpo+5AG5qEFHg90
+         XGzzSm5AD2reSzR7OxZ5weWIx/WnTZUJ0g7l1z/6nqg3f6LHukfvM1NSH5cO12WBVQB1
+         G5LQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797573097; x=1798177897;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pm0pQ5SMDfcqV2MkFJuV4xlEmY9ODqC6ta0qNA/L9zE=;
+        b=jN4BA969g0JPB+JBJug2ZVuZgAhBXYJ/Hokkwa6W+/bK887u9gIPwBgQ0halHFOWDw
+         u2L60H+6qYtHIBcgHL/0HluV7tfeW2R4E6BZ7wjODItfM2EloC5exRmPnRtc2jYFoG8Y
+         TVmPxNYUeZSCsXqFr+VxlV2lP8Pl0hJTwIH0KUtMqEAploKdzOfcwq8hyNzaH6TT85e9
+         h82YbL5nWb1scknGTcm1ZcCVwxunqa+kZUW7c3Lo5ABujMy8GfetvJx8xoE905EiZAqx
+         j/3x26JnXaikxc/35DyGnbliVxGdY2li4kkqvJjl0PnR89XXaTf2GxFP6d4LxH89VyAZ
+         2d7g==
+X-Forwarded-Encrypted: i=1; AL+hErEQTWjspz8I/fz2Qb6wn44BS09s7Aysj/Yhyzd1eIqj86499aEh/GpzekxDMIqy0toClnL66wkVdH6O@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQrHdHm+RXvlC3KJBzboUbIGslqaH8g0xm+OHGilO97+H9vJ+B
+	Iw0ajYWwmlekDiQrZdGkLUxmMuZj7AQfZ09vNHK9youHARWlttkdGgCsIWzLpeg+3I37gmlbZw9
+	gjC9BbU4sXnZJVrK8zGqZ0V00lvAm0GwUKpFtNhvy4H8ZetH7EOm08YbKe0/BbisQ
+X-Gm-Gg: AZFdTZcUM/b3NUijrRigNQldOUN+ZUszLcYWCsyiD6KAIsYJZhEDRuaGZhsxqUEw8wE
+	CBnUobOCy7OO4SXPPrZkx2q4C41aTo4IcaH/MhoCik+cdsLypgojXskEE2fL0xkaLOa/kJhXdfJ
+	U+4Ny0ivDcLMcHKsKUvOgh1kturBUZdXMzb8wjgH/sQu/Na5FFNgczKfYOaxvD0GQmFs01DhFMG
+	rdmJ2N3W9r2zKcXUPfPAaMdNliuCSgoBvrZKQ912pPTgeLHIJI0SMggRjzpF0pXdL2su3ZKUq8R
+	8BKifI2mNe9ctIOC7XKPYxrqZSA7H5papEjDMgw9dlS64TW/s1b+DWrvcvCYafBZ/WhCKVz5QQL
+	rY0fSGshxgK2+cc8SQLImKUH2z4w0HW/H5aBMIAaprvXhCoyzU+uJikSsxsQ5WrpVxjmWPFqKwx
+	3zweEYvR9zBUyqqoKb
+X-Received: by 2002:a17:90b:540c:b0:3b3:adea:4b04 with SMTP id 98e67ed59e1d1-3b97023e326mr3041306a91.36.1797573096963;
+        Thu, 17 Dec 2026 21:51:36 -0800 (PST)
+X-Received: by 2002:a17:90b:540c:b0:3b3:adea:4b04 with SMTP id 98e67ed59e1d1-3b97023e326mr3041288a91.36.1797573096425;
+        Thu, 17 Dec 2026 21:51:36 -0800 (PST)
+Received: from [10.218.42.145] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b970a5a0dcsm6831820a91.3.2026.12.17.21.51.30
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 21:51:36 -0800 (PST)
+Message-ID: <ba24ed04-1b7c-410a-b256-baf3e5707d53@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 11:21:29 +0530
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -106,231 +116,227 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260924073714.1650588-1-himanshu.chauhan@oss.qualcomm.com> <20260924073714.1650588-8-himanshu.chauhan@oss.qualcomm.com>
-In-Reply-To: <20260924073714.1650588-8-himanshu.chauhan@oss.qualcomm.com>
-From: Anup Patel <anup@brainfault.org>
-Date: Fri, 18 Dec 2026 11:18:13 +0530
-X-Gm-Features: Aa3M54qlzhUBurwzO2Exo4I7gpnDkDgcFH5klTpSWnBaodKZggUpd5eA1oRd5pk
-Message-ID: <CAAhSdy2AxtRdQtgYv0AzBd21pfkxgDDf3OWeLap0rhgiFyyoAw@mail.gmail.com>
-Subject: Re: [PATCH v5 7/9] riscv: Introduce HEST SSE notification handlers
-To: Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
-Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-acpi@vger.kernel.org, linux-efi@vger.kernel.org, 
-	acpica-devel@lists.linux.dev, anup.patel@oss.qualcomm.com, ardb@kernel.org, 
-	conor@kernel.org, james.morse@arm.com, lenb@kernel.org, palmer@dabbelt.com, 
-	paul.walmsley@sifive.com, robert.moore@intel.com, sunilvl@oss.qualcomm.com, 
-	tony.luck@intel.com, zhangzhanpeng.jasper@bytedance.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] PCI/PME: Clear stale Root Port PME on runtime resume
+To: Ryan Brue <ryanbrue.dev@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>,
+        "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Priyank Rathod <rathodpriyank@google.com>, Lukas Wunner
+ <lukas@wunner.de>,
+        Mika Westerberg <westeri@kernel.org>,
+        Lyude Paul <lyude.paul@maintainer.cc>,
+        "Derek J. Clark" <derekjohn.clark@gmail.com>,
+        Mark Pearson <mpearson-lenovo@squebb.ca>,
+        Timur Tabi <ttabi@nvidia.com>, John Hubbard <jhubbard@nvidia.com>,
+        linux-pci@vger.kernel.org, linux-pm@vger.kernel.org,
+        linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+        dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+        stable@vger.kernel.org
+References: <20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com>
+Content-Language: en-US
+From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+In-Reply-To: <20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAyMyBTYWx0ZWRfXzJGBwiWsMCey
+ /16+ggTGX4hfGDChfQGmhnaNoqY0kU+R/gQC/Mc63nNdL1aDvunmWFfJioNS/+10qTBzRbFgjUt
+ X5czui+IWIx7FrVvg6YmlC/o/dnKrCVtVQvse+rpDYpqwuRbTv+/yxl6MDrHJ/0uvQKPv0Hy/0i
+ 5RE/ZkmAGKPiHC6jJaEsW07dmPZ3v/jRpphMkQW+cVQq13f3vaadwkQi17coMTuRvWL85UKhXr3
+ TOvl6t8golN48nVcXKuPYHUQJDy3zWhLGaS/ZFhkyfd5LIDjZtBpffXFtvtib/JlSBVvDS1YIBB
+ edjPvOF135uLeNY/XoszDJ/V2QWRtrlc1cqfpcm1ikb8ULNcx4/dC5KiSqNQmcKCQbvXO0GXMff
+ rC7F1gVCOWe+5CJFKuh2nx1nBBGwGflMO2XeYOUoMEzs//nvhVVsifKXVZn6XaCA+oZksAjBhir
+ 49+KSB7OAtHkPP7h58Q==
+X-Proofpoint-ORIG-GUID: aJOiroZmzJpI7uJLxWMnTO6zo9hbrnWf
+X-Authority-Analysis: v=2.4 cv=VOVIDNPX c=1 sm=1 tr=0 ts=6b24c9ea cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=NEAV23lmAAAA:8 a=bC-a23v3AAAA:8 a=pGLkceISAAAA:8 a=VwQbUJbxAAAA:8
+ a=TBx1GJ9gzP7WOVstMhAA:9 a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22
+ a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAyMyBTYWx0ZWRfX5eDmso+L6/Ke
+ g6X3LVUdMDjk49bWskwCV0JtjQlIK9tBSrdR9aj2SUgnMoXllVQ8OlXYN3XqP5we0GNHVZ9c+43
+ veUCjGIfuk9DruvVlQWAmkThsM6ZTrQ=
+X-Proofpoint-GUID: aJOiroZmzJpI7uJLxWMnTO6zo9hbrnWf
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 bulkscore=0 suspectscore=0 adultscore=0 priorityscore=1501
+ malwarescore=0 lowpriorityscore=0 clxscore=1011 phishscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180023
 
-On Thu, Sep 24, 2026 at 1:13=E2=80=AFPM Himanshu Chauhan
-<himanshu.chauhan@oss.qualcomm.com> wrote:
+
+
+On 12/18/2026 4:52 AM, Ryan Brue wrote:
+> On some Lenovo Legion and LOQ laptops, powering up the Nvidia GPU's Root
+> Port from D3cold sets its PME Status, with the port itself as the
+> requester. No interrupt is raised, so nothing clears it. The next runtime
+> suspend then triggers a wakeup right away, and the GPU never stays in
+> D3cold again.
 >
-> Add config option to enable SSE in APEI. When it is enabled, functions
-> to register/unregister a ghes entry with SSE are avilable along with
-> low and high priority event handers. If a SSE notification type is
-> determined, a ghes common handler to handle an error event is registered.
->
-> Signed-off-by: Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>
+> Clear it on runtime resume. Repeat this if the status is set again, since
+> another PME may be pending. The port may also have reported a PME on behalf
+> of a conventional PCI device below it, so check those devices afterwards,
+> as pcie_pme_handle_request() does.
+In this platform interrupt is never raised for PME if that is is case use
+pme_poll.
+
+I don't think this belongs in the PME service driver. This is a
+platform-specific hardware/firmware bug, and putting a workaround in the
+generic pcie_pme_runtime_resume() path means every Root Port with native PME
+pays for it, including the 10x read/clear/udelay loop under spin_lock_irq(),
+and the remove path has to change to deal with runtime resume racing with
+teardown.
+
+Could you instead make this a PCI quirk for the affected Root Port(s), using
+DECLARE_PCI_FIXUP_RESUME() (or _RESUME_EARLY)? Both are called from
+pci_pm_runtime_resume() as well as on system resume, so it covers your case.
+
+- Krishna Chaitanya.
+> Link: https://github.com/NVIDIA/open-gpu-kernel-modules/issues/905
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
 > ---
->  drivers/acpi/apei/Kconfig |  5 ++
->  drivers/acpi/apei/ghes.c  | 99 ++++++++++++++++++++++++++++++++++-----
->  2 files changed, 93 insertions(+), 11 deletions(-)
+> This replaces the broken-GPE quirk I sent as v4 [1]. The GPE isn't really
+> broken: it fires because the GPU's Root Port still has PME Status set from
+> when it was powered up. Clearing that fixes the problem without a list of
+> laptop models.
 >
-> diff --git a/drivers/acpi/apei/Kconfig b/drivers/acpi/apei/Kconfig
-> index 428458c623f0..895a843d0e36 100644
-> --- a/drivers/acpi/apei/Kconfig
-> +++ b/drivers/acpi/apei/Kconfig
-> @@ -46,6 +46,11 @@ config ACPI_APEI_SEA
->         depends on ARM64 && ACPI_APEI_GHES
->         default y
+> I don't know why powering up the port sets PME Status.
 >
-> +config ACPI_APEI_SSE
-> +       bool
-> +       depends on RISCV && RISCV_SBI_SSE && ACPI_APEI_GHES
-> +       default y
-> +
->  config ACPI_APEI_MEMORY_FAILURE
->         bool "APEI memory error recovering support"
->         depends on ACPI_APEI && MEMORY_FAILURE
-> diff --git a/drivers/acpi/apei/ghes.c b/drivers/acpi/apei/ghes.c
-> index fe10ab0e02f6..1a6d21f7992b 100644
-> --- a/drivers/acpi/apei/ghes.c
-> +++ b/drivers/acpi/apei/ghes.c
-> @@ -17,6 +17,8 @@
->   *   Author: Huang Ying <ying.huang@intel.com>
->   */
+> Tested on a Legion 16APH8 (RTX 4060 Mobile, Nvidia's open driver), on
+> v7.4-rc7:
+> - The GPU stays in D3cold after being woken, including after suspending
+>   (s2idle) three times while it was in D3cold.
+> - Plugging in an HDMI monitor while the GPU is in D3cold wakes it, and it
+>   goes back to D3cold after unplugging. One unplug wasn't detected until I
+>   replugged the monitor, but I've also seen that without this patch.
+> - Skipping the new callback on the same kernel brings the problem back, and
+>   enabling it again stops it.
+> - Clearing PME Status only once isn't enough if another PME is pending. The
+>   status is set again without an interrupt, and the port keeps waking up.
 >
-> +#include <linux/err.h>
-> +#include <linux/riscv_sbi_sse.h>
->  #include <linux/arm_sdei.h>
+> The other models from v4 haven't been tested with this patch yet. It needs
+> native PME, which I've only confirmed on the 16APH8.
+>
+> Only PMEs that the port reports as its own are cleared. In case one was
+> sent on behalf of a conventional PCI device, the devices below the port are
+> then checked, as the work item would have done. That takes pci_bus_sem
+> inside a runtime resume, which resuming from D3cold already does in
+> pci_bridge_wait_for_secondary_bus() and pci_resume_bus(). It only happens
+> when a PME was cleared.
+>
+> The investigation and patch were done with the help of an LLM.
+>
+> I would appreciate testing from anyone with a Legion laptop experiencing
+> this issue as well. Send me Tested-bys if working, otherwise let me know.
+>
+> [1] https://patch.msgid.link/20261110-broken-gpe-legion-v4-1-c672bb1c4d91@gmail.com
+> ---
+> Changes in v2:
+> - Clear PME Status directly instead of queueing the work item, which also
+>   avoids the suspend and pme_poll issues found by Sashiko (Priyank)
+> - Check conventional PCI devices below the port after clearing (Priyank)
+> - Link to v1: https://patch.msgid.link/20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com
+> ---
+>  drivers/pci/pcie/pme.c | 54 ++++++++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 54 insertions(+)
+>
+> diff --git a/drivers/pci/pcie/pme.c b/drivers/pci/pcie/pme.c
+> index 4996cc4789f3..0ddcfae2ecc6 100644
+> --- a/drivers/pci/pcie/pme.c
+> +++ b/drivers/pci/pcie/pme.c
+> @@ -10,6 +10,7 @@
+>  #define dev_fmt(fmt) "PME: " fmt
+>  
+>  #include <linux/bitfield.h>
+> +#include <linux/delay.h>
+>  #include <linux/pci.h>
 >  #include <linux/kernel.h>
->  #include <linux/moduleparam.h>
-> @@ -100,6 +102,11 @@
->  #define FIX_APEI_GHES_SDEI_CRITICAL    __end_of_fixed_addresses
->  #endif
->
-> +#ifndef CONFIG_RISCV_SBI_SSE
-> +#define FIX_APEI_GHES_SSE_LOW_PRIORITY __end_of_fixed_addresses
-> +#define FIX_APEI_GHES_SSE_HIGH_PRIORITY        __end_of_fixed_addresses
-> +#endif
-> +
->  static ATOMIC_NOTIFIER_HEAD(ghes_report_chain);
->
->  static inline bool is_hest_type_generic_v2(struct ghes *ghes)
-> @@ -1682,6 +1689,63 @@ static int apei_sdei_unregister_ghes(struct ghes *=
-ghes)
->         return sdei_unregister_ghes(ghes);
+>  #include <linux/errno.h>
+> @@ -439,6 +440,52 @@ static int pcie_pme_resume(struct pcie_device *srv)
+>  	return 0;
 >  }
->
-> +#if defined(CONFIG_ACPI_APEI_SSE)
-> +/* SSE Handlers */
-> +static int __ghes_sse_callback(struct ghes *ghes,
-> +                              enum fixed_addresses fixmap_idx)
+>  
+> +/**
+> + * pcie_pme_runtime_resume - Runtime resume PCIe PME service device.
+> + * @srv: PCIe service device to resume.
+> + *
+> + * Some root ports report a PME from themselves when powered up from D3cold,
+> + * without raising an interrupt.  Clear it, or it wakes the port again on the
+> + * next runtime suspend.
+> + */
+> +static int pcie_pme_runtime_resume(struct pcie_device *srv)
 > +{
-> +       if (!ghes_in_nmi_queue_one_entry(ghes, fixmap_idx)) {
-> +               irq_work_queue(&ghes_proc_irq_work);
+> +	struct pcie_pme_service_data *data = get_service_data(srv);
+> +	struct pci_dev *port = srv->port;
+> +	bool cleared = false;
+> +	u32 rtsta;
+> +	int i;
 > +
-> +               return 0;
-> +       }
+> +	/* The service is being removed. */
+> +	if (!data)
+> +		return 0;
 > +
-> +       return -ENOENT;
+> +	spin_lock_irq(&data->lock);
+> +
+> +	/* If there are other pending PMEs, the status will be set again. */
+> +	for (i = 0; i < 10; i++) {
+> +		pcie_capability_read_dword(port, PCI_EXP_RTSTA, &rtsta);
+> +		if (PCI_POSSIBLE_ERROR(rtsta) || !(rtsta & PCI_EXP_RTSTA_PME) ||
+> +		    FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta) != pci_dev_id(port))
+> +			break;
+> +
+> +		pcie_clear_root_pme_status(port);
+> +		cleared = true;
+> +		udelay(1);
+> +	}
+> +
+> +	spin_unlock_irq(&data->lock);
+> +
+> +	/* It may have been on behalf of a conventional PCI device below. */
+> +	if (cleared && port->subordinate) {
+> +		down_read(&pci_bus_sem);
+> +		pcie_pme_walk_bus(port->subordinate);
+> +		up_read(&pci_bus_sem);
+> +	}
+> +
+> +	return 0;
 > +}
 > +
-> +/* Low priority */
-> +static int ghes_sse_lo_callback(u32 event_num, void *arg, struct pt_regs=
- *regs)
-> +{
-> +       static DEFINE_RAW_SPINLOCK(ghes_notify_lock_sse_lo);
-> +       struct ghes *ghes =3D arg;
-> +       int err;
-> +
-> +       raw_spin_lock(&ghes_notify_lock_sse_lo);
-> +       err =3D __ghes_sse_callback(ghes, FIX_APEI_GHES_SSE_LOW_PRIORITY)=
-;
-> +       raw_spin_unlock(&ghes_notify_lock_sse_lo);
-> +
-> +       return err;
-> +}
-> +
-> +/* High priority */
-> +static int ghes_sse_hi_callback(u32 event_num, void *arg, struct pt_regs=
- *regs)
-> +{
-> +       static DEFINE_RAW_SPINLOCK(ghes_notify_lock_sse_hi);
-> +       struct ghes *ghes =3D arg;
-> +       int err;
-> +
-> +       raw_spin_lock(&ghes_notify_lock_sse_hi);
-> +       err =3D __ghes_sse_callback(ghes, FIX_APEI_GHES_SSE_HIGH_PRIORITY=
-);
-> +       raw_spin_unlock(&ghes_notify_lock_sse_hi);
-> +
-> +       return err;
-> +}
-> +
-> +static int apei_sse_register_ghes(struct ghes *ghes)
-> +{
-> +       return sse_register_ghes(ghes, ghes_sse_lo_callback,
-> +                                ghes_sse_hi_callback);
-> +}
-> +
-> +static int apei_sse_unregister_ghes(struct ghes *ghes)
-> +{
-> +       return sse_unregister_ghes(ghes);
-> +}
-> +#else /* CONFIG_ACPI_APEI_SSE */
-> +static int apei_sse_register_ghes(struct ghes *ghes) { return -EOPNOTSUP=
-P; }
-> +static int apei_sse_unregister_ghes(struct ghes *ghes) { return -EOPNOTS=
-UPP; }
-> +#endif
-> +
->  static int ghes_probe(struct platform_device *ghes_dev)
+>  /**
+>   * pcie_pme_remove - Prepare PCIe PME service device for removal.
+>   * @srv: PCIe service device to remove.
+> @@ -447,10 +494,16 @@ static void pcie_pme_remove(struct pcie_device *srv)
 >  {
->         struct acpi_hest_generic *generic;
-> @@ -1728,6 +1792,14 @@ static int ghes_probe(struct platform_device *ghes=
-_dev)
->                 pr_warn(GHES_PFX "Generic hardware error source: %d notif=
-ied via local interrupt is not supported!\n",
->                         generic->header.source_id);
->                 goto err;
-> +       case ACPI_HEST_NOTIFY_SSE:
-> +               if (!IS_ENABLED(CONFIG_ACPI_APEI_SSE)) {
-> +                       pr_warn(GHES_PFX "Generic hardware error source: =
-%d notified via SSE is not supported\n",
-> +                               generic->header.source_id);
-> +                       rc =3D -EOPNOTSUPP;
-> +                       goto err;
-> +               }
-> +               break;
->         default:
->                 pr_warn(FW_WARN GHES_PFX "Unknown notification type: %u f=
-or generic hardware error source: %d\n",
->                         generic->notify.type, generic->header.source_id);
-> @@ -1795,6 +1867,17 @@ static int ghes_probe(struct platform_device *ghes=
-_dev)
->                 if (rc)
->                         goto err;
->                 break;
+>  	struct pcie_pme_service_data *data = get_service_data(srv);
+>  
+> +	/* Keep pcie_pme_runtime_resume() from running until data is cleared. */
+> +	pm_runtime_get_sync(&srv->port->dev);
 > +
-> +       case ACPI_HEST_NOTIFY_SSE:
-> +               rc =3D apei_sse_register_ghes(ghes);
-> +               if (rc) {
-> +                       pr_err(GHES_PFX "Failed to register for SSE notif=
-ication on vector %d\n",
-> +                              generic->notify.vector);
-> +                       goto err;
-> +               }
-> +               pr_err(GHES_PFX "Registered SSE notification on vector %d=
-\n",
-> +                      generic->notify.vector);
-
-I had mentioned on your previous version to replace this pr_err()
-to pr_info() or pr_debug().
-
-> +               break;
->         default:
->                 BUG();
->         }
-> @@ -1824,7 +1907,6 @@ static int ghes_probe(struct platform_device *ghes_=
-dev)
->
->  static void ghes_remove(struct platform_device *ghes_dev)
->  {
-> -       int rc;
->         struct ghes *ghes;
->         struct acpi_hest_generic *generic;
->
-> @@ -1858,16 +1940,11 @@ static void ghes_remove(struct platform_device *g=
-hes_dev)
->                 ghes_nmi_remove(ghes);
->                 break;
->         case ACPI_HEST_NOTIFY_SOFTWARE_DELEGATED:
-> -               rc =3D apei_sdei_unregister_ghes(ghes);
-> -               if (rc) {
-> -                       /*
-> -                        * Returning early results in a resource leak, bu=
-t we're
-> -                        * only here if stopping the hardware failed.
-> -                        */
-> -                       dev_err(&ghes_dev->dev, "Failed to unregister ghe=
-s (%pe)\n",
-> -                               ERR_PTR(rc));
-> -                       return;
-> -               }
-> +               apei_sdei_unregister_ghes(ghes);
-> +               break;
+>  	pcie_pme_disable_interrupt(srv->port, data);
+>  	free_irq(srv->irq, srv);
+>  	cancel_work_sync(&data->work);
+> +	set_service_data(srv, NULL);
+>  	kfree(data);
 > +
-> +       case ACPI_HEST_NOTIFY_SSE:
-> +               apei_sse_unregister_ghes(ghes);
->                 break;
->         default:
->                 BUG();
-> --
-> 2.43.0
+> +	pm_runtime_put(&srv->port->dev);
+>  }
+>  
+>  static struct pcie_port_service_driver pcie_pme_driver = {
+> @@ -461,6 +514,7 @@ static struct pcie_port_service_driver pcie_pme_driver = {
+>  	.probe		= pcie_pme_probe,
+>  	.suspend	= pcie_pme_suspend,
+>  	.resume		= pcie_pme_resume,
+> +	.runtime_resume	= pcie_pme_runtime_resume,
+>  	.remove		= pcie_pme_remove,
+>  };
+>  
 >
+> ---
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> change-id: 20261216-clear-root-pme-d3cold-cf89b0c5e563
 >
+> Best regards,
 
-Regards,
-Anup
