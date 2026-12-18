@@ -1,88 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797615476;
-	b=f1YqnEOxvB2SUIeQZdWSHZz1ASKi+FEEkJ/Yq0ns8TelxGu/PpUWYKZ4GgT8be/SpfTy
-	 U23foL335nC/BqOg6pQkfs0UXosT+K/jPxjUjNui/Sfmo7I5wQTowQ4ybPhIUUHau+FZd
-	 K6H8h+XIbKIx98ojTwNDMT0LyacJiD6TMwF4NtApESmCJVEZLSGWY4FWywZqALQOB6v0c
-	 CZYmw/LJVVrsGciozIhQWsGhTRhBWY0MeZ8DO7ZogZqun2iydti5pirmnHiuOiVjuQF4O
-	 duDPZQZNTN0Wfgv10KjDwIW/TY2oZotmZUx44xACXgyxeHrRgX7Ia4F0V4tPubFDxOg==
+	t=1797618259;
+	b=j51qbL4a/ZXSGJqWIPFPeCnfXovSymMHwNbj6sNYQr1+Y6VKVDcEq0Av4KDPhqKrfMhq
+	 OUOhz9EuT9A28AgjHyv/CpeCT44dIpRzaZdh7z3pNbXiLZKx2k5CjShnuAHNrZL38KOFB
+	 wayjXDcn/USTH9GHJZ3KsXdqgoa63V04e27WOkMP3Q+awx7h330xqsdXL1Xg6sXb+UoOV
+	 kassmBC295I59Xec5O+VPERhnRCpvanwBeaaAj2VLcDSgCoi9KtDTL35FnJNN9Bu6FGUF
+	 9GDRLbf6GKz/Bd43dj6hv9ExdQtYry8qFqUdyO4eVPFHPXq6aMmqkUTJ8FN4QU4Z+QQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797615476;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Wxij8UoasxR1pPWG2IQ+aayDBsJ0tjizETEHYYHi6XM=;
-	b=XqgZJGC1tx+6vzpk2TX/wx/MEH/ChRW20lcv95Uvype8O1wR6RUSFM1hy9EHYkpYX26u
-	 eI8ARvlVVkiUcaxrZTp3pv0YOAdzWuDqFXEzqJ9Vtv/T1LNi20BgErQZzQfKmyq5xrqDm
-	 e0fHwc2Bz49q+v4CCPkXh6BRpBfiPL8+v+5JvrfIbuft0/cvjm3I9pZsy+Y+gBIpW6MLb
-	 cOkVOOop5RsTLfJ3YhjKl82Uuc5OE7WvdHvVfeV9TNphfvUzRUVfz+maHvd8tUrqkPJlm
-	 hEqbziZGWVlwW/H+OVIOCopChnaoY/VXU6h3MUseLc45lyMQYdndekfoMxBVY8GfY6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618259;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=l9w9c1cSQ67AgCv7hrLW0oDEWAhR8Q6NuXspJDo1vkI=;
+	b=r6LbVUXMpwRUwK9aTZy5MXabb1qR7LcsBkjiaKNfpjy7nMywY7r52dXGojoOYuE1RCDC
+	 RvmtQe0z/GT5sEmifj71RoeavmbjmrGWB6gzRe4xv7nQa5NrN3izYbE7V7fUOl7PyUPSs
+	 0/NFRk8LyMaEzLb1HsMHedgFwXbmWVSfpVy4BiEbY6H8SxG8VCzCTLIlDe2zbN/+01jEl
+	 LhiR10Bawj1YJnKjJt4gkrcf0j4rcf6xcrr/FtfcYydfJ7XZYYQVGL1ZcmBK9dpbQ2MPs
+	 H5edGEkI2Ug30ADaOJuUSP9cgzf6hchMJhKfBGm5O6HGkE7eAZdlW79VMW39AKY8NTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QmJZmUaA;
-	arc=none smtp.remote-ip=74.125.231.137
-Received: from mail-oo2-f9.google.com (mail-oo2-f9.google.com [74.125.231.137])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dpi05VHm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CCE6606A331
-	for <linux-acpi@vger.kernel.org>; Fri, 18 Dec 2026 17:37:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CCE6606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1537F606A331
+	for <linux-acpi@vger.kernel.org>; Fri, 18 Dec 2026 18:24:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QmJZmUaA
-Received: by mail-oo2-f9.google.com with SMTP id 006d021491bc7-71bc47a6759so707908eaf.0
-        for <linux-acpi@vger.kernel.org>; Fri, 18 Dec 2026 09:37:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797615475; x=1798220275; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Wxij8UoasxR1pPWG2IQ+aayDBsJ0tjizETEHYYHi6XM=;
-        b=QmJZmUaAsZHV+zz/LAx5y/fa4shL0ynNd6J2d/jjQsNM4A7MRh97P+X0kK5QQzcRyU
-         3a6a74EKh13iDuuRKkv6jRTZLjie4nzLvLAPw60rUPWEhAzVaNhvRxi6Oiwnig+x0qVX
-         blByUknMi85wNXzoBwZXpSruAlFLRKkmbBOoOoYdk57Rxq7g0R3Zfw3vAJxEQ4CiP3zh
-         HdKj+sWrHld3RYZ3df6GK5soqCE3dEptbu4wxHUoPt/p5uWhc7ZNBshBz0ncu7WIpy/b
-         LVflpnk8xCn5IpmZ/bOS7KgF3N7iGMTs/aeoaccnWatlRzJzhioghFJf8mmXh9gjX6Th
-         zd0Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797615475; x=1798220275;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Wxij8UoasxR1pPWG2IQ+aayDBsJ0tjizETEHYYHi6XM=;
-        b=ka+MXyUZZUbrMuHdo59jjz4VcNwrUdZh+imZ+GlJIZK24OB/TdHBp+SPFq9kCiJIIC
-         A4ofUPQYEm5CI94mfkGnixXqdCWuG/x7S723tZ8Y7/FshromTcvQQ99FR7KIR6stENga
-         NLiHQbtVYAj6b1jPxhCE0Qtg64neKkAqLo1+ZXt0sdnSBJw4FlvOpCbmsO86FoRuSVNt
-         g0rOZoH+w7UUnJ9kVoDzHEsbzRlOMCfY8dixUhc8fJnEFelQSHjD1ddFlQ9KhYNQ5pTl
-         IvvGurN6uNuYZ7QMb+muG6V9OFWSswPcJ+ljW1TaKurQ1Bd72nP+12+TKIqayQPr9s9D
-         o0RQ==
-X-Forwarded-Encrypted: i=1; AL+hErFHIu481eXXP2DBgAbrLTCJJJoQypo3KuVRXh40bhTt5aaP/T3EE97Ve4FQVZnteX2K+CqAaw995/0H@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpOmvAvcNvH4BCnE7bmOWOY45K7Ebf05y+XYBSwvX3t5WbxxJg
-	eEWi8dPiMiigARxdODJKArhH9FLRlBIVtPUfpq2N+GQ8i3znToU479W4
-X-Gm-Gg: AZFdTZfs1MQOmOZZbT71t4ZDwX7VTlwqb//JJ/lFscheVoS57QsMwoh14IABBrUTXQp
-	NhEtLbYb+6ZMkFAvWO19xFYqe9qSpk93CkhVAO1YBEsXwcK8k9J1/i5lz862/FsZiRO4w5e9pHO
-	dsrN+RfWDVzv2j31LsktTsOz4GgGSh4joPzgBNTtUHX2vAFvilNX1Xhrq2V4g1TbnE9FC8VnZTg
-	B8Bfa9lh6PdE28TBeJ3bHWZupnQJTTrwbTpoN8I2KcueoNaj3mfDifUReoijnrGR2Px/eGqWJZX
-	ZxOWl7yBUn1fRSuaa0oYiy33KCVD1lfrlHe0Ydy9Kl++1mFXTj4Tjk3A38kzA0VA/JA1Wx6BC8B
-	CXIHjcJEZLwWvLwiLUVMcSo1lulgv5ShoCe2CrKCINzNbt4Dy9ltH0NBBdjsuNOgS6/7M4A09ex
-	7Aa2bcF3PiWoFBU1BRX6MujxyN0VQmDQ8qKaMrtm9NAvYs1/nycsMOcFN1yhpLcMMwKrx2tEpyW
-	hi3qxVjNab9wDbFC7jy92D8EBZ/KI/jAvlt4z+OooSLXM7Y+iAXfC3pDkEtkzBp1ovgiPwWBo5q
-	RZvji9p6YQNKouAJS02kQiius+2HSAapraEw6ICh0numqx8BGwwsnedloAM99vMwLiY=
-X-Received: by 2002:a05:6820:150a:b0:700:52ae:7e4a with SMTP id 006d021491bc7-725da69df0amr4084215eaf.71.1797615474709;
-        Fri, 18 Dec 2026 09:37:54 -0800 (PST)
-Received: from ?IPV6:2600:8804:5716:d800::591a? ([2600:8804:5716:d800::591a])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71dfa147cfdsm11226863eaf.2.2026.12.18.09.37.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 09:37:54 -0800 (PST)
-Message-ID: <c5817930-2cad-450a-a7dc-48889b9f5eb9@gmail.com>
-Date: Fri, 18 Dec 2026 11:37:52 -0600
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dpi05VHm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E66361F00AC4
+	for <linux-acpi@vger.kernel.org>; Fri, 18 Dec 2026 18:24:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797618258;
+	bh=l9w9c1cSQ67AgCv7hrLW0oDEWAhR8Q6NuXspJDo1vkI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Dpi05VHmkLdhnnPYxQYGi+vPPchTNYUCWSrhJVmqFBvV73RH0R7XwUCgG4UOoY2ir
+	 y3ivbhsB3M5NS1i0VQkHS8+Gx62m1Zfu26hsHbY8c8kORsx8tJKsY7Q3OR2cqWxWZK
+	 AO9p1P8nDa+AO0+ul6fQt0NDgCmxiuetEt3oBCwPW5QStqpg0ccE5d01fwser59bbp
+	 93GoddLNpX299USSb1qgWh/Gvr4W2pfnF+UmT2M0WHBzTl4+mIWDsYGHHUSwkAsegW
+	 kfZowt7Hx4shN9GCwHkr/qgPmn+xX9fjUDXMWrMcdfZnA1tTxi1SZH1WjNFgrW4kAD
+	 cBeUBUxZ5co+A==
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3afdc36f3abso21210111fa.0
+        for <linux-acpi@vger.kernel.org>; Fri, 18 Dec 2026 10:24:18 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEntNpkxHrhFfOMrzNTF+JGW0PQzqt3XPATZ2JIXN39nWZDojnRzw/tN7sZdAN71N7yvfygX3ClbSsa@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGYdm/qiAp8C1E4TeOfDuv2AUg9/VBtx3B1eHquCZikHAnBqAo
+	54wHqSbGbN7IJdrDB4SYb2xtTDOvIDznuM/WWvNCj8eFr36sIDfiYt4ZOUel4PcANslu1J/WEhQ
+	dcnW/YgN0jaZbezmqT3Lgb+So/k7E4ns=
+X-Received: by 2002:a05:651c:993:b0:3b0:3a7e:848 with SMTP id
+ 38308e7fff4ca-3bba4a4b404mr17058781fa.4.1797618257151; Fri, 18 Dec 2026
+ 10:24:17 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -92,65 +59,215 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] PCI/PME: Clear stale Root Port PME on runtime resume
-To: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki"
- <rafael@kernel.org>, Priyank Rathod <rathodpriyank@google.com>,
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Cc: Priyank Rathod <rathodpriyank@google.com>, Lukas Wunner
- <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>,
- Lyude Paul <lyude.paul@maintainer.cc>,
- "Derek J. Clark" <derekjohn.clark@gmail.com>,
- Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>,
- John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org,
- linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- nouveau@lists.freedesktop.org, stable@vger.kernel.org
-References: <20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com>
-Content-Language: en-US
-From: Ryan Brue <ryanbrue.dev@gmail.com>
-In-Reply-To: <20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
+ <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
+ <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
+ <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
+ <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
+ <ayQyh-CFDAVJEjTz@black.igk.intel.com> <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
+ <ayUqP3pmUdgm1eWk@black.igk.intel.com> <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
+ <ayVYHNIcaa5gXYgH@black.igk.intel.com>
+In-Reply-To: <ayVYHNIcaa5gXYgH@black.igk.intel.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 18 Dec 2026 19:24:04 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hfZ4w9mjSViHGLbWa4waBQ1jYBbXfDBVTAj1KcWpV5Vg@mail.gmail.com>
+X-Gm-Features: Aa3M54rrAzIZq6UZsm5LVnVRLAhxExtVmrKSHG5yNCWpwFMQymu6mcGa6Q40Y3I
+Message-ID: <CAJZ5v0hfZ4w9mjSViHGLbWa4waBQ1jYBbXfDBVTAj1KcWpV5Vg@mail.gmail.com>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org, 
+	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com, 
+	sashal@kernel.org, linux-pm@vger.kernel.org, linux-i2c@vger.kernel.org, 
+	stable@vger.kernel.org, regressions@lists.linux.dev, 
+	Brian Norris <briannorris@chromium.org>, Andi Shyti <andi.shyti@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Krishna and Priyank,
+On Fri, Dec 18, 2026 at 4:58=E2=80=AFPM Heikki Krogerus
+<heikki.krogerus@linux.intel.com> wrote:
+>
+> On Fri, Dec 18, 2026 at 02:22:39PM +0100, Rafael J. Wysocki (Intel) wrote=
+:
+> > On Fri, Dec 18, 2026 at 1:42=E2=80=AFPM Heikki Krogerus
+> > <heikki.krogerus@linux.intel.com> wrote:
+> > >
+> > > > > I only started looking at this issue, so no answers yet, but git-=
+blame
+> > > > > gives me a problematic commit beec6b0a30da ("i2c: designware: Use
+> > > > > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
+> > > > >
+> > > > > I don't yet know if it has any effect to this issue, maybe not, b=
+ut it
+> > > > > changes the behaviour, and IMO should be just reverted.
+> > > >
+> > > > Indeed, reverting commit beec6b0a30da would address the observed
+> > > > symptom if I'm not mistaken, although replacing it with
+> > > >
+> > > > guard(pm_runtime_noresume)(dev->dev);
+> > > >
+> > > > would be even better.
+> > >
+> > > I agree.
+> >
+> > OK, do you want me to send a patch doing that?
+>
+> Hold on. I'm still not sure I understand everything. :)
+>
+> That hack was originally introduced in commit cd998ded5c12 ("i2c:
+> designware: Prevent runtime suspend during adapter registration"), and
+> it appears to be just an optimisation. So do we need it at all,
+> especially if it hides issues like this?
 
-Thank you both for the reviews. Since you're suggesting different 
-directions, I'm not sure which one to take. I'd like to hear the 
-maintainers' preference before sending a v3.
+I'd say not necessarily if the suspend vs interrupts issue is addressed.
 
-I tried Krishna's suggestion, and added a DECLARE_PCI_FIXUP_RESUME quirk 
-for the AMD Phoenix GPP Bridge [1022:14ed]. It clears PMEs that have the 
-port's Requester ID, and waits while PME Pending is set (bounded), and 
-leaves any other PME to the PME driver. On my 16APH8 this does fix the 
-problem, the dGPU stays in D3cold, including across s2idle. When the 
-fixup runs, Root Status already reads 00030009 (the stale PME plus 
-another one pending), and it clears both.
+It is also a questionable optimization because it may cause a
+controller that is never in use to never suspend.
 
-Priyank's concerns about the quirk are fair. It would apply to every 
-system with that Root Port, and it doesn't synchronize with data->lock. 
-The port only uses its own Requester ID for its own PMEs, and it's 
-resuming anyway. So on other systems, clearing one costs at most that 
-wakeup's accounting. The race would have to have a real PME queued 
-behind a stale one at the moment of resume, and that PME would only be 
-delayed until the device sends it again.
+I think that commit beec6b0a30da ("i2c: designware: Use
+PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()") was an improvement in
+that respect, but by allowing the controller to autosuspend after
+probe it uncovered the suspend vs interrupts issue.
 
-The alternative is to fix it in the PME driver under data->lock and give 
-anything other than the stale PME to the work item, as Priyank 
-suggested. That's close to what v1 did, and covering the suspend 
-interactions there (a runtime PM reference, flushing on system suspend) 
-made it noticeably more complex.
+> > > > However, it would not address the general interrupt handler vs runt=
+ime
+> > > > suspend callback synchronization issue, which might still occur if
+> > > > events did not line up properly.
+> > >
+> > > I'm not sure I understand? The interrupts are enabled only when there
+> > > is a transfer after the PM counter has been incremented. When the
+> > > transfer completes, the interrupts are disabled, and the PM counter
+> > > should get decremented.
+> >
+> > OK, I missed that part.
+> >
+> > However, it looks like the probe leaves interrupts enabled.  Otherwise
+> > the issue at hand (dropping an interrupt on the floor after probe)
+> > would not have been observed.
+>
+> No, the driver is unconditionally masking all the interrupts in
+> probe. If the interrupt is still firing, it's because a i2c child
+> device driver has started a transfer, or it's a spurious interrupt.
 
-The alternative is to fix it in the PME driver under data->lock
+I think it is because an i2c child device driver has started a
+transfer, but I'm not sure what the exact sequence of events is.
 
-I'd like Bjorn and Rafael's input if possible. Would you prefer the 
-quirk or a fix in the PME driver?
+Suspend disables the controller AFAICS, so what happens when a
+transfer is started while it is suspended?
 
-On the pme_poll: as Priyank said, it polls the PMCSR of the devices 
-below the port, so it wouldn't clear Root Status.
+> > > i2c_dw_xfer()
+> > >         # Increment the PM counter
+> > >         PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
+> > >
+> > >         # Enable interrupts
+> > >         __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
+> > >
+> > >                 # Process interrupts
+> > >                 i2c_dw_isr_master()
+> > >                 ...
+> > >                 i2c_dw_isr_master
+> > >                 ...
+> > >
+> > >         # Disable interrupts
+> > >         __i2c_dw_write_irq_mask(0)
+> > >
+> > >         # Done, the PM counter is decremented
+> > >
+> > > The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
+> > > there to cover shared interrupts, but I'm not sure it works like that=
+,
+> > > so that probable needs to be fixed. However, the normal flow looks
+> > > correct to me. Maybe I'm missing something?
+> >
+> > The pm_runtime_suspended() call in i2c_dw_isr_master() most likely
+> > causes an interrupt is dropped, for example in
+> >
+> > https://bugzilla-attachments.redhat.com/attachment.cgi?id=3D2165085
+> >
+> > Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
+> > "irqpoll" option)
+> >
+> > as the following messages:
+> >
+> > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3ho=
+t -> D0
+> > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D=
+0
+> >
+> > indicate a transition of the controller to D0 and it previously went to=
+ D3hot:
+> >
+> > Dec 08 16:35:37 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D=
+3hot
+> >
+> > So it looks like an interrupt triggers more or less at resume time,
+> > but before pm_runtime_suspended() in i2c_dw_isr_master() can see the
+> > change of the runtime PM status, so IRQ_NONE is returned.
+>
+> I would like to get a confirmation that a transfer has really been
+> started when this happens. Otherwise there should be no interrupts
+> coming to the driver.
 
-Thanks for the probe() note Priyank, I'll fix it if the fix ends up in 
-the PME driver.
+Let me paste the relevant log snippet without the call trace:
 
-Best Regards,
-Ryan Brue
+Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
+"irqpoll" option)
+
+* An unhandled interrupt has been detected.
+
+Dec 08 16:35:38 kernel: CPU: 3 UID: 0 PID: 345 Comm: (udev-worker) Not
+tainted 7.3.8-300.fc45.x86_64 #1 PREEMPT(lazy)
+Dec 08 16:35:38 kernel: Hardware name: NERPA ALOSO
+I342-14MB165202G/Default string, BIOS EM_IDL8139_S10_V0.41.3
+10/26/2024
+...
+Dec 08 16:35:38 kernel: handlers:
+Dec 08 16:35:38 kernel: [<000000004d42c873>] i2c_dw_isr
+Dec 08 16:35:38 kernel: Disabling IRQ #27
+Dec 08 16:35:38 kernel: fbcon: Taking over console
+Dec 08 16:35:38 kernel: Console: switching to colour frame buffer device 24=
+0x67
+Dec 08 16:35:38 kernel: gpio gpiochip0: Bound to ACPI device INTC1055:00
+Dec 08 16:35:38 kernel: i2c_hid_acpi: unknown parameter 'quirks' ignored
+
+* i2c_hid_acpi is loaded and triggers i2c_register_driver().
+
+Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3hot ->=
+ D0
+Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D0
+
+* The controller is powered up via ACPI.
+
+Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0.TPD0: Power state change: D0 =
+-> D0
+Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0.TPD0: Already in D0
+
+* The touchpad is powered up via ACPI.
+
+Dec 08 16:35:40 kernel: i2c_designware i2c_designware.0: controller timed o=
+ut
+
+* __i2c_dw_xfer_one_part() runs and fails.
+
+Dec 08 16:35:40 kernel: i2c_hid_acpi i2c-SYNA3602:00: reading report
+descriptor failed
+
+* i2c_hid_parse() fails.
+
+Now, the question is what the exact timing of the unhandled interrupt
+was.  Did it really occur before __i2c_dw_xfer_one_part()?
+
+I'm actually not sure what caused the controller to be powered up
+before powering up the touchpad.  I guess the i2c core?
+
+> If there is no transfer, then issue may not even be with the
+> pm_runtime_suspended(). The interrupt could then really be a spurious
+> interrupt.
+
+Yes, it could be, but the timing is kind of suspicious.
+
+> I think Andy should also look at this. Is it possible that the
+> interrupt is actually from the idma64?
+
+Sure.
