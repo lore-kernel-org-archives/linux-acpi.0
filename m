@@ -1,58 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797553434;
-	b=Ty3Mfj/z7BD6dma0uAmXCg9NSYV3s1rnXbFBYYaAVB+b8FbllqtLbOqlXQv0VaBahXyh
-	 1mBuGX8P/pjH0CVfcRAP1Y5bxeNU06CcfjlgukBkqXO3pV3SsH/QHneiEfBf6ZJ0+EU2u
-	 Ey4TpdRpVx/peA99qwLVIphZwcwJRHQOToOy59F/w1Fh1nWuxRdnJMZkrehP18OBnhPhH
-	 GwthjvvG30lKVvidzPHWR54YKYs5XiGQgCmmCtdcLcb6htVG38fKky6gnOKpcaOunY8bo
-	 NzvgxwY4+PirLrjcL+n4KAzuRlzDKDcZGYSk9rodM32ZfCLKjKUXNBwixraNxfYuiSg==
+	t=1797559428;
+	b=VpdmiJjYHmzw4JMXjt21xW5OdXPkW5jmSag7iKNJ4mwFK8VLRnXATgX18hAhqYAkNm4j
+	 LTHV7ycgyiaj4Oi46/p9VgY9lgrRXR8ve4C7ejzf0fZFcNnrloSpSPY7jnUGrVX5g3em4
+	 jEfQ7iBPHYT6S8WmEJXUhCR22q307jxwY7G9JVruJ9PM3mABjh5gDYpNlZoUAXZfjB9wx
+	 mz2DPLcZoJaNyFGnO6z9PrusjwhpWNJAN9dpWMRRaV4geAjHFVfCY9Z4Q9sFCtI1/xNHV
+	 8oMD/X6Y3TKWhoSqcvZIJ2TnXCj4rklgwAXk3LfnX32kmTcAcDzNs4qmWrPrruZ4X5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797553434;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=oO3UoRsNvt3WwQ/RyEPNJ/Xyn3Uj+wfl9xawxas+W6Q=;
-	b=Yd1unFJl0Jq2g1W90pKtjXExoCK4wQzMDKOcaGkWdPvtQEMwGaOn5EHb8EBIkWfzSNxJ
-	 0qieWek13dOcgp3QUdsHXTF0v6HDzucRY00SR8IYI1cSrAsLZDE1aboVkTMY+7x9PHEv0
-	 +4eXdAa15gc0N2SvDwcYaCDrSQChm0wNosMsKXXwlBqetMBH6Q+sl07MTtrAfWvXw7wlf
-	 HZRMToGwg/cXr7wbWPndGnJxY8leyYnx3zRYR8SHiAYwIAZWjFq6xB3FBDO4UjjkzK6C4
-	 9Lmbw8wt0YPRit5miG/WCQtKGCqxny/cjx2xnmH585yDOxUVRWPRL2LvZsCgI3DgGuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797559428;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=/XRqRU6HPrc368OXLTTQTK2GbhCFryykDasjoiUJ1EQ=;
+	b=eOCalvr1SmP1HZ36XxfleaTd5tToj9J0yZBcWkZPJs9VB/nN4U1R1ParpOyfsh2dbpGd
+	 WrOix71sD8cI6c2jGJpTQrOfXj1eYnpYOwizqM3hkg9y7QNOWHzjKItvEMz3QUCK7wp3T
+	 ze9T79xvfDG+WGLp2su/VaaZrdvozoWzHOlNpZDL8giLPlwBzEKu1DB99HZHu9jJK5rUy
+	 9Jl3elFlZBr6mCZV3VHLkB0onPAX5r8SRYwraCHSfV9GQ+wWI97/+9ZHmjUxqo6fXbwab
+	 ccxyIF7+SO2NspfqJBCFSyMvuaUE2Ig0CY/qjiW9A2pKoRDLKEetQ4dsKVkke00ADgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qh2SaYtU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=HGWx4pPm;
+	arc=none smtp.remote-ip=115.124.30.133
+Received: from out30-133.freemail.mail.aliyun.com (out30-133.freemail.mail.aliyun.com [115.124.30.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E36606A32E;
-	Fri, 18 Dec 2026 00:23:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53F7060A260C;
+	Fri, 18 Dec 2026 02:03:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53F7060A260C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qh2SaYtU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 553C61F000E4;
-	Fri, 18 Dec 2026 00:23:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797553434;
-	bh=oO3UoRsNvt3WwQ/RyEPNJ/Xyn3Uj+wfl9xawxas+W6Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Qh2SaYtU/4ah2Nyxin52uG+IiNaWuccSLymbSZzE+ep6IhZ1GInhOOkIk7QSOwW0y
-	 3T9XH7YlWrkHx2hdaxOI/ql6XmBHlhMnJ+IAktJvXICQjXs314AFRyoR3Xm7czTzvy
-	 AA9G6kSZTi0TJJpZ0K916TCTBA215cxaLvrMVj4xlKtJR6Qz0/NJU4jlJRjY+g4PpR
-	 HvEVr7kTlq4DZhbtQjL9X7bIsbR43nR+IdW1/BnUBWS4UUTSI312WpPbZ1uQkzCYwv
-	 bIvX5hIPGT9PJVhm/uIyxneXxvWZxYjWvTn+Aa7BKgR+ElfrTOovk/DA62fHke3vyi
-	 shuu8BMFxMpEA==
-Date: Fri, 18 Dec 2026 01:23:50 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Cesar Cibrian <cesarcibrian.ai@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
-	Johan Hovold <johan@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Daniel Scally <djrscally@gmail.com>, mfd@lists.linux.dev, driver-core@lists.linux.dev, 
-	linux-i2c@vger.kernel.org, linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] mfd: core: Remove software node after unregistering
- platform device
-Message-ID: <ayR9AIL9lgiDPs8w@zenone.zhora.eu>
-References: <20261215202713.162354-1-cesarcibrian.ai@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=HGWx4pPm
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797559423; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=/XRqRU6HPrc368OXLTTQTK2GbhCFryykDasjoiUJ1EQ=;
+	b=HGWx4pPmtIuMimd/vLu98Smm3lSABpCtcgtHWHTWYOQhX4pdYxjDtUN44ZCCwFIrgkTaqxHrF6luILveFFySPHRTOEL9plHCYryaJ+jex7k1vAGftonYtbS7uSOQ8zvqR99hG/bgWEDQGKNZRXlL1H8rO16bF28qa/qAHHi+RAU=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=jianjun.wang@linux.alibaba.com;NM=1;PH=DS;RN=11;SR=0;TI=SMTPD_---0XHcuL6x_1797559421;
+Received: from L-F9NL024XF6(mailfrom:jianjun.wang@linux.alibaba.com fp:SMTPD_---0XHcuL6x_1797559421 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 18 Dec 2026 10:03:42 +0800
+From: Jianjun Wang <jianjun.wang@linux.alibaba.com>
+To: sunilvl@ventanamicro.com
+Cc: rafael@kernel.org,
+	lenb@kernel.org,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	linux-acpi@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	yanhui.wjj@alibaba-inc.com
+Subject: Re: [PATCH] ACPI: RISC-V: Set up DMA ranges from _DMA
+Date: Fri, 18 Dec 2026 10:03:37 +0800
+Message-ID: <20261218020337.18872-1-jianjun.wang@linux.alibaba.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261202015303.5695-1-jianjun.wang@linux.alibaba.com>
+References: <20261202015303.5695-1-jianjun.wang@linux.alibaba.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -62,47 +69,12 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215202713.162354-1-cesarcibrian.ai@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Cesar,
+Hi Sunil,
 
-On Tue, Dec 15, 2026 at 12:27:13PM -0800, Cesar Cibrian wrote:
-> mfd_add_device() attaches cell->swnode before calling
-> platform_device_add(), but mfd_remove_devices_fn() calls
-> device_remove_software_node() before platform_device_unregister().
-> 
-> If the child driver propagates dev_fwnode() to a sub-device (for
-> example, i2c-designware sharing its fwnode with the i2c_adapter
-> device on Intel LPSS), removing the software node first clears
-> fwnode->secondary while the sub-device is still registered. When
-> platform_device_unregister() subsequently tears down the child,
-> software_node_notify_remove() sees dev_to_swnode() == NULL on the
-> sub-device and skips cleanup, leaking a swnode reference and
-> leaving a stale sysfs symlink that triggers a warning on rebind:
-> 
-> sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
-> 
-> Move device_remove_software_node() after platform_device_unregister()
-> so the secondary software node link stays intact until the child
-> driver and any sub-devices have been torn down, while still detaching
-> cell->swnode synchronously before mfd_remove_devices() returns rather
-> than deferring to platform_device_release().
-> 
-> With DEV_FLAG_SWNODE_ADDED, set_primary_fwnode(dev, NULL) called from
-> acpi_unbind_one() moves the secondary node attached by this device
-> onto dev->fwnode and clears the shared fn->secondary, so the
-> subsequent device_remove_software_node() drops the reference taken in
-> mfd_add_device(). Without ACPI, dev->fwnode is not detached on unbind,
-> so device_remove_software_node() clears the secondary node directly.
-> 
-> Fixes: 42e59982917a ("mfd: core: Add support for software nodes")
-> Signed-off-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
-> Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-
-Reviewed-by: Andi Shyti <andi.shyti@kernel.org>
+A gentle ping on this patch. Could you please take a look when you
+have time?
 
 Thanks,
-Andi
+Jianjun
