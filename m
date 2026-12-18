@@ -1,100 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.84
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797595727;
-	b=bb5Gq7+xgQn6wLbATLgkglOjy11QA/QiqNxZ/BLcXzxza6uZRspXuerodntXHcfZ2LHb
-	 dmyZTXLEAt70QwNYZmA7bPyCUx03ZJhYlL2cL9NuF5uIxp4GxwZxrdHlZGShdBzhJ625M
-	 WecWVjFe/ljrbk05VTMFvaxAqyqGnX3B4hQ7YESUYkqaibYW9JjMJg2boIvyyGKhT+Htb
-	 L2kEvQtYjW7FDyFfS/PJCYfLTt8HM3668m/9xxTA/MXPxL/TPIEG3qamHF2FG/6zwnQ+u
-	 JXV2E6g9sc0EwD3hHE0twH/bXcONSZZiu1AdcwupFRb1r0Un27VIl1DcQDO0jpgQUHg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595727;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
-	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=R77eG3KBWdjBdTQTdi1hRkviLOEMkpJSyIR9mu4+v+Y=;
-	b=RoL9PTEh1EZqUBh1vnlnrrI15yvtanpw6TZzRMFRO6eqvuR1WqZuGbmxzLBW6DZPM7No
-	 s34SmVh9QpiVEex0C+sIXST1BBXpKUZvB7nRsn2crbPN2OB5YkxWq0NUM2Voei5jkKA/2
-	 jl7b8jUpLc2PNGmqkUL3aFcBZfJEdTzfJkuLS7fJJ06uiQtyZk4vSIpvYVUOAD6ktlQpD
-	 i/40dG/WxkfPpDdmN4kuie0dxJk3d4hfYmUe/fwkq1J5gvd7Af9WpG2RENWGkdg2wMPw0
-	 +SPbjPww5Ws7bluJZzFIjf1zai9mn7jcCZMISwj2K5N/K5wmuVCp0IMazW+COFrB52g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b="K+/tIVa/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.14.84
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazolkn19013084.outbound.protection.outlook.com [52.103.14.84])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797597765;
+	b=4xJnBUKM9Ki1kU+2YPWF6Y669dVkcovwIDzaS1Oy0tcxKZXNz6C8YikUGg/3p/kDiPdt
+	 tQIWyL5Lkm+wwQaMCvt/rgatkARgc78u9yR9D8vvjO17SuizzeM4+HcYMu9T1EYYcBZHG
+	 s1UyS7G4cuu3KvsfADtTX5vuh9H4iZtTwmz8wIMMdNTsEvupX/NZotCrfQb3c7vGIOPTn
+	 4011DqCjTBZ6l4sclEI3ObFlikGU9q1+e/uH/B9ZFYrFy6wUWKcohYhhxEUKz6MtxFADt
+	 ZzRd83jQ/WYjmb/UC+kVGpm6qwzUHnWz9/vDq55Vu99lD3jcKexmKC0G2xMfcD9Fq2Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797597765;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=/2dHQqg/AnCq8OLQ38HRjkcMQJYr1VtiD7fkuwJhNi8=;
+	b=dtk9x3sQKl7bTEDVAA5H1vPqVGOYvSSXaely28l9Cd95djZYdgT9LnwVbHVXVPxSXL+D
+	 DZOHSta95Ua62O0O/lAh615vgqYPeqqtmM1ofNz3HAQHDKZl06qn/lqf2EQERoKZlAtsA
+	 d/LBpin/0QASIyU9+s9OSYM2FQ7N8fN1toKdJnIpif2qGmXE7Tn15FEvsi9UgEC2314aA
+	 9cC9+vBYlo0cVn/LPqnAB0YzHQBF5wjoypXKSL9PP/XiaxMIXJph7T4/VbXerwwf4sAmj
+	 AD23GMrsZFq7kgMFzsIDcMCY3qK3FmkKA5cOhugnFdYknneh6wu1QpYeTqBqnIefZHQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nx87WlqC;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36AF2606A32D;
-	Fri, 18 Dec 2026 12:08:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36AF2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C7D2606A68A;
+	Fri, 18 Dec 2026 12:42:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C7D2606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=K+/tIVa/
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dWNxo04x/eY9kzhlv7z/2S5pZv+ygGRLfWHgtnnk4uqiSxLSG5H/6d8XCnqr0F7XLJYrVf21q8a7pnYeC8rvg//UOCJkSMOQ+ep3kJ3/dYvZMWKXp7zhP8BQn7PXF8NMhmg5qiXarWyVYhD5lbVhm7MnR53cQ2DsnccGMn5NYe5yjePbJOCDkQfsMxarz9Yj/brZ3A7/uNPq6r6zteJCrLYMzmWNFMSLbM13YuppY6xf4kjFXPSoCu2LI/VZJtGxWDG/Kut82I8DaMsVZSehwnVMSiClwN/f1VIfIwz0fc9Ke4m3km7ZFX9SXJ32BkmP7zqvCILb1UYynzxVwGF5JA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=R77eG3KBWdjBdTQTdi1hRkviLOEMkpJSyIR9mu4+v+Y=;
- b=YDtfT9IMJiRdXWcuG4nvPDCFEXXRwvI3CXPj4L3K7rYETLR0l4jcBosQaJCTy3f36JAVUc4h0uB38UgpBOhubx61hAoGUOPToK3A6W7NKVuKGfKh+TlDOLOkcyWXQ9zvWLs7CNtIoP9w8Aui3DmEweoiJrm3if4wiWBPRU5aYl5JZknrc1lVwuXWafyvO6d3tEzIZ/7TOL7wui7/s1salsf6NIpQvJdJ/KGz3d1ro8Br9U8WTytlVMAaxLpte1X9id51WdXRmyN8CCWRbcucqHOMB/j4bqVxjwHrub11UuLAN9MIfDcWm6cZ7iAFMaya9p+tMx0Uy2svnt7A8WRh+g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=R77eG3KBWdjBdTQTdi1hRkviLOEMkpJSyIR9mu4+v+Y=;
- b=K+/tIVa/dFoxfaVYDFUhQH1Vs48AM+b3qYjP2dZA8Bq7fwfkmJefHbBxqbRcEOYQBfmvXw2s8hhEz66R2SdJx2ERKrXmcSbtIj8pb+AviC890O11GVIIn2sNHOByyVWrhISh4yUzNXfcvnOvC837HcSqAXpz0hzQN/eq30Aoz6MfQg4uZQOBPkrXGVV9D+XnJontJp55qalrWRyhjluWctJ5eEGZkOjJ8YyLELOEWuOw53s4afJZ1Se/Cap+ZXeTIFjKq2ouIlZ1TH3rArzHVXWAclgpKmze8LtyssqeaLzV0cm9JSeB4oYJbUaTQrMR0v7ywpwnEpnDaRPEnhyqvQ==
-Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
- by PH7PR12MB7305.namprd12.prod.outlook.com (2603:10b6:510:209::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Fri, 18 Dec
- 2026 12:08:43 +0000
-Received: from SN1PR12MB2528.namprd12.prod.outlook.com
- ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
- ([fe80::9875:58c0:928e:cf0a%3]) with mapi id 15.21.0688.018; Fri, 18 Dec 2026
- 12:08:43 +0000
-From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-To: Luis Chamberlain <mcgrof@kernel.org>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	Daniel Gomez <da.gomez@kernel.org>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Aaron Tomlin <atomlin@atomlin.com>
-Cc: linux-modules@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>,
-	linux-acpi@vger.kernel.org,
-	Rob Herring <robh@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	devicetree@vger.kernel.org,
-	Victor Chernyakin <chernyakin.victor.j@outlook.com>
-Subject: [PATCH] module: make MODULE_DEVICE_TABLE({of,acpi}, ...) a no-op when CONFIG_{OF,ACPI}=n
-Date: Fri, 18 Dec 2026 06:08:32 -0600
-Message-ID:
- <SN1PR12MB25280156A5E882AD220B9E63A55C2@SN1PR12MB2528.namprd12.prod.outlook.com>
-X-Mailer: git-send-email 2.53.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: CH0PR13CA0033.namprd13.prod.outlook.com
- (2603:10b6:610:b2::8) To SN1PR12MB2528.namprd12.prod.outlook.com
- (2603:10b6:802:28::33)
-X-Microsoft-Original-Message-ID:
- <20261218120833.47228-1-chernyakin.victor.j@outlook.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nx87WlqC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797597764; x=1829133764;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=/2dHQqg/AnCq8OLQ38HRjkcMQJYr1VtiD7fkuwJhNi8=;
+  b=nx87WlqCSbhG3RauRKwAhrtLGG8DWBLMBcdNr7Mca/dN+hVH6gMS/QDs
+   tCeKtFuQ0/aQJzaLHXYlx43+rLABsDIrgt+Ei6rI25xV2kaDhk+YYCkDr
+   mPbVFH93I72zXcwVepKeKL6rYkg+2/AizHx0WW7laWocEpqUH48zyLA6M
+   GwtuCFvYQEiygJcNQe4N7X73AEh6ChXFtYwMybXutatEFQzMfUkhhf9Rp
+   /oRJnbUTH9imzB3FudheZWYFd0qJrA2Hy8DtdJ1VZs+RLQ1xYLpC2eiZq
+   e+BqW0Ae6DvmpB+HzumcBKGmTeG8/Q4sJGHPHqH4yJyIHyLHklbWoef2W
+   g==;
+X-CSE-ConnectionGUID: nJ5Wd9DzRP2vdT7Kzh+11A==
+X-CSE-MsgGUID: 1/p9RkoqQVOc0C6mLhG9aA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6713243"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6713243"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 04:42:43 -0800
+X-CSE-ConnectionGUID: UKwT3Qz1Sim/SH8/YLYE5g==
+X-CSE-MsgGUID: uWCZLS4ZQF2d9hvGyUnFag==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="18055781"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa005.fm.intel.com with ESMTP; 18 Dec 2026 04:42:40 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id 1D0BF99; Fri, 18 Dec 2026 13:42:39 +0100 (CET)
+Date: Fri, 18 Dec 2026 13:42:39 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Cc: Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org,
+	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com,
+	sashal@kernel.org, linux-pm@vger.kernel.org,
+	linux-i2c@vger.kernel.org, stable@vger.kernel.org,
+	regressions@lists.linux.dev,
+	Brian Norris <briannorris@chromium.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Andi Shyti <andi.shyti@kernel.org>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+Message-ID: <ayUqP3pmUdgm1eWk@black.igk.intel.com>
+References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
+ <20261214035628.2306816-1-acaringi@redhat.com>
+ <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
+ <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
+ <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
+ <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
+ <ayQyh-CFDAVJEjTz@black.igk.intel.com>
+ <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -104,120 +94,59 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|PH7PR12MB7305:EE_
-X-MS-Office365-Filtering-Correlation-Id: dd567b6f-30c1-41b6-7aa4-08df5cffa883
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|39105399006|24021099003|22091999003|25010399006|24121999003|5072599009|260925184616899003|8060799015|5062599005|4140399003|15080799012|23021999003|19110799012|40105399003|41105399003|26121999007|18071099003|440099028|3412199025|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?3lLDTZjtCGfgOZs77iAN1m+bkzaXQJ+BbZ8SoXPekMKN5gNs/gV656OHz4sO?=
- =?us-ascii?Q?Dgbj3unNs65/9xOaxQfrYUdNJ7yFf27GUy4yZDl028l6pKT31UYuGCbqnpeW?=
- =?us-ascii?Q?zAz3IHHs6E6jSyq1A9+A8Zr5pImEGN6IadoqjH9nqR81EwlT+t1Z1Hb6U376?=
- =?us-ascii?Q?n/nl/RBc5jMklny6/HmPE7iJYrwLiwIwRkP7sWEtVvVC2f424lpqXQqckjAZ?=
- =?us-ascii?Q?OKBgcjOkBY47xk8Ej5MqxsFXYsuwhEtQu7CqirQ9+eLuH+WpN44mTZB8ef42?=
- =?us-ascii?Q?/BhaOYhSN7RCTiQ0q1kOoCulbxSmLKOGnzXdDbw76+XBvSrQHMCVlaAldiKf?=
- =?us-ascii?Q?yfhn/Y72jXNtcMPJW1CAPNkhhMoHYpGLSxuN4bfB0pxAMxYUtOm+eKvqYoXL?=
- =?us-ascii?Q?zB3Yf63LQWsU57ED0JGRZKvghO+m6uhiaWO4z397CaxKe4TX5B+DbyEs+94e?=
- =?us-ascii?Q?dI4BCWuHxiW4lKuMi8AVvSNqsp5FsnuCDcIrcICgrLWOCYAAIKe+/0/axvv7?=
- =?us-ascii?Q?PlZcAD7X4WYEpoNiW6a7pG2pdBuHFnekylYcBa0cQCxII1A/T9IMpxXusH4y?=
- =?us-ascii?Q?T9umk6NIDmp+MCczE7v5R9FY66wXcbw3DHBp4ja4ELL09Z0lb391SYrDybAE?=
- =?us-ascii?Q?Viu3J7fLEtD0QJhb737Cbwu0W3I0FHkewV7fD5+RLJBK1R/agu4XRvl2F/lP?=
- =?us-ascii?Q?b9zQTIcLo2q5dcZOvaIGtR8AMt1plo5WxbxzGsqgHzBslioJ+NvQJvJ2MSB1?=
- =?us-ascii?Q?MuNeRqHohPOjwYdSaUo0aynojfv68hr6T5Q7O1+30twIujGc7JHmfaxNf497?=
- =?us-ascii?Q?MEycOsbkpJkbiJ013pMGnpFeYI8wggMzPWF6ZDJaXUnebQaHk99gnMPNg2Iq?=
- =?us-ascii?Q?ZnShGUh/cEPZcYKs2ieNOWwyUHEqhUlItmpxqlBl82z3hm/UV4npvjT6aqnf?=
- =?us-ascii?Q?ZdNMXY2QXJQpwmNAdQeum/xEwDfIOaARYmVl5kseUxTgJsdvo7q0sckNU5aF?=
- =?us-ascii?Q?pABd7AQPN6qPb3EUQUSHdhx3OE3fJv2okS2ReWa9g/gf0rniH8CcCFyw1axO?=
- =?us-ascii?Q?HE9vf4v4pev4LShLjonAr5+7BrqEnhur42DolUNpGCyRnHgNWi74V82FCFVN?=
- =?us-ascii?Q?sHqUb37sswbrSo5FPnvOgc7Ow/gJjHq5nQ=3D=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Mk8MNDRKe7f1gTZiLyxsOq72wmCb/H5OeC4jYW3k+rRwMUBrOMkRHnr53pZG?=
- =?us-ascii?Q?LbbyJf+5g6jNpoi+i4HVQDQneroZT/sB3m6fhj25eoEC5w6kAUaw3l9eTpzv?=
- =?us-ascii?Q?LzW/w/K471zxFfPtsmjeDsOIl26SoIlMGCEuGLaoWMtLB2Rl8fd1DTrKWTr/?=
- =?us-ascii?Q?520hyOe7TD/z8apSJuVi4UVvzyuM1P0pAMxsUyWTnrEJN3K/mO5jIsn59hie?=
- =?us-ascii?Q?3guVFBdZAj/jPOPpD/ORXFTloTQdUsUbzYuuAzhvYFnA4td/WUQun/+sMwpk?=
- =?us-ascii?Q?9mayUBjTMnHO9Xja6QnIRtcGb8lRwB9SzLXj923SGDr7dQ2RbbvB/wFN3JGi?=
- =?us-ascii?Q?cDnoXpUsCtBU26ovY/yVlkwQKazcENsLBq3e6n6TBpU07XXYrpbzidGPRM9x?=
- =?us-ascii?Q?Khaa9bwJ+g3MXvCLc+7Xrpl6vm4D5rpQYqps7Vu7TOh/MfxuYHLLl4rUxAqi?=
- =?us-ascii?Q?cZAn37W7ovXxCxRbya4ZRfn91qOx6uPWuEMUzEMwWHKYOYOuz5gsi19t3fH+?=
- =?us-ascii?Q?XOdkKHMBEsWEishgbkj23Poj+GyOztX0zpNIi30wmyuy1xrmEdE4H0hMn68w?=
- =?us-ascii?Q?Ne1IaeSp736DHQW26Jkz/pB63QpUNXqHMmgu5ols79I9sfEveL6DTYuJlQwf?=
- =?us-ascii?Q?WzpuTmJb+mkna4uhwnMpdv5KGNYkQBrABFRCvtiMXMkJs+JeC4+XD4rdu2uG?=
- =?us-ascii?Q?y/lnx/UyNIUnaIN4dYR3b/e3p85cToUTjuDMQbuyMZJfpJEQG2nukJUWi5z4?=
- =?us-ascii?Q?/FcQLaZE7egEmIq9vxF4a5QHgME+1bcQurdH9dC0v7dwi5a+u8RRpnHH9vI1?=
- =?us-ascii?Q?Gs79qwssQYTVHBO8vud1HEemsT1LdzvivSbnv2HipHS2uYO/qNzeI6SXwRab?=
- =?us-ascii?Q?MbSNzeeLUxY7C8LaudYU8JKzAj6E4QH4PA2s1oYqjzTCd6H5Si5n2C3bNkeT?=
- =?us-ascii?Q?f/WpvPLgOttrrm59xaPuZM/hRRcs5ALYxxPA7lVtI0/O5qQDWbTw4H5BU3Fe?=
- =?us-ascii?Q?VwMtIsZMSxk9+bzrgbyAM1ADesrpVZY5t5Y2bWCWJJrTDs7Op7uPKZZYbwc7?=
- =?us-ascii?Q?3TBK95Nd6sJn7r7Y/6958iJw1KlpAQWQBqK7FheZ574ifXqQvIa3k+CQ7KM7?=
- =?us-ascii?Q?Wd4ZSNo+OsvGUMsKWno24bsriz//EathGIyXiBNICpPnbZnSACsOwTopLHag?=
- =?us-ascii?Q?jIOiBPopPc9jWZ5T93rn62ixgrdjU0Ub4LZomWv5hpWjqJqzBV347Dzw0HOg?=
- =?us-ascii?Q?FcwQSHFf7D/m6fVxPnFZl+WuZVp6ZduuknsUcElTbuJzKxvg05wcFHhmxPKy?=
- =?us-ascii?Q?/3EqmcSkWmsPmcHmnzNMgVD8hWjzooE5ALVUrGIs7MHmh2vPDQoW8DYurp3N?=
- =?us-ascii?Q?GH1R30ymVPjPHbSzF2JwTLLRc5tL4y9PU85+EVkp8TyBwtcmBw=3D=3D?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: dd567b6f-30c1-41b6-7aa4-08df5cffa883
-X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 12:08:43.3134
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7305
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
 
-MODULE_DEVICE_TABLE is currently not a zero-overhead abstraction;
-it emits a device table into the compiled object even when the
-config option necessary for using that device table is not set.
-Drivers are forced to either accept this overhead, or go out of
-their way to guard their device tables with #ifdef's. This
-patch makes making this choice unnecessary.
+> > I only started looking at this issue, so no answers yet, but git-blame
+> > gives me a problematic commit beec6b0a30da ("i2c: designware: Use
+> > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
+> >
+> > I don't yet know if it has any effect to this issue, maybe not, but it
+> > changes the behaviour, and IMO should be just reverted.
+> 
+> Indeed, reverting commit beec6b0a30da would address the observed
+> symptom if I'm not mistaken, although replacing it with
+> 
+> guard(pm_runtime_noresume)(dev->dev);
+> 
+> would be even better.
 
-This patch limits itself to OF and ACPI tables because those two
-seem to be by far the most common types that drivers want to
-only conditionally compile. If there are other table types
-that could benefit, they can be easily added in a future patch.
+I agree.
 
-Signed-off-by: Victor Chernyakin <chernyakin.victor.j@outlook.com>
----
-To test, I set CONFIG_OF=n, compiled a driver that uses
-MODULE_DEVICE_TABLE(of, ...), and saw "alias: of:..." in
-its modinfo and "__mod_device_table__..._of_..." in its symbol table.
-Then I applied this patch, recompiled, and both were gone.
+> However, it would not address the general interrupt handler vs runtime
+> suspend callback synchronization issue, which might still occur if
+> events did not line up properly.
 
----
- include/linux/module.h | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+I'm not sure I understand? The interrupts are enabled only when there
+is a transfer after the PM counter has been incremented. When the
+transfer completes, the interrupts are disabled, and the PM counter
+should get decremented.
 
-diff --git a/include/linux/module.h b/include/linux/module.h
-index 96cc98568eea..83d2426f163b 100644
---- a/include/linux/module.h
-+++ b/include/linux/module.h
-@@ -251,10 +251,20 @@ struct module_kobject *lookup_or_create_module_kobject(const char *name);
- 	__PASTE(type,			\
- 	__PASTE(__, name))))))
- 
-+/* Evaluates to __maybe_unused if cond evaluates to 0, __always_used otherwise.
-+ * Modelled after the implementation of macros like __and() in kconfig.h.
-+ */
-+#define __used_if_placeholder_0 0,
-+#define __used_if(cond) ___used_if(__PASTE(__used_if_placeholder_, cond))
-+#define ___used_if(cond) __take_second_arg(cond __maybe_unused, __always_used)
-+
-+#define __is_device_table_enabled_acpi	IS_ENABLED(CONFIG_ACPI)
-+#define __is_device_table_enabled_of	IS_ENABLED(CONFIG_OF)
-+
- /* Creates an alias so file2alias.c can find device table. */
- #define MODULE_DEVICE_TABLE(type, name)					\
- static typeof(name) __mod_device_table(type, name)			\
--  __attribute__ ((used, alias(__stringify(name))))
-+	__used_if(__PASTE(__is_device_table_enabled_, type)) __alias(name)
- 
- /* Version of form [<epoch>:]<version>[-<extra-version>].
-  * Or for CVS/RCS ID version, everything but the number is stripped.
+i2c_dw_xfer()
+        # Increment the PM counter
+        PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
+
+        # Enable interrupts
+        __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
+
+                # Process interrupts
+                i2c_dw_isr_master()
+                ...
+                i2c_dw_isr_master
+                ...
+
+        # Disable interrupts
+        __i2c_dw_write_irq_mask(0)
+
+        # Done, the PM counter is decremented
+
+The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
+there to cover shared interrupts, but I'm not sure it works like that,
+so that probable needs to be fixed. However, the normal flow looks
+correct to me. Maybe I'm missing something?
+
+Thanks,
+
 -- 
-2.53.0
-
+heikki
