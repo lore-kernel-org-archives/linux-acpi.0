@@ -1,75 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613237;
-	b=ZQUDkPcA9MW0CBLpjVA27TpFVmcBqAc5lVf+4hNoh7fxS+hgRfPAyy0a5yKjqsDQZfK+
-	 Py25F36fyiBUHshRiA/+lrfv6Xv2umqAmuTcHYMseWLf7KU7zh+l9g6cr1Tr1XSGL2vzJ
-	 VlOZpT4itQq2RHRGxsrwOyJIpYeR3V9xIcYQn9Ajbfwa702o44Qb8vB6CKTe3oDl1UfaV
-	 3eRKU5HZRjFTXFGUwHowJCAx95nszselFEY52G0P+kULyJNqYYMq/I5Hk1XV/BTrYV94O
-	 BofdD+cywvI7INu8WzMUswHG711l5gusQTkQMgSeG7TQgCgNkXTTrehUUjnaKy0AkvQ==
+	t=1797615476;
+	b=f1YqnEOxvB2SUIeQZdWSHZz1ASKi+FEEkJ/Yq0ns8TelxGu/PpUWYKZ4GgT8be/SpfTy
+	 U23foL335nC/BqOg6pQkfs0UXosT+K/jPxjUjNui/Sfmo7I5wQTowQ4ybPhIUUHau+FZd
+	 K6H8h+XIbKIx98ojTwNDMT0LyacJiD6TMwF4NtApESmCJVEZLSGWY4FWywZqALQOB6v0c
+	 CZYmw/LJVVrsGciozIhQWsGhTRhBWY0MeZ8DO7ZogZqun2iydti5pirmnHiuOiVjuQF4O
+	 duDPZQZNTN0Wfgv10KjDwIW/TY2oZotmZUx44xACXgyxeHrRgX7Ia4F0V4tPubFDxOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613237;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615476;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=cvOUrzggAj8hHsfEf5xy2ISK7UQmc6G05R5FlI6vNjg=;
-	b=KG3caHZslFUzR1zpa38I1samRT2L0fVfLGCIb7f06Wc+amCYNq7XGMldkcbtnm+rartI
-	 7SSGHUvdUDuWqMUcu+D7ezb/0S9Sl2hkKBxtDWckRSRPp+vizEtOPi/1MF0+7uSOXgbu0
-	 Rm1j0C9RQEbeuNEBnDzgeCimLpfo8VklYgbEtxE2GX4+3mh9iqV/M5CN7k+Q0vo1MZOYL
-	 fGiivnGRHa76u0HbwxtS4GHzGbP9w5p7+zoIGGHP7iJK8M9WNqnU/i4p+vCcc8BxIPifi
-	 iiN+gNCSbXevbGYHiJREmf8f8UTl8gaZpx2PRvI2e0ump5IJuKbO6IK8OJGg5i18lrg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Wxij8UoasxR1pPWG2IQ+aayDBsJ0tjizETEHYYHi6XM=;
+	b=XqgZJGC1tx+6vzpk2TX/wx/MEH/ChRW20lcv95Uvype8O1wR6RUSFM1hy9EHYkpYX26u
+	 eI8ARvlVVkiUcaxrZTp3pv0YOAdzWuDqFXEzqJ9Vtv/T1LNi20BgErQZzQfKmyq5xrqDm
+	 e0fHwc2Bz49q+v4CCPkXh6BRpBfiPL8+v+5JvrfIbuft0/cvjm3I9pZsy+Y+gBIpW6MLb
+	 cOkVOOop5RsTLfJ3YhjKl82Uuc5OE7WvdHvVfeV9TNphfvUzRUVfz+maHvd8tUrqkPJlm
+	 hEqbziZGWVlwW/H+OVIOCopChnaoY/VXU6h3MUseLc45lyMQYdndekfoMxBVY8GfY6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="L/6FVZBi";
-	arc=none smtp.remote-ip=209.85.214.200
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QmJZmUaA;
+	arc=none smtp.remote-ip=74.125.231.137
+Received: from mail-oo2-f9.google.com (mail-oo2-f9.google.com [74.125.231.137])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92788606A69B
-	for <linux-acpi@vger.kernel.org>; Fri, 18 Dec 2026 17:00:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92788606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CCE6606A331
+	for <linux-acpi@vger.kernel.org>; Fri, 18 Dec 2026 17:37:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CCE6606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L/6FVZBi
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0717e54b0so18554445ad.0
-        for <linux-acpi@vger.kernel.org>; Fri, 18 Dec 2026 09:00:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QmJZmUaA
+Received: by mail-oo2-f9.google.com with SMTP id 006d021491bc7-71bc47a6759so707908eaf.0
+        for <linux-acpi@vger.kernel.org>; Fri, 18 Dec 2026 09:37:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797613237; x=1798218037; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797615475; x=1798220275; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cvOUrzggAj8hHsfEf5xy2ISK7UQmc6G05R5FlI6vNjg=;
-        b=L/6FVZBisbe68MGfBaJ1HKWB5ZYE299EqI9pM9DQHr/nYG6NqIcXXalkOi20B1fiRx
-         wq3idRzRt4A7zCf+GDUGUR3FkkCit99VLLCRxYhy54RcWLKsK3ND3ISqZimwG0SbO+V6
-         mZX+u1bmPR1lL8cFZeg5LDNAtwDMgZ+2zdGVoNNqgyAg8aiiU8feuKCokUnJz11eI+hk
-         24fH9HIKNy7WX+1OFjt34VHsrkEPKB+vtGZcTjc5i/L09OWlK/ZDkbKuiIWuqGBXb25l
-         JuZ7Db66QZzSaQESNceIt28wKah4BwyIXSyxUhwtpK9qS6so//uCbz8IpuyWDkvh6Jet
-         NUGQ==
+        bh=Wxij8UoasxR1pPWG2IQ+aayDBsJ0tjizETEHYYHi6XM=;
+        b=QmJZmUaAsZHV+zz/LAx5y/fa4shL0ynNd6J2d/jjQsNM4A7MRh97P+X0kK5QQzcRyU
+         3a6a74EKh13iDuuRKkv6jRTZLjie4nzLvLAPw60rUPWEhAzVaNhvRxi6Oiwnig+x0qVX
+         blByUknMi85wNXzoBwZXpSruAlFLRKkmbBOoOoYdk57Rxq7g0R3Zfw3vAJxEQ4CiP3zh
+         HdKj+sWrHld3RYZ3df6GK5soqCE3dEptbu4wxHUoPt/p5uWhc7ZNBshBz0ncu7WIpy/b
+         LVflpnk8xCn5IpmZ/bOS7KgF3N7iGMTs/aeoaccnWatlRzJzhioghFJf8mmXh9gjX6Th
+         zd0Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797613237; x=1798218037;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797615475; x=1798220275;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cvOUrzggAj8hHsfEf5xy2ISK7UQmc6G05R5FlI6vNjg=;
-        b=i0ciazSUdWY8ZSMGtfRiuBnygkaVpDqIGjkjs8hpXzXFy9C8PGvMTfzR6uN7UQ5pQY
-         0AiWreLOYEMElWyuF4wATRIujjsRxDlm9MIBQwGQHgBsFHXZDzh2Mq0qHQo4sww3OoOO
-         g+AaYopO1zKUMGR8LcOTyU6QLZ2W1lVTU0CXVJVTuXYEHPOpD2aPXP8up52iFjAhQy/Q
-         4ogEUIttiu7IweQCgmJwxHMNiE0jMxgn6zzjxTJIJqq0sR8fYVv+TfTE2mIP0GQaoLjf
-         21DxbVGbQn36qW+o05mU1JIOjPwFGZXZwAv19miKwZmSPWtFhtxJRX8z2qqhdqDDQgJA
-         axBA==
-X-Forwarded-Encrypted: i=1; AL+hErHekyyeVX3ZA879srfT/Ioli+RGIL2neCoYF7IiutyzY2Ed1T66zxmXvF0igJCByg09++gwANxOuyw1@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9+K2spfpc+vYwXBHnAhzBunCwCurNd/2D44bt+QD58I6t3LAu
-	RlebcEx2b6xtOqqZU+TI7JDLGUoDLKZI14VDI3GfFuuZT14KlkZ7/btC5rxwLB/3iOWMqLyKV8J
-	CoP1FJH+Eyyb+ELP9O2+pAvwldIg5ogDD8A==
-X-Received: from plrx20.prod.google.com ([2002:a17:902:b414:b0:2f4:1500:9ada])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:902:e88b:b0:2f5:6ea3:162b with SMTP id d9443c01a7336-2f56ea316dcmr25980745ad.10.1797613236749;
- Fri, 18 Dec 2026 09:00:36 -0800 (PST)
-Date: Fri, 18 Dec 2026 17:00:36 +0000
-In-Reply-To: <20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com>
+        bh=Wxij8UoasxR1pPWG2IQ+aayDBsJ0tjizETEHYYHi6XM=;
+        b=ka+MXyUZZUbrMuHdo59jjz4VcNwrUdZh+imZ+GlJIZK24OB/TdHBp+SPFq9kCiJIIC
+         A4ofUPQYEm5CI94mfkGnixXqdCWuG/x7S723tZ8Y7/FshromTcvQQ99FR7KIR6stENga
+         NLiHQbtVYAj6b1jPxhCE0Qtg64neKkAqLo1+ZXt0sdnSBJw4FlvOpCbmsO86FoRuSVNt
+         g0rOZoH+w7UUnJ9kVoDzHEsbzRlOMCfY8dixUhc8fJnEFelQSHjD1ddFlQ9KhYNQ5pTl
+         IvvGurN6uNuYZ7QMb+muG6V9OFWSswPcJ+ljW1TaKurQ1Bd72nP+12+TKIqayQPr9s9D
+         o0RQ==
+X-Forwarded-Encrypted: i=1; AL+hErFHIu481eXXP2DBgAbrLTCJJJoQypo3KuVRXh40bhTt5aaP/T3EE97Ve4FQVZnteX2K+CqAaw995/0H@vger.kernel.org
+X-Gm-Message-State: AB4q+uEpOmvAvcNvH4BCnE7bmOWOY45K7Ebf05y+XYBSwvX3t5WbxxJg
+	eEWi8dPiMiigARxdODJKArhH9FLRlBIVtPUfpq2N+GQ8i3znToU479W4
+X-Gm-Gg: AZFdTZfs1MQOmOZZbT71t4ZDwX7VTlwqb//JJ/lFscheVoS57QsMwoh14IABBrUTXQp
+	NhEtLbYb+6ZMkFAvWO19xFYqe9qSpk93CkhVAO1YBEsXwcK8k9J1/i5lz862/FsZiRO4w5e9pHO
+	dsrN+RfWDVzv2j31LsktTsOz4GgGSh4joPzgBNTtUHX2vAFvilNX1Xhrq2V4g1TbnE9FC8VnZTg
+	B8Bfa9lh6PdE28TBeJ3bHWZupnQJTTrwbTpoN8I2KcueoNaj3mfDifUReoijnrGR2Px/eGqWJZX
+	ZxOWl7yBUn1fRSuaa0oYiy33KCVD1lfrlHe0Ydy9Kl++1mFXTj4Tjk3A38kzA0VA/JA1Wx6BC8B
+	CXIHjcJEZLwWvLwiLUVMcSo1lulgv5ShoCe2CrKCINzNbt4Dy9ltH0NBBdjsuNOgS6/7M4A09ex
+	7Aa2bcF3PiWoFBU1BRX6MujxyN0VQmDQ8qKaMrtm9NAvYs1/nycsMOcFN1yhpLcMMwKrx2tEpyW
+	hi3qxVjNab9wDbFC7jy92D8EBZ/KI/jAvlt4z+OooSLXM7Y+iAXfC3pDkEtkzBp1ovgiPwWBo5q
+	RZvji9p6YQNKouAJS02kQiius+2HSAapraEw6ICh0numqx8BGwwsnedloAM99vMwLiY=
+X-Received: by 2002:a05:6820:150a:b0:700:52ae:7e4a with SMTP id 006d021491bc7-725da69df0amr4084215eaf.71.1797615474709;
+        Fri, 18 Dec 2026 09:37:54 -0800 (PST)
+Received: from ?IPV6:2600:8804:5716:d800::591a? ([2600:8804:5716:d800::591a])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71dfa147cfdsm11226863eaf.2.2026.12.18.09.37.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 09:37:54 -0800 (PST)
+Message-ID: <c5817930-2cad-450a-a7dc-48889b9f5eb9@gmail.com>
+Date: Fri, 18 Dec 2026 11:37:52 -0600
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -78,55 +91,66 @@ List-Subscribe: <mailto:linux-acpi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218170036.1261217-1-rathodpriyank@google.com>
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
 Subject: Re: [PATCH v2] PCI/PME: Clear stale Root Port PME on runtime resume
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Ryan Brue <ryanbrue.dev@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
-	Lyude Paul <lyude.paul@maintainer.cc>, "Derek J. Clark" <derekjohn.clark@gmail.com>, 
-	Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
-	John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+To: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, Priyank Rathod <rathodpriyank@google.com>,
+ Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Cc: Priyank Rathod <rathodpriyank@google.com>, Lukas Wunner
+ <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>,
+ Lyude Paul <lyude.paul@maintainer.cc>,
+ "Derek J. Clark" <derekjohn.clark@gmail.com>,
+ Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>,
+ John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ nouveau@lists.freedesktop.org, stable@vger.kernel.org
+References: <20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com>
+Content-Language: en-US
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+In-Reply-To: <20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hey Ryan,
+Hi Krishna and Priyank,
 
-Thanks for v2. I'm holding off on a Reviewed-by for now since Sashiko
-flagged a few real issues in `pcie_pme_runtime_resume()` that need fixing:
+Thank you both for the reviews. Since you're suggesting different 
+directions, I'm not sure which one to take. I'd like to hear the 
+maintainers' preference before sending a v3.
 
-- Taking `down_read(&pci_bus_sem)` inside `runtime_resume` can deadlock
-  with `pcie_do_recovery()`, which already holds `pci_bus_sem` across
-  `pci_walk_bridge(..., pci_pm_runtime_get_sync, ...)` (and unlike
-  `pci_pm_bridge_power_up_actions()`, this runs on D3hot resumes too).
-- During D3cold resume, downstream bridges haven't restored config space
-  yet (and failed link-ups mark children disconnected), so
-  `pcie_pme_walk_bus()` -> `pci_check_pme_status()` can read 0xffff and
-  treat it as an active PME since `pci_check_pme_status()` doesn't check
-  `PCI_POSSIBLE_ERROR()`.
-- If clearing the stale PME promotes a queued downstream PCIe PME
-  (non-port Requester ID), or if `PCI_EXP_RTSTA_PME` stays set after 10
-  passes, the loop breaks out and leaves `PCI_EXP_RTSTA_PME` asserted.
-  Checking `PCI_EXP_RTSTA_PENDING` instead of unconditionally doing
-  `udelay(1)` under `spin_lock_irq()`, and queuing `data->work` (with
-  PMEIE disabled) when a non-port PME / pending bit remains or a bus
-  walk is needed, would cover both the spec timing and the `pci_bus_sem`
-  / downstream PME gaps.
+I tried Krishna's suggestion, and added a DECLARE_PCI_FIXUP_RESUME quirk 
+for the AMD Phoenix GPP Bridge [1022:14ed]. It clears PMEs that have the 
+port's Requester ID, and waits while PME Pending is set (bounded), and 
+leaves any other PME to the PME driver. On my 16APH8 this does fix the 
+problem, the dGPU stays in D3cold, including across s2idle. When the 
+fixup runs, Root Status already reads 00030009 (the stale PME plus 
+another one pending), and it clears both.
 
-On Krishna's points: `pme_poll` only polls `PCI_PM_CTRL_PME_STATUS` on
-suspended devices not in D3cold so it wouldn't clear `PCI_EXP_RTSTA_PME`
-on the Root Port, and a `DECLARE_PCI_FIXUP_RESUME` quirk would affect all
-systems using that Root Port VID/DID (or bring back a DMI list) without
-synchronizing against `data->lock`.
+Priyank's concerns about the quirk are fair. It would apply to every 
+system with that Root Port, and it doesn't synchronize with data->lock. 
+The port only uses its own Requester ID for its own PMEs, and it's 
+resuming anyway. So on other systems, clearing one costs at most that 
+wakeup's accounting. The race would have to have a real PME queued 
+behind a stale one at the moment of resume, and that PME would only be 
+delayed until the device sends it again.
 
-Note also a small pre-existing edge case now exposed in
-`pcie_pme_probe()`: if `request_irq()` fails, `data` is freed without
-calling `set_service_data(srv, NULL)`.
+The alternative is to fix it in the PME driver under data->lock and give 
+anything other than the stale PME to the work item, as Priyank 
+suggested. That's close to what v1 did, and covering the suspend 
+interactions there (a runtime PM reference, flushing on system suspend) 
+made it noticeably more complex.
 
-Thanks,
-Priyank
+The alternative is to fix it in the PME driver under data->lock
+
+I'd like Bjorn and Rafael's input if possible. Would you prefer the 
+quirk or a fix in the PME driver?
+
+On the pme_poll: as Priyank said, it polls the PMCSR of the devices 
+below the port, so it wouldn't clear Root Status.
+
+Thanks for the probe() note Priyank, I'll fix it if the fix ends up in 
+the PME driver.
+
+Best Regards,
+Ryan Brue
