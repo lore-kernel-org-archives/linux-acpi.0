@@ -1,49 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.228.49.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797638919;
-	b=HN9OqlOil0qnPq92Mh7OchYpm98jCRlYSfD4vBpKFiRWWxgkihfXS18w0v70CfUVRV+8
-	 7GsYIZx4rWnX/fSjiN0AkixHSUQJQ3zcNNDuR0vpKcm2dTKzhehzjK1007oh1xxm8zTf8
-	 hLbdZZ/ZHTnKLW9IqKxm9MPQlOMrpsnwsWxvm/7YQ0yoNQgrZp1U5c3bf5TRkAVtTZ9wL
-	 qHMw+unzu/sNe+mgVYVPL4sY9Umzy6vQu3F6TlgugADfPURm12/6Meo/t147EDP0E+TMh
-	 fMlQHxVkFiIoFpQdQN3o5B5Ix8ZHtWBs0r+8YWjOLX9dKqJqTHYDoXvsjVYiMHQjlAQ==
+	t=1797658010;
+	b=YAutmyHi3m2l6r7yY9/a+xMxJKSK94G+JAzrpZOuOcMHRhSz8HsOk12JUeU8HgIKnM2W
+	 H0uLkptfJ5LwD6jmtmVJfSqSUoABrdfw9zv4zWg70yXrPz8cVsLI9NEIFSpmnlt8aVEg6
+	 735NEDi6GZzHHTrebtB8ljctF+rQTov3qDbiHyIiqIkeeqIDLaHOJfpH3bC3GSWRsJmDQ
+	 5KfUe5ToEbLt1NtgGXRRpClynqrjkPr8r3nZWIvxVWZOMtamoxYmnMdwaWttZ3BTV5HsB
+	 3HEkZmux+M5neUKEz+zr/gtGU2WX1UVg2HSAN92vesCfYHaTs6zqFDgP304joroVwnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797638919;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=9vN+mC6bkG9a1pVhzWv3dATTYZtWYn0MEEkbQHLIEUw=;
-	b=oiKR4A2eIgPO9MReq6lBcrei2l709hy1QX4wRF3KEtTXgyi7xvW7gDQQckLXXq+iOY7a
-	 CngwSyDRF9afVqSEXmhjiV2O2iufWJyysBj0Eq0uFfSOQutSrhGztCZGmlL+0pNMPtOHz
-	 tgDGkpdvMweV5yrs7mH9DDaasfhKnkPeGEqL4eivDOYEshfj8bxyhOYEN9KBJjCthhjry
-	 8Sw+5mjlHO4gzIY/xFVEIk9UI8vg6lSnN61DjZiH/7vMDAVaUkXdGUVjDr7eWipoBYrDC
-	 3TX+lyaWWQFtodyjh3nR5qn+BED51fy5xkj8UD1uGshtBr2v1Noe/D/Keb8IGtigy0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797658010;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=f+cwm2KeNtdOMjoa4D/BOiuSGirusEgFS42EovNJNQ4=;
+	b=1p2OVWfFuBuvaWB0rZaRD54kub1vt7fSGia+F17EEmgOVe4sRXGTL9345jfmcqRUPzYW
+	 OVNpTk6YI543rWxdWiSGUfUW/LfEdoVZR4yU2nvirGOusv+MdgdQeEaBMrpMr9wRpFeDt
+	 eX73RIfmtnN4SwUCy6oOQrR27Pl15nzs6lEBf7dcxz9wb4dUN8pXaG1Vjk65l++OsG4mb
+	 M+xRECHUoZB7ljWgB0c0YPHpV6jNPNpDbpX2WkBudcwYXaftSPNrow/ArixveeaO73hJc
+	 bHjIkHmJLMRvMWE/bDDesc6RQUo5OeIQulXHpZupjOC8p83c6JY/8O+D1Q8WrB/5nCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=6bit.com;
-	spf=pass smtp.mailfrom=6bit.com;
-	dkim=pass header.d=6bit.com header.i=@6bit.com header.a=rsa-sha256 header.s=dkim header.b=SjEITrgU;
-	arc=none smtp.remote-ip=66.228.49.9
-Received: from mail.6bit.com (www.6bit.com [66.228.49.9])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ko/8pM0W";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87060606A32E;
-	Sat, 19 Dec 2026 00:08:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87060606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6bit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6bit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE5F0606A32D;
+	Sat, 19 Dec 2026 05:26:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=6bit.com header.i=@6bit.com header.a=rsa-sha256 header.s=dkim header.b=SjEITrgU
-Received: from [10.0.2.178] (unknown [129.222.101.30])
-	by mail.6bit.com (Postfix) with ESMTPSA id 390A194618;
-	Fri, 18 Dec 2026 17:08:31 -0700 (MST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=6bit.com; s=dkim;
-	t=1797638911; bh=blOocCMBnRV8moNpmtmYPmBmg1QaknCwrf2txNDzBR4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=SjEITrgUhW8zg5kAnuLD/CMAp0RB9BagJ/IGPDARCGroZ95woezB+hLWiWI+P2k1X
-	 OUULtBJyHME65VW42G10h+OEwKKK5iirgOsahIgJMKrnb1uq6w5NqcUFwJgaAS3ZzL
-	 KKEJpDwdot5nH8Hf6Cb5OmJTOvD4zFf9FrngeQI4=
-Message-ID: <23b1423b-539c-4ca0-bd9f-29efb8332f40@6bit.com>
-Date: Fri, 18 Dec 2026 17:08:30 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ko/8pM0W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83F421F000D9;
+	Sat, 19 Dec 2026 05:26:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797658009;
+	bh=f+cwm2KeNtdOMjoa4D/BOiuSGirusEgFS42EovNJNQ4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ko/8pM0WWYwtjuruYm7WvoFEOc1HnNm75GkbBXIRU6Mt84RBib/eyLQzSy3KKUSBl
+	 NzjpJ2ENoMsM+NuO1aQhul66A87ha8SIxuWoiv5YfyXmp3jzIwvadMHM7K7un7x1Sk
+	 AqIimalrDBklelz+t4wP9Mm+d7y997d6QffE69sWYU2X2WBu1BThpzbOqMpAnmASLm
+	 mZbwCDek6tN+gqk6uJwiw/nMTQzsER05mZaqd2He0Y91YCuyd8HQ4h1aHYHrqVwGGR
+	 mUKtTh0RtTqs5Z99YegzfSKGyn38X+MhFXdylM6jSWNTBGa2ac/UJSGjKOQ+na7UgS
+	 LJFtPg4FbD9QQ==
+Date: Fri, 18 Dec 2026 21:26:49 -0800
+From: Kees Cook <kees@kernel.org>
+To: Laxman Acharya Padhya <acharyalaxman8848@gmail.com>
+Cc: tony.luck@intel.com, gpiccoli@igalia.com, rafael@kernel.org,
+	bp@alien8.de, guohanjun@huawei.com, lenb@kernel.org,
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ACPI: APEI: reject ERST records beyond the address range
+Message-ID: <1797489673.498421efe49fed87@kernel.org>
+References: <20260728171856.60833-1-acharyalaxman8848@gmail.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -53,34 +57,30 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ACPI: button: Send lid events via netlink
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: rafael@kernel.org, lenb@kernel.org, linux-acpi@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261217113809.20630-1-josh@6bit.com>
- <ayVtNeVu4jqQHAhr@google.com>
-Content-Language: en-US
-From: Josh Perry <josh@6bit.com>
-In-Reply-To: <ayVtNeVu4jqQHAhr@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20260728171856.60833-1-acharyalaxman8848@gmail.com>
 
-Thanks Dmitry,
+On Tue, Jul 28, 2026 at 11:03:56PM +0545, Laxman Acharya Padhya wrote:
+> Reject records whose reported length extends beyond the ERST range before
+> returning the length to callers.
 
-On 12/18/26 12:54, Dmitry Torokhov wrote:
-> I guess there is already precedent, but by relying on netlink you
-> confine whatever solution you build to only work on devices that report
-> LID state over ACPI, excluding a lot of ARM devices and I am pretty sure
-> some of x86 Chromebooks and Android tablets that report SW_LID through
-> other channels.
+Sorry for the slow reply!
 
-I apparently whiffed this one good looking for a way to get this info 
-from an unprivileged user, and it seemed like parity with the power 
-buttons made sense without knowing of devices that ship it outside ACPI. 
-After doing more research I found that logind ships these events on the 
-system bus, so I'll go that way instead.
+This checks "offset" only after record_length has been read from there, so
+a bad offset from the firmware still reads out of bounds. Can you check
+first that the whole header fits, and only then read the length?
 
-I appreciate your time, please consider this patch withdrawn.
+	if (offset > erst_erange.size ||
+	    erst_erange.size - offset < sizeof(*rcd_tmp))
+		return -EIO;
 
-Josh
+	rcd_tmp = erst_erange.vaddr + offset;
+	len = rcd_tmp->record_length;
+	if (len > erst_erange.size - offset)
+		return -EIO;
+
+-Kees
+
+-- 
+Kees Cook
