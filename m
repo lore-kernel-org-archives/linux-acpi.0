@@ -1,53 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.228.49.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797638026;
-	b=uTM7cKTQcPboEr1eUjGZMGkplz6puTnq7XYLzMOz+pw4snV/cbAKKadN6SbSFI9r0+o5
-	 k1AytVNq+3dsua6zKO4iFsojDWAioZh7vNEWOM2afc099dL2+oQdQCA334nYyP4Dkw5jE
-	 D271fusTLLybMhbYUbrehL4KpgYIMl63/wb0to59oQEZNGpRHFKV4fDLccBzwgIdtyrj0
-	 Q6NFoIlVIUYTkiWoh/ldusgYDPO9N6uADeTfEsEn+9jZCknGgALttPih3Mwm1kZkPGjmi
-	 D9mT5IslT+XBnQ5i6LE/odDWSQua0JMpX2aXUVELPrGwPJX39swY/Pxu3Pag2aJ4RbA==
+	t=1797638919;
+	b=HN9OqlOil0qnPq92Mh7OchYpm98jCRlYSfD4vBpKFiRWWxgkihfXS18w0v70CfUVRV+8
+	 7GsYIZx4rWnX/fSjiN0AkixHSUQJQ3zcNNDuR0vpKcm2dTKzhehzjK1007oh1xxm8zTf8
+	 hLbdZZ/ZHTnKLW9IqKxm9MPQlOMrpsnwsWxvm/7YQ0yoNQgrZp1U5c3bf5TRkAVtTZ9wL
+	 qHMw+unzu/sNe+mgVYVPL4sY9Umzy6vQu3F6TlgugADfPURm12/6Meo/t147EDP0E+TMh
+	 fMlQHxVkFiIoFpQdQN3o5B5Ix8ZHtWBs0r+8YWjOLX9dKqJqTHYDoXvsjVYiMHQjlAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797638026;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=5RkWXz8SZDf3D7TQsfopB9fvBBS+1R4dGW3hk+ebPco=;
-	b=uhArUWm+ZVBhOxps+0NzhwQ2+DhmRZPrcptT6FRqJWy/GDzO04gP/4GUxSqzvBoKcbvb
-	 z4Hw552mTdIOLVSfhnCWMWYxLVmw4Plph7yFQfgg9Z/u9Fu0h6jvDWz6dhk+SEQHh5Sar
-	 l2TSpbNZ7UT5JAm27IAUIfD43hYN9ZK/zZqhB56lvAxnq1myVM+Un1yCNh4Et69eJstoP
-	 NFQnBO+etsKQd114rdNwAL7QDM1z1LNRb9kiyGgBj73xpDgA6ZsmJ5+MwDQSaCt1npcyk
-	 Gu5LBQazVip0Sz/az5rwBcS0+0kGFsIe7J6uhpPs7K/zZF+T7ff1zxQ4CXh4E0ESVng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797638919;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=9vN+mC6bkG9a1pVhzWv3dATTYZtWYn0MEEkbQHLIEUw=;
+	b=oiKR4A2eIgPO9MReq6lBcrei2l709hy1QX4wRF3KEtTXgyi7xvW7gDQQckLXXq+iOY7a
+	 CngwSyDRF9afVqSEXmhjiV2O2iufWJyysBj0Eq0uFfSOQutSrhGztCZGmlL+0pNMPtOHz
+	 tgDGkpdvMweV5yrs7mH9DDaasfhKnkPeGEqL4eivDOYEshfj8bxyhOYEN9KBJjCthhjry
+	 8Sw+5mjlHO4gzIY/xFVEIk9UI8vg6lSnN61DjZiH/7vMDAVaUkXdGUVjDr7eWipoBYrDC
+	 3TX+lyaWWQFtodyjh3nR5qn+BED51fy5xkj8UD1uGshtBr2v1Noe/D/Keb8IGtigy0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbhgLvwE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=6bit.com;
+	spf=pass smtp.mailfrom=6bit.com;
+	dkim=pass header.d=6bit.com header.i=@6bit.com header.a=rsa-sha256 header.s=dkim header.b=SjEITrgU;
+	arc=none smtp.remote-ip=66.228.49.9
+Received: from mail.6bit.com (www.6bit.com [66.228.49.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD343606A32E
-	for <linux-acpi@vger.kernel.org>; Fri, 18 Dec 2026 23:53:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87060606A32E;
+	Sat, 19 Dec 2026 00:08:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87060606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=6bit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=6bit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MbhgLvwE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9E081F000E4
-	for <linux-acpi@vger.kernel.org>; Fri, 18 Dec 2026 23:53:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797638026;
-	bh=5RkWXz8SZDf3D7TQsfopB9fvBBS+1R4dGW3hk+ebPco=;
-	h=From:Date:Subject:To:Cc;
-	b=MbhgLvwEyc7aL3Tl+qlsRSdoUikPb8l1ahuzdhI2lqLQLG0iYTiiCqdjNYM1Rde+I
-	 WLlEwSEcMDs5TSKeZAZ3cm7F1sKQGEmm2G8ywx6s3sqWqmW5vPBzu6cxVdBy846PqS
-	 6jrsTjFJu0jOZ7MIGUR+LjRMz7UbwLcrGHXpzYF23rkm/urjNoML+J9uJ40pBqHrHT
-	 xMI2lUVK7InZmm10wqRTZvKQ6tCNXKHRa9rwcrEVU9REvqOoLWlPq56uLQ4TSx9sph
-	 WqXH8n++fHM9gGnxImAj5zAXyatsj0kGq39Nr0hQA123C+nvOn/xIs2Wn50h0Je3nU
-	 ESBPHCtLv9VfQ==
-Received: by mail-vs1-f47.google.com with SMTP id ada2fe7eead31-78fb1fb9508so895864137.1
-        for <linux-acpi@vger.kernel.org>; Fri, 18 Dec 2026 15:53:46 -0800 (PST)
-X-Gm-Message-State: AB4q+uH0eKOTtW0rj5XsG2Uof2BCOWEUA02r1diKAEAv14EdK5iA2a43
-	LL1T+xyPm/aaKLDE5K14R2vLC9WDAfvJOoaqcCxZ1niiAT6Duq+JBQf0T2aDwEfYCaAbEPQYJpB
-	FKO6joKnHkArxw5sLRy9m2L2OTpP7uI0=
-X-Received: by 2002:a05:6102:8097:b0:7db:1742:e21b with SMTP id
- ada2fe7eead31-7dd8adea1c8mr500157137.4.1797638025954; Fri, 18 Dec 2026
- 15:53:45 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=6bit.com header.i=@6bit.com header.a=rsa-sha256 header.s=dkim header.b=SjEITrgU
+Received: from [10.0.2.178] (unknown [129.222.101.30])
+	by mail.6bit.com (Postfix) with ESMTPSA id 390A194618;
+	Fri, 18 Dec 2026 17:08:31 -0700 (MST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=6bit.com; s=dkim;
+	t=1797638911; bh=blOocCMBnRV8moNpmtmYPmBmg1QaknCwrf2txNDzBR4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=SjEITrgUhW8zg5kAnuLD/CMAp0RB9BagJ/IGPDARCGroZ95woezB+hLWiWI+P2k1X
+	 OUULtBJyHME65VW42G10h+OEwKKK5iirgOsahIgJMKrnb1uq6w5NqcUFwJgaAS3ZzL
+	 KKEJpDwdot5nH8Hf6Cb5OmJTOvD4zFf9FrngeQI4=
+Message-ID: <23b1423b-539c-4ca0-bd9f-29efb8332f40@6bit.com>
+Date: Fri, 18 Dec 2026 17:08:30 -0700
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -57,102 +53,34 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Sat, 19 Dec 2026 00:53:31 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hQEQhDRP4M4R0nwSqaGn=5aSZwUT1TwjCQ7M83pcYckA@mail.gmail.com>
-X-Gm-Features: Aa3M54rmkvt7OfZ_D_OKjxt6g4GTD-m-MlqvK9rUKgUKo7SjHWZIGdo49H5n5ls
-Message-ID: <CAJZ5v0hQEQhDRP4M4R0nwSqaGn=5aSZwUT1TwjCQ7M83pcYckA@mail.gmail.com>
-Subject: [GIT PULL] Platform profile support update for 7.5-rc1
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: ACPI Devel Maling List <linux-acpi@vger.kernel.org>, Linux PM <linux-pm@vger.kernel.org>, 
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Mario Limonciello <superm1@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ACPI: button: Send lid events via netlink
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: rafael@kernel.org, lenb@kernel.org, linux-acpi@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261217113809.20630-1-josh@6bit.com>
+ <ayVtNeVu4jqQHAhr@google.com>
+Content-Language: en-US
+From: Josh Perry <josh@6bit.com>
+In-Reply-To: <ayVtNeVu4jqQHAhr@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Linus,
+Thanks Dmitry,
 
-This is sent early because I will be mostly offline for the next two
-weeks.
+On 12/18/26 12:54, Dmitry Torokhov wrote:
+> I guess there is already precedent, but by relying on netlink you
+> confine whatever solution you build to only work on devices that report
+> LID state over ACPI, excluding a lot of ARM devices and I am pretty sure
+> some of x86 Chromebooks and Android tablets that report SW_LID through
+> other channels.
 
-Please pull from the tag
+I apparently whiffed this one good looking for a way to get this info 
+from an unprivileged user, and it seemed like parity with the power 
+buttons made sense without knowing of devices that ship it outside ACPI. 
+After doing more research I found that logind ships these events on the 
+system bus, so I'll go that way instead.
 
- git://git.kernel.org/pub/scm/linux/kernel/git/rafael/linux-pm.git \
- platform-profile-7.5-rc1
+I appreciate your time, please consider this patch withdrawn.
 
-with top-most commit 1be80f776a832fd2ae441b81bf0b2724a4587eb2
-
- platform profile: Restrict the core prompt to COMPILE_TEST
-
-on top of commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-
- Linux 7.4-rc2
-
-to receive a platform profile interface update for 7.5-rc1.
-
-The platform profile interface allows user space to pass its preferences
-regarding the general platform behavior to the platform firmware.
-Multiple providers of platform profile choices may be present at the
-same time and each of them is expected to register a platform profile
-class device allowing user space to choose a specific platform profile
-in the given category (for example, "powersave" vs "balanced" vs
-"performance" or "silent" vs "loud" etc.).
-
-To begin with, there was a single platform profile interface under
-/sys/firmware/acpi/, but it turned out to be insufficient because it
-only allowed one set of choices to be provided and that was not
-flexible enough for different use cases.  That interface is still
-present and it attempts to aggregate the choices coming from different
-providers, but in some cases the aggregation is tricky and some
-providers needed to add special "compatibility" values to their
-platform profile choices to make it work at least roughly.
-
-Moreover, there is a plan to use platform profile providers on
-platforms without ACPI where the legacy aggregate interface under
-/sys/firmware/acpi/ won't make sense.
-
-Accordingly, this update from Daniel Lezcano moves the common platform
-profile support code out of the ACPI subsystem and makes the legacy
-ACPI aggregate platform profile interface optional.  It also updates
-the documentation to reflect the interface changes.
-
-This material had a merge conflict in linux-next with the drivers-x86
-tree:
-
-https://lore.kernel.org/lkml/avtYzidDS9_4b9QU@sirena.org.uk/
-
-Thanks!
-
-
----------------
-
-Daniel Lezcano (5):
-      platform profile: Extract the core from ACPI
-      platform profile: Complete class notifications and registration cleanup
-      platform profile: Document firmware-independent profile selection
-      platform profile: Make legacy ACPI aggregate interface optional
-      platform profile: Restrict the core prompt to COMPILE_TEST
-
----------------
-
- .../{testing => obsolete}/sysfs-platform_profile   |  12 ++
- .../ABI/testing/sysfs-class-platform-profile       |   2 +-
- .../userspace-api/sysfs-platform_profile.rst       |  55 ++++++++--
- MAINTAINERS                                        |   5 +
- drivers/acpi/Kconfig                               |   3 -
- drivers/acpi/Makefile                              |   1 -
- drivers/cpufreq/Kconfig.x86                        |   2 +-
- drivers/platform/Kconfig                           |  35 ++++++
- drivers/platform/Makefile                          |   2 +
- drivers/platform/profile/Makefile                  |   5 +
- drivers/platform/profile/acpi.c                    |  15 +++
- .../platform_profile.c => platform/profile/core.c} | 122 +++++++++++++++++----
- drivers/platform/profile/profile.h                 |  17 +++
- drivers/platform/surface/Kconfig                   |   6 +-
- drivers/platform/x86/Kconfig                       |  10 +-
- drivers/platform/x86/amd/pmf/Kconfig               |   2 +-
- drivers/platform/x86/dell/Kconfig                  |   4 +-
- drivers/platform/x86/hp/Kconfig                    |   2 +-
- drivers/platform/x86/lenovo/Kconfig                |   6 +-
- drivers/thermal/intel/int340x_thermal/Kconfig      |   2 +-
- include/linux/platform_profile.h                   |   3 +
- 21 files changed, 255 insertions(+), 56 deletions(-)
+Josh
