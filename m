@@ -1,106 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797742586;
-	b=oEaZbSh72Ob9K3Yif2IXFcDXLhqDgyHveSXofegQ1v6tvmxGdA7YIpaqCBA2rSZmEzjG
-	 bLNEs0uQiPsHFCgh9vwtIt9KUl+PzESKDpm9Mai1nFRPMKtlE9w3kFSYg0T6lHSVmka1+
-	 206k4n3xnSlxlOV2e4IhgPCszXMyHyCfXlpqv0zQz3fhBHHnBkxUNCjgKGjpVsuFIuDkg
-	 k2SD+tfDmqBgh19rHKw3ITAlwYJB3LLOISYzkzvguY09h1v2S5AjQe6AlXZ7j1iPXcEeo
-	 Kpwt7p2/AB8iAfDDUXQnmhYMNUOpP+QL09h3f2TIQurDgDwzeeYvpB8WRpp80aRAuHQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797742586;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Q7oThq2gnE9ovcfCDQokgGomMbg/JaFlVUi05GuhIYQ=;
-	b=0Jtc4NR1pGpLRdVorE0QlosFs2F71H7sntEc6oyL2TKwV0V87a9QuEoSs7Jnsluiv6s2
-	 C2UZXKQ9tN5xYYPIK5XT4PIEc7NJcTBxAhEVKlscdRsdZdFP1VCcu/p+q3ByCa6qhANNm
-	 vQfui9O+Kn3LNkyktw2HTbtsEAeaz3DyYHJWzR1/1oQ4yRl5DPRkFFdEMWPmLR/73Jehl
-	 0Ni1iv6/E1PWVbVnUUQpDCmgPauzDWPoJ/HQ/PT2PNOuAsrntXOCPKQrjLBTRtwODToZs
-	 GabGmc9ylsPFpSGvgZ28DcQDrJLCntwOl3qja2fqEUDp/ou+FPpBQM66bpmvtlIu1kA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UnjvTZg+;
-	arc=none smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797811307;
+	b=JnkhGx5K8sYcTaa5ZDXJE3Sd+XeYQwVwrhfaJkkGyhxFdFBVOdMXIbZ+qqeGa2MmCR6i
+	 +soTPr0vKHni2a+JKG1jMzs/M3XKzhEt64HDXt/EE0TRoNI6DoOeXAxkUZKGb9NcDykba
+	 Uu8xU+vn3+MmQQuHIrdOpK0P+gAfsaGOFCtJcue50nnbJ8KReR1IK6FsW7nC6VAHUVc9r
+	 ZoCHFqID+TlLUp/36bo9NNLogctINO5FVcN+f5lR64USvavTPrrFe7+HzQ2FWafTFkYkN
+	 w4FXZnRMBV5gqUK+lcliiSkWB4AX1y5l8VyS98hHOMZ9ZTw5/0Yvpu3ekmJFal2XakQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797811307;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zqUGZi++R0/T3grUHPBhVBfg9g17RQlcaHkzp2ex+5g=;
+	b=f8U0mjrBhuPuUx16Cx0aSrU3bAPrPUBaU7qhYalbKURepG3xlJLTWsSYR6gtXLdsx6sc
+	 w8lYyLRI3sbMzUhwgkLakQtVN89Kp6n94GH1M1U7RoOslACO4fsOYnjTA1KCvh3zkOT7b
+	 +fqI87TF9niMbMv4OoRmM6iEHBmDgzK7sWomrDXEweNZqK6tbpwECFaj3A9v2X4AOCHOj
+	 dQ7xcj3oqWAF2q/mghGZ8xEfpE1ebNEep0bKNqq7njwTM9grsyQWCZebIaH+41SA4G1mG
+	 OaR0bOGeQjdDIhy/aaZAv5Rdg29XkvP2M/YLGSCi+xuc3+XyFOLp/NRlgcbKVhvD4wg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7bD1O97;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08EA8606A32F;
+	Mon, 21 Dec 2026 00:01:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l7bD1O97
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797811306;
+	b=o7mtwWh0uHGXmDrsvIqdQCKTfM1obr3u6j7buP/xKlwjavhNOKAm1zRcB5R46wRrnoKk
+	 e061HqMq6ROrCv0IpTNgAIMfnngadu++a0feEAEq5V42OfstGD2uX5QGL65nZo9lx8981
+	 lDb2iVQQ9m2bbAI85Qg//yRJvO1XGJlxc5aLIa9L1PeeRHHtmdMgs4VVzgaj0f2y9R8Xz
+	 W3w48X7zzHsTzYNeUHk3pdCSkHR8IBDPw7MnDAAe/x3hvx2y1jDgEbSVnoA3sUM5Qjmrf
+	 68lHiOZpHMGGQhVOq5eGt2u0aDb52FX2oHv+1Q2mEOzBhfXS5bOedlmztKEjKmbO3bg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797811306;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zqUGZi++R0/T3grUHPBhVBfg9g17RQlcaHkzp2ex+5g=;
+	b=bGXfF84Ts1k9oWQ0wXmA9inGUvbh/KxJqO+qW9F4R09q1DAdltZFwXtqnIafa7W+YtCU
+	 CoqDDKqVQNojtQqIgZ/Si/zize2B7zY5WwFh0q3YR8h4eYO/RZjzOFNcCoK7NbdlkRWon
+	 tNtfLQVupMWHy4nvqG/eLsqWORpxEdZ2o/PQsKnHpFBhXkOPLx58TTX0VDVXY5EeEkUvL
+	 uuBz9JLaqAKzQe3rx+fyvefvW78YSxRfLMTJxb4THTEl9UtmMIyzWlTszagrvbq/HVGI+
+	 wKM63s6Pymlekdf+SBqLpJ8i4fSn4KlwYgI3nDJkljGCLwLxFkySYKGqy+4c+O30A0A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB689606A325
-	for <linux-acpi@vger.kernel.org>; Sun, 20 Dec 2026 04:56:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB689606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UnjvTZg+
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce3cb325425so1388562a12.1
-        for <linux-acpi@vger.kernel.org>; Sat, 19 Dec 2026 20:56:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797742585; x=1798347385; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Q7oThq2gnE9ovcfCDQokgGomMbg/JaFlVUi05GuhIYQ=;
-        b=UnjvTZg+aPl2dUnrneRfUVowrM2q0Ub6zphwF6ARE0VvOHX2QJYIBPB1pXECA7tjP1
-         /MiSPwWQwmlHZPfgF874g6O4oFbkwCDzSCMNJV+7hN1nh6tCVFm52tij+LRtlFK50AD8
-         LeU1ewZYTjtiN51yGTPgoc/ODrruOAOF6ee9z+ZHxng9mYE8+a7+D9WKHTXD3GqPfR43
-         FkeGmg8BKY53DkGypDG1rwzpGXSrS9Y2JRhbCJFuT3FeVkloK5fWIcgUGj5aTs5pVeXt
-         sY5cSsA58GT5dOqzBLqwX8yaDswYGn8ciRrAYM4GYNIOH/Pj5lQA31kBKaPEW3e5EJtM
-         kA7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797742585; x=1798347385;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q7oThq2gnE9ovcfCDQokgGomMbg/JaFlVUi05GuhIYQ=;
-        b=qHbMLKpp8YEmnEWQvy9W+MXybXGBCvddhpu8vOJMQq2DxYcxaaSRIk7UZZ4Mnf9M1B
-         FnjLCAF0t8Nrw9uAgshYvgvLK+tDrkDBVfaHaGEnXB+GRWvU8IFQZv/XO1BQhJIQ+I4u
-         QaJvA3xxrCG7DOxA07m6BV/VsWoK9Svij1yfv4gy/gWHr0MCXypmGD/0YrAP/6TNjMIM
-         TP1ZVcAmQg/DWLY863PIVsmQdxFNfsjydr8KnHp1EYKroAMWIhgDPmEuKPaijQhUF2Db
-         fpTslVXnokkSAYg2umFB+kdcQUY4qFik95fF/hg6808GVRa3CEnglY6gD3piqvy4Y1Wv
-         ngJQ==
-X-Forwarded-Encrypted: i=1; AL+hErHcsMyqcCUMEuOUYyE1mEe8L57GR6rFUGdOsP9efbFwhtpSXZ+S4ivYn2DzcmG639YsmjZ/u9sGsr2r@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3kgPKqini4WJlhPQ4kXt3a9FFXoLlLuG/KTcldXTLGA/0ccDa
-	TdJLfe+2LMGzc+JdioiAN85J3l0laMmvq9QHT+mcTe7h7USfnyznyULmT64nI7N8
-X-Gm-Gg: AZFdTZdC9Pmu5KriqO4zowfOVR55106b/vgqAZ8BXBvapwwooeO+x2tHVcovySH0l/P
-	fSEIi3gl8kkv4t7EQ0xubN39BSCawvpsD3kCRJ4CWu/v3b3jXfbUKypI4cr0MO/YK8YJWmyCP/P
-	n0DB8uFlDg8ONxcflDHqgXLnWBV2GcqO5eZmWub7OvbGkxxAjMqQdR7tQFHLippKYvc2WOqyeG/
-	12ZDI00IxRbRnH+OeKd9YcMiHa2HL8SizTXRvytSzA82LnFCkUki5wdiz4HDTe/V2T7MEY5Jcy4
-	l+jBfmGb6lhkWIzmSTplcCCGfEvNysJYhZ4+4S6jHvJf74oBDuKlLx59X0vjggkGGUMO2OIjhWQ
-	rXzaar596Eys4T4z/CwSWUhnuNW1RCy26P5qyVYSenYkIG3n5X0JcMuund8jBFtnoAtGP2TW6Rd
-	BoFFj54OwDdAfKTsR2O7FbynUTEotGNAAMRVN+WTXQ/htWxiC71cWirqPH7naMmTLgT14ETfCaW
-	IjWGdLu2/a6Vxzm2ZDNh/JM6LF8SHEIXpMAI4TpkuTSV+JjgY9OEQdZu0W0TOWhjvPsxnpohUeW
-	EN96o2v345VfNNLmYl/USBt517dVDUABJXQ5Ae6g99HNYAEeYn1vA0AnTFe90XrzRr303JhD7Q4
-	Kfh9vioLFSTf4oJ4YjrQUHz5Yg1JUu5t4y7ylDEfnPBnZNOXZCPf2f84AUKcMoXoKQ7gnlEsMZu
-	gyIbn5XsI8QS6eqwfQtaNF6k/flvXrn09p5hfHIqURTZkpEYS+GdaVITB6Qhc6dq/Gz+DIlcA32
-	kMALaimBY+BkgKUcu+PFd46Om14MWbv4jRG5Ck=
-X-Received: by 2002:a05:6a20:4311:b0:425:6231:4bab with SMTP id adf61e73a8af0-42cb3a97688mr3619485637.7.1797742585169;
-        Sat, 19 Dec 2026 20:56:25 -0800 (PST)
-Received: from localhost.localdomain ([101.251.7.10])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d12a10bsm2679803a12.9.2026.12.19.20.56.20
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 19 Dec 2026 20:56:24 -0800 (PST)
-From: Laxman Acharya Padhya <acharyalaxman8848@gmail.com>
-To: kees@kernel.org
-Cc: tony.luck@intel.com,
-	gpiccoli@igalia.com,
-	rafael@kernel.org,
-	bp@alien8.de,
-	guohanjun@huawei.com,
-	lenb@kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mchehab@kernel.org,
-	xueshuai@linux.alibaba.com,
-	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] ACPI: APEI: Skip ERST records that exceed the reader buffer
-Date: Sun, 20 Dec 2026 10:40:58 +0545
-Message-ID: <20261220045600.71331-1-acharyalaxman8848@gmail.com>
-X-Mailer: git-send-email 2.51.2
-In-Reply-To: <1797489674.0b8c060af88ab8d0@kernel.org>
-References: <1797489674.0b8c060af88ab8d0@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 1E0281F000D9;
+	Mon, 21 Dec 2026 00:01:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797811306;
+	bh=zqUGZi++R0/T3grUHPBhVBfg9g17RQlcaHkzp2ex+5g=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=l7bD1O97M4OiJ7aOa939XT4j8mYms2GBNWfRLhWoMFuoz+Yn9Xy/eXWXrKgvgvjI5
+	 Rv6JSpQgU2pzLxbyOdo4iPeVFc8Fsx1ZC026hen0L61gQypnJR+Tba4+4CxfxZeiM+
+	 Ht6M6oe6l9hIGGUX8rZeBpJ6mBb84weBVTtGQzyFNKLPgxTdoK6YCs8UajDKXvRylC
+	 y/Xuv9048AGk5Q7FP+87l+FagZHaHTuL5KzDHkFgVRdKdenWhiFDP5bsyxWj4wZtJC
+	 tx3Lz3QpJlaYxzgZUpIo9aPzeyCFgJxoOcvIrOeGhaF4NusdNH4n/2v7tpnvo3VO54
+	 XiOe3AGIch6EQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 643F055E26;
+	Mon, 21 Dec 2026 00:01:45 +0000 (UTC)
+From: Alex Knop via B4 Relay <devnull+alexknoptech.protonmail.com@kernel.org>
+Date: Sun, 20 Dec 2026 19:01:38 -0500
+Subject: [PATCH] ACPI: video: Fix dark panel after cold boot on Razer Blade
+ 15 (2022)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -110,45 +83,180 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261220-master-v1-1-211a0831e907@protonmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIyMD3dzE4pLUIl2z1JQUS6PEZFMLE1MloOKCotS0zAqwQdGxtbUAe/j
+ fL1gAAAA=
+X-Change-ID: 20261220-master-6edd92ac5845
+To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>
+Cc: linux-acpi@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
+ ddadap@nvidia.com, Alex Knop <alexknoptech@protonmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5022;
+ i=alexknoptech@protonmail.com; h=from:subject:message-id;
+ bh=4jp6hSckmIQq1tBvS2HvFPpaU+g30NCvwVN/eDV9tUE=;
+ b=owGbwMvMwCVWdqXVolfr9V7G02pJDNkaOZmqcyVtly9itODTDGZ2fnBkg+EW81kTe1cLOsqHb
+ WfQv8TeUcrCIMbFICumyPLmx0vmNxbeW3mc7l2HmcPKBDKEgYtTACaSf5rhN+uf82VVDQfbfe+t
+ fNwjJMcgyVW5aWnvT5uzk7ojWUSmb2RkmJfsKrom+MSZpuYPd+/zb3uT8P7bbWO1K5tb41t4tny
+ YxwMA
+X-Developer-Key: i=alexknoptech@protonmail.com; a=openpgp;
+ fpr=ECF8E903EC384BB50C42DED776D485388D2AEBBD
+X-Endpoint-Received: by B4 Relay for alexknoptech@protonmail.com/default
+ with auth_id=1945
+X-Original-From: Alex Knop <alexknoptech@protonmail.com>
+Reply-To: alexknoptech@protonmail.com
+Content-Transfer-Encoding: 7bit
 
-erst_read() returns the record length without copying the record when
-the destination is too small. Checking the creator ID in that case
-would inspect stale data.
+From: Alex Knop <alexknoptech@protonmail.com>
 
-Return -ENOENT before inspecting the destination and keep the record
-ID cached. This lets apei_read_mce() continue past a larger pstore
-record while leaving that record available to its reader.
+On the Razer Blade 15 (2022) the internal panel goes dark during early
+boot after a cold boot, as soon as the GPU driver loads, and stays dark
+until userspace (systemd-backlight) restores a brightness level. With
+i915 in the initramfs this hides the LUKS passphrase prompt. Warm
+reboots are not affected.
 
-Fixes: f6f828513290 ("pstore: pass allocated memory region back to caller")
-Cc: stable@vger.kernel.org
-Signed-off-by: Laxman Acharya Padhya <acharyalaxman8848@gmail.com>
+The cause is the firmware's WMI brightness method (\_SB.PC00.AWMI.WMAA).
+Querying the brightness source, which nvidia_wmi_ec_supported() does on
+the first acpi_video_get_backlight_type() call, is not side-effect free:
+the GET also switches the EC to EC brightness control:
+
+    Case (0x02)
+    {
+        If ((MODF == Zero))
+        {
+            \_SB.PC00.LPCB.EC0.SCPS |= 0x40
+            Return (0x02)
+        }
+
+After a cold boot the EC brightness level (EC0.PWMV) is still 0 at this
+point, so the backlight turns off. After a warm reboot the EC keeps its
+mode and level from the previous boot, so nothing visible happens.
+
+Add a DMI quirk which, once the source query has reported EC control,
+sets the EC brightness level to the maximum if it reads back as 0.
+Userspace still restores its saved brightness level later as before.
+
+Signed-off-by: Alex Knop <alexknoptech@protonmail.com>
 ---
-Changes in v2 following Kees Cook’s review:
-- Return -ENOENT without evicting the ID when the buffer is too small.
+Tested on a Razer Blade 15 (2022), BIOS 2.06, with a Fedora 7.3.9
+kernel. The LUKS prompt is visible after cold boots, and the EC level
+is still restored by systemd-backlight afterwards. ACPI dump and boot
+logs available on request.
+---
+ drivers/acpi/video_detect.c | 71 ++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 70 insertions(+), 1 deletion(-)
 
-OpenAI Codex helped revise the code and commit message based on the
-review. No kernel build or hardware test was performed.
-
- drivers/acpi/apei/erst.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/acpi/apei/erst.c b/drivers/acpi/apei/erst.c
-index b186f9de75c6..5624ea31ada5 100644
---- a/drivers/acpi/apei/erst.c
-+++ b/drivers/acpi/apei/erst.c
-@@ -942,6 +942,10 @@ ssize_t erst_read_record(u64 record_id, struct cper_record_header *record,
- 	if (len < 0)
- 		goto out;
+diff --git a/drivers/acpi/video_detect.c b/drivers/acpi/video_detect.c
+index 2050b8ff5..6049a07d8 100644
+--- a/drivers/acpi/video_detect.c
++++ b/drivers/acpi/video_detect.c
+@@ -77,6 +77,49 @@ find_video(acpi_handle handle, u32 lvl, void *context, void **rv)
+ 	return AE_OK;
+ }
  
-+	/* A larger record was not copied and may belong to another reader. */
-+	if (len > buflen)
-+		return -ENOENT;
++static bool nvidia_wmi_ec_init_level;
++
++static acpi_status nvidia_wmi_ec_level_call(enum wmi_brightness_mode mode,
++					    u32 val, u32 *ret)
++{
++	struct wmi_brightness_args args = {
++		.mode = mode,
++		.val = val,
++	};
++	struct acpi_buffer buf = { (acpi_size)sizeof(args), &args };
++	acpi_status status;
++
++	status = wmi_evaluate_method(WMI_BRIGHTNESS_GUID, 0,
++				     WMI_BRIGHTNESS_METHOD_LEVEL, &buf, &buf);
++	if (ACPI_SUCCESS(status) && ret)
++		*ret = args.ret;
++
++	return status;
++}
++
++/*
++ * On some models querying the brightness source switches the EC to EC
++ * brightness control, while after a cold boot the EC brightness level is
++ * still 0. This turns the panel backlight off until userspace restores a
++ * brightness level, hiding early boot output such as a disk unlock prompt.
++ * Set the level to the maximum when it is 0, as the backlight was on before.
++ */
++static void nvidia_wmi_ec_set_initial_level(void)
++{
++	u32 level, max;
++
++	if (ACPI_FAILURE(nvidia_wmi_ec_level_call(WMI_BRIGHTNESS_MODE_GET, 0,
++						  &level)) || level)
++		return;
++
++	if (ACPI_FAILURE(nvidia_wmi_ec_level_call(WMI_BRIGHTNESS_MODE_GET_MAX_LEVEL,
++						  0, &max)) || !max)
++		return;
++
++	pr_info("ACPI: video: EC backlight level is 0, setting it to %u\n", max);
++	nvidia_wmi_ec_level_call(WMI_BRIGHTNESS_MODE_SET, max, NULL);
++}
++
+ static bool nvidia_wmi_ec_supported(void)
+ {
+ 	struct wmi_brightness_args args = {
+@@ -96,7 +139,13 @@ static bool nvidia_wmi_ec_supported(void)
+ 	 * If brightness is handled by the EC then nvidia-wmi-ec-backlight
+ 	 * should be used, else the GPU driver(s) should be used.
+ 	 */
+-	return args.ret == WMI_BRIGHTNESS_SOURCE_EC;
++	if (args.ret != WMI_BRIGHTNESS_SOURCE_EC)
++		return false;
++
++	if (nvidia_wmi_ec_init_level)
++		nvidia_wmi_ec_set_initial_level();
++
++	return true;
+ }
+ 
+ /* Force to use vendor driver when the ACPI device is known to be
+@@ -119,6 +168,12 @@ static int video_detect_force_native(const struct dmi_system_id *d)
+ 	return 0;
+ }
+ 
++static int video_detect_nvidia_wmi_ec_init_level(const struct dmi_system_id *d)
++{
++	nvidia_wmi_ec_init_level = true;
++	return 0;
++}
++
+ static int video_detect_portege_r100(const struct dmi_system_id *d)
+ {
+ 	struct pci_dev *dev;
+@@ -884,6 +939,20 @@ static const struct dmi_system_id video_detect_dmi_table[] = {
+ 		},
+ 	},
+ 
++	/*
++	 * Models where querying the nvidia-wmi-ec brightness source switches
++	 * the EC to EC brightness control while the EC level is still 0 after
++	 * a cold boot, turning the backlight off.
++	 */
++	{
++	 .callback = video_detect_nvidia_wmi_ec_init_level,
++	 /* Razer Blade 15 (2022) */
++	 .matches = {
++		DMI_MATCH(DMI_SYS_VENDOR, "Razer"),
++		DMI_MATCH(DMI_PRODUCT_NAME, "RZ09-0421"),
++		},
++	},
 +
  	/*
- 	 * if erst_read return value is less than record head length,
- 	 * consider it as -EIO, and clear the record_id cache.
+ 	 * Models which have nvidia-ec-wmi support, but should not use it.
+ 	 * Note this indicates a likely firmware bug on these models and should
+
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20261220-master-6edd92ac5845
+
+Best regards,
 -- 
-2.51.2
+Alex Knop <alexknoptech@protonmail.com>
+
 
