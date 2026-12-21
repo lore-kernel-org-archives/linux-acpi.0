@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874749;
-	b=GWPt3gEmnrP8DhwjVfBnd/fEAXQ6WohgC4QQHmApY+sPDb7EuxGYSxFED+9yoJiwOg+4
-	 PPQuxzePp3tCXO4DnfeA0vm2RomCGSaZmuw71SHolWImFk73hqmaUYS2M1hfaFpkNnVee
-	 HdokkHl5weFa3kHZlLNWiYwZZTTzMw1/ehEgHhv1LqsFieiKyK7N+7JBkmmjPlc3yjFzH
-	 wC9x4f7Uk6k7WaK8yzU0kazK01MgNQiF89aa/oEz8KfJ4nrvsRPWGEMpEnbG4isPeW5/f
-	 1sqU3Y1SDQlDfMVaVlcN+htLSD99nUhv/BsYNmpyrM2yLw/oxx9VajaZREiKzxNxmJA==
+	t=1797875081;
+	b=U76XVHeIiHMB/09B0KurqW+KOFbMfqiIkOIAQel9nRz3xQQ7F5cFYp3gS2LJKnuxjNOO
+	 17KjIZ/DZMVFuuMopBAlxHS+s1Wo8iRpZNRtNC0r9tSm/g8KndI8slNQF4HKeY3pZH2xa
+	 n+aVMZZ5kcGj1WpTDPZE5xdlFwHdrfpmTkh33CWelsztLsf2TeN4QlTtCsCITg5CV1m4I
+	 li4oYF5DNOlWeNWjVJ6ScRez109yare92BGawGKh27X6WwmQkKZjDIs97MA2ByXUjz2r4
+	 WuEi1/iWw+y6nLXNX+it1giFzojldBWiPboEai93Vv4ycbEOiGWNlnaFy/OXuzE41vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875081;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=U4W2CNL4MQAE9/UgppEmbwX/REGsTlNzV/uJ36/oY8M=;
-	b=nH1sKSB6YevltmHCivtZTSefFGlA6BEVd8INFJ//fr0fHaw0/OF2CpGAbUfa/0yYV27n
-	 wUvnjNpy8BnlbCPZTWatpT6rbSogsKrpj0AaTEobMeOAvU81eeozBDdVP+Eapydb8kO8T
-	 1xdcCIkC7o7uG8gN+2M9/EM4LuMLaqB4MxX7/gEjbTVWMK0Q3eKmWTZdHTucrtsDKz+C2
-	 SxSlD8rdya7sic5WfVqmcIj5xxdfOuu+uRpLwngoBWlMJtZxTTvpdCeJTheNDepGaUYyO
-	 cWVeXx72Jg2U4DjTt/+7w3uEnUZLVpYv7ZN62YYerX/ayAYOl7CIKP70fwjnFhPNUkg==
+	bh=hP9lplZPqUyFrvrhaC8dzSmhv3hmcetEKsJcTgG1RPA=;
+	b=db1gPPCWwKIOOTXXPkw+Czytk4le65Nkl1JAVWqgIYPzFFQ6JwreAW1wvvSewkKiupFr
+	 GDIY7JsC2yB+t9NJ24dWEs1szXepAIC/oVE8Og/qaQbYKeTScJTof04+OLbMbssZw+KdK
+	 VQzv87rPGdQptUSpRr/j+y3FAZlMNKk3jqonxVuVzx+YNGVvRWfuaKROFep9lhwGh47bJ
+	 62AhGeb7L51YOmV9IJLf2/OsysCPwwZjIPa5unsi9fkuxOby7YVXkKEYEEP7rNMeH+maV
+	 htocX9svenV2DfD+JRqyv11BiwU1NdKHw8tkyS0NnTz/Ii2oAKOKATHuKZUANOuDR+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRuQWDzX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1tru8QO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA356072053;
-	Mon, 21 Dec 2026 17:39:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F35B76073534;
+	Mon, 21 Dec 2026 17:44:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRuQWDzX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F60E1F00AEB;
-	Mon, 21 Dec 2026 17:39:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1tru8QO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD7B11F000D9;
+	Mon, 21 Dec 2026 17:44:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874749;
-	bh=U4W2CNL4MQAE9/UgppEmbwX/REGsTlNzV/uJ36/oY8M=;
+	s=k20260515; t=1797875080;
+	bh=hP9lplZPqUyFrvrhaC8dzSmhv3hmcetEKsJcTgG1RPA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CRuQWDzXb/mOSBh/2w6Pem20G2+cbXsmf5c0n/Fh6kyCu6vOwe2lqgaB+ZDcKWSLT
-	 bHz2YUsGW8t2v43sxfzeKJVTWRt6CkesPJl39N0EZptl5o/BIFfkx66ZWhpM5l3A7I
-	 gCXrS6MpCsCDoFhxl0Eok7Ibg752hEQkDwi6fuI2Fqk/dhEyykKJxpVuQNdnFXPLNp
-	 IXl8E6R1BZNDOuAHtuDhKMJ24kGoyfz3Mcyq4H0UcI2Y8AgA3WcIc88BFeryAOFrjt
-	 UWzbGpILKqIyktcTGdKMy5Ns38JH31Q4kxbcijpJlDg5E3S59rP90cddo61iDReTZm
-	 gYt53EtidsN+A==
+	b=f1tru8QO6Qjst5dUYh0mCKCm+Uw4+PYo6dDEINLa4rUhAuOdT/zaTi0YR/Ii+93ih
+	 4TU1s0/iCySE39y+G2YGF6zswCSIic+SVef3C1mxEyqXfLfUYy01xku46XdRumE02R
+	 TZYb7DBRzMsnV8x9uLj7tkcC+51mPh3T0yiDVc97Z+RnD/BgkQ9gjkJlc/41iKcoIX
+	 Nq1CW3XiPTaev0EisxJASGXUOJRRFcnXraN9d4NpUXVN8UxwQklco+Mji4laO2QHyp
+	 KKNkrUugujSL0OLoohe3V+4kF00xN+gIIU3ta4ZrNmYXRPGT7cAIIJ03QuxZGaKnSN
+	 88IkVQ8MiXbrg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Christian Loehle <christian.loehle@arm.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
+Cc: Vlatko Kosturjak <vlatko.kosturjak@gmail.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
-	sudeep.holla@arm.com,
+	rafael@kernel.org,
 	linux-acpi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] mailbox: pcc: Serialize channel updates with shared memory teardown
-Date: Mon, 21 Dec 2026 12:02:34 -0500
-Message-ID: <20261221171316.1184659-839-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ACPI: OSL: Use vsnprintf() in acpi_os_vprintf()
+Date: Mon, 21 Dec 2026 12:05:45 -0500
+Message-ID: <20261221171316.1184659-1030-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,305 +70,336 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Christian Loehle <christian.loehle@arm.com>
+From: Vlatko Kosturjak <vlatko.kosturjak@gmail.com>
 
-[ Upstream commit c5064ac266508ce946b0a905bdf87652ac083f17 ]
+[ Upstream commit 412746bb6652ddc6fa435bc11a9b1253d63bf8a6 ]
 
-mbox_free_channel() makes a PCC channel available before the subsequent
-shared-memory unmap. Without serialization, a concurrent request can bind a
-new client and replace the mapping, which the old release then unmaps.
+acpi_os_vprintf() formats every ACPICA diagnostic into a 512-byte static
+buffer with an unbounded vsprintf():
 
-Serialize PCC channel acquisition and release. Keep the channel unavailable
-until the old shared-memory mapping has been removed.
+    static char buffer[512];
 
-Suggested-by: Sudeep Holla <sudeep.holla@kernel.org>
-Signed-off-by: Christian Loehle <christian.loehle@arm.com>
-Signed-off-by: Jassi Brar <jassisinghbrar@gmail.com>
+    vsprintf(buffer, fmt, args);
+
+ACPICA interpolates table-derived namespace paths into its messages, so the
+length is driven by table content. A malformed ACPI table can therefore
+produce a diagnostic longer than the buffer and overwrite whatever follows
+it.
+
+From the System.map of an x86_64_defconfig build, acpi_ioremap_lock sits 624
+bytes into that buffer - 112 bytes past its end - so bytes 624..631 of an
+over-long message land on the mutex's owner field, which __mutex_lock() then
+dereferences.
+
+The overwritten bytes are attacker-influenced but not attacker-controlled:
+they are printable ASCII from a NUL-terminated string, so the resulting
+pointer is always non-canonical and always faults. This is a reliable denial
+of service, not a demonstrated pointer-control primitive.
+
+Because acpi_tb_load_namespace() parses the DSDT and every SSDT during
+acpi_init(), a table supplied by firmware triggers this in PID 1 inside
+do_one_initcall(), panicking the kernel before userspace exists.
+
+Bound the write with vsnprintf(). Truncating a diagnostic is strictly better
+than corrupting adjacent kernel objects.
+
+Tested on pristine Linux 7.2.2 - tag: v7.2.2., Stock x86_64_defconfig
+(no KASAN, no debug options), table supplied by firmware via
+"qemu -acpitable":
+[    0.022259] ACPI: SSDT 0x000000003FFE1C52 000640 (v01 _ASUS_
+Notebook 00000005 MSFT 0100000D)
+[    0.353684] Oops: general protection fault, probably for
+non-canonical address
+               0x41435f2e345f2e64: 0000 [#1] SMP NOPTI
+[    0.353727] RIP: 0010:__mutex_lock.constprop.0+0xbd/0xa40
+[    0.353727] RAX: 41435f2e345f2e30 RBX: 00000000fed00000
+[    0.353727] R15: ffffffff8c248530
+[    0.353727] Call Trace:
+[    0.353727]  acpi_os_map_iomem
+[    0.353727]  acpi_ex_system_memory_space_handler
+[    0.353727]  acpi_ev_address_space_dispatch
+[    0.353727]  acpi_ex_access_region
+[    0.353727]  acpi_ex_read_data_from_field
+[    0.353727]  acpi_ex_resolve_node_to_value
+[    0.353727]  acpi_ds_evaluate_name_path
+[    0.353727]  acpi_ps_parse_loop
+[    0.353727]  acpi_ps_execute_method
+[    0.354729] Kernel panic - not syncing: Attempted to kill init!
+exitcode=0x00000009
+
+RAX is the corrupted owner; the faulting address is RAX + 0x34.
+R15 matches acpi_ioremap_lock. On a KASAN build the overflow is
+reported directly as:
+BUG: KASAN: global-out-of-bounds in string.
+
+Signed-off-by: Vlatko Kosturjak <vlatko.kosturjak@gmail.com>
+[ rjw: Subject tweak ]
+Link: https://patch.msgid.link/CAPAw8HEMdsNN6WhizHkv2Orp2pkQ2-g009XCGFnKnhXoRhcKZQ@mail.gmail.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The commit should go to 7.3.y. It is patch 2/2 of a pair, and v7.3.6
-already carries patch 1/2. Patch 1/2 is what opened the race this commit
-closes.
+Backport `412746bb6652` to this checkout, **Linux v7.3.6**. Its ACPI
+logger writes into a 512-byte array without passing the array’s size to
+the formatter. The patch applies cleanly, builds with the local x86-64
+configuration, and passed a boundary test using the patched logging
+function and this tree’s kernel `vsnprintf()`.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**1.1 Subject.** `mailbox: pcc:`; verb "Serialize". Record:
-[mailbox/pcc] [serialize] [stop the old release from unmapping a new
-client's shared-memory mapping]
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `ACPI: OSL`. Action verb `Use`. The stated
+intent is to bound diagnostic formatting in `acpi_os_vprintf()`. |
+| 1.2 Tags | `Signed-off-by: Vlatko Kosturjak
+<vlatko.kosturjak@gmail.com>` and `Signed-off-by: Rafael J. Wysocki
+<rafael.j.wysocki@intel.com>`. The `[ rjw: Subject tweak ]` annotation
+records a title edit. There are no `Fixes`, `Reported-by`, `Tested-by`,
+`Reviewed-by`, `Acked-by`, or stable `Cc` trailers. The sole `Link`
+identifies the [original submission](https://patch.msgid.link/CAPAw8HEMd
+sNN6WhizHkv2Orp2pkQ2-g009XCGFnKnhXoRhcKZQ@mail.gmail.com). |
+| 1.3 Body | The author reports that a firmware-derived namespace path
+produced an overlong diagnostic. On the reported v7.2.2 x86-64 build,
+adjacent memory corruption led to a mutex fault and a panic before
+userspace started. The author also reports a KASAN global-out-of-bounds
+finding. The exact adjacent object and crash sequence are specific to
+the reported build. |
+| 1.4 Hidden fix | The neutral subject understates the impact. The body
+explicitly describes a memory-safety fix, and the local source confirms
+the missing destination bound. |
 
-**1.2 Tags.** Suggested-by Sudeep Holla (PCC co-maintainer); SoB
-Christian Loehle (author); SoB Jassi Brar (mailbox maintainer). There is
-no Fixes:, Reported-by:, Link: or Cc: stable trailer in the commit. On
-the list, though, the series was sent with stable@vger.kernel.org on Cc,
-and Sudeep gave a Reviewed-by that didn't make it into the commit.
-Record: maintainer-suggested, maintainer-reviewed on list, stable Cc'd
-on the submission.
+### Phase 2 — Diff and correctness
 
-**1.3 Body.** `mbox_free_channel()` clears `chan->cl`, so the channel
-looks free before `pcc_mbox_free_channel()` unmaps shmem. A concurrent
-`pcc_mbox_request_channel()` can then bind a new client and ioremap a
-new `shmem`. The old release then does `iounmap(pcc_mbox_chan->shmem)`
-and sets it to NULL. The new client is left with a NULL or unmapped
-shmem pointer. Record: [race between PCC channel release and request]
-[new client's shmem unmapped or NULLed, so later access oopses] [no
-version given].
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, `drivers/acpi/osl.c`, one insertion and one
+deletion. The sole hunk changes `acpi_os_vprintf()`. |
+| 2.2 Code flow | The old call uses `vsprintf(buffer, fmt, args)`. In
+this kernel, `vsprintf()` delegates to `vsnprintf()` with `INT_MAX`. The
+patch passes `sizeof(buffer)` instead. Formatting occurs before debugger
+or kernel-log routing, so the bound covers both routes. |
+| 2.3 Mechanism | A formatted result of 512 characters already exceeds
+the array once its terminator is included. With the patch, the formatter
+stores at most 511 characters and a terminating NUL. [Local OSL
+call](/home/sasha/linux-cve/drivers/acpi/osl.c:162) · [Kernel
+formatter](/home/sasha/linux-cve/lib/vsprintf.c:2978) |
+| 2.4 Quality | The bound comes directly from the array declaration. The
+caller discards the formatter’s return value, so truncation cannot
+supply an oversized length to a downstream consumer. The observable
+trade-off is the loss of the tail of an oversized diagnostic. |
 
-**1.4 Hidden fix?** It isn't hidden: it is a race fix (category 3), with
-an unmapped-iomem or NULL dereference as the result.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 3.1 Blame | Both the array and the unbounded call trace to
+`1da177e4c3f41`, the initial Git import tagged `v2.6.12-rc2`, which is
+an ancestor of local `HEAD`. This establishes the earliest Git evidence.
+The original pre-Git introduction is unknown. |
+| 3.2 Fixes target | No `Fixes` trailer identifies a target. Blame and
+direct inspection establish local applicability. |
+| 3.3 File history | `83f5ad58daf15` added the format-checking
+attribute. `abc4b9a53ea81` changed log-level handling. Neither bounded
+the write. The candidate is a standalone change. |
+| 3.4 Author | The path-limited author search through the candidate
+found this submission and no earlier `drivers/acpi/` commit by Vlatko
+Kosturjak. `MAINTAINERS` lists Rafael J. Wysocki, the committer and
+second signatory, as ACPI maintainer. [ACPI
+maintainership](/home/sasha/linux-cve/MAINTAINERS:278) |
+| 3.5 Prerequisites | The local tree provides the required `vsnprintf()`
+declaration and implementation. The candidate’s parent and local `HEAD`
+have the identical `osl.c` blob, `ed2162a97bd2`. No prerequisite or
+adaptation is needed. |
 
-**2.1** One file, `drivers/mailbox/pcc.c`, +5/-0: an include, `static
-DEFINE_MUTEX(pcc_chan_mutex)`, and `guard(mutex)` in
-`pcc_mbox_request_channel()` and `pcc_mbox_free_channel()`. Surgical,
-single file.
+### Phase 4 — Mailing list and report
 
-**2.2**
-- **Request, before:** a lockless `chan->cl` check, then ioremap into
-  the shared `pcc_mchan->shmem`, then bind.
-- **Request, after:** the same sequence runs under the mutex.
-- **Free, before:** `mbox_free_channel()` (sets `cl = NULL`), then a
-  lockless `iounmap(shmem)` and `shmem = NULL`.
-- **Free, after:** the whole sequence holds the mutex, so the channel
-  can't be re-acquired until the unmap is done.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion | `b4 dig` recovered one v1 submission and one reply.
+Rafael acknowledged applying it upstream. The thread contains no
+objection, requested revision, or stable nomination. The submitted and
+committed diffs have the same patch ID after rejoining a mail-wrapped
+hunk header. [Maintainer reply](https://lore.kernel.org/linux-
+acpi/CAJZ5v0iOvjTz5viMUwAovjiMi80eaS-
+YxU8Uu5yL+2a4oggDWA@mail.gmail.com/) |
+| 4.2 Recipients | `b4 dig -w` listed Vlatko Kosturjak, `linux-
+acpi@vger.kernel.org`, Rafael J. Wysocki, and Len Brown. Local
+`MAINTAINERS` identifies Brown as an ACPI reviewer. The thread records a
+reply from Wysocki. |
+| 4.3 Bug report | The submission itself contains the boot panic trace
+and KASAN report. It documents one author’s testing. I found no
+independent reproduction in the thread or separate linked bug ticket.
+[Original report](https://patch.msgid.link/CAPAw8HEMdsNN6WhizHkv2Orp2pkQ
+2-g009XCGFnKnhXoRhcKZQ@mail.gmail.com) |
+| 4.4 Series | `b4 dig -a` identified one unnumbered patch at v1. No
+companion patch or later revision surfaced. |
+| 4.5 Stable discussion | The stable archive returned HTTP 403, and
+targeted indexed searches yielded no matching discussion. Stable-list
+history remains unverified and carries no weight in the verdict. |
 
-**2.3** Synchronization fix. It also closes a second race that predates
-patch 1/2. Two concurrent requesters can both see `cl == NULL` and both
-ioremap into the same `shmem` field. The one that loses in
-`mbox_bind_client()` (-EBUSY) then runs `err_unmap_shmem`, which unmaps
-the winner's mapping.
+### Phase 5 — Callers and reachability
 
-**2.4** Obviously correct. Both functions already sleep:
-`acpi_os_ioremap()` and `devm_request_irq()` in startup,
-`devm_free_irq()` in shutdown. So a mutex adds no new context
-restriction. The only lock nesting is `pcc_chan_mutex` → `con_mutex` (in
-`mbox_bind_client()`), and nothing takes them in the other order.
-Regression risk is very low.
+| Step | Record: |
+|---|---|
+| 5.1 Function | `acpi_os_vprintf()` is the sole modified function. |
+| 5.2 Callers | Direct kernel callers are `acpi_os_printf()` in `osl.c`,
+the two debug-print functions in `utdebug.c`, the three predefined-
+object diagnostic functions in `uterror.c`, and the seven error,
+exception, warning, information, and BIOS diagnostic functions in
+`utxferror.c`. |
+| 5.3 Callees | The function formats first. Depending on the build and
+output route, it then uses `kdb_printf()`, `acpi_debugger_write_log()`,
+or `printk_get_level()` and `printk()`. |
+| 5.4 Reachability | The local boot path is `acpi_init()` →
+`acpi_bus_init()` → `acpi_load_tables()` → `acpi_tb_load_namespace()` →
+namespace table loading and parsing. ACPICA’s namespace-error code
+builds a pathname and passes it through `acpi_os_printf()` to the
+affected formatter. This establishes a firmware-driven path before
+userspace. An unprivileged userspace trigger was not established. [Boot
+initialization](/home/sasha/linux-cve/drivers/acpi/bus.c:1366) · [Table
+loading](/home/sasha/linux-cve/drivers/acpi/acpica/tbxfload.c:158) ·
+[Pathname diagnostic](/home/sasha/linux-
+cve/drivers/acpi/acpica/uterror.c:207) |
+| 5.5 Similar patterns | The ACPI subtree search found this as the sole
+literal `vsprintf()` call under `drivers/acpi/`. The application-only
+`vprintf()` in ACPICA’s `utprint.c` provides a nearby example of passing
+the static print buffer’s size. |
 
-## Phase 3: Git history
+### Phase 6 — Local applicability
 
-**3.1** Blame on the request/free functions in this tree: 86c22f8c9a3b,
-0ffc8ef66122, 7f9e19f207be, 7b6da7fe7bba, fa362ffafa51 and 9f3bbbb72ad0.
-The reordering comes from 8825d6836bfc5, the 7.3.y backport of
-4ac21f3fac3e, which landed in v7.3.6.
+| Step | Record: |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. Both committed and working-tree source contain the
+unbounded call at `drivers/acpi/osl.c:162`. |
+| 6.2 Backport difficulty | `git apply --check --verbose` succeeded. The
+patched `osl.o` also compiled against this checkout’s configured kernel
+headers. |
+| 6.3 Equivalent fixes | The local source still passes no object-size
+bound. File history and searches for formatter and overflow fixes found
+no equivalent repair. |
 
-**3.2** There's no Fixes: tag. In practice this follows up 4ac21f3fac3e
-("Free the channel before unmapping the shared memory"). That commit
-moved `mbox_free_channel()` ahead of the iounmap, which created the
-window where the channel looks free but shmem isn't torn down yet. It is
-in this tree as 8825d6836bfc5.
+### Phase 7 — Subsystem context
 
-**3.3** Upstream, c5064ac266508 directly follows 4ac21f3fac3e
-(consecutive, same date). It is not in HEAD. Nothing touches pcc.c after
-it in an/linus-next.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT.** The ACPI OS Services Layer is shared
+by ACPICA diagnostics. Kbuild includes `osl.o` with `CONFIG_ACPI`, which
+is enabled in the local x86-64 configuration. |
+| 7.2 Activity | The latest 20 local `drivers/acpi/` history entries
+include parser, table-loading, lifetime, and driver fixes. The subsystem
+is active, while blame shows this particular write has persisted since
+the initial import. |
 
-**3.4** Christian Loehle (Arm) is a regular PM/PCC contributor. Sudeep
-Holla, who suggested and reviewed the patch, maintains PCC.
+### Phase 8 — Impact and risk
 
-**3.5** Prerequisites are 4ac21f3fac3e (present as 8825d6836bfc5) and
-0ffc8ef66122 (signature check, present). `guard(mutex)` is available;
-mailbox.c in this tree already uses it. The pcc.c blob at HEAD is
-db30812c5051, the same blob as the upstream parent
-`c5064ac266508~1:drivers/mailbox/pcc.c`. Record: standalone here, clean
-apply.
+| Step | Record: |
+|---|---|
+| 8.1 Population | ACPI-enabled systems that process firmware tables
+capable of producing an oversized diagnostic. |
+| 8.2 Trigger | The relevant condition is one formatted diagnostic
+exceeding 511 characters. The reported firmware path runs during boot
+and requires no userspace process. Field frequency and unprivileged
+control of the triggering input are unverified. |
+| 8.3 Severity | **CRITICAL.** The local code permits an out-of-bounds
+kernel write. The submitter observed a boot-blocking panic. The
+assessment does not depend on which object follows the array in a
+particular build. |
+| 8.4 Trade-off | **High benefit, very low regression risk.** Supplying
+the correct size prevents the overwrite. The boundary test preserved
+complete messages through 511 characters and confirmed safe truncation
+above that limit. |
 
-## Phase 4: Mailing list
+### Phase 9 — Decision
 
-**4.1** `b4 dig -a` finds a single revision, "[PATCH 0/2] mailbox: pcc:
-Fix shared-memory teardown race" (2026-09-03, msgid
-20260903111328.805352-1-christian.loehle@arm.com). The cover letter
-describes 1/2 (Breno's patch) and 2/2 (this one) as one fix for the
-teardown race. There were no NAKs.
+**9.1 Record:** The local defect, documented panic, exact source match,
+clean application, successful object build, and passing boundary test
+support backporting. The cost is truncated diagnostic text. A full
+patched-kernel boot with the reporter’s firmware was not verified, nor
+was the exact crash layout on this checkout.
 
-**4.2** Recipients were Jassi Brar, Sudeep Holla, Breno Leitao, linux-
-acpi, LKML and stable@vger.kernel.org. Sudeep sent "Reviewed-by" on 2/2.
+**9.2 Record:** The candidate meets the requested stable criteria. I
+also verified that the commit is an ancestor of an upstream release
+candidate, as required by the [local stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:10).
 
-**4.3** On the cover letter Sudeep wrote: "Can you please pull these
-couple of patches as fixes for v7.3". Jassi replied "Applied to
-mailbox/for-next" on 2026-10-11. There's no syzbot or bugzilla report;
-the crash Breno reported belongs to patch 1/2.
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Actual array size supplied.
+Patched object built, and eight formatter cases passed. |
+| Fixes a real user-affecting bug | PASS | Unbounded local write and a
+documented boot failure. |
+| Fixes an important issue | PASS | Kernel memory corruption with a
+reported pre-userspace panic. |
+| Small and contained | PASS | One line replaced in one function. |
+| No new feature or API | PASS | Existing kernel formatter and existing
+logging interface. |
+| Applies to the local tree | PASS | Identical source blob and
+successful `git apply --check`. |
 
-**4.4** The series is 2/2. Patch 1/2 is already in this tree, and this
-commit completes it.
+**9.3 Record:** No exception is needed. This qualifies under the
+ordinary memory-corruption and oops criteria.
 
-**4.5** stable was Cc'd on the series. I found no objection to stable
-inclusion.
+**9.4 Record:** The technical evidence supports backporting the
+candidate as written to `v7.3.6`.
 
-## Phase 5: Semantic analysis
+### Verification
 
-**5.1** The modified functions are `pcc_mbox_request_channel()` and
-`pcc_mbox_free_channel()`.
-
-**5.2** Callers:
-- ACPI PCC opregion (`drivers/acpi/acpi_pcc.c`)
-- CPPC (`drivers/acpi/cppc_acpi.c`: `register_pcc_channel()` and
-  `acpi_cppc_processor_exit()`)
-- `hisi_uncore_freq`
-- `xgene-hwmon`
-- `i2c-xgene-slimpro`
-- `kunpeng_hccs`
-
-These run from probe, remove, processor exit or opregion setup, all in
-process context.
-
-**5.3** `mbox_free_channel()` calls `pcc_shutdown()` (`devm_free_irq`)
-and then `mbox_clean_and_put_channel()`, which sets `chan->cl = NULL`
-under `chan->lock`. That is the moment the channel becomes re-
-acquirable.
-
-**5.4** To trigger it, one client releases a subspace while another
-requests the same subspace ID. That means driver probe/remove, CPU
-hotplug (CPPC exit) or opregion setup. All of these are privileged; an
-unprivileged user can't trigger it.
-
-**5.5** The same request-versus-request race exists in the
-`err_unmap_shmem` path, and the same mutex fixes it.
-
-## Phase 6: Local tree
-
-**6.1** The tree is v7.3.6 (Makefile 7.3.6). The vulnerable ordering is
-present, from 8825d6836bfc5 (`git describe --contains` gives
-v7.3.6~1051).
-
-**6.2** It applies cleanly: `git apply --check` passes, and the blob
-matches the upstream parent.
-
-**6.3** No other fix for this race is in the tree.
-
-## Phase 7: Subsystem
-
-**7.1** ACPI PCC mailbox, used by CPPC cpufreq on arm64 servers (Ampere,
-HiSilicon, Arm-based and others) and by the ACPI PCC opregion. Rating:
-IMPORTANT, platform-specific.
-
-**7.2** The subsystem is active: several PCC fixes went into 7.3.y
-recently.
-
-## Phase 8: Impact and risk
-
-**8.1** Affected: ACPI systems that expose PCC subspaces, mostly arm64
-servers.
-
-**8.2** Trigger: release and request of the same subspace running at the
-same time, for example unbind/rebind, probe-failure cleanup, or CPPC
-teardown racing another client. The window is narrow and needs
-privileges.
-
-**8.3** Failure: the new client's shmem is NULL or unmapped, so its next
-access oopses (the same crash class Breno reported). Severity HIGH.
-
-**8.4** Benefit is moderate: it closes a window this tree gained in
-7.3.6. Risk is very low: 5 lines, and the mutex is taken in paths that
-already sleep. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-**9.1 For:**
-- It finishes a 2-patch fix whose first half (8825d6836bfc5) is already
-  in v7.3.6. That half widened the release/request race.
-- The PCC maintainer suggested and reviewed it and asked for both
-  patches "as fixes for v7.3".
-- stable was Cc'd on submission.
-- It is tiny, applies cleanly, and has been in mainline since v7.4-rc1
-  (rc1 through rc5 contain it) with no follow-up fixes.
-
-**Against:** no reported crash for this particular race, and the window
-is narrow.
-
-**Unresolved:** none that changes the decision.
-
-**9.2 Stable rules:**
-1. Obviously correct and tested: PASS (in mainline since v7.4-rc1,
-   maintainer-reviewed).
-2. Fixes a real bug: PASS (a race that the 7.3.6 backport made
-   reachable).
-3. Important issue: PASS (oops from NULL or unmapped iomem).
-4. Small and contained: PASS (+5 lines, one file).
-5. No new features or APIs: PASS.
-6. Applies to the local tree: PASS (identical pre-image blob).
-
-**9.3** No exception category applies.
-
-**9.4** YES. v7.3.6 carries 1/2 without 2/2, and this commit closes the
-race 1/2 left open.
-
-## Verification
-- [Phase 1] Read upstream c5064ac266508: the tags are Suggested-by
-  Sudeep, SoB Loehle and SoB Brar, with no Fixes: or Cc: stable trailer.
-- [Phase 2] Diff: +5 lines (include, `DEFINE_MUTEX`, two
-  `guard(mutex)`), all in pcc.c.
-- [Phase 3] `git log -- drivers/mailbox/pcc.c` on HEAD shows
-  8825d6836bfc5 (backport of 4ac21f3fac3e). `git describe --contains`
-  places it in v7.3.6.
-- [Phase 3] `git merge-base --is-ancestor c5064ac266508 HEAD`: not in
-  the tree. Upstream it immediately follows 4ac21f3fac3e.
-- [Phase 3] The HEAD pcc.c blob and the upstream parent blob are both
-  db30812c5051.
-- [Phase 4] `b4 dig -a`: one revision, series 0/2 (msgid
-  20260903111328.805352-1-christian.loehle@arm.com). The saved thread
-  shows stable@vger.kernel.org on Cc, Sudeep's "Reviewed-by" on 2/2, his
-  request "as fixes for v7.3", and Jassi's "Applied to mailbox/for-
-  next".
-- [Phase 5] `git grep`: six caller drivers, all calling from process
-  context. `pcc_startup()` and `pcc_shutdown()` use `devm_request_irq()`
-  and `devm_free_irq()`, so both paths already sleep.
-- [Phase 5] `mbox_clean_and_put_channel()` clears `chan->cl` before
-  PCC's iounmap, which is the window. `mbox_bind_client()` takes
-  `con_mutex`, and that is the only lock nested inside the new mutex.
-- [Phase 6] `git apply --check` of the upstream patch on v7.3.6
-  succeeds.
-- [Phase 6] c5064ac266508 is in v7.4-rc1 through rc5. `git log
-  c5064ac266508..an/linus-next -- drivers/mailbox/pcc.c
-  include/acpi/pcc.h` is empty, so there are no follow-up fixes.
-- UNVERIFIED: no runtime reproduction of the race; how often it happens
-  in the field is unknown.
+- **Phase 1.** Read the candidate’s Git subject, full body, author,
+  committer, and trailers. Matched the report against the original
+  mailing-list submission.
+- **Phase 2.** Inspected the full hunk, file inventory, `--numstat`,
+  formatter declaration, `vsprintf()` delegation, and `vsnprintf()`
+  termination logic.
+- **Phase 3.** Ran line-limited blame, checked the import tag and
+  ancestry, searched path-limited file and author histories, read
+  `MAINTAINERS`, and compared Git blob IDs.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. The
+  initial patch-ID lookup returned a server error, but the
+  author/subject fallback recovered the two-message thread. Compared its
+  diff with the commit and verified the normalized patch ID. Direct web
+  access and stable-archive searches did not establish stable-list
+  history.
+- **Phase 5.** Used `git grep` and source inspection for direct callers,
+  output routing, boot initialization, table parsing, pathname
+  diagnostics, and sibling formatter calls. Semcode was unavailable.
+- **Phase 6.** Checked `HEAD`, the version Makefile, source hashes,
+  candidate ancestry, recent file history, clean application, and an
+  isolated Kbuild of the patched object. The checkout’s `osl.c` was
+  unchanged.
+- **Phase 7.** Checked ACPI Kconfig, Kbuild, local `.config`,
+  maintainership, and the latest 20 path-limited subsystem commits.
+- **Phase 8.** Ran the compiled patched OSL function with this tree’s
+  compiled `vsnprintf()` in an isolated harness with a captured log
+  sink. Inputs of 0, 19, 510, 511, 512, 513, 1024, and then 1 character
+  all produced the expected contents and terminating NUL. Guard bytes on
+  both sides of the actual 512-byte array stayed intact. This tested
+  formatting directly. The boot panic and KASAN observation are
+  attributed to the submitter.
+- **Phase 9.** Read the checkout’s stable rules, confirmed upstream
+  ancestry with `git merge-base --is-ancestor`, and evaluated the six
+  criteria against the local results.
 
 **YES**
 
- drivers/mailbox/pcc.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/acpi/osl.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/mailbox/pcc.c b/drivers/mailbox/pcc.c
-index db30812c50511..14dc4a187bfc6 100644
---- a/drivers/mailbox/pcc.c
-+++ b/drivers/mailbox/pcc.c
-@@ -53,6 +53,7 @@
- #include <linux/interrupt.h>
- #include <linux/list.h>
- #include <linux/log2.h>
-+#include <linux/mutex.h>
- #include <linux/platform_device.h>
- #include <linux/mailbox_controller.h>
- #include <linux/mailbox_client.h>
-@@ -113,6 +114,7 @@ struct pcc_chan_info {
- #define to_pcc_chan_info(c) container_of(c, struct pcc_chan_info, chan)
- static struct pcc_chan_info *chan_info;
- static int pcc_chan_count;
-+static DEFINE_MUTEX(pcc_chan_mutex);
+diff --git a/drivers/acpi/osl.c b/drivers/acpi/osl.c
+index ed2162a97bd2a..5b7aefb48eeb0 100644
+--- a/drivers/acpi/osl.c
++++ b/drivers/acpi/osl.c
+@@ -159,7 +159,7 @@ void __printf(1, 0) acpi_os_vprintf(const char *fmt, va_list args)
+ {
+ 	static char buffer[512];
  
- /*
-  * PCC can be used with perf critical drivers such as CPPC
-@@ -392,6 +394,8 @@ pcc_mbox_request_channel(struct mbox_client *cl, int subspace_id)
- 	if (subspace_id < 0 || subspace_id >= pcc_chan_count)
- 		return ERR_PTR(-ENOENT);
+-	vsprintf(buffer, fmt, args);
++	vsnprintf(buffer, sizeof(buffer), fmt, args);
  
-+	guard(mutex)(&pcc_chan_mutex);
-+
- 	pchan = chan_info + subspace_id;
- 	chan = pchan->chan.mchan;
- 	if (IS_ERR(chan) || chan->cl) {
-@@ -434,6 +438,8 @@ void pcc_mbox_free_channel(struct pcc_mbox_chan *pchan)
- 	struct pcc_chan_info *pchan_info;
- 	struct pcc_mbox_chan *pcc_mbox_chan;
- 
-+	guard(mutex)(&pcc_chan_mutex);
-+
- 	if (!chan || !chan->cl)
- 		return;
- 	pchan_info = chan->con_priv;
+ #ifdef ENABLE_DEBUGGER
+ 	if (acpi_in_debugger) {
 -- 
 2.53.0
 
