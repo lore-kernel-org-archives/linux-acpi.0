@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875081;
-	b=U76XVHeIiHMB/09B0KurqW+KOFbMfqiIkOIAQel9nRz3xQQ7F5cFYp3gS2LJKnuxjNOO
-	 17KjIZ/DZMVFuuMopBAlxHS+s1Wo8iRpZNRtNC0r9tSm/g8KndI8slNQF4HKeY3pZH2xa
-	 n+aVMZZ5kcGj1WpTDPZE5xdlFwHdrfpmTkh33CWelsztLsf2TeN4QlTtCsCITg5CV1m4I
-	 li4oYF5DNOlWeNWjVJ6ScRez109yare92BGawGKh27X6WwmQkKZjDIs97MA2ByXUjz2r4
-	 WuEi1/iWw+y6nLXNX+it1giFzojldBWiPboEai93Vv4ycbEOiGWNlnaFy/OXuzE41vw==
+	t=1797875264;
+	b=EBm86XmOOHCztI5MK7iL6of4zxE9Plkpu/fuJXjzBZLS+YqH9JIS2bGtEnEKv0pv6Clv
+	 RoUAluZNOdwmyeaFgJaugzle+4aHBpBQgiY4hs9SR0NDHmPGs+47V75UVAHcf1bd8QMVw
+	 TDj7/jFKBGjYtg6gWgBHIeVQFNv3wdOQODWcNhdiFm+tDdWXQYZOM2sbr7y3cfCxETikB
+	 Njb5H/df6RZGiRghiVuO9q3pHWobhRNjMIVhH4gNsKLy0TONjDT9SeIdwlMEDJapdF7Wh
+	 iLFU+kj25K5A9cRRTdCyqsaokThjE0K/dCYDSNRZ5uTRidFW2kg3iKoiINO8ElDk5lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875081;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875264;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=hP9lplZPqUyFrvrhaC8dzSmhv3hmcetEKsJcTgG1RPA=;
-	b=db1gPPCWwKIOOTXXPkw+Czytk4le65Nkl1JAVWqgIYPzFFQ6JwreAW1wvvSewkKiupFr
-	 GDIY7JsC2yB+t9NJ24dWEs1szXepAIC/oVE8Og/qaQbYKeTScJTof04+OLbMbssZw+KdK
-	 VQzv87rPGdQptUSpRr/j+y3FAZlMNKk3jqonxVuVzx+YNGVvRWfuaKROFep9lhwGh47bJ
-	 62AhGeb7L51YOmV9IJLf2/OsysCPwwZjIPa5unsi9fkuxOby7YVXkKEYEEP7rNMeH+maV
-	 htocX9svenV2DfD+JRqyv11BiwU1NdKHw8tkyS0NnTz/Ii2oAKOKATHuKZUANOuDR+Q==
+	 In-Reply-To:References:MIME-Version:Content-Type:X-stable:
+	 X-Patchwork-Hint:X-stable-base:Content-Transfer-Encoding;
+	bh=kgcPPGvti0echbwkxpiA62vFneEUI3N7/JXHHWzeBdU=;
+	b=pQALsGC+5FZQ85G2VqkjscE7Zv2qzrJE61hgk3JkhFJp0o/YlUj1v2Jt6AlgmZBfkmtD
+	 zaGlqRs6uA4h0T8laGJ8F5TncMJT+SsHdzVnl82vqKZf72KS5ph71ecD0oHWirJ/77u0X
+	 9SK25f0ruABQJETbUHhonX+RWHfWGcsxW+vDJG1cNhFLu/wwc5xzNKlUa74UJNgv6kT3K
+	 1IrEeeJnFMThLCiOKb4tisTFicviBgnNTYR/x2TMJc4VVMX3T/Na38BJ/61QLpWTg+7C4
+	 DbrMHbWB6zgoYkTYLe5WArh/Qo0i7RmoPqXrO42Gj1RVkVyxgj4FCwgDs2mGD3f8iFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1tru8QO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1W62Y1d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F35B76073534;
-	Mon, 21 Dec 2026 17:44:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE8F06195CFA;
+	Mon, 21 Dec 2026 17:47:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f1tru8QO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD7B11F000D9;
-	Mon, 21 Dec 2026 17:44:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J1W62Y1d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8ED31F000DD;
+	Mon, 21 Dec 2026 17:47:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875080;
-	bh=hP9lplZPqUyFrvrhaC8dzSmhv3hmcetEKsJcTgG1RPA=;
+	s=k20260515; t=1797875263;
+	bh=kgcPPGvti0echbwkxpiA62vFneEUI3N7/JXHHWzeBdU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=f1tru8QO6Qjst5dUYh0mCKCm+Uw4+PYo6dDEINLa4rUhAuOdT/zaTi0YR/Ii+93ih
-	 4TU1s0/iCySE39y+G2YGF6zswCSIic+SVef3C1mxEyqXfLfUYy01xku46XdRumE02R
-	 TZYb7DBRzMsnV8x9uLj7tkcC+51mPh3T0yiDVc97Z+RnD/BgkQ9gjkJlc/41iKcoIX
-	 Nq1CW3XiPTaev0EisxJASGXUOJRRFcnXraN9d4NpUXVN8UxwQklco+Mji4laO2QHyp
-	 KKNkrUugujSL0OLoohe3V+4kF00xN+gIIU3ta4ZrNmYXRPGT7cAIIJ03QuxZGaKnSN
-	 88IkVQ8MiXbrg==
+	b=J1W62Y1diNQ1jhYJqkhoRfCGFCLjIzo7ZTyjaC9Dr2fuSR/VmBCnLoUcja0S32APH
+	 PQBl7Xk74HxUJ9SK/IamM8ScS2WDVbl143DRFKZj0lMC7bJnpXxd8hXOhANIk/gUvM
+	 ctQQ8S6U8kB8M3YxSbwuH7aBve3+iYIiLmlsxjqU4YbwcAVRBeb4+Fhyf+7WRWdlJA
+	 qyEerzEVaWC95IFcpvpfBTxdIsxU3Byti+soTN22xzsuU6altLSQVMl7SurNgTRPSM
+	 txLtVvlJUO7n68Na31cSfeL7mnYM4zQ4kq9XJ6RGDvkqg6JAsgXL4H2IYVXAZTOhl9
+	 C5gZzLlbzmP5g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Vlatko Kosturjak <vlatko.kosturjak@gmail.com>,
+Cc: Hans de Goede <johannes.goede@oss.qualcomm.com>,
 	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	rafael@kernel.org,
 	linux-acpi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ACPI: OSL: Use vsnprintf() in acpi_os_vprintf()
-Date: Mon, 21 Dec 2026 12:05:45 -0500
-Message-ID: <20261221171316.1184659-1030-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] =?UTF-8?q?ACPI:=20thermal:=20Fix=20acpi?= =?UTF-8?q?=5Fthermal=5Fguess=5Foffset()=20for=20device=20with=20a=20273.0?= =?UTF-8?q?=C2=B0K=20offset?=
+Date: Mon, 21 Dec 2026 12:07:21 -0500
+Message-ID: <20261221171316.1184659-1126-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -64,342 +64,300 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Vlatko Kosturjak <vlatko.kosturjak@gmail.com>
+From: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
-[ Upstream commit 412746bb6652ddc6fa435bc11a9b1253d63bf8a6 ]
+[ Upstream commit ca38d128b66275286da4230cb07b401c8f973fbd ]
 
-acpi_os_vprintf() formats every ACPICA diagnostic into a 512-byte static
-buffer with an unbounded vsprintf():
+Some devices round the 273.15° offset between Kelvin and Celsius to
+273.0 instead of 273.1 or 273.2.
 
-    static char buffer[512];
+Make acpi_thermal_guess_offset() check for this value too, fixing e.g.
+all zones reporting x.8°C to them reporting y.0°C instead.
 
-    vsprintf(buffer, fmt, args);
-
-ACPICA interpolates table-derived namespace paths into its messages, so the
-length is driven by table content. A malformed ACPI table can therefore
-produce a diagnostic longer than the buffer and overwrite whatever follows
-it.
-
-From the System.map of an x86_64_defconfig build, acpi_ioremap_lock sits 624
-bytes into that buffer - 112 bytes past its end - so bytes 624..631 of an
-over-long message land on the mutex's owner field, which __mutex_lock() then
-dereferences.
-
-The overwritten bytes are attacker-influenced but not attacker-controlled:
-they are printable ASCII from a NUL-terminated string, so the resulting
-pointer is always non-canonical and always faults. This is a reliable denial
-of service, not a demonstrated pointer-control primitive.
-
-Because acpi_tb_load_namespace() parses the DSDT and every SSDT during
-acpi_init(), a table supplied by firmware triggers this in PID 1 inside
-do_one_initcall(), panicking the kernel before userspace exists.
-
-Bound the write with vsnprintf(). Truncating a diagnostic is strictly better
-than corrupting adjacent kernel objects.
-
-Tested on pristine Linux 7.2.2 - tag: v7.2.2., Stock x86_64_defconfig
-(no KASAN, no debug options), table supplied by firmware via
-"qemu -acpitable":
-[    0.022259] ACPI: SSDT 0x000000003FFE1C52 000640 (v01 _ASUS_
-Notebook 00000005 MSFT 0100000D)
-[    0.353684] Oops: general protection fault, probably for
-non-canonical address
-               0x41435f2e345f2e64: 0000 [#1] SMP NOPTI
-[    0.353727] RIP: 0010:__mutex_lock.constprop.0+0xbd/0xa40
-[    0.353727] RAX: 41435f2e345f2e30 RBX: 00000000fed00000
-[    0.353727] R15: ffffffff8c248530
-[    0.353727] Call Trace:
-[    0.353727]  acpi_os_map_iomem
-[    0.353727]  acpi_ex_system_memory_space_handler
-[    0.353727]  acpi_ev_address_space_dispatch
-[    0.353727]  acpi_ex_access_region
-[    0.353727]  acpi_ex_read_data_from_field
-[    0.353727]  acpi_ex_resolve_node_to_value
-[    0.353727]  acpi_ds_evaluate_name_path
-[    0.353727]  acpi_ps_parse_loop
-[    0.353727]  acpi_ps_execute_method
-[    0.354729] Kernel panic - not syncing: Attempted to kill init!
-exitcode=0x00000009
-
-RAX is the corrupted owner; the faulting address is RAX + 0x34.
-R15 matches acpi_ioremap_lock. On a KASAN build the overflow is
-reported directly as:
-BUG: KASAN: global-out-of-bounds in string.
-
-Signed-off-by: Vlatko Kosturjak <vlatko.kosturjak@gmail.com>
-[ rjw: Subject tweak ]
-Link: https://patch.msgid.link/CAPAw8HEMdsNN6WhizHkv2Orp2pkQ2-g009XCGFnKnhXoRhcKZQ@mail.gmail.com
+Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260919123131.11443-1-johannes.goede@oss.qualcomm.com
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `412746bb6652` to this checkout, **Linux v7.3.6**. Its ACPI
-logger writes into a 512-byte array without passing the array’s size to
-the formatter. The patch applies cleanly, builds with the local x86-64
-configuration, and passed a boundary test using the patched logging
-function and this tree’s kernel `vsnprintf()`.
+**Backport `ca38d128b662` to the checked-out v7.3.6 tree.** On firmware
+using a 273.0 K offset, the local ACPI thermal driver reports
+temperatures 0.2 °C too low. With the patch, a raw reading of 3130
+decikelvin correctly reports 40.0 °C instead of 39.8 °C. The patch
+applies cleanly, the patched driver compiles, and a test of the
+conversion covered every critical-trip value the driver accepts from
+firmware. The benefit is accurate thermal reporting. The evidence does
+not establish a cooling or shutdown failure.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `ACPI: OSL`. Action verb `Use`. The stated
-intent is to bound diagnostic formatting in `acpi_os_vprintf()`. |
-| 1.2 Tags | `Signed-off-by: Vlatko Kosturjak
-<vlatko.kosturjak@gmail.com>` and `Signed-off-by: Rafael J. Wysocki
-<rafael.j.wysocki@intel.com>`. The `[ rjw: Subject tweak ]` annotation
-records a title edit. There are no `Fixes`, `Reported-by`, `Tested-by`,
-`Reviewed-by`, `Acked-by`, or stable `Cc` trailers. The sole `Link`
-identifies the [original submission](https://patch.msgid.link/CAPAw8HEMd
-sNN6WhizHkv2Orp2pkQ2-g009XCGFnKnhXoRhcKZQ@mail.gmail.com). |
-| 1.3 Body | The author reports that a firmware-derived namespace path
-produced an overlong diagnostic. On the reported v7.2.2 x86-64 build,
-adjacent memory corruption led to a mutex fault and a panic before
-userspace started. The author also reports a KASAN global-out-of-bounds
-finding. The exact adjacent object and crash sequence are specific to
-the reported build. |
-| 1.4 Hidden fix | The neutral subject understates the impact. The body
-explicitly describes a memory-safety fix, and the local source confirms
-the missing destination bound. |
+| 1.1 Subject | Subsystem `ACPI: thermal`. Action `Fix`. Recognize
+firmware that uses 273.0 K when converting between Celsius and Kelvin. |
+| 1.2 Tags | `Signed-off-by: Hans de Goede
+<johannes.goede@oss.qualcomm.com>`, `Link:` to the original submission,
+and `Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>`.
+These are all the trailers. [Original submission](https://patch.msgid.li
+nk/20260919123131.11443-1-johannes.goede@oss.qualcomm.com) |
+| 1.3 Body | The author reports that whole-degree readings appear with a
+`.8` fraction because the driver subtracts 273.2 from values encoded
+using 273.0. The message gives no hardware model, affected kernel
+version, crash trace, or separate bug report. |
+| 1.4 Hidden fix | The subject explicitly identifies a conversion bug.
+The diff implements that correction directly. |
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff and arithmetic
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `drivers/acpi/osl.c`, one insertion and one
-deletion. The sole hunk changes `acpi_os_vprintf()`. |
-| 2.2 Code flow | The old call uses `vsprintf(buffer, fmt, args)`. In
-this kernel, `vsprintf()` delegates to `vsnprintf()` with `INT_MAX`. The
-patch passes `sizeof(buffer)` instead. Formatting occurs before debugger
-or kernel-log routing, so the bound covers both routes. |
-| 2.3 Mechanism | A formatted result of 512 characters already exceeds
-the array once its terminator is included. With the patch, the formatter
-stores at most 511 characters and a terminating NUL. [Local OSL
-call](/home/sasha/linux-cve/drivers/acpi/osl.c:162) · [Kernel
-formatter](/home/sasha/linux-cve/lib/vsprintf.c:2978) |
-| 2.4 Quality | The bound comes directly from the array declaration. The
-caller discards the formatter’s return value, so truncation cannot
-supply an oversized length to a downstream consumer. The observable
-trade-off is the loss of the tail of an oversized diagnostic. |
+| 2.1 Inventory | One hunk in `drivers/acpi/thermal.c`, **+3/−1**,
+confined to `acpi_thermal_guess_offset()`. |
+| 2.2 Before and after | At zone initialization, a valid critical
+temperature divisible by five previously selected `273200` and now
+selects `273000` millidegrees. Remainder one still selects `273100`.
+Other remainders and `THERMAL_TEMP_INVALID` still select `273200`. |
+| 2.3 Mechanism | The driver assumes the intended critical trip is a
+multiple of 0.5 °C, or five decikelvin. Under that assumption, offsets
+of 273.0, 273.1, and 273.2 produce remainders zero, one, and two
+respectively. The old code missed the first case. |
+| 2.4 Quality and risk | The arithmetic is correct under the documented
+assumption. The offset remains a guess. For example, raw `_CRT = 3730`
+can encode either 100.0 °C with a 273.0 offset or 99.8 °C with a 273.2
+offset. The patch chooses the former. The adjacent comment still
+describes only two offsets. [Local heuristic](/home/sasha/linux-
+cve/drivers/acpi/thermal.c:729) |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Blame | Both the array and the unbounded call trace to
-`1da177e4c3f41`, the initial Git import tagged `v2.6.12-rc2`, which is
-an ancestor of local `HEAD`. This establishes the earliest Git evidence.
-The original pre-Git introduction is unknown. |
-| 3.2 Fixes target | No `Fixes` trailer identifies a target. Blame and
-direct inspection establish local applicability. |
-| 3.3 File history | `83f5ad58daf15` added the format-checking
-attribute. `abc4b9a53ea81` changed log-level handling. Neither bounded
-the write. The candidate is a standalone change. |
-| 3.4 Author | The path-limited author search through the candidate
-found this submission and no earlier `drivers/acpi/` commit by Vlatko
-Kosturjak. `MAINTAINERS` lists Rafael J. Wysocki, the committer and
-second signatory, as ACPI maintainer. [ACPI
-maintainership](/home/sasha/linux-cve/MAINTAINERS:278) |
-| 3.5 Prerequisites | The local tree provides the required `vsnprintf()`
-declaration and implementation. The candidate’s parent and local `HEAD`
-have the identical `osl.c` blob, `ed2162a97bd2`. No prerequisite or
-adaptation is needed. |
+| 3.1 Blame and origin | `5e012760dfd5` introduced the fixed `273200`
+subtraction for millidegree sysfs reporting in v2.6.25. `13614e37e94d`
+introduced the two-offset heuristic in v2.6.30. The latter is an
+ancestor of this checkout. The present limitation predates the local
+branch. |
+| 3.2 `Fixes:` target | No `Fixes:` trailer. The origin above was
+verified independently through blame, commit diffs, and release-tagged
+source. |
+| 3.3 File history | `7f49a5cb94e6` converted the driver to unit
+helpers. `c8f46f43a1db` introduced the current invalid-temperature
+check. The intervening upstream change `cdb9bf0faa50` concerns cooling-
+device binding in another function. |
+| 3.4 Author | Hans de Goede is a recurring ACPI contributor, including
+firmware quirks in `2fa87c71d2ad` and `7ed4e4a659d9`. The listed ACPI
+thermal maintainer is Rafael J. Wysocki, who signed and committed this
+patch. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:380) |
+| 3.5 Prerequisites | The patch uses an existing argument, field, and
+sentinel. Comparing its parent with local `HEAD` found no difference in
+the affected function. It stands alone. |
 
-### Phase 4 — Mailing list and report
-
-| Step | Record: |
-|---|---|
-| 4.1 Discussion | `b4 dig` recovered one v1 submission and one reply.
-Rafael acknowledged applying it upstream. The thread contains no
-objection, requested revision, or stable nomination. The submitted and
-committed diffs have the same patch ID after rejoining a mail-wrapped
-hunk header. [Maintainer reply](https://lore.kernel.org/linux-
-acpi/CAJZ5v0iOvjTz5viMUwAovjiMi80eaS-
-YxU8Uu5yL+2a4oggDWA@mail.gmail.com/) |
-| 4.2 Recipients | `b4 dig -w` listed Vlatko Kosturjak, `linux-
-acpi@vger.kernel.org`, Rafael J. Wysocki, and Len Brown. Local
-`MAINTAINERS` identifies Brown as an ACPI reviewer. The thread records a
-reply from Wysocki. |
-| 4.3 Bug report | The submission itself contains the boot panic trace
-and KASAN report. It documents one author’s testing. I found no
-independent reproduction in the thread or separate linked bug ticket.
-[Original report](https://patch.msgid.link/CAPAw8HEMdsNN6WhizHkv2Orp2pkQ
-2-g009XCGFnKnhXoRhcKZQ@mail.gmail.com) |
-| 4.4 Series | `b4 dig -a` identified one unnumbered patch at v1. No
-companion patch or later revision surfaced. |
-| 4.5 Stable discussion | The stable archive returned HTTP 403, and
-targeted indexed searches yielded no matching discussion. Stable-list
-history remains unverified and carries no weight in the verdict. |
-
-### Phase 5 — Callers and reachability
+### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 5.1 Function | `acpi_os_vprintf()` is the sole modified function. |
-| 5.2 Callers | Direct kernel callers are `acpi_os_printf()` in `osl.c`,
-the two debug-print functions in `utdebug.c`, the three predefined-
-object diagnostic functions in `uterror.c`, and the seven error,
-exception, warning, information, and BIOS diagnostic functions in
-`utxferror.c`. |
-| 5.3 Callees | The function formats first. Depending on the build and
-output route, it then uses `kdb_printf()`, `acpi_debugger_write_log()`,
-or `printk_get_level()` and `printk()`. |
-| 5.4 Reachability | The local boot path is `acpi_init()` →
-`acpi_bus_init()` → `acpi_load_tables()` → `acpi_tb_load_namespace()` →
-namespace table loading and parsing. ACPICA’s namespace-error code
-builds a pathname and passes it through `acpi_os_printf()` to the
-affected formatter. This establishes a firmware-driven path before
-userspace. An unprivileged userspace trigger was not established. [Boot
-initialization](/home/sasha/linux-cve/drivers/acpi/bus.c:1366) · [Table
-loading](/home/sasha/linux-cve/drivers/acpi/acpica/tbxfload.c:158) ·
-[Pathname diagnostic](/home/sasha/linux-
-cve/drivers/acpi/acpica/uterror.c:207) |
-| 5.5 Similar patterns | The ACPI subtree search found this as the sole
-literal `vsprintf()` call under `drivers/acpi/`. The application-only
-`vprintf()` in ACPICA’s `utprint.c` provides a nearby example of passing
-the static print buffer’s size. |
+| 4.1 Discussion | `b4 dig` matched the original by patch ID. Its
+revision search found one unnumbered v1. The retrieved thread contains
+the patch and Rafael’s reply accepting it for mainline. The reply
+contains no requested changes, objection, or stable nomination.
+[Maintainer reply](https://lore.kernel.org/linux-acpi/CAJZ5v0i2Mk4nPQ5Gv
+yzUpa0MQRXtxPbHggce7hFOPTwRDKeqAQ@mail.gmail.com/) |
+| 4.2 Recipients | `b4 dig -w` identified Hans de Goede, Rafael J.
+Wysocki, Zhang Rui, Len Brown, and `linux-acpi`. Rafael is the listed
+maintainer and Zhang the listed reviewer. Only Rafael replied in the
+retrieved thread. |
+| 4.3 Bug report | The author describes the `.8` readings in the
+submission. An archive search for the symptom returned that message and
+its reply. The affected model, number of users, and independent hardware
+testing remain unverified. |
+| 4.4 Series | The offset fix was submitted separately. A two-patch ACPI
+`_DEP` series from the same author that day addressed thermal-device
+probe ordering. It supplies no prerequisite for this arithmetic change.
+[Separate series](https://lore.kernel.org/linux-
+acpi/20260919124605.12429-1-johannes.goede@oss.qualcomm.com/) |
+| 4.5 Stable discussion | Two targeted stable-list searches returned no
+matches. No stable-specific nomination or technical objection was found
+in those searches. |
+
+### Phase 5 — Code paths
+
+| Step | Record: |
+|---|---|
+| 5.1 Modified function | `acpi_thermal_guess_offset()` is the only
+modified function. |
+| 5.2 Callers | Its sole local caller is `acpi_thermal_probe()`. Probe
+obtains the critical trip, chooses the offset, converts the trip table,
+and registers the zone. [Probe call site](/home/sasha/linux-
+cve/drivers/acpi/thermal.c:824) |
+| 5.3 Callees | The changed function calls nothing. It tests the
+critical temperature and assigns one integer field. The shared
+conversion helper computes `raw × 100 − offset` in millidegrees Celsius.
+[Unit helper](/home/sasha/linux-cve/include/linux/units.h:115) |
+| 5.4 Reachability | An ordinary sysfs `temp` read reaches
+`thermal_zone_get_temp()`, the ACPI `thermal_get_temp()` callback, and
+firmware `_TMP`. The callback converts the reading with the selected
+offset. The trip-point sysfs attribute exposes the stored converted
+threshold. [Sysfs read](/home/sasha/linux-
+cve/drivers/thermal/thermal_sysfs.c:37) · [ACPI
+callback](/home/sasha/linux-cve/drivers/acpi/thermal.c:478) · [Trip
+read](/home/sasha/linux-cve/drivers/thermal/thermal_sysfs.c:139) |
+| 5.5 Similar patterns | A scoped search of ACPI and thermal code found
+this remainder-based offset choice only in the ACPI thermal driver. The
+separate ACPI thermal library also has conversion routines, but they do
+not implement this heuristic. [Thermal library](/home/sasha/linux-
+cve/drivers/acpi/thermal_lib.c:76) |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. Both committed and working-tree source contain the
-unbounded call at `drivers/acpi/osl.c:162`. |
-| 6.2 Backport difficulty | `git apply --check --verbose` succeeded. The
-patched `osl.o` also compiled against this checkout’s configured kernel
-headers. |
-| 6.3 Equivalent fixes | The local source still passes no object-size
-bound. File history and searches for formatter and overflow fixes found
-no equivalent repair. |
+| 6.1 Tree and bug | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The local function still assigns `273200` for remainder
+zero. [Local source](/home/sasha/linux-cve/drivers/acpi/thermal.c:739) |
+| 6.2 Apply and build | `git apply --check --verbose` succeeded with a
+three-line positional offset. No edit was needed. Kbuild compiled a
+patched temporary copy into an x86-64 `thermal.o` against this
+checkout’s configured headers. |
+| 6.3 Equivalent fix | The local source, path-limited history search,
+and ancestry check found no equivalent correction in `HEAD`. The working
+copy of the driver matched `HEAD` before and after verification. |
 
 ### Phase 7 — Subsystem context
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **IMPORTANT.** The ACPI OS Services Layer is shared
-by ACPICA diagnostics. Kbuild includes `osl.o` with `CONFIG_ACPI`, which
-is enabled in the local x86-64 configuration. |
-| 7.2 Activity | The latest 20 local `drivers/acpi/` history entries
-include parser, table-loading, lifetime, and driver fixes. The subsystem
-is active, while blame shows this particular write has persisted since
-the initial import. |
+| 7.1 Criticality | **IMPORTANT**, driver-specific.
+`CONFIG_ACPI_THERMAL` controls the supported ACPI thermal-zone driver
+and is enabled in the local build configuration. Exposure depends on the
+zone’s firmware encoding. [Kconfig](/home/sasha/linux-
+cve/drivers/acpi/Kconfig:339) |
+| 7.2 Activity | The latest 20 local `drivers/acpi/` commits show active
+maintenance through November 2026. The latest change to this particular
+file in `HEAD` was the May 2026 resource-management conversion. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | ACPI-enabled systems that process firmware tables
-capable of producing an oversized diagnostic. |
-| 8.2 Trigger | The relevant condition is one formatted diagnostic
-exceeding 511 characters. The reported firmware path runs during boot
-and requires no userspace process. Field frequency and unprivileged
-control of the triggering input are unverified. |
-| 8.3 Severity | **CRITICAL.** The local code permits an out-of-bounds
-kernel write. The submitter observed a boot-blocking panic. The
-assessment does not depend on which object follows the array in a
-particular build. |
-| 8.4 Trade-off | **High benefit, very low regression risk.** Supplying
-the correct size prevents the overwrite. The boundary test preserved
-complete messages through 511 characters and confirmed safe truncation
-above that limit. |
+| 8.1 Population | Users monitoring ACPI thermal zones whose firmware
+uses 273.0 K and whose critical trip identifies that convention. The
+retrieved evidence does not quantify that population. |
+| 8.2 Trigger | Probe selects the offset from the critical trip.
+Subsequent reads expose the error consistently, without a timing
+dependency. An unprivileged user with ordinary sysfs access can observe
+it through the mode-`0444` temperature attribute. |
+| 8.3 Severity | **LOW.** The demonstrated failure is a 200 m°C
+reporting error. In the tested example, the reading moves from 39.8 to
+40.0 °C and the critical trip from 99.8 to 100.0 °C. Their separation is
+preserved. No crash, missed shutdown, or cooling failure was
+established. |
+| 8.4 Risk and benefit | **Modest benefit, low regression risk.** The
+patch corrects every reading from an affected zone. Besides the
+ambiguity in step 2.4, one boundary matters: on a matching zone,
+noncritical raw trips of 2731 or 2732 change from invalid to positive
+thresholds of 0.1 or 0.2 °C. The local test confirmed that behavior.
+Hardware use of those thresholds is unverified. [Trip validity
+check](/home/sasha/linux-cve/drivers/acpi/thermal.c:169) |
 
-### Phase 9 — Decision
+### Phase 9 — Synthesis
 
-**9.1 Record:** The local defect, documented panic, exact source match,
-clean application, successful object build, and passing boundary test
-support backporting. The cost is truncated diagnostic text. A full
-patched-kernel boot with the reporter’s firmware was not verified, nor
-was the exact crash layout on this checkout.
+**9.1 Record:** The case for backporting is a reported, measurable error
+on existing hardware, an isolated fix, maintainer acceptance, a clean
+apply and build, and direct arithmetic tests. The counterweights are the
+small magnitude of the error and the heuristic’s inability to
+distinguish every possible firmware encoding. Device prevalence and
+physical-hardware validation remain open.
 
-**9.2 Record:** The candidate meets the requested stable criteria. I
-also verified that the commit is an ancestor of an upstream release
-candidate, as required by the [local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:10).
+**9.2 Record:** The six requested checks give the following results.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:7)
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Actual array size supplied.
-Patched object built, and eight formatter cases passed. |
-| Fixes a real user-affecting bug | PASS | Unbounded local write and a
-documented boot failure. |
-| Fixes an important issue | PASS | Kernel memory corruption with a
-reported pre-userspace panic. |
-| Small and contained | PASS | One line replaced in one function. |
-| No new feature or API | PASS | Existing kernel formatter and existing
-logging interface. |
-| Applies to the local tree | PASS | Identical source blob and
-successful `git apply --check`. |
+| Criterion | Result |
+|---|---|
+| 1. Obviously correct and tested | **PASS** for the documented half-
+degree-trip assumption. The patched object compiled and the extracted
+old and new routines passed comparison tests. |
+| 2. Real user-visible bug | **PASS**. The author reported incorrect
+readings, and the local conversion reproduces the precise discrepancy. |
+| 3. Important failure by severity | **FAIL** on severity alone. The
+verified impact is a 0.2 °C telemetry error. |
+| 4. Small and contained | **PASS**. One function, one file, +3/−1. |
+| 5. No new feature or API | **PASS**. It corrects values returned
+through existing interfaces. |
+| 6. Applies to this tree | **PASS**. Clean apply and successful driver-
+object compilation on v7.3.6. |
 
-**9.3 Record:** No exception is needed. This qualifies under the
-ordinary memory-corruption and oops criteria.
+**9.3 Record:** The applicable stable category is a **hardware/firmware
+workaround**. The local rules expressly include hardware quirks that fix
+real user-visible problems.
 
-**9.4 Record:** The technical evidence supports backporting the
-candidate as written to `v7.3.6`.
+**9.4 Record:** The correction is worthwhile for this checkout. Its
+limited severity is outweighed by the verified reporting benefit and the
+narrow, tested change.
 
 ### Verification
 
-- **Phase 1.** Read the candidate’s Git subject, full body, author,
-  committer, and trailers. Matched the report against the original
-  mailing-list submission.
-- **Phase 2.** Inspected the full hunk, file inventory, `--numstat`,
-  formatter declaration, `vsprintf()` delegation, and `vsnprintf()`
-  termination logic.
-- **Phase 3.** Ran line-limited blame, checked the import tag and
-  ancestry, searched path-limited file and author histories, read
-  `MAINTAINERS`, and compared Git blob IDs.
-- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. The
-  initial patch-ID lookup returned a server error, but the
-  author/subject fallback recovered the two-message thread. Compared its
-  diff with the commit and verified the normalized patch ID. Direct web
-  access and stable-archive searches did not establish stable-list
-  history.
-- **Phase 5.** Used `git grep` and source inspection for direct callers,
-  output routing, boot initialization, table parsing, pathname
-  diagnostics, and sibling formatter calls. Semcode was unavailable.
-- **Phase 6.** Checked `HEAD`, the version Makefile, source hashes,
-  candidate ancestry, recent file history, clean application, and an
-  isolated Kbuild of the patched object. The checkout’s `osl.c` was
-  unchanged.
-- **Phase 7.** Checked ACPI Kconfig, Kbuild, local `.config`,
-  maintainership, and the latest 20 path-limited subsystem commits.
-- **Phase 8.** Ran the compiled patched OSL function with this tree’s
-  compiled `vsnprintf()` in an isolated harness with a captured log
-  sink. Inputs of 0, 19, 510, 511, 512, 513, 1024, and then 1 character
-  all produced the expected contents and terminating NUL. Guard bytes on
-  both sides of the actual 512-byte array stayed intact. This tested
-  formatting directly. The boot panic and KASAN observation are
-  attributed to the submitter.
-- **Phase 9.** Read the checkout’s stable rules, confirmed upstream
-  ancestry with `git merge-base --is-ancestor`, and evaluated the six
-  criteria against the local results.
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the commit by a path-limited subject search. `git show -s
+--format=fuller` verified the author, committer, message, and complete
+trailers. |
+| 2 | `git diff-tree --numstat`, `git show`, and inspection of the unit
+helper and invalid sentinel verified the hunk, counts, units, and branch
+behavior. |
+| 3 | Targeted `git blame`, `git show`, release-tag source comparisons,
+`git merge-base --is-ancestor`, and path-limited file, author, and
+function history established the origin and intervening changes. |
+| 4 | Ran `b4 dig -c` plain and with `-a`, `-w`, and `-m`. Direct web
+retrieval failed, so I read the two-message mbox and queried the
+archive’s mbox endpoint for the symptom, author’s series, and stable
+discussions. Both stable queries returned “No results found.” |
+| 5 | No semcode tool was available. `git grep`, `rg`, and direct source
+reads traced probe, `_CRT`, `_TMP`, sysfs, trip conversion, and thermal-
+core threshold comparisons. |
+| 6 | Checked `git describe`, the Makefile version, `HEAD`, source
+equality, ancestry, and patch applicability. Built the patched object in
+`/tmp` and verified its architecture and driver symbols with `file` and
+`nm`. |
+| 7 | Checked `MAINTAINERS`, Kconfig, the local `.config`, and the
+latest 20 path-limited subsystem and file commits. |
+| 8 | Compiled the actual old and patched helper bodies into a test. Of
+**1,748** accepted firmware critical values, **350** changed offset,
+exactly the multiples of five. The invalid sentinel retained its
+fallback. Ordinary critical-trip comparisons, the 40 °C example, and the
+two near-zero trip cases passed their assertions. No hardware run was
+performed. |
+| 9 | Compared those findings with the checkout’s `stable-kernel-
+rules.rst`, including its explicit hardware-quirk provision. |
 
 **YES**
 
- drivers/acpi/osl.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/acpi/thermal.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/acpi/osl.c b/drivers/acpi/osl.c
-index ed2162a97bd2a..5b7aefb48eeb0 100644
---- a/drivers/acpi/osl.c
-+++ b/drivers/acpi/osl.c
-@@ -159,7 +159,7 @@ void __printf(1, 0) acpi_os_vprintf(const char *fmt, va_list args)
+diff --git a/drivers/acpi/thermal.c b/drivers/acpi/thermal.c
+index dd7666c176a05..3fdc832c11a3f 100644
+--- a/drivers/acpi/thermal.c
++++ b/drivers/acpi/thermal.c
+@@ -738,7 +738,9 @@ static void acpi_thermal_aml_dependency_fix(struct acpi_thermal *tz)
+  */
+ static void acpi_thermal_guess_offset(struct acpi_thermal *tz, long crit_temp)
  {
- 	static char buffer[512];
- 
--	vsprintf(buffer, fmt, args);
-+	vsnprintf(buffer, sizeof(buffer), fmt, args);
- 
- #ifdef ENABLE_DEBUGGER
- 	if (acpi_in_debugger) {
+-	if (crit_temp != THERMAL_TEMP_INVALID && crit_temp % 5 == 1)
++	if (crit_temp != THERMAL_TEMP_INVALID && crit_temp % 5 == 0)
++		tz->kelvin_offset = 273000;
++	else if (crit_temp != THERMAL_TEMP_INVALID && crit_temp % 5 == 1)
+ 		tz->kelvin_offset = 273100;
+ 	else
+ 		tz->kelvin_offset = 273200;
 -- 
 2.53.0
 
