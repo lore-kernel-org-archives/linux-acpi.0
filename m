@@ -1,100 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.210.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797820549;
-	b=3fDdRmx7sWulR+nburTV0InHdEJbkGE+0Y4ChbECV11DxJakCDGGHsFInZY2HVi1wWxq
-	 lHqhLYPjDKk7Xc0ocmuuuFTLZbMx25N/LJtGHHYAL22VnrK5LGPl/FFwyOLm5egkcgfrx
-	 OdffE4+kn+YtglDiP0xmsw/uZtESAT6g5W7Qkk+SitTRfYfWkkFMmWf00ozH+AMYnfsBS
-	 +vKmWjBYg2XrnO8S3Hx+ILn3zr/8dzBv/jlSy/ba0reFHi0CRYsrKnlPqb4DJt5b9qhgL
-	 tCsDqOQUK3nZtHadb+Fd9c4ZE/1aSij6s5H9qg/f0M3ksSEIKFB8DyL7aL94k82HMDQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797820549;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Rc1JbGkHotFo1QYLVmTvf/6B9qJBCsQ0eQfuccjkfpk=;
-	b=qFvkH2ffTkY4zdWpy/DEHYM39i5xoJnFHW6HjhXH/cF6y7toOKkkw35D3cFp/2MiGuT9
-	 RCoflHKJoX5HH7pcAzQ058gZud39+7T4PX5U8N9q0gugXG6MShCIEa1VBput0l1MqhMZ5
-	 CbZWGWlYHtNaVSc6ZawXl9r6FMF/CMQXYiMvVVwshZznl2u/qjftRM/M7eT29VuyZPTsL
-	 /IVG16ejpZJJcPUNl5TqyODL9b6R5Y5MfPhL5Rs+gNhIk0ba3UdqbuVsHSkl2OQlWy+/i
-	 92wDCDbNANv37xyIF7r1i4e21HDVOYVMo3D9TeyBna3AIcy3z1uzVYbsYrxzvm8jW0g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=bRDjCwEs;
-	arc=fail smtp.remote-ip=209.85.210.47
-Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797823772;
+	b=W22m79T9J2qVRN+xg2vP7Hqi+gEDnb1HuIUZIDtmHvfv/tAZST6HjOWgcWLewzhoJEHd
+	 bb+EXmOQvMmg1PzTWIuWyQbNk5SfSsRlaV03mdLsivnLr98+XjEEl9sg4/2DeGTeN/tm6
+	 mShw9fJbq0QdYW1rUU6HsiuIjtCkI+ipAxtRoFm7JR6+VrELf4bHzM92Phlh51TX8GUUk
+	 GUzmh0QVNeGFNTwJdQSr03RPb3CuwL0WeJryn/+DqK/Anm7EV+3rM6F1nKArxYnCP7ABJ
+	 V107RmcO75HiE9iuzW2R9rsSNHf+cjUMsBo0vm9XKJar6B22Z3wI5x3AWbBbaWzU5gw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797823772;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=YfAH9meHTe2RZFl80fhK1fJixnDDOGOJ4+c1qplW3Ss=;
+	b=ugUoLPj0UFwsjzYGTVERkixmFrVBwYlFrkX8X3bS/+q5QGnUYwAOFD/IpJ1IHtQ3CrC2
+	 vLz01yY54Xq9+zbSCBAOcYeaIcVnSqBeW1z5+4TLixWY2YpLlXXAbjcAmUr325LptH2OO
+	 +CiLxhmQcRjP8GJ/16QfgQaCHp+VDRMX09jN3R1zKSYnmIaZNP1KxuZl9Cy6lEQ3fj7iE
+	 vBTiLrscNgyULLhv1pdft0bF9GZZUcjjoLla1YmU0K2EdY7ZPuwNNLaVS1NRb9ZR+BJxm
+	 gbGpe9zNi0Wlt1whmFK/3CBq2zDF7wsMKTpk4She60yB4TcLE7KGuuHAV3Zduec7E5A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Lf1FEDj+;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SNHB5FIl;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECDA6606A332
-	for <linux-acpi@vger.kernel.org>; Mon, 21 Dec 2026 02:35:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECDA6606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0666606A31A
+	for <linux-acpi@vger.kernel.org>; Mon, 21 Dec 2026 03:29:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0666606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=bRDjCwEs
-Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-866154e7ca4so1652055a34.0
-        for <linux-acpi@vger.kernel.org>; Sun, 20 Dec 2026 18:35:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797820548; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SNu16hrCdaPDGtsborsf1t+bFTpHcAm6oba+u7GbUzVeSr0PV+qGA8nvpKRaTSETEA
-         0mrOMHxxwkqyaRFeraiI4N9M4ofGg78SqoO+f9mfLxJ8QLTCMIEiMpoo6SM2wAUBMzBk
-         LRp3cnr2gErZ/INUsrJ69uuLRmisGNKjYhn1J/gk9DythHtGC/lTzo3/tjeJgIJhndQ8
-         lama/F6OihbrsCdXeGjHNHwkRMp/2h9ocDFjiW8AF7+CceZtCo+ikWLY9p/Wh7wW9LhD
-         6rCOUVHjTtulDHDDxsyKOMEC219pXaiXG3RsVA77+SWrrQHkb+I6cc0MUApUNzEpwFtB
-         popg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Rc1JbGkHotFo1QYLVmTvf/6B9qJBCsQ0eQfuccjkfpk=;
-        fh=stiMG7GPiNdzzmelI0GsG9yK1NzyIhpRbafF6N73nnk=;
-        b=P1KRifPdZfHKgqyrk6WccswvwY0GIAfMEsYgahruh5rwVMF/sDO+rv2Sd9jtx0UsIO
-         k+sDgfOxBfjQBPI6NavrSEW01a8OlEKtONEoXjlxUpwmerpT/yhlbVQJM1tQoPU2wTo/
-         q5Ay2RMxBVkP9p0XUJ10sNTtwSjczKAGcQOO6+Agk05p3qcFie0pFas6HjbPVVHPbDWE
-         x8sz8AMv2jR/aCyiw+jXJgFdsBUEWdQoOumvjYav8bO4JHz9TzCon9aMCpe8WwpL4QI4
-         YKM8IadykVKmWAPFCFSn0LXzPEQWQyUWV1ohLggf8C78Wgr5qTHrK2swDo+kL68mw8V9
-         bC+A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Lf1FEDj+;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SNHB5FIl
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL0vCJo2655444
+	for <linux-acpi@vger.kernel.org>; Mon, 21 Dec 2026 03:29:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	YfAH9meHTe2RZFl80fhK1fJixnDDOGOJ4+c1qplW3Ss=; b=Lf1FEDj+2qclMp0K
+	52KMLKXOCXR86swf+7ncyL+bts64ZYimfvAyd0NggIbB7HgC/36Ohci9RhhVmPU3
+	YPB3XPh+lGMa8OAwg3rMUgC4Rn4EWpf0lSPFZkHY8gTFa2mhBxgEJjK/ABt4EEVH
+	F7C4zab2kWHiw3CFbwJkh7dwSMlzmgHuB6h8Od+kf8/8+DbV5Ak/LieREztgtSd5
+	QxKt8kzWUB8lMGbC9MkvpMKtJPEHYWr/nTwMiTTTdilMr0fYSqdOlDcaBwbnhrVV
+	bX15vtshnCaHBQexjiBLyh7PjlpUD69eX2tfKRp0Sh5gX2vz5XQpRc4QPsS8Z2rf
+	DaTg5g==
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnhgymhqh-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-acpi@vger.kernel.org>; Mon, 21 Dec 2026 03:29:30 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bb8eb1aac5so196103a91.0
+        for <linux-acpi@vger.kernel.org>; Sun, 20 Dec 2026 19:29:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797820548; x=1798425348; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Rc1JbGkHotFo1QYLVmTvf/6B9qJBCsQ0eQfuccjkfpk=;
-        b=bRDjCwEsKXyN8XEStZyxwpL7LwS8r6CBEfW4obTWX4077VEzL0c6NUF3FAEaBPf7VO
-         fs52j7VgEfEjq83uOeIuoNbsc4R62UL8oq4sa1fAgiKbb23DCDfjv5m9d75s2b8IKSBT
-         /d4GUhn42Y8RH2nEOZUXyiBEvNvOtnqBQ7yA+koztf+LWI8tGLnDRIdNuFfEcnkOAzEh
-         VP07BN95bki85D49nLYNUNfLHsCwFkitnv7ha9RemoTjum2kxOPCIh3EBbNeTg1M/nEL
-         oR/X9OTb7sn2tbpfuw+sQqmdGeGxiNUg866jPdhgRwV6e0l3AV/ew8xNAqF2lAp37pVH
-         Z/1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797820548; x=1798425348;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797823769; x=1798428569; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Rc1JbGkHotFo1QYLVmTvf/6B9qJBCsQ0eQfuccjkfpk=;
-        b=f8lZogQGQvRSuT0WjDStsJjOVsn/FSuoDCnDxLzU++VlKMqVv7h8QZOjpRBjKhVtYC
-         ZuZ2Jp63cGi1zIDdE9VvV/+xKiRsHiaC4s4G7UobP7s0XK5ORgvHispgrC2oxyKAk/R6
-         oU3vHXv6CAzLBxyT4dgeNcsPUiFv/a2BR/Qy62LUdsgiR0wPWSXUGo1KGwBXjlVvVug8
-         5ZeoYCg91fmu/sAAo89NtQr4qwhjPUpGEKEkzt83VZcVzzNX9/xyZmCtd76mO/F1TwSg
-         sTJBwXM49ybHrI54A4ZHaxlN8WaffOWxLhkrIhmcdb0iRvlzN+VXpBLTx3LF5xwfo+Gd
-         t2MQ==
-X-Forwarded-Encrypted: i=1; AL+hErHRS65odFvmCvxJ54Rnhc+cTdNLWUKh0sIbDq9fNxyCbX1c6H0+stUk6wUbmLSXHhBVJDJ08wmtisiZ@vger.kernel.org
-X-Gm-Message-State: AB4q+uEsHNdZsgDvFgxM/nNhi16jXeCwMmpizohMmOIC3uOfi3TB7WAh
-	K6Eqb/vRUUjoesWftywglld5X7e9ehX8ZKNDy00fdhETFB3B+t25ULsIgoWo3wh0xXJ+4XPUeNd
-	9z3G7UpeOs8mYBjhCWHnJSAH0QnCkdEklqIUO95P6BA==
-X-Gm-Gg: AZFdTZdyyspgg6TXyaDAYcW2E4k6t89Y3fFrai/jcpbFaGf7Y1j087Vkra7MNI7m8AR
-	b49ocCHzCTCkfkrahmgCG14lccPg0i3tYs013zZ2qiqbCHNiLrEKwTfXSESsKyQBO81UQ0IDZL8
-	QjELK6p2YxVKQRDGieiVcqmHZAzKpS5qE2xiqmwwiTS25HpZ9eLpiHGLKGiIsYDupzE9dE587sP
-	9HYfgyIb/2tStxfQAEwEwJw9XXkmwLwG9juLd3UBJLem/vcRjD3swEpiYr6/WyrRr6SyNO0PwmY
-	flfOURVjAMShYMzKXj1aec53FEyg7iqi95lOWUORorC2B2qbmuR4OpXlVLDQRffU8Mld9DWv8kd
-	yADNf4OgWnTud+dp29AVprY3MHrJeQMP1FAPlX76ZbWojyjf+dGsYhArb/NV3E1RO
-X-Received: by 2002:a05:6830:310a:b0:866:723e:356a with SMTP id
- 46e09a7af769-866723e408emr15403a34.24.1797820547546; Sun, 20 Dec 2026
- 18:35:47 -0800 (PST)
+        bh=YfAH9meHTe2RZFl80fhK1fJixnDDOGOJ4+c1qplW3Ss=;
+        b=SNHB5FIl95b0dnIX+VlOUeTCokVqIcAMmAoqbCwPzTJCHXpPkCVMDcr4i7cehRPGNs
+         Zu6YTT2tUxCGE8Mn7g80KhfpOLmfIDdPxBWmGsKVzpfNSYeGmmurhdTwsZxzEJi9GQra
+         DiQ0EZY81XGNStENpndasgSesdCq4x8uBDneTLMepF2mNa7/x0tDcduYyxz8g1sAlJAS
+         tr7RxiD43+K7EqK+O2Hyu/v2WRuMOorCF5V3jHOokTwFTj/hyPokOBxPS6cMbxqlNa/V
+         AvtqRE8D2TEs+sxyNXzDkzbf8Ct8jnvaSyLBJpFT51eMQE0s6Ig7jpxK9+8jDCQQrWli
+         j0/Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797823769; x=1798428569;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YfAH9meHTe2RZFl80fhK1fJixnDDOGOJ4+c1qplW3Ss=;
+        b=l5ncp4itUArH9wQgCU12MYFUN+mkQVOSQEXbH9VoV113gwIGSkq5Xpws9rLHtUC1OA
+         f56nDH8H7xkA7863HZjejW8AquHF+YSAGWfghnmnQutdgcipe/U11gp4w2guh6TBDBEM
+         0tPRoFUADNBpEiOcdzVAwDNp8wNxM+d0DCCBy2w9TWBnUiUA5Rt4gV9TB77VHT4tquP7
+         nCIa/5N56bRTcGArtNNqonPhrvqGKgsAsiz5GIuNYfOfPTGpkeXtdgMhBUmqVYxPUhiX
+         bGKDOOd85JXWiNRh4ww9QFFVUpTsJSEfx6gbXyuzuRiQ0Aplue+qpm5RMUeF3beeLZtc
+         HTJg==
+X-Forwarded-Encrypted: i=1; AL+hErFFqJFUnU/5EGM17bW9I+HCjTpdEPd+tVfJPpcSYBQZy/SaXO9V74NzrOOszcKXGLYVntdHTKozJoA3@vger.kernel.org
+X-Gm-Message-State: AB4q+uGJEIW5kpONIN75ds8zXu3F2wwQEBP+TujPcnF7qDZzmkkG58Xn
+	qHKMha6QXoincDBcy1woHKjGtydm+cIWrBkDzlNi5qfrazIiZjc19arTVd0N7EFfnoztEIZ2Eo0
+	kqlDTLTxBVQXgYxWqI5VveO1i4FBv79zFyf++JEvGmugEX5vegyI4HU+c94UXPTVW
+X-Gm-Gg: AZFdTZeh7Gblvg5jZwjgoKyvWLAjv2/BZzKiwXuUGI9SAUyU0Rhbhwt3NHzlUJXbRCf
+	EJqjn3OnIXwtnk7Y/rgVxnUwJqalmoSkXX7bTLZlpoEcPRAUWflv0xJo6Kse8Zc+Aa41gGv5VPy
+	pbn161gU97tVuRPpj2ZjiE38ztsmuoQ3r9D3JcLttkRVdyw/Q3jp2VuZE+5h7mg3cGzfo8pdA2e
+	meelKl/pQpmgnFlBvbymhbBd1N78O+5P0+xIV16QBeunBGt3af0TaIG5Zzd/jAa3JOeMDo5tNLb
+	ylJ94uiid0o4tJGZxtBYIsmxqFnFkEGVG2HZy056xUb93kv2dnY9eVnHlVTmSinidM6up58/XJs
+	L2Bw6qpIa7tcny0DIWBFCc5Ql4s7wpMnuJwz/CkIjcFt/WNjVFdmXtUI+wBt4r4JtacRpCVUmCp
+	VjuFSNKnnubgAOs1W3vw==
+X-Received: by 2002:a17:90b:5107:b0:3b5:32db:12d with SMTP id 98e67ed59e1d1-3b9b3a97c09mr4021516a91.16.1797823769376;
+        Sun, 20 Dec 2026 19:29:29 -0800 (PST)
+X-Received: by 2002:a17:90b:5107:b0:3b5:32db:12d with SMTP id 98e67ed59e1d1-3b9b3a97c09mr4021496a91.16.1797823768884;
+        Sun, 20 Dec 2026 19:29:28 -0800 (PST)
+Received: from [10.218.42.145] ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb8c08bab0sm1136009a91.3.2026.12.20.19.29.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 19:29:28 -0800 (PST)
+Message-ID: <35fcb7ae-a480-4f6e-af10-d6a0838f9df4@oss.qualcomm.com>
+Date: Mon, 21 Dec 2026 08:59:21 +0530
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -104,118 +116,104 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117-acpi-rqsc-v1-0-381ce645751e@kernel.org>
- <20261117-acpi-rqsc-v1-2-381ce645751e@kernel.org> <CAEEQ3w=C=kY4k+m5GTGDYFw6u6H5cLM7t_-E4R9aYhbytD2SJg@mail.gmail.com>
- <aybhoC6MfQpqwMP0@x1>
-In-Reply-To: <aybhoC6MfQpqwMP0@x1>
-From: yunhui cui <cuiyunhui@bytedance.com>
-Date: Mon, 21 Dec 2026 10:35:35 +0800
-X-Gm-Features: Aa3M54ogzHENENPbw35k-GWIKymJwDWmLcnAl8tRF7zBsRFSPzGBguFFCyepK1U
-Message-ID: <CAEEQ3wnvyObfg6qSOkXAeD5YEz8L31phxngfuKz8Cju175nt3w@mail.gmail.com>
-Subject: Re: [External] Re: [PATCH 2/3] ACPI: RISC-V: Enumerate CBQRI
- controllers from the RQSC table
-To: Drew Fustini <fustini@kernel.org>
-Cc: Sunil V L <sunilvl@oss.qualcomm.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Len Brown <lenb@kernel.org>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Atish Patra <atish.patra@linux.dev>, Anup Patel <anup.patel@oss.qualcomm.com>, 
-	Chen Pei <cp0613@linux.alibaba.com>, Reinette Chatre <reinette.chatre@intel.com>, 
-	=?UTF-8?B?UmFkaW0gS3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>, 
-	Zeng Heng <zengheng@picoheart.com>, Conor Dooley <conor.dooley@microchip.com>, 
-	Ben Horgan <ben.horgan@arm.com>, James Morse <james.morse@arm.com>, 
-	Tony Luck <tony.luck@intel.com>, Adrien Ricciardi <aricciardi@baylibre.com>, 
-	Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>, 
-	Gong Shuai <gong.shuai@sanechips.com.cn>, Gong Shuai <gsh517@gmail.com>, 
-	Weiwei Li <liwei1518@gmail.com>, Liu Zhiwei <zhiwei_liu@linux.alibaba.com>, 
-	=?UTF-8?Q?Kornel_Dul=C4=99ba?= <mindal@semihalf.com>, 
-	Samuel Holland <samuel.holland@sifive.com>, guo.wenjia23@zte.com.cn, 
-	liu.qingtao2@zte.com.cn, Dave Martin <Dave.Martin@arm.com>, 
-	Babu Moger <babu.moger@amd.com>, Fenghua Yu <fenghuay@nvidia.com>, 
-	Peter Newman <peternewman@google.com>, Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>, 
-	Jonathan Cameron <jic23@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, linux-acpi@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] PCI/PME: Clear stale Root Port PME on runtime resume
+To: Ryan Brue <ryanbrue.dev@gmail.com>, Bjorn Helgaas <bhelgaas@google.com>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Priyank Rathod <rathodpriyank@google.com>
+Cc: Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>,
+        Lyude Paul <lyude.paul@maintainer.cc>,
+        "Derek J. Clark" <derekjohn.clark@gmail.com>,
+        Mark Pearson <mpearson-lenovo@squebb.ca>,
+        Timur Tabi <ttabi@nvidia.com>, John Hubbard <jhubbard@nvidia.com>,
+        linux-pci@vger.kernel.org, linux-pm@vger.kernel.org,
+        linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org,
+        dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org,
+        stable@vger.kernel.org
+References: <20261217-clear-root-pme-d3cold-v2-1-0180141b1de2@gmail.com>
+ <c5817930-2cad-450a-a7dc-48889b9f5eb9@gmail.com>
+Content-Language: en-US
+From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+In-Reply-To: <c5817930-2cad-450a-a7dc-48889b9f5eb9@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAwOSBTYWx0ZWRfX9u3WHRJHG6Dx
+ iNdalrtXfh7v0x6f+aI7pjCEE/BWQqehvbzGLHzsgUiQ1Zp632GBgNt3paCDe1IrEcmP4Ui2Jxl
+ K4WCBjh+lTk3o5ziD55t5ktnmrNNagA=
+X-Proofpoint-GUID: wl8TfHzyZAvnODkhyVufw4lh1Hw20k52
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAwOSBTYWx0ZWRfX/VDFpz3oEf/u
+ ggGFJ3F0EBI0YiaqqWBjkLRH//usavhxAtQaJCasl0u9adBY3HJdi4ScUGosPSgZ6ia7LG2QJL3
+ uSMq+A0WLcP2LqkzR5tp7LKmim5dPEXn4KxYegUme9dxrVoZ1JOallmpuxnoDurRl+++9mglEWT
+ hYxsi4Mrq4Y4Gb2WQGIraw1l9G6JozxpijeR1T0HVHf99mVhtqakkjRbNbOzJDk/vXH1OEyqSUz
+ cAb+GE4Au9LW7CmXADWAF3TlwU9KqGFujXbb375JJdL82tS8wiaAT/Y74pK9KNLJvAusUO/xzhV
+ dCvyJD6yPfFY/ntjnrtolLBWG4K0AzHpg/s5FkEbNjk2+YEa56cKtHO8tuyzvZQexiRKjqdgANu
+ qv8ok19XShWiUbtWx9n+qUQu3B0pYqisObhRi2sIU4UkW5fS8w+3RDMlQQtETmXiMuS7iM1chnz
+ j5HZFq1a+ZndA1K1fuQ==
+X-Authority-Analysis: v=2.4 cv=RYAFmFtv c=1 sm=1 tr=0 ts=6b289d1a cx=c_pps
+ a=0uOsjrqzRL749jD1oC5vDA==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=yoSAFr9Fk3RZ6z5cpnEA:9 a=QEXdDO2ut3YA:10 a=mQ_c8vxmzFEMiUWkPHU9:22
+X-Proofpoint-ORIG-GUID: wl8TfHzyZAvnODkhyVufw4lh1Hw20k52
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_01,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 spamscore=0 suspectscore=0 malwarescore=0 bulkscore=0
+ priorityscore=1501 clxscore=1015 impostorscore=0 lowpriorityscore=0
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612210009
 
-Hi Drew,
 
-On Sun, Dec 20, 2026 at 3:57=E2=80=AFAM Drew Fustini <fustini@kernel.org> w=
-rote:
->
-> On Thu, Dec 03, 2026 at 11:51:12AM +0800, yunhui cui wrote:
-> > Hi Drew,
-> >
-> > On Wed, Nov 18, 2026 at 6:11=E2=80=AFAM Drew Fustini (Tenstorrent)
-> > <fustini@kernel.org> wrote:
-> > >
-> > > Walk the RQSC table at ACPI init and create a platform device for eac=
-h
-> > > CBQRI controller, so one platform driver can serve device tree and AC=
-PI
-> > > systems. Nothing selects ACPI_RQSC until the CBQRI driver can bind to
-> > > these devices.
-> [..]
-> > > +static struct platform_device * __init
-> > > +rqsc_add_device(unsigned int idx, const struct acpi_rqsc_controller =
-*ctrl,
-> > > +               const struct acpi_rqsc_resource *res)
-> > > +{
-> > > +       bool is_cc =3D ctrl->type =3D=3D ACPI_RQSC_CONTROLLER_TYPE_CA=
-PACITY;
-> > > +       struct platform_device *pdev __free(platform_device_put) =3D
-> > > +               platform_device_alloc(is_cc ? "cbqri-capacity" : "cbq=
-ri-bandwidth",
-> > > +                                     idx);
-> > > +       phys_addr_t addr =3D ctrl->address.address;
-> > > +       /* The GAS carries no length, so claim up to the end of the p=
-age. */
-> > > +       struct resource mem =3D DEFINE_RES_MEM(addr, PAGE_SIZE - offs=
-et_in_page(addr));
-> >
-> > In the QEMU test shown in the cover letter, the controller base
-> > addresses are page-aligned and lie in separate pages, so the resources
-> > do not overlap. However, if two non-overlapping 48-byte register blocks
-> > are located at 0x4820000 and 0x4820040, their resources would both exte=
-nd
-> > to 0x4820fff, causing one controller's probe to fail with -EBUSY when
-> > requesting the MMIO region.
->
-> Thanks for reviewing and sorry for the delay in my reply. You make a
-> good point that it is wrong to claim the remainder of the page.
->
-> > Since RQSC provides the base address but does not define the MMIO size,
-> > could we first request and map the fixed 8-byte cc_capabilities registe=
-r
-> > to read NCBLKS, then release the temporary mapping and reservation,
-> > update the platform resource, and request/map the calculated register
-> > span?
-> >
-> > For a capacity controller, cc_block_mask starts at offset 0x20 and its
-> > size is roundup(NCBLKS, 64) / 8 bytes. With cc_cunits following it, the
-> > span can be calculated as:
-> >
-> > span =3D 0x20 + roundup(NCBLKS, 64) / 8 + 8;
-> >
-> > This would make the MMIO resource follow the CBQRI register layout
-> > without depending on the kernel page boundary.
->
-> Your calculation looks correct but I think a fixed size is enough for
-> now.
->
-> cbqri_probe_cc() rejects a capacity controller with NCBLKS > 32 because
-> resctrl uses a u32 for the cache bitmask. I think changing that would
-> need a separate effort and probably real silicon to justify the changes.
->
-> With NCBLKS <=3D 32, cc_block_mask is 8 bytes, and your formula gives 48.
-> I will change rqsc_add_device() to size the resource to 48 bytes for a
-> capacity controller and 40 bytes for a bandwidth controller.
 
-Sounds good. Fixed 48/40 bytes is fine given NCBLKS <=3D 32.
-
-Thanks,
-Yunhui
-
+On 12/18/2026 11:07 PM, Ryan Brue wrote:
+> Hi Krishna and Priyank,
 >
-> Thanks,
-> Drew
+> Thank you both for the reviews. Since you're suggesting different
+> directions, I'm not sure which one to take. I'd like to hear the
+> maintainers' preference before sending a v3.
 >
+> I tried Krishna's suggestion, and added a DECLARE_PCI_FIXUP_RESUME quirk for
+> the AMD Phoenix GPP Bridge [1022:14ed]. It clears PMEs that have the port's
+> Requester ID, and waits while PME Pending is set (bounded), and leaves any
+> other PME to the PME driver. On my 16APH8 this does fix the problem, the
+> dGPU stays in D3cold, including across s2idle. When the fixup runs, Root
+> Status already reads 00030009 (the stale PME plus another one pending), and
+> it clears both.
+>
+> Priyank's concerns about the quirk are fair. It would apply to every system
+> with that Root Port, and it doesn't synchronize with data->lock. The port
+> only uses its own Requester ID for its own PMEs, and it's resuming anyway.
+> So on other systems, clearing one costs at most that wakeup's accounting.
+> The race would have to have a real PME queued behind a stale one at the
+> moment of resume, and that PME would only be delayed until the device sends
+> it again.
+If we do it on the PME driver, then you are adding this code for all the PCIe
+vendors, if you find some problem in quirks logic try to fix that.
+>
+> The alternative is to fix it in the PME driver under data->lock and give
+> anything other than the stale PME to the work item, as Priyank suggested.
+> That's close to what v1 did, and covering the suspend interactions there (a
+> runtime PM reference, flushing on system suspend) made it noticeably more
+> complex.
+>
+> The alternative is to fix it in the PME driver under data->lock
+>
+> I'd like Bjorn and Rafael's input if possible. Would you prefer the quirk or
+> a fix in the PME driver?
+If this is generic problem it should be in the PME driver, but it is a problem
+to your specific platform, so it should go to quirks only.
+
+- Krishna Chaitanya.
+>
+> On the pme_poll: as Priyank said, it polls the PMCSR of the devices below
+> the port, so it wouldn't clear Root Status.
+what is stopping us to clear root status with the help of quirk
+>
+> Thanks for the probe() note Priyank, I'll fix it if the fix ends up in the
+> PME driver.
+>
+> Best Regards,
+> Ryan Brue
+
