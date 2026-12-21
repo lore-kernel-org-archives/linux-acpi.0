@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874516;
-	b=jE9QC+zzErO+oqIlYcABY+Zfeti1O1/NmLVxx5XGmQH1uPnmWntCWcuhVvznss2DWSDE
-	 RxTHxJ72+sNZGXEu+LZLCVRG+JBdraUol0SBAZulZejSRNGDvbNzrVf82z/DapKb1hvAv
-	 B5oiMwxotfRqhZZmKD5Bt7xNHb3Orj7OVmAAmnvXKvSn+i+LeEQ2UE5m71RnKlYLXCQOn
-	 2KP4D13yarafZaXG4NASrpQVT1vO2Iw/QdPzmRgPMtNjtCafwf0P6vI+mEomu61ezPHBb
-	 BagrAhPqqRWAwgu42i5BnBac5QoYvuSxJdmYV0zPs1tIVzM/CwLwQDYxTtzhCodJy7A==
+	t=1797874605;
+	b=zwIqGtWxP5eTEsH2sITXThcuc35Uui0ZLU2G3VZe/pqTRx6RsgOx/kxNlEc/iYWxXYjo
+	 tfus+8AqU7+air3tfb3jALPomHxRwRkOuNoN1IRghYuVlv9XDg5aPdAXe4i4yjt4yn5/U
+	 PZkMCzWgPD9JK1RaxaAJnrT3cfzI+8fgec4cgaM0O/p47WuwIOB7R+W4U6WrC9a3gQJ/j
+	 vuSeCoi+3PxXz5WVO8i8uusuZJl+haZaVjw9ZNEUsEOVvUHITinS26Nf5Oq3BEa3BxZCm
+	 TuAmh1fY5M5MzxThsV31TfiQCuMgMF8WomyUoTJM1PMw9fvCzXgXiGaN+fRYR+X4SdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874605;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=uOe30dFs8zsmuAidIZs1I2Ds30/QIh8OMm+A9i6t/eE=;
-	b=J4rwnThVEA4PXnhycQ2gkUsTrwNaBwYjZyVjsqtx5a06wGB+7A+DNVQb+doAj83EAxzG
-	 nu1NmVSp3/q7/fnASGIjGtqIsDY1iEaI1yVOCcj3e6RLIoB/Eg35+fXAYaDrYE6uboQjm
-	 N2EfPs+hM36wCsrTJF3JsI6cgu5ckUc2mrE9lMrD6/hRAN9DKIeb/ygz0E1a8ai5Os+Mc
-	 IjttndThnIwPISdGEMIuqC76psTlzJ+OUlixW891k0HEvG6kNpk1BZcrtOoZiUPzHsMGj
-	 MsjpA5AGrqXfVDmQnyh0Zzg+VdliSjUnNk/PZ5U2cWLq8pqJe/AEn07Jp7tgEbAVEbA==
+	bh=5rwhKCqQxyc3Wpg88orSH3DvQPhZ0NuKds5XSJCn85Q=;
+	b=0UeDmq4hr82h5J+SkH+d4oS06Zu7Hl4Cb5Aho4Y90chiQQZyRkCwvjYxr/M0ATJce2Bf
+	 cxjJkWR46nF/ECTdqh+I9TawsEVFwwJol1qgc/dSvB4NT/znfzs5DEWK5qdt5+rvMnm6d
+	 fibrLMvgbtkrM5Yq/24PEXhEIpmxGkie5Q0deyRImiEI5XTe0GjXyLF3lNJiYSIgIximg
+	 Dsa9ihV1z7Hc1CPaaqTyk5l27eNz5jx8ag8yIO2sP0A3ZDEJSiwaKOUBVIlUNCq3HjM2t
+	 YC3DsOTbPDjy1DYYBcLgRzF3n0ALssKXtx4m2/phZTrRCFG4fqiJOheZjTzUcEjnnlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xv3uyuhq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egOmfWuc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E0DC607F3BC;
-	Mon, 21 Dec 2026 17:35:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6F526130BA9;
+	Mon, 21 Dec 2026 17:36:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xv3uyuhq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D24891F000D9;
-	Mon, 21 Dec 2026 17:35:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egOmfWuc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8034B1F000DA;
+	Mon, 21 Dec 2026 17:36:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874516;
-	bh=uOe30dFs8zsmuAidIZs1I2Ds30/QIh8OMm+A9i6t/eE=;
+	s=k20260515; t=1797874605;
+	bh=5rwhKCqQxyc3Wpg88orSH3DvQPhZ0NuKds5XSJCn85Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Xv3uyuhqIvpfxe6+LvhZ0ZB4EhoGK5Tqo3fM7HfySHiuN5OpZVlVfDhaFZJCXaBjU
-	 WQETlaig2ajjas64h403hcRYtE8yzrYK1Q5xy2uRYh/y82XrrNSOH1/Bi4SMUN70c0
-	 UINwcmTVDVie5oMu0obp2qF5TVDvtAW+SRIXyEfi94DXtQnx8mxNdhlsYXNId1sKs0
-	 RcTM2lk/KRlYwD7KDuoakd7SIio+tdm5C4guhK8pQaBOGfZY9iy3Cqb6sbbQgw17+0
-	 hXGRdiEiUcFoAyD/8hsyijsUm5wdh8CiyXc0B893DH3PnSjOCCh2vRDlvuWWZN90hN
-	 J8Kn6MVB2s++g==
+	b=egOmfWuc27qFfPauYLuMq05rCKfgETKwAIlveesLSclalIhgr6eoUnOSfjXNEy9bB
+	 lybxsQUPaqiuyW1ND5bi3BMAOCyRuhK6TxtVAsnA5xZ2yjA0/r9Gh+k8SGkZMvzSSa
+	 P0jypHFGVFo3Vx8VHP7QwTuM6+FtJCN4/zWWHb1S2A0jj+n3BesgQW77nzYgb9iFgL
+	 SseNzTMwiRj9gkj7ibCVefjlUE5A/TQ8ReVnmhtYcupF1p6SSLOhhDnso0f1btAQjf
+	 7vu0Q7aM8g8bUlqQjhPUCsCysYZiFZxz0OzSzMisUzguTjVhXE+TMcs6XZB3FVaBId
+	 lfO3IWQOqsN6Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Steffen Dirkwinkel <s.dirkwinkel@beckhoff.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Itay Shem-tov <itayst@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>,
 	rafael@kernel.org,
-	ilpo.jarvinen@linux.intel.com,
-	jirislaby@kernel.org,
 	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] serial: 8250_dw: Add device HID for AMDI0021 AMD UART controller
-Date: Mon, 21 Dec 2026 12:00:27 -0500
-Message-ID: <20261221171316.1184659-712-sashal@kernel.org>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] ACPI: SBS: report relative state of charge as CAPACITY
+Date: Mon, 21 Dec 2026 12:01:15 -0500
+Message-ID: <20261221171316.1184659-760-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,311 +71,328 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Steffen Dirkwinkel <s.dirkwinkel@beckhoff.com>
+From: Itay Shem-tov <itayst@gmail.com>
 
-[ Upstream commit 22a4e56a37c8b8badb325a55e72d626399070ffe ]
+[ Upstream commit 7c0940e431c33ca13e9fde57ea0ad56da6529c56 ]
 
-This ID is found on AMD V1202B.
-Like the AMDI0022 [1] this one works with the same match and the existing driver.
-Tested with a loopback cable.
+acpi_sbs reads SBS command 0x0e (AbsoluteStateOfCharge) into
+battery->state_of_charge, which is exported unmodified as
+POWER_SUPPLY_PROP_CAPACITY.
 
-[1] commit 3c35d2a960c0 ("serial: 8250_dw: Add device HID for new AMD UART controller")
+Per the Smart Battery Data Specification 1.1, 0x0e is expressed as a
+percentage of DesignCapacity and is explicitly permitted to exceed 100%.
+Documentation/ABI/testing/sysfs-class-power specifies the capacity
+attribute as "Valid values: 0 - 100 (percent)", so any pack whose
+FullChargeCapacity exceeds its DesignCapacity - the normal state of a
+new or recently replaced battery - makes the driver report out of range.
 
-Signed-off-by: Steffen Dirkwinkel <s.dirkwinkel@beckhoff.com>
-Link: https://git.kernel.org/torvalds/c/3c35d2a960c0 [1]
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Acked-by: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
-Link: https://patch.msgid.link/20260813-b4-raven-ridge-uart-v1-1-fae442416ba1@beckhoff.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+The correct source is 0x0d (RelativeStateOfCharge), a percentage of
+FullChargeCapacity, which the specification bounds to 0..100.
+
+This is the same defect that was fixed in the i2c SBS driver by commit
+b1f092f6480e ("sbs-battery.c: Capacity attr = remaining relative
+capacity"), whose reasoning applies verbatim here; drivers/acpi/sbs.c was
+not updated at the time. drivers/power/supply/sbs-battery.c has used 0x0d
+since, so the two SBS drivers currently disagree about what CAPACITY
+means.
+
+Observed on a MacBookPro11,1 with an SMP/bq20z451 pack
+(FullChargeCapacity 6775 mAh, DesignCapacity 6400 mAh). Both registers
+read back-to-back from the pack at a full charge:
+
+  0x0d RelativeStateOfCharge = 100 %
+  0x0e AbsoluteStateOfCharge = 106 %
+
+/sys/class/power_supply/BAT0/capacity reported 106 while upower, which
+computes charge_now/charge_full itself rather than trusting the driver,
+reported 100.
+
+battery->state_of_charge has no other consumer, so no other property
+changes behaviour.
+
+Signed-off-by: Itay Shem-tov <itayst@gmail.com>
+Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Link: https://patch.msgid.link/20260903104244.25556-1-itayst@gmail.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `22a4e56a37c8` to the checked-out Linux `v7.3.6` tree.** Both
-local tables lack `AMDI0021`, and both already contain the descriptors
-this UART needs. The author tested the port with a loopback cable on an
-AMD V1202B. The two-line patch applies cleanly, and both patched objects
-compiled with the relevant configuration enabled.
+Backport `7c0940e431c3` to the checked-out **Linux v7.3.6** tree. Its
+ACPI Smart Battery driver can report a fully charged battery at
+**106%**, outside the documented sysfs range. The patch changes one
+register selector. It applies cleanly, the patched driver object builds,
+and a test using the reported register values changed the driver’s
+`CAPACITY` result from 106 to 100.
+
+## Verification
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `serial: 8250_dw` · **Add** · Recognize the ACPI
-hardware ID `AMDI0021` for an AMD UART supported by the existing driver.
-|
-| 1.2 Tags | `Signed-off-by` Steffen Dirkwinkel
-`<s.dirkwinkel@beckhoff.com>` and Greg Kroah-Hartman
-`<gregkh@linuxfoundation.org>`; `Reviewed-by` Andy Shevchenko
-`<andriy.shevchenko@linux.intel.com>`; `Acked-by` Shyam Sundar S K
-`<Shyam-sundar.S-k@amd.com>`. Both `Link` values are recorded here. The
-commit has no `Fixes`, `Reported-by`, `Tested-by`, or stable `Cc`
-trailer. [AMDI0022 precedent, marked
-\[1\]](https://git.kernel.org/torvalds/c/3c35d2a960c0) · [Original
-submission](https://patch.msgid.link/20260813-b4-raven-ridge-
-uart-v1-1-fae442416ba1@beckhoff.com) |
-| 1.3 Body | The author identified `AMDI0021` on a V1202B and reported a
-successful cable loopback using the same match data as `AMDI0022`. The
-message gives no kernel version, pre-patch error log, or crash report.
-[Author’s report](https://lists.openwall.net/linux-
-kernel/2026/08/13/1900) |
-| 1.4 Hidden fix | The subject describes the change accurately. The
-functional defect is a missing hardware match for a tested UART. |
+- **1.1 Record:** `git describe HEAD` and the top-level Makefile
+  identify v7.3.6, at `1a0388846138`. A file-scoped subject search
+  located upstream commit `7c0940e431c3`. Its subsystem is `ACPI: SBS`,
+  its verb is *report*, and its intent is to expose relative state of
+  charge through `CAPACITY`.
+- **1.2 Record:** `git show` returned the following complete trailer
+  set. The commit has no `Fixes`, `Reported-by`, `Tested-by`, `Acked-
+  by`, or stable `Cc` trailer.
 
-### Phase 2 — Diff analysis
+  ```text
+  Signed-off-by: Itay Shem-tov <itayst@gmail.com>
+  Reviewed-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+  Link: https://patch.msgid.link/20260903104244.25556-1-itayst@gmail.com
+  Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+  ```
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/acpi/acpi_apd.c` **+1/−0** and
-`drivers/tty/serial/8250/8250_dw.c` **+1/−0**. Two constant-table
-entries change. No function changes. |
-| 2.2 Before and after | In `acpi_apd_device_ids`, `AMDI0021` gains
-`cz_uart_desc`, which supplies the 48 MHz clock and UART properties. In
-`dw8250_acpi_match`, it gains `dw8250_dw_apb`, which allows the platform
-driver to match this HID and retrieve its standard DesignWare UART data.
-Both hunks affect normal device enumeration and probe. |
-| 2.3 Mechanism | Each table performs a distinct job. Generic ACPI
-enumeration can create a platform device, but that alone supplies
-neither the AMD APD descriptor nor a DesignWare driver match for
-`AMDI0021`. |
-| 2.4 Quality | Both additions exactly mirror the adjacent AMD UART
-entries. The change introduces no new clock value, register operation,
-probe logic, or API. Regression exposure is limited to devices
-presenting the newly matched ID. |
+- **1.3 Record:** The author measured an SMP/bq20z451 pack in a
+  MacBookPro11,1 at full charge. Its learned full capacity was 6775 mAh
+  and its design capacity was 6400 mAh. Register `0x0e` returned 106,
+  register `0x0d` returned 100, sysfs displayed 106, and UPower
+  displayed 100. The submission gives no kernel version for that
+  machine. [Original hardware report](https://lists.openwall.net/linux-
+  kernel/2026/09/03/1310)
+- **1.4 Record:** The subject understates a functional fix. The local
+  ABI specifies a range of 0–100%. The reported value violates that
+  contract, and the local driver directly exports the field that holds
+  it. [Sysfs ABI](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-
+  class-power:263) · [Property getter](/home/sasha/linux-
+  cve/drivers/acpi/sbs.c:209)
 
-Local definitions: [AMD UART descriptor and
-properties](/home/sasha/linux-cve/drivers/acpi/acpi_apd.c:127) · [ACPI
-platform-device IDs](/home/sasha/linux-cve/drivers/acpi/acpi_apd.c:248)
-· [DesignWare ACPI IDs](/home/sasha/linux-
-cve/drivers/tty/serial/8250/8250_dw.c:908)
+### Phase 2 — Diff and mechanism
 
-### Phase 3 — Git history
+- **2.1 Record:** `git show --numstat` and the full diff show one file,
+  `drivers/acpi/sbs.c`, with one insertion and one deletion. The sole
+  hunk changes a static `state_readers[]` initializer. No function body
+  changes.
+- **2.2 Record:** On a normal battery-state refresh,
+  `acpi_battery_get_state()` reads the selected command into
+  `battery->state_of_charge`. The hunk changes `0x0e` to `0x0d` while
+  retaining the SMBus word-read operation and destination offset.
+  [Reader table](/home/sasha/linux-cve/drivers/acpi/sbs.c:315) ·
+  [Refresh loop](/home/sasha/linux-cve/drivers/acpi/sbs.c:354)
+- **2.3 Record:** This is a wrong-register bug. SBS 1.1 defines `0x0e`
+  relative to **design capacity**, so it may exceed 100%. It defines
+  `0x0d` relative to **full-charge capacity**, with a range of 0–100%.
+  That distinction also matters for an aged pack whose full-charge
+  capacity has fallen below design capacity. [Smart Battery Data
+  Specification 1.1, §§5.1.14–5.1.15](https://sbs-
+  forum.org/specs/sbdat110.pdf)
+- **2.4 Record:** The patch corrects the denominator at the source.
+  Inspection found one consumer of `state_of_charge`, the `CAPACITY`
+  getter. Charge, energy, and battery status use separate fields. The
+  transaction count, caching, locking, and error paths are identical
+  across the diff. I assess regression risk as very low. [Property
+  implementations](/home/sasha/linux-cve/drivers/acpi/sbs.c:157)
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | The adjacent APD entries blame to `78d5e9e299e3`, and the
-serial entries to `cd16044d7c38`, both from 2022. The earlier
-`3c35d2a960c0` added `AMDI0022` to both tables and was in mainline
-v5.13. These dates establish the history of the precedent. A first
-affected release for the omitted `AMDI0021` was not established. |
-| 3.2 `Fixes` target | No `Fixes` trailer applies. I inspected the cited
-`3c35d2a960c0` and verified it is an ancestor of local `HEAD`. It
-enabled a sibling HID using the same two-table approach. |
-| 3.3 File history | Recent changes include `4226911d7296` converting
-fixed clock rates to `HZ_PER_MHZ` and `6d2d46274855` adding an unrelated
-I²C clock entry. The UART candidate is standalone. |
-| 3.4 Author | The author-filtered history through the candidate
-returned only this commit in `drivers/acpi/` and
-`drivers/tty/serial/8250/`. `MAINTAINERS` lists Ilpo Järvinen as
-DesignWare 8250 maintainer and Andy Shevchenko as reviewer. |
-| 3.5 Prerequisites | Both descriptors, the APD scan handler, and ACPI
-match-data support already exist locally. No prerequisite backport was
-identified. |
+### Phase 3 — Git history and prerequisites
 
-### Phase 4 — Mailing-list research
+- **3.1 Record:** Targeted `git blame` and `git show` identified two
+  distinct origins. `db1c291af7ad` introduced the `0x0e` table entry.
+  `94f6c0860139` then exposed that field as sysfs `CAPACITY`, creating
+  the user-visible bug. Ancestry checks placed both commits after
+  v2.6.23, in v2.6.24-rc1 and v2.6.24, and in local `HEAD`. The first
+  affected final release was **v2.6.24**.
+- **3.2 Record:** There is no `Fixes` target. I checked the commit cited
+  in the body, `b1f092f6480e`. Its diff made the same `0x0e` → `0x0d`
+  correction in the I²C SBS driver in 2012. `git merge-base --is-
+  ancestor` confirmed it is in local `HEAD`. It establishes precedent
+  and supplies no code dependency. [Local I²C
+  mapping](/home/sasha/linux-cve/drivers/power/supply/sbs-battery.c:115)
+- **3.3 Record:** The last 20 local commits touching `sbs.c` include a
+  platform-driver conversion, a battery-presence fix, and a probe
+  allocation-failure fix. Comparing the candidate’s parent with local
+  `HEAD` showed only the allocation-failure change in this file, in
+  `acpi_sbs_probe()`.
+- **3.4 Record:** Author-filtered ACPI history found this submission at
+  the candidate revision and no earlier ACPI commit by Itay Shem-tov in
+  the searched history. `MAINTAINERS` identifies Rafael J. Wysocki as
+  ACPI maintainer and Sebastian Reichel as power-supply maintainer. The
+  former signed off and the latter reviewed. [ACPI
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:278) · [Power-supply
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:21775)
+- **3.5 Record:** File-scoped history searches for the reader, field,
+  and relative-charge change, followed by inspection of the hunk, found
+  no prerequisite. The local tree already provides every type, table
+  entry, and read operation the patch uses.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID.
-`-a` found one revision, v1. Andy reviewed the code and suggested
-formatting the precedent as a `Link` trailer, which the commit does.
-Shyam checked AMD’s ACPI reservation table and acknowledged the ID. The
-three-message thread contains no objection, requested code change, or
-stable nomination. [Review
-thread](https://patchew.org/linux/20260813-b4-raven-ridge-
-uart-v1-1-fae442416ba1%40beckhoff.com/) |
-| 4.2 Recipients | `b4 dig -w` confirmed that the submission included
-Rafael J. Wysocki and Len Brown for ACPI, Ilpo Järvinen and Andy
-Shevchenko for DesignWare, Greg Kroah-Hartman and Jiri Slaby for TTY,
-AMD recipients, and the `linux-acpi`, `linux-serial`, and `linux-kernel`
-lists. [Original headers](https://lists.openwall.net/linux-
-kernel/2026/08/13/1900) |
-| 4.3 Bug report | The hardware evidence is the author’s V1202B loopback
-test. The ID-and-model archive search found the submission and its two
-replies. A separate incident report and the number of affected users
-remain unverified. |
-| 4.4 Series | One patch comprises the change. The referenced `AMDI0022`
-commit is the historical precedent. |
-| 4.5 Stable discussion | The stable-list HID search returned no
-matching messages through the archive client. Direct web access to the
-lore search page failed. I found no stable-specific technical objection
-or nomination. |
+### Phase 4 — Mailing lists and external evidence
 
-### Phase 5 — Code semantics
+- **4.1 Record:** `b4 dig -c 7c0940e431c3` recovered the submission by
+  author and subject after its patch-ID query returned a server error.
+  `-a` found one revision, v1, dated September 3, 2026. I compared the
+  posted and committed hunks. Their patch IDs matched after restoring
+  whitespace on a blank context line in the archived mail. [Original sub
+  mission](https://patch.msgid.link/20260903104244.25556-1-
+  itayst@gmail.com)
+- **4.2 Record:** `b4 dig -w` identified Wysocki, Len Brown, Reichel,
+  and the `linux-acpi`, `linux-pm`, and `linux-kernel` lists among the
+  recipients. The thread saved by `b4 dig -m` contained the submission
+  and Reichel’s reply. He confirmed the I²C driver uses the same mapping
+  and supplied `Reviewed-by`. The thread contained no objection,
+  requested revision, or stable nomination. [Review
+  reply](https://lore.kernel.org/linux-acpi/apxVEvGoao0iVGlh@venus/)
+- **4.3 Record:** The linked submission is the first-hand bug report. A
+  lore search for the pack and register found that submission and its
+  review reply. I verified one reported machine. The broader affected
+  population is unquantified. [Hardware
+  measurements](https://lists.openwall.net/linux-kernel/2026/09/03/1310)
+- **4.4 Record:** The revision listing, author-and-subject archive
+  search, and recovered `[PATCH]` email agree that this was a standalone
+  patch. No companion or later revision turned up.
+- **4.5 Record:** Direct web access to lore failed, but targeted archive
+  queries succeeded with `curl`. The stable archive returned no results
+  for the exact subject or for the pack paired with
+  `AbsoluteStateOfCharge`. I found no stable-specific request or
+  objection in those searches.
 
-| Step | Record: |
-|---|---|
-| 5.1 Changed symbols | `acpi_apd_device_ids[]` and
-`dw8250_acpi_match[]`. |
-| 5.2 Consumers | `apd_handler.ids` supplies the first table to the ACPI
-scanner. `dw8250_platform_driver.driver.acpi_match_table` supplies the
-second to the platform bus. `MODULE_DEVICE_TABLE(acpi,
-dw8250_acpi_match)` also exposes it for module matching. |
-| 5.3 Callees | `acpi_apd_create_device()` invokes the descriptor’s
-setup and passes its properties to `acpi_create_platform_device()`.
-`dw8250_probe()` reads port properties and the clock, obtains match
-data, and calls `serial8250_register_8250_port()`. |
-| 5.4 Reachability | ACPI scan → `acpi_bus_attach()` → APD handler →
-platform-device creation. Platform ACPI match → `dw8250_probe()` → 8250
-port registration. The trigger is firmware enumeration. Userspace serial
-I/O uses the resulting port. |
-| 5.5 Sibling patterns | Both `AMDI0020` and `AMDI0022` use the same
-pair of descriptors in this checkout. |
+### Phase 5 — Code semantics and reachability
 
-Call sites: [ACPI scan attachment](/home/sasha/linux-
-cve/drivers/acpi/scan.c:2309) · [APD device creation](/home/sasha/linux-
-cve/drivers/acpi/acpi_apd.c:209) · [Platform
-matching](/home/sasha/linux-cve/drivers/base/platform.c:1436) · [UART
-probe](/home/sasha/linux-cve/drivers/tty/serial/8250/8250_dw.c:624)
+- **5.1 Record:** Semcode was unavailable. `git grep` and hunk
+  inspection identified `state_readers[]` as the changed object,
+  `acpi_battery_get_state()` as its reader, and
+  `acpi_sbs_battery_get_property()` as the exporter.
+- **5.2 Record:** The refresh function has two direct callers in this
+  driver, the property getter and `acpi_battery_read()`. The latter runs
+  during battery addition and from the SBS callback for managed
+  batteries. Probe, deferred SMBus notification, and resume paths were
+  verified at their call sites. [Driver call sites](/home/sasha/linux-
+  cve/drivers/acpi/sbs.c:515) · [Deferred
+  notification](/home/sasha/linux-cve/drivers/acpi/sbshc.c:228)
+- **5.3 Record:** On a cache miss, the refresh loop calls
+  `acpi_smbus_read()` with the battery address, table command, and field
+  offset. The host-controller function passes that command to
+  `acpi_smbus_transaction()`. The getter returns `state_of_charge`
+  directly. [SMBus read](/home/sasha/linux-cve/drivers/acpi/sbshc.c:161)
+- **5.4 Record:** An ordinary `capacity` read reaches
+  `power_supply_show_property()`, `power_supply_format_property()`, the
+  power-supply core getter, and the registered SBS getter. The formatter
+  emits the integer without clamping it. The attribute has read
+  permission for all users. [Sysfs formatter](/home/sasha/linux-
+  cve/drivers/power/supply/power_supply_sysfs.c:356) ·
+  [Permissions](/home/sasha/linux-
+  cve/drivers/power/supply/power_supply_sysfs.c:464) · [Core
+  dispatch](/home/sasha/linux-
+  cve/drivers/power/supply/power_supply_core.c:1392)
+- **5.5 Record:** The sibling I²C driver maps
+  `POWER_SUPPLY_PROP_CAPACITY` to `0x0d` with bounds 0–100. Both the
+  charge-mode and energy-mode property lists in the ACPI driver
+  advertise `CAPACITY` and share the affected getter. [I²C
+  driver](/home/sasha/linux-cve/drivers/power/supply/sbs-battery.c:115)
+  · [ACPI property lists](/home/sasha/linux-cve/drivers/acpi/sbs.c:245)
 
-### Phase 6 — Local applicability
+### Phase 6 — Local applicability and testing
 
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `git describe HEAD` returned `v7.3.6`, commit
-`1a0388846138`. The Makefile also reports `7.3.6`. Both affected files
-exist, and neither table contains `AMDI0021`. |
-| 6.2 Backport difficulty | **Clean apply.** Both local files are byte-
-for-byte identical to their counterparts in the candidate’s parent. `git
-apply --check --index` passed for both hunks. Both patched objects also
-compiled in an isolated x86-64 build. |
-| 6.3 Equivalent fix | The local tables and path-limited history search
-for `AMDI0021` or `V1202B` found no equivalent fix. |
+- **6.1 Record:** Inspection of v7.3.6 `HEAD` and the working file
+  confirmed `0x0e` at line 321 and the direct export at line 210. The
+  working file matched `HEAD`. [Local register
+  selector](/home/sasha/linux-cve/drivers/acpi/sbs.c:321)
+- **6.2 Record:** `git apply --check --verbose` passed against the
+  checkout. I applied the exact diff to a temporary copy and built the
+  patched `sbs.o` with Kbuild against this checkout. The build succeeded
+  without adjusting the patch. The workspace `.config` disables
+  `CONFIG_ACPI_SBS`, so I explicitly built the object. I did not boot a
+  patched kernel or test a physical pack.
+- **6.3 Record:** File history and the live mapping show no equivalent
+  ACPI correction. I also compiled the original and patched reader
+  table, refresh function, and property getter into a test with mocked
+  SMBus reads. All four cases passed their expected results.
+
+  | Register values, relative / absolute | Original `CAPACITY` | Patched
+  `CAPACITY` |
+  |---|---:|---:|
+  | 100 / 106, author’s measured pair | 106 | 100 |
+  | 100 / 80, synthetic full aged pack | 80 | 100 |
+  | 50 / 40, synthetic partial charge | 40 | 50 |
+  | 0 / 0, synthetic empty pack | 0 | 0 |
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. It touches ACPI
-platform-device setup and the DesignWare 8250 serial driver, with its
-effect gated by one hardware ID. |
-| 7.2 Activity | Both subsystems are active. The latest 20 non-merge
-commits in each local subsystem include November 2026 maintenance,
-including 8250 build fixes and ACPI device-lifetime fixes. |
+- **7.1 Record:** I classify ACPI SBS as **PERIPHERAL** in reach.
+  `CONFIG_ACPI_SBS` depends on `X86 && ACPI_EC`, selects `POWER_SUPPLY`,
+  and builds `sbs` and `sbshc`. The driver matches ACPI ID `ACPI0002`.
+  [Kconfig](/home/sasha/linux-cve/drivers/acpi/Kconfig:445) · [Device
+  match](/home/sasha/linux-cve/drivers/acpi/sbs.c:47)
+- **7.2 Record:** `git log -20 -- drivers/acpi` showed recent fixes
+  across ACPI. The file-specific log also showed active maintenance,
+  while blame traced this particular register and export to 2007.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Systems exposing this UART as `AMDI0021`, with AMD
-ACPI platform-device support and the DesignWare 8250 driver enabled. The
-V1202B is the verified hardware example. |
-| 8.2 Trigger | Deterministic during ordinary enumeration when the
-device relies on this HID. No unprivileged action or timing window is
-required. |
-| 8.3 Severity | **MEDIUM** functional impact. The affected UART lacks
-automatic support through this HID. The source and report establish a
-serial-port availability issue; neither documents a crash, corruption,
-or security impact. |
-| 8.4 Trade-off | **High benefit for the affected hardware, very low
-regression risk.** The port gains a tested driver binding. Two exact-ID
-entries reuse settings already used by both adjacent AMD UARTs. |
+- **8.1 Record:** The affected population is systems using the ACPI SBS
+  driver with a present smart battery. The report establishes one
+  affected laptop. The local I²C SBS driver already uses the relative
+  register.
+- **8.2 Record:** An unprivileged read of the standard attribute
+  suffices to observe the bug. It is visible whenever the pack returns
+  different percentages for the two commands. The hardware report
+  demonstrates that condition at full charge, and the call trace shows
+  no timing race is required. Field prevalence is unverified.
+- **8.3 Record:** **MEDIUM severity** for user-visible correctness. The
+  verified failure is an incorrect battery gauge that can exceed the ABI
+  maximum. The evidence establishes neither system failure nor data
+  loss. [ABI range](/home/sasha/linux-
+  cve/Documentation/ABI/testing/sysfs-class-power:271) · [Observed
+  symptom](https://lists.openwall.net/linux-kernel/2026/09/03/1310)
+- **8.4 Record:** The benefit is concrete for affected users, and the
+  regression risk is very low. The patch selects a specified word
+  command already used by the sibling driver, preserves the existing
+  read path, and passed the local build and mocked getter test.
 
 ### Phase 9 — Stable decision
 
-**9.1 Record:** The case for backporting rests on the local omission,
-the physical loopback test, AMD’s ID check, subsystem review, and a
-clean apply and compile. The benefit is hardware-specific. The original
-failure log, first affected release, installed population, and
-independent hardware retest remain unverified.
+- **9.1 Record:** Evidence for backporting includes a measured ABI
+  violation, the specification’s explicit register definitions,
+  maintainer review, an established sibling-driver precedent, a clean
+  apply, and local verification of the resulting value. The limiting
+  factors are the driver-specific reach and moderate severity. Physical
+  post-patch testing and the number of affected systems remain
+  unverified.
+- **9.2 Record:** I applied the six requested criteria against the
+  checked-out stable rules, which include real user-visible bugs. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9)
 
-**9.2 Record:** The local stable rules explicitly admit device-ID
-additions to existing drivers. [Local stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:15)
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Specification, measured
+  register pair, mocked getter test, successful object build |
+  | Fixes a real user bug | PASS | Author observed 106% in sysfs on a
+  fully charged pack |
+  | Important enough for stable | PASS | An ordinary read can violate an
+  explicit userspace ABI bound |
+  | Small and contained | PASS | One register selector in one driver,
+  +1/−1 |
+  | No new feature or API | PASS | Corrects the value of the existing
+  `capacity` attribute |
+  | Applies to this tree | PASS | Exact diff passed `git apply --check`
+  and compiled |
 
-| Criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** — Matches both sibling
-mappings; author tested physical loopback; both patched objects compile.
-|
-| Real user-facing problem | **PASS** — The local driver lacks the
-direct HID match for the UART identified on the V1202B. |
-| Important issue | **PASS under the device-ID provision** — Enables a
-usable serial port on affected hardware. |
-| Small and contained | **PASS** — Two insertions across two existing
-tables. |
-| No new feature or API | **PASS** — Reuses the existing driver and
-descriptors. |
-| Applies to this checkout | **PASS** — Exact parent blobs and
-successful indexed apply check. |
-
-**9.3 Record:** The applicable exception is a new ACPI device ID for an
-existing driver.
-
-**9.4 Record:** Backport the two entries together, without adjustment,
-to this checkout.
-
-### Verification
-
-- **Phase 1:** A path-limited subject search located the upstream
-  commit. `git show` verified its author, body, two links, and trailers.
-- **Phase 2:** `git show --numstat` and the full diff verified one
-  insertion per file. Reading both descriptors established the clock,
-  properties, and serial match data.
-- **Phase 3:** Targeted `git blame`, `git show`, release-tag ancestry
-  checks, and path-limited file, author, and symbol-history searches
-  established the sibling ID’s origin and the local prerequisites.
-  `MAINTAINERS` verified the reviewer and maintainer roles.
-- **Phase 4:** `b4 dig -c`, `-a`, `-w`, and `-m` verified the patch
-  identity, revision, recipients, and all three messages. Direct lore
-  web requests failed. Reading the downloaded thread and its public
-  mirror recovered the discussion. An initial archive-client
-  configuration error was resolved before running the report, series,
-  and stable-list searches. The cited historical commit was verified
-  from Git.
-- **Phase 5:** Semcode was unavailable. Source searches and function-
-  body reads traced both tables through ACPI matching, platform probing,
-  and serial registration. They also verified the generic enumeration
-  fallback and the two sibling mappings.
-- **Phase 6:** `git describe`, the Makefile, blob comparison, indexed
-  apply check, and local history verified the target and applicability.
-  The checkout’s `.config` disables both relevant options. I enabled
-  them in an isolated build. An initial temporary source copy exhausted
-  available `/tmp` inodes; a smaller staging layout succeeded. Both
-  output objects were x86-64 ELF files containing `AMDI0021`. The
-  temporary files were removed and the two checkout files remained
-  clean.
-- **Phase 7:** Separate 20-commit path-limited histories verified
-  activity in ACPI and 8250.
-- **Phase 8:** Kconfig, exact-ID comparisons, probe code, and the
-  author’s test support the population, trigger, and functional-impact
-  assessment. I did not independently run the hardware loopback.
-- **Phase 9:** I checked the local stable rules, confirmed the candidate
-  is in mainline history, and applied the explicit device-ID provision
-  to this tree.
+- **9.3 Record:** No exception category is needed. This is a driver
+  correctness fix.
+- **9.4 Record:** The verified user impact outweighs the risk of
+  changing one register selector. The patch can be taken as written for
+  v7.3.6.
 
 **YES**
 
- drivers/acpi/acpi_apd.c           | 1 +
- drivers/tty/serial/8250/8250_dw.c | 1 +
- 2 files changed, 2 insertions(+)
+ drivers/acpi/sbs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/acpi/acpi_apd.c b/drivers/acpi/acpi_apd.c
-index e7366fcb76eeb..9fc667d6776c8 100644
---- a/drivers/acpi/acpi_apd.c
-+++ b/drivers/acpi/acpi_apd.c
-@@ -256,6 +256,7 @@ static const struct acpi_device_id acpi_apd_device_ids[] = {
- 	{ "AMDI0015", APD_ADDR(wt_i3c_desc) },
- 	{ "AMDI0019", APD_ADDR(wt_i2c_desc) },
- 	{ "AMDI0020", APD_ADDR(cz_uart_desc) },
-+	{ "AMDI0021", APD_ADDR(cz_uart_desc) },
- 	{ "AMDI0022", APD_ADDR(cz_uart_desc) },
- 	{ "HYGO0010", APD_ADDR(wt_i2c_desc) },
- #endif
-diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
-index 51d026f20825a..4588e9cf0389d 100644
---- a/drivers/tty/serial/8250/8250_dw.c
-+++ b/drivers/tty/serial/8250/8250_dw.c
-@@ -910,6 +910,7 @@ static const struct acpi_device_id dw8250_acpi_match[] = {
- 	{ "8086228A", (kernel_ulong_t)&dw8250_dw_apb },
- 	{ "AMD0020", (kernel_ulong_t)&dw8250_dw_apb },
- 	{ "AMDI0020", (kernel_ulong_t)&dw8250_dw_apb },
-+	{ "AMDI0021", (kernel_ulong_t)&dw8250_dw_apb },
- 	{ "AMDI0022", (kernel_ulong_t)&dw8250_dw_apb },
- 	{ "APMC0D08", (kernel_ulong_t)&dw8250_apmc0d08 },
- 	{ "BRCM2032", (kernel_ulong_t)&dw8250_dw_apb },
+diff --git a/drivers/acpi/sbs.c b/drivers/acpi/sbs.c
+index 4b84b3cd11e38..f10bbf13c242f 100644
+--- a/drivers/acpi/sbs.c
++++ b/drivers/acpi/sbs.c
+@@ -318,7 +318,7 @@ static struct acpi_battery_reader state_readers[] = {
+ 	{0x0a, SMBUS_READ_WORD, offsetof(struct acpi_battery, rate_now)},
+ 	{0x0b, SMBUS_READ_WORD, offsetof(struct acpi_battery, rate_avg)},
+ 	{0x0f, SMBUS_READ_WORD, offsetof(struct acpi_battery, capacity_now)},
+-	{0x0e, SMBUS_READ_WORD, offsetof(struct acpi_battery, state_of_charge)},
++	{0x0d, SMBUS_READ_WORD, offsetof(struct acpi_battery, state_of_charge)},
+ 	{0x16, SMBUS_READ_WORD, offsetof(struct acpi_battery, state)},
+ };
+ 
 -- 
 2.53.0
 
