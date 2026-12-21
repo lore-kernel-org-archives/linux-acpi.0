@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874426;
-	b=dECklHkUE5DZkChQFUp9Kr6GgRMMcl97efXN9PMIIhAqIrrEETZIQ7EggYZe2heBhzgD
-	 Y1QmT/y5zRFuD+LGAT7/GgnZG1l5L2UngoveDDJMjxzdZkEYbu3KwEDfb8Jfet3/t3wn4
-	 5lFHaeQ3npKzaKn5HN9cpT4Bf3B5jAJlEy4INKxuV9HEwv+SO2t08fuhFl2VItieG+Rz7
-	 yGz5Ud+WMkIlBf2gf0B11PDOc7p9car/t+LHOvuwnYg5/0UerobJwQ8O5qWZzytr/hnPz
-	 xSYudRUpl/MFhkgwwxlaPeqdv7gMTDf5IbTEA1Z9MTwGGSYS8womwXI1WZruSo9lFKA==
+	t=1797874489;
+	b=dPXVMBSdpdD4r8hQKtEnwPvKnedRLtNQxQ/4WFc344OlyLRmYuQ9ZD+/vu0i86rRwUrI
+	 p2ucF/tj7hPT73/JIPP6MqabCL3BmpsKGIScZ6tN//EOTXMLiQz7V/EV+8QCw6smJlIba
+	 xqKpig/xz3C0m+dutIS5dAxEGLynQsa8aqxFG1Rp7WJ6dTOdrZ6/RBgp65vNfPJPmf2vs
+	 WTNaYEANEaUeIslmQQkHhX4UfWflcrXuPASYXx4NkK7BBJRH1Lr9H4QGql7IxwmPyCKoF
+	 3tg/6irMAlUUP0X5CxO6LLvtsQI5AsyBt4VVpPGm8+4TKq+t3ZRBU2/KFzUqfQYrhQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874426;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874489;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=nHTqgE8EC341nzVxc8fk24BIA4YB4GrkNxbfyPKVjRs=;
-	b=13Mkg1Of9hnstDsDQ4his+Jtuh82mGMrwyaLNK3DM9yDO8rsgFJiW6qZb9S+bkcHUw2B
-	 OW4ZqmQ4xwk7wjXnrnN4hNASIBakBFfeLgzlGAOzpe2+MyVTr6HahvgEnVlYFtpIHlObw
-	 uz9OnsK3D2pM+0uE6T/UATCEn7bfsk01hRRJFz+Al2Y80BZG/kg4VvjSxx0CWU6UaaAmP
-	 G82Z3RHO1cYR1b2fyNcdyS2WsaL6+39leLznv++0r9VfNaHzfgt8AmkjZbvKOy6hNZPUF
-	 mJJMnQu0qA/o/WU87L3ShwM1DVOKfi6N+tHDvBQC5bctx5vXW9SroipQ7DiUO+HsmQw==
+	bh=Yr3Pd8zKuf+xKYuk7oStDBoJGi0/qDdTO4WhUbzIvLU=;
+	b=xovDIabginMvMmUlclYr0zhKDi+KJWFeTXtfkUo742u3KLdc+F6VL7brUYtE/SlttnEG
+	 HfcSkQVZazRvcuTmTD7KDOzz77M4K5rhadycaACC985aEkAkgyk0eygvsJIRl8KVtcA3C
+	 gOhZRgkp/5e2474aqGjPiryPoqWTKnfg5seWw+R9rTg1mY9eOwgFvaFTKDba71iyikpmm
+	 s7WYLy24t/wvXkgvX3YYQGx5UmfxRcDMZ2i4dG7k1ABZLUgQnPs88jIPBHo3OrrfQ+DjM
+	 pNHG9KFDkMIstIOMp51ETDSP85PoBlZe+6nkSk+v6/A2kvDITm8IrlUi/4QHD0BOLHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjScd0Hd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjaCnIR+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 416EA611577C;
-	Mon, 21 Dec 2026 17:33:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CE1260A92E6;
+	Mon, 21 Dec 2026 17:34:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UjScd0Hd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 346981F000DC;
-	Mon, 21 Dec 2026 17:33:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TjaCnIR+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 556911F000E8;
+	Mon, 21 Dec 2026 17:34:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874426;
-	bh=nHTqgE8EC341nzVxc8fk24BIA4YB4GrkNxbfyPKVjRs=;
+	s=k20260515; t=1797874488;
+	bh=Yr3Pd8zKuf+xKYuk7oStDBoJGi0/qDdTO4WhUbzIvLU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UjScd0HdqYmsco2/tq1V5lVFWTFeU6SX35yvAM+jyGDVVVuwv8IEgq8yGfFgDz+JT
-	 BjWiTFGWtwEgs7m+KO0h0Px4F6sXgIwYXR4iqQNf+FSUsFyN7BZCTcZzU97EAuXJIq
-	 14pc1MScZgQ+nyHnI1Fj6+C46W+aDjs/FuIRocBwhNSUNG5oKVclj2IEuPF9lreOBr
-	 AOtONXHfYU22ESzZE/8Qfc2AHS39VQwXmJeu42ZNXTzmSi7apyKEY7SuS84sO4SZnz
-	 8WhMUG8puo5izc90YxFYapHWJ23xdFauoXTWqyPhsd/aXcktLnAeJQJiWsE86NiR3z
-	 0hzkOlJvksD8A==
+	b=TjaCnIR+V52nxvkE7nNRGL9WWkqw2QksyRTl7ndY6N5DXofuJT0Nm8Pi3tevWL+iB
+	 JhgdGynubVB1ntnrWUVv6XwR9nuf974ps8yZJc77eo51Gcs2koqH6Pnjoo2piiwdyY
+	 rYKrgIIxttZoigiCZKBpvDkE0JoOKiTa39DuaCUgpjAcEM2ZknjfmHaOyCWUuUIs4N
+	 lyr+EeL/vMLBwrlYzer4jlYYWv8LXt8vld94oBi1BPUjPUrMJS3kEBFYkGhgS9yZwi
+	 YvemH8lnVpTjJlS3kM/ZilXuwjCOt0C6ZK2f51Cry4qoMoknB75tpESdbavtp51DU7
+	 U4mwwjoHMep4A==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Myeonghun Pak <mhun512@gmail.com>,
-	Ijae Kim <ae878000@gmail.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+Cc: Harinn <prinn.dev@pm.me>,
+	Mika Westerberg <westeri@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	mika.westerberg@linux.intel.com,
+	wsa@kernel.org,
+	linux-i2c@vger.kernel.org,
 	linux-acpi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] PNP: Detach device after resource transition failure
-Date: Mon, 21 Dec 2026 11:59:30 -0500
-Message-ID: <20261221171316.1184659-655-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] i2c: acpi: Force ASUE140D touchpads to 100 kHz
+Date: Mon, 21 Dec 2026 12:00:10 -0500
+Message-ID: <20261221171316.1184659-695-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,307 +73,305 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Myeonghun Pak <mhun512@gmail.com>
+From: Harinn <prinn.dev@pm.me>
 
-[ Upstream commit d54229a6b6d68296a4d9c5067c3bc061da639a66 ]
+[ Upstream commit 249fa862deccee0de8071e61fe9946f2fdeb3a8e ]
 
-pnp_device_probe() attaches the PNP device before it activates or
-disables its resources.  The attach changes the status from PNP_READY
-to PNP_ATTACHED, but errors from either resource transition return
-directly and leave that status behind.  A later bind or manual PNP
-configuration attempt then sees a device that is still marked in use.
+The ASUE140D touchpad on the ASUS Zenbook UX3404VC (BIOS UX3404VC.303)
+starts lagging shortly after boot when the bus runs at the 400 kHz the
+DSDT asks for, and only recovers after rebinding i2c-hid. Forcing
+100 kHz fixes it.
 
-Route both errors through the existing failure path so it restores the
-status to PNP_READY.  Do not disable the device or clean its resources:
-pnp_activate_dev() only marks it active after a successful start, while
-pnp_disable_dev() preserves the active state and resource table when
-stopping fails.
-
-This issue was identified during our ongoing static-analysis research while
-reviewing kernel code.
-
-Co-developed-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-Link: https://patch.msgid.link/20260910203727.63489-1-mhun512@gmail.com
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Signed-off-by: Harinn <prinn.dev@pm.me>
+Acked-by: Mika Westerberg <westeri@kernel.org>
+Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
+Link: https://patch.msgid.link/20261004-i2c-acpi-asue140d-100khz-v1-1-cc2dbad00470@pm.me
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `d54229a6b6d6` to the checked-out **v7.3.6** tree. A failed PNP
-resource transition leaves an unbound device marked `PNP_ATTACHED`. Even
-after the original resource problem clears, that stale status blocks
-another bind and prevents an administrator from reconfiguring the
-device. The patch restores `PNP_READY` on both error paths, preserves
-the original error, and applies cleanly.
+**Backport `249fa862decce` to the checked-out Linux v7.3.6 tree.** Two
+users reported that 100 kHz restored reliable input on ASUS laptops with
+the `ASUE140D` touchpad. The upstream commit has a one-line context
+conflict, but the author’s original posted patch applies cleanly to
+v7.3.6. I compiled that version against the local kernel configuration.
+[Original submission](https://lists.openwall.net/linux-
+kernel/2026/10/04/382) · [Independent hardware
+test](https://lkml.iu.edu/2610.1/15732.html)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 | **PNP**, verb **Detach**. Release the attachment acquired by
-`pnp_device_probe()` when activation or disabling fails. |
-| 1.2 | `Co-developed-by: Ijae Kim <ae878000@gmail.com>` · `Signed-off-
-by: Ijae Kim <ae878000@gmail.com>` · `Signed-off-by: Myeonghun Pak
-<mhun512@gmail.com>` · `Signed-off-by: Rafael J. Wysocki
-<rafael.j.wysocki@intel.com>`. The fifth trailer is the [Link to the
-original submission](https://patch.msgid.link/20260910203727.63489-1-
-mhun512@gmail.com). |
-| 1.3 | The authors found the issue through static analysis. Both
-resource-error returns bypass detach after a successful attach. The
-reported consequence is a device that appears busy on a subsequent bind
-or configuration attempt. The message gives no affected version,
-hardware incident, or crash trace. |
-| 1.4 | This is an explicit error-recovery fix. The missing operation
-releases a software attachment acquired earlier in the same probe. |
+- **1.1 Record:** Subsystem `i2c: acpi:`. The verb is “Force.” The patch
+  selects 100 kHz for adapters serving an `ASUE140D` touchpad.
+- **1.2 Record:** The commit has four trailers. `Signed-off-by: Harinn
+  <prinn.dev@pm.me>`, `Acked-by: Mika Westerberg <westeri@kernel.org>`,
+  `Signed-off-by: Andi Shyti <andi.shyti@kernel.org>`, and the `Link`
+  below. The independent `Tested-by` arrived later in the discussion.
+  [Commit’s Link trailer](https://patch.msgid.link/20261004-i2c-acpi-
+  asue140d-100khz-v1-1-cc2dbad00470@pm.me)
+- **1.3 Record:** Harinn reported that the Zenbook UX3404VC, BIOS
+  `UX3404VC.303`, requests 400 kHz in its DSDT. The touchpad starts
+  lagging shortly after boot. Rebinding `i2c-hid` recovers it, and
+  forcing 100 kHz resolves the symptom. The message identifies neither a
+  first affected kernel nor the electrical or firmware cause. [Original
+  report](https://lists.openwall.net/linux-kernel/2026/10/04/382)
+- **1.4 Record:** This is an explicit hardware workaround. The author
+  describes both the user-visible failure and the result of changing the
+  bus speed.
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, one hunk, one function. `drivers/pnp/driver.c`,
-**+2/−2**, entirely within `pnp_device_probe()`. |
-| 2.2 | For an inactive device requiring activation, a negative
-`pnp_activate_dev()` result now goes to `fail`. For an active device
-whose driver requests disabling, a negative `pnp_disable_dev()` result
-takes the same path. Both previously returned immediately. |
-| 2.3 | The bug is an unbalanced attach. `pnp_device_attach()` changes
-`PNP_READY` to `PNP_ATTACHED`. At `fail`, `pnp_device_detach()` restores
-`PNP_READY` under `pnp_lock`, then probe returns the original error. |
-| 2.4 | The cleanup matches the operation that succeeded. Activation
-sets `active` only after a successful start. A failed stop returns
-before `pnp_disable_dev()` clears `active` or cleans the resource table.
-Detach itself only updates attachment status. The initial attach failure
-still returns directly, protecting an existing attachment. [Probe and
-detach](/home/sasha/linux-cve/drivers/pnp/driver.c:60) · [Resource
-transitions](/home/sasha/linux-cve/drivers/pnp/manager.c:383) |
+- **2.1 Record:** One file, one insertion, zero deletions. The sole hunk
+  adds `{ "ASUE140D", 0 },` to `i2c_acpi_force_100khz_device_ids[]`. It
+  changes no function body. [Local quirk table](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-acpi.c:359)
+- **2.2 Record:** Before the change, this ID contributes no override, so
+  the reported configuration can select 400 kHz. Afterward, an ACPI
+  match on the adapter sets `force_speed` to
+  `I2C_MAX_STANDARD_MODE_FREQ`, defined as 100,000 Hz. The lookup
+  returns the forced rate ahead of the firmware-derived minimum. This
+  happens during bus configuration. [Speed lookup](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-acpi.c:381) · [Frequency
+  definition](/home/sasha/linux-cve/include/linux/i2c.h:44)
+- **2.3 Record:** The bug category is hardware compatibility. The fix
+  reuses the existing ACPI speed override for a touchpad reported to
+  malfunction at its firmware-requested rate.
+- **2.4 Record:** The change is minimal and uses the same initializer as
+  neighboring entries. Its material risk is scope: the ID match has no
+  model or BIOS restriction, and the selected speed applies to the
+  adapter, including any other clients on it. [Adapter filtering and
+  override](/home/sasha/linux-cve/drivers/i2c/i2c-core-acpi.c:390)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame traces both direct returns to `1da177e4c3f4`, the initial
-Linux 2.6.12-rc2 Git snapshot. Both are visible in that snapshot. Git
-establishes that lower bound, but cannot identify the original pre-Git
-introduction. |
-| 3.2 | There is no `Fixes:` trailer. I checked the blamed snapshot
-directly and verified it is an ancestor of this checkout. |
-| 3.3 | The relevant intervening change is `e0f03e87fc6f2`, which moved
-hardware disabling out of `pnp_device_detach()` and into removal. It is
-an ancestor of local `HEAD`. More recent changes to `driver.c` include
-allocation conversions and an ISAPNP uevent fix. |
-| 3.4 | The path-limited author search found no earlier `drivers/pnp`
-commit by Myeonghun Pak in local history. The PNP maintainer listed in
-`MAINTAINERS` is Rafael J. Wysocki, who signed this commit. [PNP
-maintainer entry](/home/sasha/linux-cve/MAINTAINERS:21696) |
-| 3.5 | No prerequisite backport is needed. The local detach helper
-already has the required semantics, and the entire local `driver.c`
-matches the candidate’s parent blob. |
+- **3.1 Record:** Blame identifies `bfd74cd1fbc02` as the commit that
+  introduced the 100 kHz table and match logic, first present in
+  mainline v6.14. It added a workaround for `ELAN06FA`. The history and
+  reports do not establish a Linux commit that introduced the `ASUE140D`
+  hardware symptom.
+- **3.2 Record:** The candidate has no `Fixes:` target to follow.
+- **3.3 Record:** Local history shows analogous additions for `DLL0945`
+  (`0b7c9528facdb`), `ELAN0678` (`9998e388be993`), and `ELAN1300`
+  (`9e9762e578db7`). The upstream parent also has `DELL0A86` from
+  `6bbac64095dfa`. That commit added a separate ID on the adjacent line.
+- **3.4 Record:** The author-email search in upstream `drivers/i2c`
+  found this candidate only. Local `MAINTAINERS` identifies Mika
+  Westerberg as the maintainer of this exact file and Andi Shyti as I²C
+  subsystem maintainer. [I²C ACPI maintainership](/home/sasha/linux-
+  cve/MAINTAINERS:12231) · [I²C subsystem
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:12288)
+- **3.5 Record:** The speed table, matcher, constant, and consumer are
+  present in v7.3.6. `DELL0A86` is a patch-context difference only. The
+  successful application and build without that entry verify the ASUS
+  fix is standalone.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list and bug report
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the submission by patch ID. `-a` found one
-revision, v1. The saved thread contains the patch and Rafael Wysocki’s
-upstream acceptance. His reply requested no changes and made no stable
-recommendation. [Submission](https://patch.msgid.link/20260910203727.634
-89-1-mhun512@gmail.com) · [Maintainer
-reply](https://lore.kernel.org/linux-acpi/CAJZ5v0gsa3ybAQvusfO0WZX+ZjK9L
-GOD3HUWHiO+5HVC8WUXgg@mail.gmail.com/) |
-| 4.2 | `b4 dig -w` identified both authors, Rafael Wysocki, `linux-
-acpi`, and `linux-kernel`. Maintainer acceptance is verified. The thread
-contains no independent test report or formal review trailer. |
-| 4.3 | The `Link:` leads to the static-analysis submission. Neither
-message identifies an affected user or machine. A separate incident
-report and the number of affected users remain unverified. |
-| 4.4 | `b4` identified a standalone `[PATCH]`. The matched thread and
-diff identify no companion patch. |
-| 4.5 | Separate stable-list discussion remains **unverified**. Direct
-archive searches returned HTTP 403 or 503, mirror requests timed out,
-and web search returned no match. This did not affect the decision. |
+- **4.1 Record:** `b4 dig` found the October 4 v1 submission. Mika
+  acknowledged it. Andi reported resolving a small context conflict and
+  asked the author to use the subsystem development base and a full name
+  for future submissions. The four-message thread contains no technical
+  objection. [Submission](https://patch.msgid.link/20261004-i2c-acpi-
+  asue140d-100khz-v1-1-cc2dbad00470@pm.me) · [Maintainer
+  reply](https://lists.openwall.net/linux-kernel/2026/10/06/1084)
+- **4.2 Record:** `b4 dig -w` and the message headers confirm that both
+  maintainers were addressed, with `linux-i2c`, `linux-acpi`, and
+  `linux-kernel` copied. [Original
+  headers](https://lists.openwall.net/linux-kernel/2026/10/04/382)
+- **4.3 Record:** James Heppell independently identified the same ACPI
+  ID on a Zenbook Flip UP3404VA. His touchpad could become unresponsive,
+  most often after leaving tablet mode, until a rebind or restart. He
+  built Fedora’s 7.2.10 kernel with the patch, reported that it appeared
+  to resolve the issue, and supplied `Tested-by: James Heppell
+  <formularsumo@outlook.com>`. That gives two identified machines with
+  this ID. [Hardware test](https://lkml.iu.edu/2610.1/15732.html) · [KDE
+  bug 480671](https://bugs.kde.org/show_bug.cgi?id=480671)
+- **4.4 Record:** `b4 dig -a` returned one revision of one patch. The
+  posted diff places the ASUS entry immediately before `DLL0945`,
+  exactly the context available locally. [Posted
+  diff](https://lists.openwall.net/linux-kernel/2026/10/04/382)
+- **4.5 Record:** Heppell explicitly requested a stable backport in his
+  test reply. The searchable stable-list mirror returned no separate
+  result for `ASUE140D` or `UX3404VC`. [Stable
+  request](https://lkml.iu.edu/2610.1/15732.html)
 
-### Phase 5 — Call paths and user impact
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 | `pnp_device_probe()` is the only modified function. |
-| 5.2 | It is the PNP bus `.probe` callback. The generic driver core
-invokes it through `call_driver_probe()`. There is also a direct caller
-through the bus callback in `pnp_request_card_device()`. On probe
-failure, that caller clears the generic driver and card link, leaving
-the PNP probe responsible for its attachment status. [Bus
-callback](/home/sasha/linux-cve/drivers/pnp/driver.c:277) · [Card-device
-caller](/home/sasha/linux-cve/drivers/pnp/card.c:332) |
-| 5.3 | Probe calls attach, conditionally activates or disables
-resources, and then can match an ID and invoke the driver’s probe. The
-two failures occur before the driver callback and before assignment of
-`pnp_dev->driver`. The generic failed-probe cleanup also skips the bus
-remove callback. [PNP probe](/home/sasha/linux-
-cve/drivers/pnp/driver.c:82) · [Driver-core failure
-path](/home/sasha/linux-cve/drivers/base/dd.c:707) |
-| 5.4 | A sysfs bind on a matching device reaches
-`device_driver_attach()`, `__driver_probe_device()`, `really_probe()`,
-and the bus probe. A subsequent attach sees the stale status and returns
-`-EBUSY`. Independently, `resources_store()` checks `PNP_ATTACHED`
-before interpreting any configuration command and returns `-EBUSY`
-itself. [Manual bind](/home/sasha/linux-cve/drivers/base/bus.c:258) ·
-[Resource write](/home/sasha/linux-cve/drivers/pnp/interface.c:336) |
-| 5.5 | Two local paths corroborate the intended cleanup. The same PNP
-probe already detaches when the driver callback fails. The `aha152x`
-driver explicitly pairs successful PNP attach with detach when
-activation fails. [Existing probe cleanup](/home/sasha/linux-
-cve/drivers/pnp/driver.c:113) · [SCSI driver example](/home/sasha/linux-
-cve/drivers/scsi/aha152x.c:3251) |
+- **5.1 Record:** Only the ID table changes. Its direct reader is
+  `i2c_acpi_lookup_speed()`, the callback passed to
+  `acpi_walk_namespace()` by `i2c_acpi_find_bus_speed()`. [Callback
+  registration](/home/sasha/linux-cve/drivers/i2c/i2c-core-acpi.c:429)
+- **5.2 Record:** Local callers of the speed helper include DesignWare,
+  AMD MP2, LS2X, SynQuacer, USBIO, and Zhaoxin I²C drivers, plus the
+  Atmel I²C crypto client’s probe. The ACPI callback checks the adapter
+  handle before applying an ID match. [Adapter check](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-acpi.c:390)
+- **5.3 Record:** `i2c_acpi_do_lookup()` reads the device resources.
+  `i2c_acpi_fill_info()` records the resource’s adapter handle and
+  `connection_speed`. The callback then calls `acpi_match_device_ids()`
+  to select an override. [Resource decoding](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-acpi.c:107) · [ID match](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-acpi.c:399)
+- **5.4 Record:** One verified path starts at `dw_i2c_plat_probe()`,
+  passes through `i2c_dw_fw_parse_and_configure()`,
+  `i2c_dw_adjust_bus_speed()`, and `i2c_dw_acpi_round_bus_speed()`, then
+  reaches the ACPI helper. Thus probe can configure the rate before
+  ordinary touchpad use. The reports establish user-visible reachability
+  without a special userspace operation. [Platform
+  probe](/home/sasha/linux-cve/drivers/i2c/busses/i2c-designware-
+  platdrv.c:133) · [Speed selection](/home/sasha/linux-
+  cve/drivers/i2c/busses/i2c-designware-common.c:467)
+- **5.5 Record:** Four local touchpad IDs already use the same 100 kHz
+  path. The adjacent `MSSL1680` table uses the same matching mechanism
+  for a 400 kHz override. [Sibling quirks](/home/sasha/linux-
+  cve/drivers/i2c/i2c-core-acpi.c:346)
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` reported **v7.3.6** at `1a0388846138`. The
-Makefile agrees. Both faulty returns are present at lines 99 and 105.
-[Local code](/home/sasha/linux-cve/drivers/pnp/driver.c:95) |
-| 6.2 | `git apply --check` passed. The checked-out file and upstream
-preimage both hash to `6d58b146508136b00dc78eee20120308d4cc74df`. No
-backport adjustment is required. |
-| 6.3 | The local file still contains both direct returns. Inspection of
-the generic and card-device failure paths found no compensating detach.
-|
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The Makefile agrees. The checkout contains the
+  affected speed-selection path and lacks the `ASUE140D` entry. [Local
+  table](/home/sasha/linux-cve/drivers/i2c/i2c-core-acpi.c:359)
+- **6.2 Record:** `git apply --check` on the committed diff failed at
+  the missing `DELL0A86` context line. A three-way file merge isolated
+  the same conflict. The original v1 passed `git apply --check --index`,
+  and applying it to a temporary copy of the `HEAD` file produced
+  exactly one insertion before `DLL0945`. Kbuild compiled the patched
+  object, and the object contained `ASUE140D`.
+- **6.3 Record:** Local driver and x86 source searches found no
+  `ASUE140D`, `UX3404VC`, or `UP3404VA` match. File history identified
+  the sibling quirks and an unrelated adapter-reference fix. I found no
+  equivalent local workaround.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT** within the PNP subsystem. This is shared probe
-code for PNP devices. The local configuration enables `CONFIG_PNP`.
-[Kconfig](/home/sasha/linux-cve/drivers/pnp/Kconfig:6) |
-| 7.2 | The subsystem remains maintained. Its recent path history
-includes ACPI PNP changes and a distinct card-registration cleanup fix,
-`fcdae14b64e9a`. The two returns under review substantially predate that
-work. |
+- **7.1 Record:** **IMPORTANT**, I²C core ACPI support. Several drivers
+  consume this helper, while this change takes effect on adapters with a
+  matching device. [I²C ACPI support](/home/sasha/linux-
+  cve/MAINTAINERS:12231)
+- **7.2 Record:** The subsystem is active. The latest 20 local
+  `drivers/i2c` commits include controller and ACPI fixes in November
+  2026. The specific 100 kHz mechanism predates that activity.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users need a PNP device and a driver requiring the
-relevant transition. In-tree examples include the 8250 PNP serial driver
-with default flags and the Sound Blaster 16 PNP card driver with
-`PNP_DRIVER_RES_DISABLE`. [Serial driver](/home/sasha/linux-
-cve/drivers/tty/serial/8250/8250_pnp.c:518) · [Sound
-driver](/home/sasha/linux-cve/sound/isa/sb/sb16.c:608) |
-| 8.2 | Triggering requires a successful attach followed by an
-activation or disable error. No timing race is required. Frequency in
-deployed systems is unknown. Automatic probing can reach the code. The
-verified manual interfaces are owner-writable by default, with mode
-`0200` for bind and `0644` for resources. |
-| 8.3 | **MEDIUM** severity. A single resource failure can keep the
-affected device unavailable on later attempts, even when those attempts
-could otherwise succeed. The verified consequence is loss of device use
-and configuration access. |
-| 8.4 | Benefit outweighs the low regression risk. The patch lets a
-subsequent operation retry the actual hardware transition. Its only
-added action is the existing status rollback on two post-attach errors.
-|
+- **8.1 Record:** The affected population is hardware- and
+  configuration-specific. The I²C core builds this file with
+  `CONFIG_ACPI`; the local configuration enables both I²C and ACPI. The
+  two documented ASUS machines identify their touchpad as `ASUE140D`.
+  [Build rule](/home/sasha/linux-cve/drivers/i2c/Makefile:7) ·
+  [Independent report](https://lkml.iu.edu/2610.1/15732.html)
+- **8.2 Record:** The reported triggers are ordinary use shortly after
+  boot and, on the convertible, returning from tablet mode. A user can
+  experience the failure without privileges. Neither report gives a
+  failure rate per boot or mode switch. [Original
+  report](https://lists.openwall.net/linux-kernel/2026/10/04/382) ·
+  [Convertible report](https://bugs.kde.org/show_bug.cgi?id=480671)
+- **8.3 Record:** **MEDIUM severity.** Persistent pointer lag or loss of
+  the built-in pointing device is a functional failure requiring
+  recovery. The reports describe input failure without a kernel crash or
+  data loss. [Hardware reports](https://lkml.iu.edu/2610.1/15732.html)
+- **8.4 Record:** **High benefit on affected machines, low regression
+  risk.** Two same-ID machines benefited. The residual risk is lower
+  bandwidth for another client on the bus or a different implementation
+  using the same ID. That concern has precedent: a tester measured lost
+  frames from a 100 kHz quirk on a different touchpad ID, `DLL0945`. The
+  reviewed `ASUE140D` thread contains no such report. [Related quirk
+  investigation](https://lists.openwall.net/linux-
+  kernel/2026/11/19/2014)
 
-### Phase 9 — Synthesis and stable criteria
+### Phase 9 — Synthesis
 
-**9.1 Record:** The case for backporting rests on a directly verified
-recovery failure, an exact source match, and two narrowly scoped
-replacements. The limits are the unknown field frequency and lack of a
-physical-device test. Neither is needed to establish why the stale
-status blocks recovery.
+- **9.1 Record:** The evidence for backporting is the reported loss of
+  usable input, independent testing, file-maintainer acknowledgment, an
+  existing quirk mechanism, and a verified one-line backport. The
+  counterweight is adapter-wide speed selection across machines sharing
+  the ID. The physical cause, first affected kernel, and behavior on
+  other `ASUE140D` implementations remain unverified.
+- **9.2 Record:** The six stable criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:9)
 
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | **PASS** | Patched `driver.o` compiled
-against the local configuration. An isolated test of the actual probe,
-attach, detach, activate, and disable function bodies passed with mocked
-low-level operations. |
-| Fixes a real user-visible bug | **PASS** | Both bind and manual
-resource configuration consult the stale attachment state. |
-| Important issue | **PASS** | Device availability and administrator
-recovery are impaired. This meets the local rules’ provision for
-concrete user-impacting failures. [Stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:14) |
-| Small and contained | **PASS** | Two replaced statements in one
-function. |
-| No new feature or API | **PASS** | Both branches reuse an existing
-cleanup label and helper. |
-| Applies to this tree | **PASS** | Identical preimage, successful apply
-check, and successful object build. |
+| Obviously correct and tested | PASS | Existing matcher selects 100,000
+Hz. Two hardware reports support the workaround, and the local object
+compiled. |
+| Fixes a real user bug | PASS | Lag on UX3404VC and unresponsive input
+on UP3404VA. |
+| Important issue | PASS | Loss of reliable built-in input qualifies as
+a real hardware quirk under the local rules. |
+| Small and contained | PASS | One initializer, one file, zero
+deletions. |
+| No new feature or API | PASS | Uses an existing internal table and
+speed-selection path. |
+| Applies to the local tree | PASS | The original posted hunk applies
+cleanly and builds on v7.3.6. |
 
-**9.3 Record:** No exception category is needed. This is a functional
-error-path fix.
-
-**9.4 Record:** The technical evidence supports backporting the commit
-as written to v7.3.6.
+- **9.3 Record:** The applicable exception is a hardware-specific
+  workaround in existing code.
+- **9.4 Record:** Use the posted v1 hunk to add `ASUE140D` immediately
+  before `DLL0945`. It delivers the upstream behavior on this checkout
+  without importing the unrelated Dell entry. [Applicable
+  patch](https://lists.openwall.net/linux-kernel/2026/10/04/382)
 
 ### Verification
 
-- **Phase 1:** Compared the supplied message with `git log` on the
-  upstream release history. Verified the subject, body, author, five
-  trailers, and upstream commit identity.
-- **Phase 2:** Used `git show --numstat`, the actual diff, and the local
-  probe, manager, and sysfs source to verify both changed branches,
-  error propagation, and state-update ordering.
-- **Phase 3:** Ran bounded `git blame`, inspected the initial snapshot
-  and `e0f03e87fc6f2`, checked ancestry with `git merge-base --is-
-  ancestor`, and searched path-limited file, function, and author
-  history.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read both
-  messages in the saved mailbox. This recovered the thread despite
-  direct web-fetch failures. Broader archive searches remained
-  inconclusive after retry.
-- **Phase 5:** Used `git grep`, `rg`, and source inspection because
-  semcode was unavailable. Traced automatic probing, manual bind, direct
-  card probing, generic cleanup, resource writes, and the analogous SCSI
-  unwind.
-- **Phase 6:** Checked the tag, Makefile version, local file against
-  `HEAD`, both Git blob IDs, recent history, and `git apply --check`.
-  All applicability checks passed.
-- **Phase 7:** Checked `MAINTAINERS`, PNP Kconfig and Makefiles,
-  `.config`, and the last 20 path-limited `drivers/pnp` commits.
-- **Phase 8:** Checked actual driver flags, card-driver flag
-  propagation, resource-manager error exits, sysfs modes, and default
-  ownership. **Unverified:** deployed failure frequency, affected-user
-  count, and physical-hardware behavior.
-- **Phase 9:** Read the checkout’s stable rules and compiled the patched
-  object against its v7.3.6 headers and configuration. After correcting
-  a source-extraction error in the temporary test harness, the isolated
-  test passed resource-assignment, start, and stop failures, successful
-  retries after activation and disable errors, protection of an existing
-  attachment, and driver-callback failure cleanup.
+| Phase | Actions and results |
+|---|---|
+| 1 | Resolved the subject with path-limited Git searches. `git show`
+confirmed the SHA, message, author, committer, and four trailers. |
+| 2 | Inspected `git show --numstat --patch`, the local table, matcher,
+return path, and frequency definitions. Confirmed one data-only
+insertion and adapter-level scope. |
+| 3 | Ran line-range blame, path-limited file and author history,
+targeted commit inspection, and ancestry checks. Confirmed the quirk
+infrastructure is in `HEAD`, first present in mainline v6.14, and that
+`DELL0A86` is an independent addition. Checked both maintainer entries.
+|
+| 4 | Ran `b4 dig` and its `-a`, `-w`, and `-m` modes. Exact patch-ID
+lookup returned a server error, but subject/author matching recovered v1
+and all four messages. Direct lore web requests were unavailable. Read
+the saved thread, public mirrors, KDE report, and stable-list mirror
+search results. |
+| 5 | Searched local call sites and read the ACPI lookup, resource
+parser, and DesignWare probe and speed-selection functions. Confirmed
+the call chain, adapter check, seven driver consumers, and sibling
+quirks. |
+| 6 | Checked `git describe`, `HEAD`, Makefile version, local file
+history, source identifiers, and the diff against the upstream parent.
+Tested both patch forms and the three-way merge. Applied v1 to a
+temporary `HEAD` copy, verified its exact contents, compiled `i2c-core-
+acpi.o`, and checked the resulting object for the ID. The tracked source
+matched `HEAD` afterward. |
+| 7 | Read local `MAINTAINERS` and the latest 20 path-limited I²C
+commits to verify ownership and subsystem activity. |
+| 8 | Checked the Kbuild rule and local configuration. Compared the two
+ASUS reports and the separate Dell report to distinguish observed impact
+from residual risk. |
+| 9 | Checked the local stable rules against the reviewed diff, hardware
+evidence, apply checks, and object build. **Unverified:** runtime
+behavior on this exact v7.3.6 build, the physical cause, the first
+affected kernel, and the wider affected population. |
 
 **YES**
 
- drivers/pnp/driver.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/i2c/i2c-core-acpi.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/pnp/driver.c b/drivers/pnp/driver.c
-index 6d58b14650813..80c2a0f15b808 100644
---- a/drivers/pnp/driver.c
-+++ b/drivers/pnp/driver.c
-@@ -96,13 +96,13 @@ static int pnp_device_probe(struct device *dev)
- 		if (!(pnp_drv->flags & PNP_DRIVER_RES_DO_NOT_CHANGE)) {
- 			error = pnp_activate_dev(pnp_dev);
- 			if (error < 0)
--				return error;
-+				goto fail;
- 		}
- 	} else if ((pnp_drv->flags & PNP_DRIVER_RES_DISABLE)
- 		   == PNP_DRIVER_RES_DISABLE) {
- 		error = pnp_disable_dev(pnp_dev);
- 		if (error < 0)
--			return error;
-+			goto fail;
- 	}
- 	error = 0;
- 	if (pnp_drv->probe) {
+diff --git a/drivers/i2c/i2c-core-acpi.c b/drivers/i2c/i2c-core-acpi.c
+index 55830f629785b..c1e1acf44c6d1 100644
+--- a/drivers/i2c/i2c-core-acpi.c
++++ b/drivers/i2c/i2c-core-acpi.c
+@@ -371,6 +371,7 @@ static const struct acpi_device_id i2c_acpi_force_100khz_device_ids[] = {
+ 	 * the device works without issues on Windows at what is expected to be
+ 	 * a 400KHz frequency. The root cause of the issue is not known.
+ 	 */
++	{ "ASUE140D", 0 },
+ 	{ "DELL0A86", 0 },
+ 	{ "DLL0945", 0 },
+ 	{ "ELAN0678", 0 },
 -- 
 2.53.0
 
