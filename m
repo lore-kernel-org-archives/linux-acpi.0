@@ -1,79 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797847633;
-	b=4XWzPjVh7rUFOoqQHrO5vOKR65LZnWcPRMlFS3eGQ7zr8x3MzmOsKr9DxaLTvM5lHULr
-	 Unbzy4EJzI+GB69vt1uZS1KEuE0VJ7m5z92qlhrI4Ffx12zQYujJODyI5cMCr454WUyej
-	 /rWVrN+S6Me3f+za0Wh9uxCClynpHGaB/+EkIZQU3mWS7P+sQe01aQIn4C3qM8NlNYcZP
-	 /2LRkli2btSmPYrKncQ1DtCNmpboDfmTPQF9G+zOenP3EZoUdA/GpujBDIur1CSMjUhCX
-	 H29OkLY66rIgBM1OyPG+Lv9XTcbXleJmYlqdoOAN7fdVMj7taurK8ziGVBSzzEkJZ+A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797847633;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=egAWL6slSXmJ5771VmBcQKLj9fzWMSDFdvp5fJbtrBw=;
-	b=1ob9pGs2SECPLjXQqJuHTK0aj/h4MBfFT/LctiQwM2upjlgLg6sPED3bBhR2M41SVpDY
-	 6wNUxVc4ws9ILL7W2kPnhIafT3sVAm1SpCncHKn//o0SPz8+pw3CSWI6ko0bH7ZffrXOp
-	 B19CzgvkTtPfzhOnQhukElsc6wOu1YTx+7prXA2ANiO9E9HQwf80NFjZ1KJE8++ThAIhH
-	 hIv9WmPh1p/SzF0zxVY70jQiAlR7QfDaNgQ+X6HzhDZ7YH/o4FfAJ8QOV6Dh0mBwMo7Xn
-	 TbAaTwhwPUpOmk+8CXeksGdiQ5ChswGYOa4YdSqsQnTiW0PLxKfDDxMVSufqDv6otpQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fbp8JdRl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F0F9606A31A;
-	Mon, 21 Dec 2026 10:07:13 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fbp8JdRl
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797847632;
-	b=i/E4mrw3XnaziQzZy3Te7+1I/KqGAxGIzPZkjTYtmJFagVCQ4P+MKzQscKg0J+RXHtVe
-	 YZrFc0o1ka6xAxrRLHhxxyWX89bkLoXpRuK7r4Dssx2MCtjSkOM2KH/pxh7uItOzJy19P
-	 s6FZfbgqrwrrAA764L9vvmkX12aRwY8B9/U16kSPujKOuV6zcp4X76y5/GIzrpELK4awm
-	 WcxLHtLpS7MJvcykTnpsIN+SBH2dPUbdl4AFd6qvgFvK2cfJbjX8lOUMLhc0mA8Xl+TmS
-	 wIjbOUd3QxOMjmSti6HM6N78NCyVO8i4zpQx4NFiNC/dzOMb7+IijkOZ6A1ZpQ56DGg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797847632;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=egAWL6slSXmJ5771VmBcQKLj9fzWMSDFdvp5fJbtrBw=;
-	b=l2mEm4A1MaPXFCvIoQjzal2ebVqNvIK3QughZucHkWa6XLQQLJ6Jf+1KfpUGCvy/uAvF
-	 tRDiNlu/6ZuAuKxgxsrcxJ+HH9yobjbGaEe5VlsCQ4nfRGsU8VnqUeUrup4r+8hWxNFV5
-	 tbPetg3Si8eDDd09XMFoc6uipgo1J/zkUbe9v6s7Q1/xMxH4hruIBHPKUG8ZqXkn5X/wS
-	 wGQMdvHQG7vihd3Xpe2LsPNuxBY5Ygq3GbMQ3EAd0jM9WD/20voS+0gUFQRozfmx/lh9h
-	 /8/C/Z3GRlGmbqqPyJvYpssSRZr8mSG2bMuJv2FoNEZecYpmVym6iEcvAQpppWvrszw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797869662;
+	b=iVeJ7f2pAMUjcCbwetgNFWmhU40zts/eS2+mVOsjL9BFfJYDAfRxb5/tGiytzRF/OF42
+	 HFwf4nzI/fND+GU3fUJQQYUu7k73eZY0UsBmhnYYvsT32X5kXIHz5ZFYUs/3l+rhpO5jB
+	 /fLEP1XvnfH0LBZCi49SSWgAKhORNUvYxzJqr42E9NRNdCwLVsHQgCtK2MzOnFnO/fl2N
+	 ++wrLVazQmsbPj+5A00/ORTbRwhz0GuDJ+zRwiTgyTGRaLFmsPEZ4H2XvmfU7bOwaikPY
+	 m1ct52TXF40fXQE3C2N3xCyd1RnWGwhu9MN5aXH95s5mdx/iFcmMScFoFGu+hwqqK7Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797869662;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sOBJqHJgMYEhbXTnL9qcmVWIvI3fwAriBEg4G/aK2wU=;
+	b=1Ov+MFn8vxcJh6WeDMpwRI/M91WF5/aLvnaF+gr+O3QqEU+kTlrGoeC75c7IkAAkPKla
+	 3uYf0Z92AcSP7RTMKRoxlne0G5HTLBQCC1iigcb85IVA38CRN8NUFJWpKh4LRm3tKMtrR
+	 3MiNqMEUE2vIHpczB/onYfBsJ0rCssmp/pqkKca3odezytffpZLAVtseEaiFIxCeEuJNx
+	 qWbFRYSd+DLkSRMQuW1bkWmf02xLvWgrPNpFrTWs9klkT/NHJB+k+IaRQbcp461ORWYOp
+	 8DrJ5NYNmoPw2FtbhvchASqjUaGFXnLQBPUEtQsfzxDaPkHhFlXb2B62sozizNkDlaA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bzZ2XohV;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4306D1F000D9;
-	Mon, 21 Dec 2026 10:07:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797847632;
-	bh=egAWL6slSXmJ5771VmBcQKLj9fzWMSDFdvp5fJbtrBw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Fbp8JdRlQAuHyg/ReYAMr30L4K7aNb2tjdP1hccUEmlWfjT6pN/pZwNuzb9r9+RNF
-	 H20eAjMRip+PrmveGeUcMbPHJQFJjXHLGaL0KyOaphBzFGcvyJ8aM8NrwInGTSQg2v
-	 OiUo1enO2N6S0XJwSFwcgTfnfFet4H5vFZIZy+CYpONRgfg9XYt1r9XNDafOQRah+U
-	 y3vWMkm0AuvLSy4qXcEUMYrFVl0ZJsWRPJq+6rheBy/G4Hi3XNHdAjzN7fkmkFG7kY
-	 /aQPVFXZkdPmceSpFdhJHI+1Y+go2lNeWlJXDnBJ3yUFfzAmIKMH7DZKagp81HCBeK
-	 G8w8mWcHGUaNw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C876D56157;
-	Mon, 21 Dec 2026 10:07:11 +0000 (UTC)
-From: Shubhakar Gowda via B4 Relay <devnull+shubakargowdaps.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 10:07:10 +0000
-Subject: [PATCH RFC] ACPI: NFIT: core: Finish the tracked scrub once ARS is
- idle
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2DCC606A31A
+	for <linux-acpi@vger.kernel.org>; Mon, 21 Dec 2026 16:14:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2DCC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bzZ2XohV
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38aa699ce1cso3318381eec.1
+        for <linux-acpi@vger.kernel.org>; Mon, 21 Dec 2026 08:14:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797869661; x=1798474461; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sOBJqHJgMYEhbXTnL9qcmVWIvI3fwAriBEg4G/aK2wU=;
+        b=bzZ2XohVZzRJvCiXjEtVeD2gy0J5XeWai50JAV9AiU6G5HUONJfVGw7rsQbvwplbep
+         lCc9K46XN7o1RDmu3/PIIv+rEM7k2AwPNavB2e0R6mnmry52eYhHtIDELWt0buwclCsX
+         Nu//a8vNm7yJUcllFv8KnaLAzn1fFKFs/JGI89kzCxK8AWxhoSRKrdG+NCx+8m/SMmlP
+         vUGux323EANSx19NSsczqGRFcaQ4OddS7jKbMC+Gtc5hsZwI96OR0y1azAQGCVurzBiX
+         AnPvjW3VyOugtg8xQfSzLXWU3qkvrUz7eBu3h7VHZrDsHvow0epIJplZ8IIyfAXtj/Pa
+         PnQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797869661; x=1798474461;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sOBJqHJgMYEhbXTnL9qcmVWIvI3fwAriBEg4G/aK2wU=;
+        b=0dhJlA4G9+6kcerWzl/w2KngirMUIp8VMkQjYTiv1rbOtuCR8EkxxouAkQxCcWj0WZ
+         fM1YSoCTV2RwhRqjg7k2+DeZmUl10Y8b+bcB0VQpqPWg0lY0MOpG7SsBB2TWxQY8sCoC
+         tqfDFKUjnylApIr8IG9TTxhWpJlu4lw8cQtefN4Ekua57FffrMNv+UQu5Sod9iti+C4S
+         mpJVj+dC14G829ClhBrrt4ouuLCgVLBoZWEnvVk8LapbspakYeewAupQZL/JyM30C+jG
+         yMfWQDSSRoM4/lsBgY0pltrGWbqBzYNyeOW7HGNj/a+ncTsMVbN4bG6GH+mXJGMHIfrW
+         yctA==
+X-Forwarded-Encrypted: i=1; AL+hErGUgd17MiwFaPhlVWj98yWQY+jPjJ7lKmnKYY8KDlpu4f7UY4SLuoR9hwEVuU5XphIbBsQEWkgsHDnH@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAxIY4H0BKv78GVclzWQW+ADwdFJT8MaZCbLZSSH7ZSJomzuOv
+	1mzrEA48CI9E1Mgoh8Lw2DtS1zk0a+kssuVH6K++k/oPIAAWCxCHXixI
+X-Gm-Gg: AZFdTZfNv3oIPM/7WilHOPpeABy2M2GWDMwiqDvyjxrgQHtvu+Gv8T1EKei8fhHT2HY
+	j8XLyWs+XCDYS2++JogVU9dltRIEh6dkJxxEdm9cifYrqHPSMvBnibjwZAiFJmZYrsGEhHg9viC
+	haRXXnacjENxFgKRjzhWta9kHQalUx7KtFnBSf6Nn7AW+ENMUnvz6zJUBw/7Igtjw2Q94dVD0MT
+	XlQAMt+uQuXImFdPLUI509bKkL7fuqstcIW7Ho6v0igFHDLDJRP8dOi6dMiDBNSv/Lnc6k9S1s/
+	26jwja9DiKphILo5W2x9oSyTzyM2wGX5pKJdmIN+OSmehzDsp/SwVEItJOj3q7hZsFk+V+N2yeH
+	1XEnK7Jn3C9sonjnxYJkvECv4GJIswMZGPl4A095w2BUxQySu08szMo/y/x9b7AZDGIVlWDljqw
+	elRGt8Rvexxo77KV6X1/LRRr6LRsUnc+X6ueLEIY1eYxVGvBO1TvAyo1XmEyxybel650oflN7jL
+	GrNzjq5NDsv2ltZ06IIlDZBdMQZtUBevnVXJ78i7oepJrmKsTj7SfMalpaco7EWd/KMih0nNsyG
+	uPnp2fzk/+K2IaWsx1it7KxPwHt8UI4+LnBMhP8I3LXUeAq8UPBcVp5U3dFslCuQkzOR4KIMjNZ
+	WGZrdWyfYSevByJ+MU4+uW2iwzfqFWGiGa7UIDKW+f/Bae2v1b/+NWHi/Bw==
+X-Received: by 2002:a05:7300:30d2:b0:389:abd8:9f87 with SMTP id 5a478bee46e88-38a9a362fb1mr9974367eec.29.1797869660609;
+        Mon, 21 Dec 2026 08:14:20 -0800 (PST)
+Received: from ub-linux711.fyre.ibm.com ([170.225.223.17])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38acc1ebbedsm4402286eec.2.2026.12.21.08.14.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 08:14:20 -0800 (PST)
+From: Chelsy Ratnawat <chelsyratnawat2001@gmail.com>
+To: rafael@kernel.org,
+	tony.luck@intel.com,
+	bp@alien8.de
+Cc: guohanjun@huawei.com,
+	mchehab@kernel.org,
+	xueshuai@linux.alibaba.com,
+	linux-acpi@vger.kernel.org,
+	Chelsy Ratnawat <chelsyratnawat2001@gmail.com>
+Subject: [PATCH] efi/cper: fix potential truncation in cper_print_proc_ia()
+Date: Mon, 21 Dec 2026 08:14:06 -0800
+Message-ID: <20261221161406.222193-1-chelsyratnawat2001@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -83,188 +100,40 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-nfit-ars-scrub-spa-v1-1-37bde524e16e@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMMQ6DMAwAv4I81xKxAgNrpT6ga9UhJAbcIUU2V
- EiIv5O24510t4OxCht01Q7KHzF55wLuUkGcQh4ZJRUGqql1RA7zIAsGNbSoa482ByTPPnnX1Ck
- 2UMJZeZDtN33A/XaF51/a2r84Lt8dHMcJoj65LHsAAAA=
-X-Change-ID: 20261221-nfit-ars-scrub-spa-24e4d4150dc5
-To: Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
- Dave Jiang <dave.jiang@intel.com>, 
- Alison Schofield <alison.schofield@intel.com>, 
- Ira Weiny <iweiny@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
- Len Brown <lenb@kernel.org>
-Cc: nvdimm@lists.linux.dev, linux-acpi@vger.kernel.org, 
- Shubhakar Gowda <shubakargowdaps@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797847631; l=6805;
- i=shubakargowdaps@gmail.com; s=20261221; h=from:subject:message-id;
- bh=SvyC5hrG0aoITAiLMuYQQ0Kh88xrLdqCzVJ94RML0AE=;
- b=oLBZUMD+vIPCLqu2exAyUqs05IugAetDN5s/xYThCGJeOeOKDxCaI6xsXqDElnvwwMUBBfICE
- gK68IGoVhX3Ay+1w969gKjwryDg8t+KnTuwYDlaF+bJ/iyjI/ZEdjJX
-X-Developer-Key: i=shubakargowdaps@gmail.com; a=ed25519;
- pk=XDfsxk/9EW/oYTxPllKS5sE2KyGwxHXWXFJQAO3cpq4=
-X-Endpoint-Received: by B4 Relay for shubakargowdaps@gmail.com/20261221
- with auth_id=1947
-X-Original-From: Shubhakar Gowda <shubakargowdaps@gmail.com>
-Reply-To: shubakargowdaps@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Shubhakar Gowda <shubakargowdaps@gmail.com>
+GCC warns with -Wformat-truncation=:
 
-A short scrub is started with ND_ARS_RETURN_PREV_DATA, which per ACPI
-(Start ARS, Flags Bit[1]) makes the firmware "return data from a
-previous scrub, if any, without starting a new scrub". ARS is system
-scope and only the results of the most recent scrub are kept, so the
-data returned can belong to a different SPA range than the one that was
-requested. ars_complete() however only completes the scrub tracked in
-acpi_desc->scrub_spa if the range reported by ARS Status overlaps and
-covers that SPA, and otherwise leaves scrub_spa set.
+drivers/firmware/efi/cper-x86.c:295:72: warning: 'snprintf' output may
+be truncated before the last format character [-Wformat-truncation=]
+drivers/firmware/efi/cper-x86.c:295:33: note: 'snprintf' output
+between 2 and 65 bytes into a destination of size 64
 
-On a platform with NVDIMM-N and two SPA ranges ("platform A") the
-firmware is busy with its own ARS at nfit init time, so the scrubs are
-deferred to acpi_nfit_scrub() and the long scrub of range 1 is retried
-on -EBUSY once a second for about six minutes. Afterwards the short
-scrubs run and ARS Status keeps returning range 2 (64G), the last
-scrub, even for the short scrub of range 1:
+infopfx is built from newpfx plus a trailing space, but both buffers
+are 64 bytes. If newpfx is at its maximum length, the trailing space
+does not fit and the output is truncated.
 
-  ARS: range 1 ARS start short (0)    <- scrub_spa = range 1
-  (ARS Status: range 2, 64G, status 0)
-  ARS: range 2 ARS start short (0)    <- WARN, scrub_spa still range 1
-  nd_region region1: scrub start while range 1 active
-  WARNING: drivers/acpi/nfit/core.c:__acpi_nfit_scrub+0x37a/0x3a0 [nfit]
+Size infopfx one byte larger than newpfx, as cper_print_proc_arm()
+already does.
 
-so the next ars_start() trips dev_WARN_ONCE() (fatal with panic_on_warn),
-and the NVDIMM_REVALIDATE_POISON notification for range 1's region is
-never sent.
-
-__acpi_nfit_scrub() only reaches ars_complete_all() when the status
-query returned neither -EBUSY nor -ENOSPC, i.e. ARS is idle and any
-scrub started by the kernel is over. Finish the still-tracked scrub at
-that point, with the same bookkeeping and notification as
-ars_complete() (factored out into ars_finish()), instead of carrying it
-over to the next ars_start().
-
-Testing:
- - Platform A: 3 module reload cycles of 7 minutes each with the stock
-   nfit and 3 with this patch, plus three cold boots of the stock kernel
-   (warning after 346, 348 and 378 seconds). The warning reproduced in
-   every stock run and in none of the patched runs.
- - Platform B (NVDIMM-N, 12 ranges) and platform C (2 ranges) do not
-   reproduce it with the stock module. On platform B ARS Status reports
-   the requested range for each short scrub (debug trace, including the
-   deferred path on a module reload while the firmware ARS was busy), so
-   ars_complete() matches every range. With this patch platform B still
-   starts and completes each of its 12 ranges exactly once. The patch
-   was not run on platform C.
- - Platform B with a test shim in ars_get_status() that overwrites the
-   reported range with a fixed one, to emulate firmware returning a
-   single global previous result (the real platform B firmware does
-   not): stock nfit warned in 2/2 runs, this patch in 0/2. This is an
-   emulation of the firmware behaviour, run against the real ARS
-   commands.
- - ndctl unit tests on nfit_test (v7.0 base): results identical with
-   and without this patch. clear, pmem-errors, inject-error and
-   btt-errors fail identically on both in the VM used (mount failure
-   and EIO on write where clear-on-write is expected), align is skipped.
- - checkpatch --strict clean. Not tested on other firmware or with
-   panic_on_warn.
-
-This patch and its analysis were produced with the help of an AI coding
-assistant (Devin), which also ran the hardware and nfit_test runs
-described above on lab machines.
-
-Link: https://access.redhat.com/kb/6929751
-Fixes: d3abaf43bab8 ("acpi, nfit: Fix Address Range Scrub completion tracking")
-Signed-off-by: Shubhakar Gowda <shubakargowdaps@gmail.com>
+Signed-off-by: Chelsy Ratnawat <chelsyratnawat2001@gmail.com>
 ---
-Sending as RFC: I could reproduce this on one platform only. The other two
-I tried report the requested range for short scrubs and never hit it; one
-of them was checked with a test shim that emulates the first platform's
-behaviour. The explanation in the commit message comes from debug traces
-and the ACPI Start ARS / Query ARS Status description. I have not tested
-panic_on_warn.
+ drivers/firmware/efi/cper-x86.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-A smaller alternative would be to only clear acpi_desc->scrub_spa at the
-same place (8 added lines). It silences the warning as well but does not
-send NVDIMM_REVALIDATE_POISON for the unmatched range, so I preferred
-finishing the scrub through the common helper. Happy to switch if you
-prefer the smaller change.
----
- drivers/acpi/nfit/core.c | 34 +++++++++++++++++++++++++---------
- 1 file changed, 25 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/acpi/nfit/core.c b/drivers/acpi/nfit/core.c
-index 591d26083..36630faab 100644
---- a/drivers/acpi/nfit/core.c
-+++ b/drivers/acpi/nfit/core.c
-@@ -2434,13 +2434,27 @@ static int ars_get_status(struct acpi_nfit_desc *acpi_desc)
- 	return cmd_rc;
- }
+diff --git a/drivers/firmware/efi/cper-x86.c b/drivers/firmware/efi/cper-x86.c
+index 3949d7b5e808..190e0805628f 100644
+--- a/drivers/firmware/efi/cper-x86.c
++++ b/drivers/firmware/efi/cper-x86.c
+@@ -259,7 +259,7 @@ void cper_print_proc_ia(const char *pfx, const struct cper_sec_proc_ia *proc)
+ 	int i;
+ 	struct cper_ia_err_info *err_info;
+ 	struct cper_ia_proc_ctx *ctx_info;
+-	char newpfx[64], infopfx[64];
++	char newpfx[64], infopfx[ARRAY_SIZE(newpfx) + 1];
+ 	u8 err_type;
  
-+static void ars_finish(struct acpi_nfit_desc *acpi_desc,
-+		       struct nfit_spa *nfit_spa)
-+{
-+	struct nd_region *nd_region = nfit_spa->nd_region;
-+	struct device *dev;
-+
-+	acpi_desc->scrub_spa = NULL;
-+	if (nd_region) {
-+		dev = nd_region_dev(nd_region);
-+		nvdimm_region_notify(nd_region, NVDIMM_REVALIDATE_POISON);
-+	} else {
-+		dev = acpi_desc->dev;
-+	}
-+	dev_dbg(dev, "ARS: range %d complete\n", nfit_spa->spa->range_index);
-+}
-+
- static void ars_complete(struct acpi_nfit_desc *acpi_desc,
- 		struct nfit_spa *nfit_spa)
- {
- 	struct nd_cmd_ars_status *ars_status = acpi_desc->ars_status;
- 	struct acpi_nfit_system_address *spa = nfit_spa->spa;
--	struct nd_region *nd_region = nfit_spa->nd_region;
--	struct device *dev;
- 
- 	lockdep_assert_held(&acpi_desc->init_mutex);
- 	/*
-@@ -2470,13 +2484,7 @@ static void ars_complete(struct acpi_nfit_desc *acpi_desc,
- 	} else
- 		return;
- 
--	acpi_desc->scrub_spa = NULL;
--	if (nd_region) {
--		dev = nd_region_dev(nd_region);
--		nvdimm_region_notify(nd_region, NVDIMM_REVALIDATE_POISON);
--	} else
--		dev = acpi_desc->dev;
--	dev_dbg(dev, "ARS: range %d complete\n", spa->range_index);
-+	ars_finish(acpi_desc, nfit_spa);
- }
- 
- static int ars_status_process_records(struct acpi_nfit_desc *acpi_desc)
-@@ -2852,6 +2860,14 @@ static unsigned int __acpi_nfit_scrub(struct acpi_nfit_desc *acpi_desc,
- 	}
- 
- 	ars_complete_all(acpi_desc);
-+	/*
-+	 * ARS is idle (-EBUSY and -ENOSPC returned above), so a scrub started
-+	 * by the kernel is over even if its results could not be matched to
-+	 * ->scrub_spa: a short scrub (ND_ARS_RETURN_PREV_DATA) may return the
-+	 * results of an earlier scrub of a different range.
-+	 */
-+	if (acpi_desc->scrub_spa)
-+		ars_finish(acpi_desc, acpi_desc->scrub_spa);
- 	list_for_each_entry(nfit_spa, &acpi_desc->spas, list) {
- 		enum nfit_ars_state req_type;
- 		int rc;
-
----
-base-commit: 1e61db4fe7c354e8414e0ea90424301678ab0d41
-change-id: 20261221-nfit-ars-scrub-spa-24e4d4150dc5
-
-Best regards,
---  
-Shubhakar Gowda <shubakargowdaps@gmail.com>
-
+ 	if (proc->validation_bits & VALID_LAPIC_ID)
+-- 
+2.43.0
 
