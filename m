@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874495;
-	b=uXTa0gtx9CbbdvruBJu5HWxFDDh7xZIj8cxUThR4lV1RYdv8CEdpkS3HzqVX3YPAyhYM
-	 NVZGY+MKIn89cA5DLzUtvqruKPjtY1kETIdxlQyY1gfX7i1Ik8UrVohklSG2UhmXQ1s6e
-	 3dJ5eODB54lA4M5ZykNPbfJxblBko6AEg5qDu/NR18owOm2i125icZUs7PXUxH8vTpAJP
-	 tz/hHeVlTAR2fptROOyBF5N4E/piUAK3X/iWTNeOkDD7HIV1UD8ob+OSvRYvWZtP+OA4J
-	 py30OOykA2gzII5vUyKheP0qYD43iH/tlmkRiJTrsFQjaRzBIX1KStanwgzlW8OkKew==
+	t=1797874516;
+	b=jE9QC+zzErO+oqIlYcABY+Zfeti1O1/NmLVxx5XGmQH1uPnmWntCWcuhVvznss2DWSDE
+	 RxTHxJ72+sNZGXEu+LZLCVRG+JBdraUol0SBAZulZejSRNGDvbNzrVf82z/DapKb1hvAv
+	 B5oiMwxotfRqhZZmKD5Bt7xNHb3Orj7OVmAAmnvXKvSn+i+LeEQ2UE5m71RnKlYLXCQOn
+	 2KP4D13yarafZaXG4NASrpQVT1vO2Iw/QdPzmRgPMtNjtCafwf0P6vI+mEomu61ezPHBb
+	 BagrAhPqqRWAwgu42i5BnBac5QoYvuSxJdmYV0zPs1tIVzM/CwLwQDYxTtzhCodJy7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874495;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874516;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ioNwNa0DqwBIBS10rhZGkT5Tza2zaxHX6AgRhmgvq9w=;
-	b=CtwMGh1EqrjjAjhC6omjqb25dRIX67NgB0gjrtMKIFlHqhbnhTv1Dv+/BjbsX/sT3Rsh
-	 o+crlayiYUWqRyl7HLbOdUnOZpx79vCbcNenVlPpe67QuC6bj3mFksY/OeTbygeGMfYGb
-	 ByVExhu7CGKk9Gfe5OfHra27BdehwJO1wPRkOL42yB+tGg3Cc/8jtdDMdLpgPsNU/xomM
-	 F1g4EdMia1sW57z2CZC4Kxr7vY22fcIGR45HBSfsz6k6BsEPVLZNDmEHAVp4STSGYkosZ
-	 l/QUNMM8s9r1lGfG0Hluo/py91Ml63OV6P40EOb2CNGT84jFM+5XersCUbUt1Qxn22Q==
+	bh=uOe30dFs8zsmuAidIZs1I2Ds30/QIh8OMm+A9i6t/eE=;
+	b=J4rwnThVEA4PXnhycQ2gkUsTrwNaBwYjZyVjsqtx5a06wGB+7A+DNVQb+doAj83EAxzG
+	 nu1NmVSp3/q7/fnASGIjGtqIsDY1iEaI1yVOCcj3e6RLIoB/Eg35+fXAYaDrYE6uboQjm
+	 N2EfPs+hM36wCsrTJF3JsI6cgu5ckUc2mrE9lMrD6/hRAN9DKIeb/ygz0E1a8ai5Os+Mc
+	 IjttndThnIwPISdGEMIuqC76psTlzJ+OUlixW891k0HEvG6kNpk1BZcrtOoZiUPzHsMGj
+	 MsjpA5AGrqXfVDmQnyh0Zzg+VdliSjUnNk/PZ5U2cWLq8pqJe/AEn07Jp7tgEbAVEbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0VRR3dQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xv3uyuhq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C11611FDC8;
-	Mon, 21 Dec 2026 17:34:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E0DC607F3BC;
+	Mon, 21 Dec 2026 17:35:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y0VRR3dQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 519701F000D9;
-	Mon, 21 Dec 2026 17:34:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xv3uyuhq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D24891F000D9;
+	Mon, 21 Dec 2026 17:35:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874495;
-	bh=ioNwNa0DqwBIBS10rhZGkT5Tza2zaxHX6AgRhmgvq9w=;
+	s=k20260515; t=1797874516;
+	bh=uOe30dFs8zsmuAidIZs1I2Ds30/QIh8OMm+A9i6t/eE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y0VRR3dQc44IbZpMZlZFhy6yqGHmUoLGDJGGz/Mz6Ee7Q15BFbRlH4156iDwjMrGJ
-	 NB0qvE3tu259Xp41ULyF4qxk69HCbw9Bc1/8beZPaz8iSAOyOBarQ8B+NgdMpHwDGQ
-	 nhYmQdhBjdh7IEi7krJi8JDq//19cKuGabiDaGjFOBA4U+hGeegHd6rD6Sz130eHZR
-	 RQxE291Gu4LmFy0ywdDxkZEB6ejoSMLT+2jp1Fm0q3Xg7a/zaHdKUH/qiLsOdrMngv
-	 uKGCLVtExn6P8Z0/SjIs21YjeKvbv55/FcrZVKKy2hzkRPhwcNa1Z9a3+TrCsZ4Dje
-	 NIyDO1cmQ/DsA==
+	b=Xv3uyuhqIvpfxe6+LvhZ0ZB4EhoGK5Tqo3fM7HfySHiuN5OpZVlVfDhaFZJCXaBjU
+	 WQETlaig2ajjas64h403hcRYtE8yzrYK1Q5xy2uRYh/y82XrrNSOH1/Bi4SMUN70c0
+	 UINwcmTVDVie5oMu0obp2qF5TVDvtAW+SRIXyEfi94DXtQnx8mxNdhlsYXNId1sKs0
+	 RcTM2lk/KRlYwD7KDuoakd7SIio+tdm5C4guhK8pQaBOGfZY9iy3Cqb6sbbQgw17+0
+	 hXGRdiEiUcFoAyD/8hsyijsUm5wdh8CiyXc0B893DH3PnSjOCCh2vRDlvuWWZN90hN
+	 J8Kn6MVB2s++g==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: YuXin Xiao <xiaoyueyoqwq@gmail.com>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
+Cc: Steffen Dirkwinkel <s.dirkwinkel@beckhoff.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	wsa@kernel.org,
-	linux-i2c@vger.kernel.org,
+	rafael@kernel.org,
+	ilpo.jarvinen@linux.intel.com,
+	jirislaby@kernel.org,
 	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] i2c: acpi: Add DELL0A86 to i2c_acpi_force_100khz_device_ids
-Date: Mon, 21 Dec 2026 12:00:15 -0500
-Message-ID: <20261221171316.1184659-700-sashal@kernel.org>
+	linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] serial: 8250_dw: Add device HID for AMDI0021 AMD UART controller
+Date: Mon, 21 Dec 2026 12:00:27 -0500
+Message-ID: <20261221171316.1184659-712-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,358 +75,311 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: YuXin Xiao <xiaoyueyoqwq@gmail.com>
+From: Steffen Dirkwinkel <s.dirkwinkel@beckhoff.com>
 
-[ Upstream commit 6bbac64095dfa606fac5fe87e9161913cae92294 ]
+[ Upstream commit 22a4e56a37c8b8badb325a55e72d626399070ffe ]
 
-The ELAN 04F3:3185 touchpad exposed as DELL0A86 on the Dell Inspiron
-13 5310 intermittently exhibits excessive smoothing when the I2C bus
-runs at 400 kHz. During an affected period pointer movement becomes
-severely sluggish and sticky for tens of seconds.
+This ID is found on AMD V1202B.
+Like the AMDI0022 [1] this one works with the same match and the existing driver.
+Tested with a loopback cable.
 
-The ACPI firmware configures the touchpad bus for 400 kHz. Add DELL0A86
-to i2c_acpi_force_100khz_device_ids so that the bus runs at 100 kHz, as
-is already done for other touchpads exhibiting the same excessive
-smoothing problem.
+[1] commit 3c35d2a960c0 ("serial: 8250_dw: Add device HID for new AMD UART controller")
 
-With the quirk applied, the kernel reports that the firmware requested
-400 kHz and that the bus is forced to 100 kHz. The problem did not recur
-during extended heavy use, including an S4 hibernate/resume cycle.
-
-An independent 2021 report from another Dell Inspiron 13 5310 user
-describes the same intermittent sticky behavior and identifies the same
-DELL0A86 / 04F3:3185 touchpad.
-
-Link: https://www.reddit.com/r/linuxquestions/comments/nsso5b/help_needed_with_sticky_touchpad_spoiling_brand/
-
-Signed-off-by: YuXin Xiao <xiaoyueyoqwq@gmail.com>
-Assisted-by: Codex:ChatGPT-5.6-Sol
-Assisted-by: OpenCode:Ox Alpha (x-preview-f-free)
-Acked-by: Mika Westerberg <mika.westerberg@linux.intel.com>
-Signed-off-by: Andi Shyti <andi.shyti@kernel.org>
-Link: https://patch.msgid.link/20260824181559.146133-1-xiaoyueyoqwq@gmail.com
+Signed-off-by: Steffen Dirkwinkel <s.dirkwinkel@beckhoff.com>
+Link: https://git.kernel.org/torvalds/c/3c35d2a960c0 [1]
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Acked-by: Shyam Sundar S K <Shyam-sundar.S-k@amd.com>
+Link: https://patch.msgid.link/20260813-b4-raven-ridge-uart-v1-1-fae442416ba1@beckhoff.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The Dell Inspiron 13 5310 touchpad quirk should be backported to this
-tree. Linux 7.3.6 already has the 100 kHz ACPI quirk table and the one-
-line `DELL0A86` entry is missing from it.
+**Backport `22a4e56a37c8` to the checked-out Linux `v7.3.6` tree.** Both
+local tables lack `AMDI0021`, and both already contain the descriptors
+this UART needs. The author tested the port with a loopback cable on an
+AMD V1202B. The two-line patch applies cleanly, and both patched objects
+compiled with the relevant configuration enabled.
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Subject is `i2c: acpi:` / **Add** / put ACPI HID
-`DELL0A86` on `i2c_acpi_force_100khz_device_ids`.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `serial: 8250_dw` · **Add** · Recognize the ACPI
+hardware ID `AMDI0021` for an AMD UART supported by the existing driver.
+|
+| 1.2 Tags | `Signed-off-by` Steffen Dirkwinkel
+`<s.dirkwinkel@beckhoff.com>` and Greg Kroah-Hartman
+`<gregkh@linuxfoundation.org>`; `Reviewed-by` Andy Shevchenko
+`<andriy.shevchenko@linux.intel.com>`; `Acked-by` Shyam Sundar S K
+`<Shyam-sundar.S-k@amd.com>`. Both `Link` values are recorded here. The
+commit has no `Fixes`, `Reported-by`, `Tested-by`, or stable `Cc`
+trailer. [AMDI0022 precedent, marked
+\[1\]](https://git.kernel.org/torvalds/c/3c35d2a960c0) · [Original
+submission](https://patch.msgid.link/20260813-b4-raven-ridge-
+uart-v1-1-fae442416ba1@beckhoff.com) |
+| 1.3 Body | The author identified `AMDI0021` on a V1202B and reported a
+successful cable loopback using the same match data as `AMDI0022`. The
+message gives no kernel version, pre-patch error log, or crash report.
+[Author’s report](https://lists.openwall.net/linux-
+kernel/2026/08/13/1900) |
+| 1.4 Hidden fix | The subject describes the change accurately. The
+functional defect is a missing hardware match for a tested UART. |
 
-**Step 1.2.** Tags:
-- No `Fixes:` tag. Expected for a hardware quirk; the bad behavior is
-  the firmware bus speed, not a single kernel commit.
-- No `Reported-by:` and no syzbot.
-- No `Tested-by:` tag. The body describes the author’s own testing.
-- `Acked-by: Mika Westerberg <mika.westerberg@linux.intel.com>`
-- `Signed-off-by: YuXin Xiao <xiaoyueyoqwq@gmail.com>`
-- `Signed-off-by: Andi Shyti <andi.shyti@kernel.org>` (I2C maintainer)
-- `Link:` reddit report of the same laptop symptom
-- `Link:` `https://patch.msgid.link/20260824181559.146133-1-
-  xiaoyueyoqwq@gmail.com` (v4 submission)
-- `Assisted-by:` Codex and OpenCode. Process tags only; the diff did not
-  change across revisions.
-- No `Cc: stable`. Absence is expected for this review and is not a
-  reason to reject.
+### Phase 2 — Diff analysis
 
-**Step 1.3.** On the Dell Inspiron 13 5310, the ELAN touchpad
-`04F3:3185` is exposed as ACPI HID `DELL0A86`. ACPI programs that I2C
-bus for 400 kHz. At that speed the pad intermittently applies excessive
-smoothing: the pointer is severely sluggish and sticky for tens of
-seconds. Forcing the bus to 100 kHz, the same workaround already used
-for other ELAN pads, stopped the recurrence through heavy use and an S4
-cycle. The kernel log the author cites is the existing `FW_BUG` warning:
-firmware asked for 400000, bus forced to 100000.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | `drivers/acpi/acpi_apd.c` **+1/−0** and
+`drivers/tty/serial/8250/8250_dw.c` **+1/−0**. Two constant-table
+entries change. No function changes. |
+| 2.2 Before and after | In `acpi_apd_device_ids`, `AMDI0021` gains
+`cz_uart_desc`, which supplies the 48 MHz clock and UART properties. In
+`dw8250_acpi_match`, it gains `dw8250_dw_apb`, which allows the platform
+driver to match this HID and retrieve its standard DesignWare UART data.
+Both hunks affect normal device enumeration and probe. |
+| 2.3 Mechanism | Each table performs a distinct job. Generic ACPI
+enumeration can create a platform device, but that alone supplies
+neither the AMD APD descriptor nor a DesignWare driver match for
+`AMDI0021`. |
+| 2.4 Quality | Both additions exactly mirror the adjacent AMD UART
+entries. The change introduces no new clock value, register operation,
+probe logic, or API. Regression exposure is limited to devices
+presenting the newly matched ID. |
 
-**Step 1.4.** This is not a hidden bug fix. It is an explicit device-ID
-workaround for broken touchpad behavior.
+Local definitions: [AMD UART descriptor and
+properties](/home/sasha/linux-cve/drivers/acpi/acpi_apd.c:127) · [ACPI
+platform-device IDs](/home/sasha/linux-cve/drivers/acpi/acpi_apd.c:248)
+· [DesignWare ACPI IDs](/home/sasha/linux-
+cve/drivers/tty/serial/8250/8250_dw.c:908)
 
-## Phase 2: Diff analysis
+### Phase 3 — Git history
 
-**Step 2.1.** One file, `drivers/i2c/i2c-core-acpi.c`, **+1**. No
-function body changes. The only edit is a new entry in
-`i2c_acpi_force_100khz_device_ids`. Scope: single-line quirk addition.
+| Step | Record: |
+|---|---|
+| 3.1 Blame | The adjacent APD entries blame to `78d5e9e299e3`, and the
+serial entries to `cd16044d7c38`, both from 2022. The earlier
+`3c35d2a960c0` added `AMDI0022` to both tables and was in mainline
+v5.13. These dates establish the history of the precedent. A first
+affected release for the omitted `AMDI0021` was not established. |
+| 3.2 `Fixes` target | No `Fixes` trailer applies. I inspected the cited
+`3c35d2a960c0` and verified it is an ancestor of local `HEAD`. It
+enabled a sibling HID using the same two-table approach. |
+| 3.3 File history | Recent changes include `4226911d7296` converting
+fixed clock rates to `HZ_PER_MHZ` and `6d2d46274855` adding an unrelated
+I²C clock entry. The UART candidate is standalone. |
+| 3.4 Author | The author-filtered history through the candidate
+returned only this commit in `drivers/acpi/` and
+`drivers/tty/serial/8250/`. `MAINTAINERS` lists Ilpo Järvinen as
+DesignWare 8250 maintainer and Andy Shevchenko as reviewer. |
+| 3.5 Prerequisites | Both descriptors, the APD scan handler, and ACPI
+match-data support already exist locally. No prerequisite backport was
+identified. |
 
-**Step 2.2.** Before, a `DELL0A86` device keeps the ACPI speed (400 kHz
-on this machine). After, `i2c_acpi_lookup_speed()` matches the new ID
-and sets `lookup->force_speed` to `I2C_MAX_STANDARD_MODE_FREQ` (100000).
-`i2c_acpi_find_bus_speed()` then returns that speed and warns when it
-differs from the ACPI minimum. Normal enumeration of every other HID is
-unchanged.
+### Phase 4 — Mailing-list research
 
-**Step 2.3.** Category: hardware workaround. Mechanism: the existing 100
-kHz force list already contains `DLL0945`, `ELAN0678`, `ELAN06FA`, and
-`ELAN1300` for the same excessive-smoothing failure.
-`acpi_match_device_ids()` returns 0 on a match (`drivers/acpi/bus.c`).
-The new ID uses that path.
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID.
+`-a` found one revision, v1. Andy reviewed the code and suggested
+formatting the precedent as a `Link` trailer, which the commit does.
+Shyam checked AMD’s ACPI reservation table and acknowledged the ID. The
+three-message thread contains no objection, requested code change, or
+stable nomination. [Review
+thread](https://patchew.org/linux/20260813-b4-raven-ridge-
+uart-v1-1-fae442416ba1%40beckhoff.com/) |
+| 4.2 Recipients | `b4 dig -w` confirmed that the submission included
+Rafael J. Wysocki and Len Brown for ACPI, Ilpo Järvinen and Andy
+Shevchenko for DesignWare, Greg Kroah-Hartman and Jiri Slaby for TTY,
+AMD recipients, and the `linux-acpi`, `linux-serial`, and `linux-kernel`
+lists. [Original headers](https://lists.openwall.net/linux-
+kernel/2026/08/13/1900) |
+| 4.3 Bug report | The hardware evidence is the author’s V1202B loopback
+test. The ID-and-model archive search found the submission and its two
+replies. A separate incident report and the number of affected users
+remain unverified. |
+| 4.4 Series | One patch comprises the change. The referenced `AMDI0022`
+commit is the historical precedent. |
+| 4.5 Stable discussion | The stable-list HID search returned no
+matching messages through the archive client. Direct web access to the
+lore search page failed. I found no stable-specific technical objection
+or nomination. |
 
-**Step 2.4.** The change is the same one-line pattern as the IDs already
-in this file, inserted in sorted order ahead of `DLL0945`. It does not
-change locking, APIs, or data structures. Machines without this HID
-never hit the new entry. On a machine that has it, the whole adapter
-that the device sits on is clocked at 100 kHz, which is the established
-behavior of this table. The author exercised that path, including resume
-from hibernation.
+### Phase 5 — Code semantics
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 5.1 Changed symbols | `acpi_apd_device_ids[]` and
+`dw8250_acpi_match[]`. |
+| 5.2 Consumers | `apd_handler.ids` supplies the first table to the ACPI
+scanner. `dw8250_platform_driver.driver.acpi_match_table` supplies the
+second to the platform bus. `MODULE_DEVICE_TABLE(acpi,
+dw8250_acpi_match)` also exposes it for module matching. |
+| 5.3 Callees | `acpi_apd_create_device()` invokes the descriptor’s
+setup and passes its properties to `acpi_create_platform_device()`.
+`dw8250_probe()` reads port properties and the clock, obtains match
+data, and calls `serial8250_register_8250_port()`. |
+| 5.4 Reachability | ACPI scan → `acpi_bus_attach()` → APD handler →
+platform-device creation. Platform ACPI match → `dw8250_probe()` → 8250
+port registration. The trigger is firmware enumeration. Userspace serial
+I/O uses the resulting port. |
+| 5.5 Sibling patterns | Both `AMDI0020` and `AMDI0022` use the same
+pair of descriptors in this checkout. |
 
-**Step 3.1.** `git blame` on the table:
-- `i2c_acpi_force_100khz_device_ids` and the match in
-  `i2c_acpi_lookup_speed()` came from `bfd74cd1fbc02` (Randolph Ha,
-  2025-01-14), `ELAN06FA`.
-- `DLL0945`: `0b7c9528facdb` (2025-08-03).
-- `ELAN0678`: `9998e388be993` (2026-05-04).
-- `ELAN1300`: `9e9762e578db7` (2026-07-01).
-All four are ancestors of `HEAD`. `DELL0A86` is not in the file.
+Call sites: [ACPI scan attachment](/home/sasha/linux-
+cve/drivers/acpi/scan.c:2309) · [APD device creation](/home/sasha/linux-
+cve/drivers/acpi/acpi_apd.c:209) · [Platform
+matching](/home/sasha/linux-cve/drivers/base/platform.c:1436) · [UART
+probe](/home/sasha/linux-cve/drivers/tty/serial/8250/8250_dw.c:624)
 
-**Step 3.2.** No `Fixes:` tag. Nothing to follow. The touchpad problem
-is a firmware speed interaction, reported on this model in 2021, not a
-regression from a later kernel commit.
+### Phase 6 — Local applicability
 
-**Step 3.3.** Recent history of `drivers/i2c/i2c-core-acpi.c` is
-unrelated leak, resource, and helper fixes plus the earlier 100 kHz IDs.
-No prerequisite refactor is required for this line. The v7.4 conversion
-of these tables to C99 initializers (`{ .id = "..." }`) is not in 7.3.6;
-this patch still uses the positional form this tree has.
+| Step | Record: |
+|---|---|
+| 6.1 Local tree | `git describe HEAD` returned `v7.3.6`, commit
+`1a0388846138`. The Makefile also reports `7.3.6`. Both affected files
+exist, and neither table contains `AMDI0021`. |
+| 6.2 Backport difficulty | **Clean apply.** Both local files are byte-
+for-byte identical to their counterparts in the candidate’s parent. `git
+apply --check --index` passed for both hunks. Both patched objects also
+compiled in an isolated x86-64 build. |
+| 6.3 Equivalent fix | The local tables and path-limited history search
+for `AMDI0021` or `V1202B` found no equivalent fix. |
 
-**Step 3.4.** YuXin Xiao has no other commits under `drivers/i2c/` in
-this tree. Andi Shyti is the I2C maintainer (`MAINTAINERS`, `I2C
-SUBSYSTEM`). Mika Westerberg maintains the Intel ACPI/GPIO side and
-acked the patch. Andy Shevchenko reviewed it on the list.
+### Phase 7 — Subsystem context
 
-**Step 3.5.** No dependency. The entry is standalone. `git apply
---check` of the one-line hunk against this tree succeeded.
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. It touches ACPI
+platform-device setup and the DesignWare 8250 serial driver, with its
+effect gated by one hardware ID. |
+| 7.2 Activity | Both subsystems are active. The latest 20 non-merge
+commits in each local subsystem include November 2026 maintenance,
+including 8250 build fixes and ACPI device-lifetime fixes. |
 
-## Phase 4: Mailing list
+### Phase 8 — Impact and risk
 
-`b4 dig -c <sha>` could not be run: the commit object is not in this
-checkout. It was merged into the I2C tree for **v7.4**, after 7.3
-closed. The v4 thread was retrieved from the public archives instead.
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems exposing this UART as `AMDI0021`, with AMD
+ACPI platform-device support and the DesignWare 8250 driver enabled. The
+V1202B is the verified hardware example. |
+| 8.2 Trigger | Deterministic during ordinary enumeration when the
+device relies on this HID. No unprivileged action or timing window is
+required. |
+| 8.3 Severity | **MEDIUM** functional impact. The affected UART lacks
+automatic support through this HID. The source and report establish a
+serial-port availability issue; neither documents a crash, corruption,
+or security impact. |
+| 8.4 Trade-off | **High benefit for the affected hardware, very low
+regression risk.** The port gains a tested driver binding. Two exact-ID
+entries reuse settings already used by both adjacent AMD UARTs. |
 
-Thread: https://lore.landau.one/lkml/20260824102221.GE893316@black.igk.i
-ntel.com/T/ (msgid `20260824181559.146133-1-xiaoyueyoqwq@gmail.com`).
+### Phase 9 — Stable decision
 
-Revisions: v1 (2026-08-23) through v4 (2026-08-24). Code was identical
-in every version. v2 fixed mail whitespace, v3 used the author’s full
-name after Mika asked, v4 added the reddit link after Andy asked for a
-public report. v4 is what Andi merged.
+**9.1 Record:** The case for backporting rests on the local omission,
+the physical loopback test, AMD’s ID check, subsystem review, and a
+clean apply and compile. The benefit is hardware-specific. The original
+failure log, first affected release, installed population, and
+independent hardware retest remain unverified.
 
-Review:
-- Mika Westerberg, 2026-08-24: “looks good to me”, `Acked-by`.
-- Andy Shevchenko, 2026-08-24: agreed with Mika. Asked whether a public
-  bug report existed, and noted that C99 initializers can land before or
-  after this change. He did not NAK the ID.
-- Andy, 2026-08-27: asked for the DSDT excerpt, explicitly not for the
-  commit message.
-- Author, 2026-08-27: posted `_SB.PC00.I2C1.TPD0` with `_HID`
-  `DELL0A86`, `I2cSerialBusV2` speed `0x00061A80` (400000), and the
-  kernel line `DSDT uses known not-working I2C bus speed 400000, forcing
-  it to 100000`.
-- Andi Shyti, 2026-08-26: process nits only, then “I merged your patch
-  in i2c/i2c.”
+**9.2 Record:** The local stable rules explicitly admit device-ID
+additions to existing drivers. [Local stable kernel
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:15)
 
-The I2C pull for v7.4 (2026-10-21, msgid
-`atfu5GAnLLhoGn9N@zenone.zhora.eu`) lists this commit under “acpi: run
-ASUS and Dell touchpads at 100 kHz to avoid lag”. That pull is based on
-`Linux 7.3-rc1` (`cee9395acd80`, 2026-08-30). v7.3 itself was released
-2026-10-18, so the quirk missed this series.
+| Criterion | Result |
+|---|---|
+| Obviously correct and tested | **PASS** — Matches both sibling
+mappings; author tested physical loopback; both patched objects compile.
+|
+| Real user-facing problem | **PASS** — The local driver lacks the
+direct HID match for the UART identified on the V1202B. |
+| Important issue | **PASS under the device-ID provision** — Enables a
+usable serial port on affected hardware. |
+| Small and contained | **PASS** — Two insertions across two existing
+tables. |
+| No new feature or API | **PASS** — Reuses the existing driver and
+descriptors. |
+| Applies to this checkout | **PASS** — Exact parent blobs and
+successful indexed apply check. |
 
-Recipients on v4: Andi Shyti, Mika Westerberg, `linux-i2c`, `linux-
-acpi`, `linux-kernel`.
+**9.3 Record:** The applicable exception is a new ACPI device ID for an
+existing driver.
 
-Reddit post `nsso5b` (created 2021-06-05, author since deleted) is a
-Dell Inspiron 13 5310 report: the cursor becomes “glued” / “super
-sticky” for “a few tens of seconds”, then returns, across several
-distros and both X11 and Wayland. The post does **not** name `DELL0A86`
-or `04F3:3185`. Those IDs come from the author’s DSDT and from linux-
-hardware.org probes of `DELL0A86:00 04F3:Touchpad` on Dell Inspiron 13
-notebooks. The commit message overstates what the reddit text itself
-identifies. The symptom and the laptop model do match.
+**9.4 Record:** Backport the two entries together, without adjustment,
+to this checkout.
 
-No stable-list discussion of `DELL0A86` turned up. A later, separate
-patch (2026-11-19) proposes narrowing the older `DLL0945` entry because
-Dell reuses that HID across ELAN and Synaptics pads and 100 kHz drops
-frames on an XPS 13 9310 Synaptics pad. That patch is not in 7.3.6 and
-does not touch `DELL0A86`. The hardware database entries found for
-`DELL0A86` are this ELAN touchpad on Inspiron 13 machines, not a second
-controller.
+### Verification
 
-## Phase 5: Call chain
-
-No semcode tools are available. Callers were traced with search.
-
-Modified object: the static table, consumed only by
-`i2c_acpi_lookup_speed()`.
-
-`i2c_acpi_find_bus_speed()` walks ACPI and is called while adapters are
-configured, not from a syscall hot path:
-- `i2c_dw_acpi_round_bus_speed()` → `i2c_dw_adjust_bus_speed()` →
-  `i2c_dw_fw_parse_and_configure()`, used by DesignWare platform, PCI,
-  and AMD ISP probe. On this laptop the DSDT node is `\_SB.PC00.I2C1`,
-  the Intel PCH controller. `i2c_dw_adjust_bus_speed()` takes
-  `min(acpi_speed, clock-frequency)` when both are set, so a forced 100
-  kHz wins over a 400 kHz firmware clock.
-- Also called from `i2c-amd-mp2-plat.c`, `i2c-synquacer.c`,
-  `i2c-ls2x.c`, `i2c-viai2c-zhaoxin.c`, `i2c-usbio.c`, and
-  `drivers/crypto/atmel-i2c.c`.
-
-The match runs only when `CONFIG_ACPI` is on and a slave with that HID
-is on the adapter. An unprivileged user does not invoke it directly; it
-runs at controller probe on the affected laptop. The same pattern is not
-duplicated elsewhere; this is the single speed-quirk table.
-
-## Phase 6: This tree
-
-`git describe HEAD` is `v7.3.6`. `Makefile` is `VERSION = 7`,
-`PATCHLEVEL = 3`, `SUBLEVEL = 6`. Tag `v7.3` is 2026-10-18; `v7.3.6` is
-2026-11-23.
-
-The buggy configuration exists here: the 100 kHz table and
-`i2c_acpi_lookup_speed()` are present, and `DELL0A86` is absent (`git
-grep`). Context around `DLL0945` / `ELAN0678` / `ELAN06FA` matches the
-patch. `git apply --check` returned clean. No other fix for this HID is
-in the file. The v7.4 C99 rewrite and the separate `ASUE140D` entry are
-not prerequisites.
-
-## Phase 7: Subsystem
-
-I2C core ACPI helper, `drivers/i2c/i2c-core-acpi.c`. Criticality is
-**IMPORTANT** for laptop input, not core mm/vfs. The file is actively
-maintained (several fixes already in 7.3), and the quirk table is the
-stable place new bad touchpad IDs go.
-
-## Phase 8: Impact and risk
-
-Affected users: owners of machines whose ACPI namespace contains
-`DELL0A86`. Public probes tie that HID to the ELAN `04F3` touchpad on
-Dell Inspiron 13 systems, including the 5310. Everyone else is
-unaffected.
-
-Trigger: every boot that probes the I2C adapter behind that device, when
-ACPI asked for 400 kHz. The failure is intermittent and lasts tens of
-seconds, so it is easy to hit during normal use and hard to catch in a
-short test. Not a privilege boundary.
-
-Failure mode: the pointing device becomes severely sluggish. Not a
-panic, deadlock, or data corruption. Severity for those users is
-**HIGH** as a broken primary input device, **MEDIUM** against the
-crash/corruption bar.
-
-Benefit: restores usable pointer movement on hardware that already ships
-and already has an independent user report. Risk: one line on an
-existing match, no-op without the HID, same clock-down already accepted
-for four other IDs in this file. The shared-bus slowdown is real and is
-what the author tested. Benefit outweighs risk.
-
-## Phase 9: Synthesis
-
-For backporting:
-- Real, reproduced input failure on shipping hardware, with a 2021
-  report of the same model and symptom.
-- Maintainer ack (Mika), reviewer agreement (Andy), merged by the I2C
-  maintainer for v7.4.
-- Author posted the DSDT and the 400000→100000 kernel log, and retested
-  through S4.
-- One line, applies cleanly, infrastructure already in 7.3.6.
-- Explicit stable exception: a hardware quirk for an existing driver.
-
-Against:
-- Not a crash, leak, or security bug.
-- Root cause of the smoothing is still unknown; this only clocks the bus
-  down.
-- The reddit post does not itself name the ACPI or USB IDs.
-- A different HID in this same table (`DLL0945`) later turned out to be
-  reused and to hurt a touchpad that did not need 100 kHz. Nothing found
-  shows that reuse for `DELL0A86`.
-
-Unresolved: no commit SHA in this tree, so `b4 dig` was not run; the
-thread was read from archives. No proof was found that `DELL0A86`
-appears on a non-ELAN device.
-
-Stable rules:
-1. Obviously correct and tested: **PASS**. Same table entry as the
-   existing IDs; author tested it; maintainers acked and merged it.
-2. Fixes a real bug that affects users: **PASS**. Intermittent unusable
-   touchpad on the Inspiron 13 5310.
-3. Important issue: **PASS** under the hardware-quirk exception. The
-   device is intermittently unusable. It is not a system crash.
-4. Small and contained: **PASS**. One line, one file.
-5. No new features or APIs: **PASS**.
-6. Applies to this tree: **PASS**. `git apply --check` succeeded on
-   v7.3.6.
-
-Exception category: hardware quirk / ACPI device-ID workaround for an
-existing I2C core helper.
-
-## Verification
-
-- [Phase 1] Parsed the supplied message: no `Fixes:`, no `Cc: stable`,
-  `Acked-by` Mika Westerberg, `Signed-off-by` YuXin Xiao and Andi Shyti,
-  reddit `Link`, msgid `20260824181559.146133-1-xiaoyueyoqwq@gmail.com`.
-- [Phase 2] Diff is one added initializer, `{ "DELL0A86", 0 }`, in
-  `i2c_acpi_force_100khz_device_ids`. Local table at
-  `drivers/i2c/i2c-core-acpi.c:359-378` has `DLL0945`, `ELAN0678`,
-  `ELAN06FA`, `ELAN1300` and not `DELL0A86`. Match at lines 399-400 sets
-  `I2C_MAX_STANDARD_MODE_FREQ`. That macro is 100000 in
-  `include/linux/i2c.h`.
-- [Phase 2] `acpi_match_device_ids()` returns 0 on match
-  (`drivers/acpi/bus.c:1099-1102`).
-- [Phase 3] `git blame -L 346,400`: table introduced by `bfd74cd1fbc02`;
-  later IDs `0b7c9528facdb`, `9998e388be993`, `9e9762e578db7`. `git
-  merge-base --is-ancestor` confirms `bfd74cd1fbc02` and `9e9762e578db7`
-  are in `HEAD`.
-- [Phase 3] `git log --author="YuXin Xiao" -- drivers/i2c/` is empty in
-  this tree. `MAINTAINERS` lists Andi Shyti as I2C maintainer.
-- [Phase 4] Lore via `lore.kernel.org` was blocked by Anubis. Full v1–v4
-  thread read from lore.landau.one. Mika acked; Andy agreed and
-  requested the DSDT; author posted `_HID` `DELL0A86` and speed
-  `0x00061A80`; Andi merged it. v7.4 pull `atfu5GAnLLhoGn9N` includes
-  the commit and is based on v7.3-rc1.
-- [Phase 4] Reddit JSON: Inspiron 13 5310, sticky cursor for tens of
-  seconds, created `1622888301` (2021-06-05). Body does not contain
-  `DELL0A86`, `04F3`, or `3185`.
-- [Phase 4] linux-hardware.org lists `DELL0A86:00 04F3:Touchpad` on four
-  Dell Inspiron 13 probes. No stable-list hit for this HID. The Nov 2026
-  `DLL0945` narrowing patch is a different ID and is not in this file.
-- [Phase 5] Callers of `i2c_acpi_find_bus_speed`: DesignWare
-  (`i2c_dw_adjust_bus_speed` from platform, PCI, and AMD ISP probe),
-  plus amd-mp2, synquacer, ls2x, zhaoxin, usbio, and atmel-i2c.
-  DesignWare takes the minimum of ACPI speed and `clock-frequency`.
-- [Phase 6] `git describe HEAD` → `v7.3.6`. `v7.3` is 2026-10-18,
-  `v7.3.6` is 2026-11-23, `v7.3-rc1` is 2026-08-30. `git grep DELL0A86`
-  on this file: absent. `git apply --check` of the hunk:
-  `APPLY_CHECK_OK`.
-- [Phase 8] Failure is intermittent severe pointer lag on this HID, not
-  an oops. Quirk is a no-op unless the HID is present.
-- UNVERIFIED: upstream commit SHA inside this git checkout (`b4 dig` not
-  run). UNVERIFIED: that no unlisted product reuses `DELL0A86` for a
-  touchpad that is fine at 400 kHz. Neither gap changes the verdict: the
-  line matches the quirk mechanism already shipped in 7.3.6, and the
-  tested machine is the one the ID is documented on.
+- **Phase 1:** A path-limited subject search located the upstream
+  commit. `git show` verified its author, body, two links, and trailers.
+- **Phase 2:** `git show --numstat` and the full diff verified one
+  insertion per file. Reading both descriptors established the clock,
+  properties, and serial match data.
+- **Phase 3:** Targeted `git blame`, `git show`, release-tag ancestry
+  checks, and path-limited file, author, and symbol-history searches
+  established the sibling ID’s origin and the local prerequisites.
+  `MAINTAINERS` verified the reviewer and maintainer roles.
+- **Phase 4:** `b4 dig -c`, `-a`, `-w`, and `-m` verified the patch
+  identity, revision, recipients, and all three messages. Direct lore
+  web requests failed. Reading the downloaded thread and its public
+  mirror recovered the discussion. An initial archive-client
+  configuration error was resolved before running the report, series,
+  and stable-list searches. The cited historical commit was verified
+  from Git.
+- **Phase 5:** Semcode was unavailable. Source searches and function-
+  body reads traced both tables through ACPI matching, platform probing,
+  and serial registration. They also verified the generic enumeration
+  fallback and the two sibling mappings.
+- **Phase 6:** `git describe`, the Makefile, blob comparison, indexed
+  apply check, and local history verified the target and applicability.
+  The checkout’s `.config` disables both relevant options. I enabled
+  them in an isolated build. An initial temporary source copy exhausted
+  available `/tmp` inodes; a smaller staging layout succeeded. Both
+  output objects were x86-64 ELF files containing `AMDI0021`. The
+  temporary files were removed and the two checkout files remained
+  clean.
+- **Phase 7:** Separate 20-commit path-limited histories verified
+  activity in ACPI and 8250.
+- **Phase 8:** Kconfig, exact-ID comparisons, probe code, and the
+  author’s test support the population, trigger, and functional-impact
+  assessment. I did not independently run the hardware loopback.
+- **Phase 9:** I checked the local stable rules, confirmed the candidate
+  is in mainline history, and applied the explicit device-ID provision
+  to this tree.
 
 **YES**
 
- drivers/i2c/i2c-core-acpi.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/acpi/acpi_apd.c           | 1 +
+ drivers/tty/serial/8250/8250_dw.c | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/drivers/i2c/i2c-core-acpi.c b/drivers/i2c/i2c-core-acpi.c
-index 37d1309e93b59..55830f629785b 100644
---- a/drivers/i2c/i2c-core-acpi.c
-+++ b/drivers/i2c/i2c-core-acpi.c
-@@ -371,6 +371,7 @@ static const struct acpi_device_id i2c_acpi_force_100khz_device_ids[] = {
- 	 * the device works without issues on Windows at what is expected to be
- 	 * a 400KHz frequency. The root cause of the issue is not known.
- 	 */
-+	{ "DELL0A86", 0 },
- 	{ "DLL0945", 0 },
- 	{ "ELAN0678", 0 },
- 	{ "ELAN06FA", 0 },
+diff --git a/drivers/acpi/acpi_apd.c b/drivers/acpi/acpi_apd.c
+index e7366fcb76eeb..9fc667d6776c8 100644
+--- a/drivers/acpi/acpi_apd.c
++++ b/drivers/acpi/acpi_apd.c
+@@ -256,6 +256,7 @@ static const struct acpi_device_id acpi_apd_device_ids[] = {
+ 	{ "AMDI0015", APD_ADDR(wt_i3c_desc) },
+ 	{ "AMDI0019", APD_ADDR(wt_i2c_desc) },
+ 	{ "AMDI0020", APD_ADDR(cz_uart_desc) },
++	{ "AMDI0021", APD_ADDR(cz_uart_desc) },
+ 	{ "AMDI0022", APD_ADDR(cz_uart_desc) },
+ 	{ "HYGO0010", APD_ADDR(wt_i2c_desc) },
+ #endif
+diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
+index 51d026f20825a..4588e9cf0389d 100644
+--- a/drivers/tty/serial/8250/8250_dw.c
++++ b/drivers/tty/serial/8250/8250_dw.c
+@@ -910,6 +910,7 @@ static const struct acpi_device_id dw8250_acpi_match[] = {
+ 	{ "8086228A", (kernel_ulong_t)&dw8250_dw_apb },
+ 	{ "AMD0020", (kernel_ulong_t)&dw8250_dw_apb },
+ 	{ "AMDI0020", (kernel_ulong_t)&dw8250_dw_apb },
++	{ "AMDI0021", (kernel_ulong_t)&dw8250_dw_apb },
+ 	{ "AMDI0022", (kernel_ulong_t)&dw8250_dw_apb },
+ 	{ "APMC0D08", (kernel_ulong_t)&dw8250_apmc0d08 },
+ 	{ "BRCM2032", (kernel_ulong_t)&dw8250_dw_apb },
 -- 
 2.53.0
 
