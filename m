@@ -1,60 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873704;
-	b=2MvSUg4HOXkwFeuDDhIukisEg2gyR8n6/r4ADRkyX8aOjhfRCEh+8/zldPRNnB0OqNA0
-	 xJXEE3VKd4RbyWS0vXpF6YZnD/jaY5bHM2EdKrXw3R35SJsfZg6xJEc4mHNdyLt6N1six
-	 aHpIiOIOe9A9OPuRv/RenL/1AZP7uHSqIekoqmXMsmE8nOjiTYLM8mGle3WpS2T/CznTd
-	 tYC38wVJQ5g+Q0bxE74GaVCzDFOiu0E7x0ArE7TNGBC9dvLuG8TKij6GJ2aDTAp7eIP/j
-	 Nc/JRNI64ZfnEwttbKFqaqpWqOEYsaZmlBkHzvnlhpMf93bOSJEU8SBvSwTXxzTp5rw==
+	t=1797873734;
+	b=iZe/hRq224QRhpvfRsQdOPOmBsUe7nyf1+zpdu9RPt2/Us66VfkSjHu83R/m/XVqcBcT
+	 vFltNgj60TnRbl/5WO2qxWGuRdFz8VfykXj7/h1CpWGaAuJRFtRxIxHgwYHunDst+4sZb
+	 q6ZbE1LYAm0bv5SEzS2x8EKw8Mj9uEczsFzp0FqbENerQlhidQoE/wgSGmzKQ7GZJiheL
+	 IPe/haWDb33wbsgU02FslbTat4a1NQlxrluIOb5A8eGr7s9nc9HwfFHkiTQU9gp20do9O
+	 lf7oqTlTUfJYVupL+cvbSFv0fRE51MEer39q5I24Uk3i2Fn9gLIcn69pCDrUhKMn66g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873704;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=rJyEOf3/P6vDSE9oI0Ik0uBAi7HwwXaPeUvB9JuCgY8=;
-	b=Q3Apb3fOgUBudsRh5PtXYZ4ZDiMIpVDmeFAqmZ55PqRWKFXwJgdrs7FREDblmu3IeG2h
-	 C1OOFLKpYQlxFB8H3nwXXWtyLluEuQQIgXCl4Sdp4Vt+lHYqhnpMTdkB3QbKBzSRPV5wy
-	 HS2KPKT7fOjvU/xM0VduaZfOPCL9I5By/QPydzu1GF/tAXOixRIM2ajTe2Z8rRrJHqw4v
-	 cGrGklwIzwXSZSFsvvP145ZJQ+vPrfMqtnxmiN5HNGr8+MawtQT105jVrVmHFe4ql5Fdf
-	 4o920Unm6Enmq9f52e6dzH3VloTH/tIk2dKTrA4KNyn60HBlzZfeGoYNru5VkmwSeqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873734;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=F4YJerAb2m9BN6COQQ6IlHRwqv92Sy9TYfHpNgy1I44=;
+	b=i6C7Hy5//YOYW+MfukMP+BCWXzY+AKSaf+8HhBrYUPtS/zYgpaE69gAloO16cfoNEahS
+	 f8/uhw2T/Euk/tizTw7yQxo4vetdBB1gn5hcxUO3OzKBGlwegxnEfAvaXNDkqFdNx5B4v
+	 tmJfH93zarDGlOA9iSkFGO0a/LyI++Nb/Nq3xbXtuZGitCYK8IGmKmddFUJJfV6BXbeRL
+	 l7wsDN/FyXAQBxuNIBHwDBwWZbmdvQwlxy82Ly+OXI7+iiDlvijM6L6dBnnAuzgf+6uwI
+	 xxRk/3iakjiNLHaA2NJQDPS68Eek+V5ODRQiQkIWgQaJnSaCqcAphVeq6eQ+Zzk81mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSLKqu8N;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="ma8qE8+/";
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9299606EB3F;
-	Mon, 21 Dec 2026 17:21:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 886F5606A636;
+	Mon, 21 Dec 2026 17:22:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 886F5606A636
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSLKqu8N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FBB81F00ACA;
-	Mon, 21 Dec 2026 17:21:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873704;
-	bh=rJyEOf3/P6vDSE9oI0Ik0uBAi7HwwXaPeUvB9JuCgY8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XSLKqu8NDoFK1esooaVg4VAHHUuc1lHo8kpnZo2NnuVz22UUoQbVww1RLMo21IhSO
-	 DM5rUeTxkVVaSZzERG9iAw1kYD2fnUgxI712KW+7uHmXBKsub9Evqylgk7OVl80E+o
-	 E1+J7wfeUBjO+1JEvFzg2a19vhvmREH66UcYihKMePVPOavirRQ3tEf+e4/v7UWE43
-	 4/v9aP6NReXJB/Umys4/5boRHTZoy7XicOV/gcsoyTAz4GduVnitBnnQG4YeNcF5UC
-	 J2h6wwee10D84J2T+N06P1ZVoFXX+ER4ysZFGqD+fEkjFEmJsC4m+Kl7DRhM1D4Gas
-	 WlKFcu4e+fLZg==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Dirga Yuza <dirgayuza123@gmail.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
-	Sasha Levin <sashal@kernel.org>,
-	rafael@kernel.org,
-	linux-acpi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] ACPI: video: add backlight=native DMI quirk on Acer Nitro AN515-58
-Date: Mon, 21 Dec 2026 11:53:10 -0500
-Message-ID: <20261221171316.1184659-275-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ma8qE8+/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797873734; x=1829409734;
+  h=message-id:subject:from:to:cc:date:in-reply-to:
+   references:content-transfer-encoding:mime-version;
+  bh=F4YJerAb2m9BN6COQQ6IlHRwqv92Sy9TYfHpNgy1I44=;
+  b=ma8qE8+/8/u4OjaRfUCZk25RjtZQBk8KhHZ9iBgHKhQv0aLBMBhnVO0B
+   cUwOWY0nnUo4/v10bAn6o2iD6VZjsIlHQYtKurl7KokjVKL7Q+nbXUa7r
+   MHLbUymP+UIdrGpVximwwprZOQYLef6FyU2d3xIx9/FhnVelO5plpbDR7
+   Q419yF0s3ZLL7XXAR+ebypP2byrZwbLaUEpVrevh9O7AnKmAVEYrXcqlz
+   mc4xFI5uJkGXx/TqAYtfbZhPTiR0+MGR5hGx8ov3GojFV2/tYLUBXKpis
+   tSOHpdbR3cIIPddgjehDBdjZkqeBEReAFWHmiLusQG3qrDwTabGEvK5J7
+   w==;
+X-CSE-ConnectionGUID: UyePZZIbTy+20FaQrGQhqw==
+X-CSE-MsgGUID: RgEa4uH8RgmI9wQoz0/ISw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6870661"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6870661"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 09:22:13 -0800
+X-CSE-ConnectionGUID: mEkE52d6T/Gh4vqCvVPSvQ==
+X-CSE-MsgGUID: yK3k9kuESOO+qliaWujjPQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18690366"
+Received: from ettammin-mobl3.ger.corp.intel.com ([10.245.245.197])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 09:22:10 -0800
+Message-ID: <89d15fb1644725ab1fd6d1b1dbe007ec013ae476.camel@linux.intel.com>
+Subject: Re: [BUG] ACPI: Persistent GPE 0x6F interrupt storm on ASUS N6506MJ
+ (Meteor Lake), two pending GPIO SCI sources
+From: Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
+To: Theodore Winterbottom <TheodoreWinterbottom20661@outlook.com>, Andy
+ Shevchenko <andriy.shevchenko@intel.com>
+Cc: Andy Shevchenko <andy.shevchenko@gmail.com>,
+ "linux-acpi@vger.kernel.org"	 <linux-acpi@vger.kernel.org>,
+ "linux-gpio@vger.kernel.org"	 <linux-gpio@vger.kernel.org>,
+ "rafael@kernel.org" <rafael@kernel.org>,  "lenb@kernel.org"	
+ <lenb@kernel.org>, "mika.westerberg@linux.intel.com"	
+ <mika.westerberg@linux.intel.com>, "andy@kernel.org" <andy@kernel.org>
+Date: Mon, 21 Dec 2026 18:22:07 +0100
+In-Reply-To: <BY5PR12MB5511761EB0252A5BE1F41448F95D2@BY5PR12MB5511.namprd12.prod.outlook.com>
+References:
+	 	<BY5PR12MB5511DCDA81590EB57E7F9F40F9512@BY5PR12MB5511.namprd12.prod.outlook.com>
+						 <ax6sDfTWg6xmFj29@ashevche-desk.local>
+						 <CAHp75VdUwPzTNmL7_+7JxZzuMi1WS+0RcPti0Yjm9eg75aHr7Q@mail.gmail.com>
+						 <BY5PR12MB551130360898CD468C689067F9502@BY5PR12MB5511.namprd12.prod.outlook.com>
+						 <ax_ff6gjLQy88GgA@ashevche-desk.local>
+						 <BY5PR12MB55111AE82D3AA69EB7ACBA72F9502@BY5PR12MB5511.namprd12.prod.outlook.com>
+						 <BY5PR12MB5511B1195A42117233A2CBAEF95F2@BY5PR12MB5511.namprd12.prod.outlook.com>
+		 <665a283a5516217a16ece64849aa05908e276d12.camel@linux.intel.com>
+		 <BY5PR12MB5511761EB0252A5BE1F41448F95D2@BY5PR12MB5511.namprd12.prod.outlook.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -64,315 +97,159 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-From: Dirga Yuza <dirgayuza123@gmail.com>
+Hi Theodore,
 
-[ Upstream commit efed63bc78ede446f8bdc3b7b1730882016d332d ]
+Thanks for uploading.
 
-The Acer Nitro AN515-58 requires the same quirk entry as AN515-46, since
-its firmware also advertises the NVIDIA WMI EC backlight GUID. However,
-on this hybrid graphics setup, the internal display is wired to the
-Integrated GPU (Intel Iris Xe Graphics).
+This dump pretty much confirms its firmware issue. To sum up:
+1. RP12 (the dGPU slot) has specified GPE 0x6F in its _PRW() method,
+yet this GPE has nothing to service RP12 wake - see _L6F in 'dsdt.dsl'.
+2. Two pads, GPP_B_20 and GPP_D_23 linked to GPE 0x6F, are constantly
+asserted but nothing can service them (_L6F method again). They cause
+interrupt storm once corresponding GPE is enabled by the OS.
 
-As a result, the nvidia_wmi_ec_backlight driver fails to probe, leaving
-no backlight device registered and rendering the brightness keys and
-desktop brightness slider non-functional.
+I found more related issues, three of them on N6506 laptop family:
+https://discussion.fedoraproject.org/t/nvidia-gpu-not-detected-on-laptop-fe=
+dora-42-dmesg-shows-nvrm-no-nvidia-gpu-found/154696/19
+https://bugzilla.kernel.org/show_bug.cgi?id=3D221668
+https://discussion.fedoraproject.org/t/vivobook-pro-15-oled-issues-with-sle=
+ep-on-fedora-41-and-40/133875/9
+https://bugs.launchpad.net/ubuntu/+source/linux/+bug/2126636
 
-Setting acpi_backlight=native allows intel_backlight to register its
-backlight interface and restoring brightness control. Add a DMI
-quirk entry so this model uses the native backlight by default.
+But, to be fair, I don't see vendor stating Linux support for these
+laptops. IMO, a proper fix belongs in the firmware itself but its up to
+OEM.
 
-Signed-off-by: Dirga Yuza <dirgayuza123@gmail.com>
-Link: https://patch.msgid.link/20260911143306.49015-1-dirgayuza123@gmail.com
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+As a workaround, I recommend adding 'acpi_mask_gpe=3D0x6F' kernel
+parameter and disabling RP12 wakeup, so interrupt storm and instant
+s2idle resume respectively no longer appear.
+Given your config, side-effects are unlikely but something might break.
 
-LLM Generated explanations, may be completely bogus:
+Thanks,
+Alan
 
-**Backport `efed63bc78ede` to the checked-out v7.3.6 tree.** On the
-reported Acer Nitro AN515-58, the default backlight selection leaves the
-user unable to adjust panel brightness. The author reports that
-`acpi_backlight=native` restores it. This eight-line quirk selects that
-same setting automatically for the matching laptop. The patch applies
-cleanly, and the patched source compiles against the local kernel
-configuration. [Original hardware report](https://lore-
-kernel.gnuweeb.org/linux-
-acpi/20260911143306.49015-1-dirgayuza123@gmail.com/T/)
-
-### Phase 1 — Commit message forensics
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `ACPI: video`. Action `add`. The stated intent
-is to select native backlight control by default on the Acer Nitro
-AN515-58. |
-| 1.2 Tags | `Signed-off-by: Dirga Yuza <dirgayuza123@gmail.com>` ·
-`Link:
-https://patch.msgid.link/20260911143306.49015-1-dirgayuza123@gmail.com`
-· `Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>`. These
-are the complete commit trailers. |
-| 1.3 Body | The author reports an Intel Iris Xe–wired internal panel,
-an unsuccessful NVIDIA WMI EC backlight probe, and no registered
-backlight device. Both the brightness keys and desktop slider stop
-working. Forcing native control restores `intel_backlight` and
-brightness adjustment. The message gives no affected kernel version,
-probe error code, or firmware trace. |
-| 1.4 Hidden fix | The subject says “add,” but the body documents a
-failure and a working override on existing hardware. The addition makes
-that workaround the default. |
-
-### Phase 2 — Diff analysis
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/acpi/video_detect.c`, with 8
-additions and 0 deletions. One hunk adds an initializer to
-`video_detect_dmi_table[]`. No function body changes. |
-| 2.2 Before and after | Previously the AN515-58 had no entry in this
-table and proceeded to autodetection by default. The new entry invokes
-`video_detect_force_native()` when both vendor and product match. During
-normal initialization, the selector then returns `acpi_backlight_native`
-ahead of the NVIDIA EC choice. An explicit command-line choice still has
-higher priority. |
-| 2.3 Mechanism | This is a firmware-selection quirk. The local detector
-queries the NVIDIA WMI brightness **source** and recognizes EC ownership
-only when the query succeeds and returns `WMI_BRIGHTNESS_SOURCE_EC`. The
-report establishes the failed probe and working override. It does not
-provide the raw source-query result from the laptop. |
-| 2.4 Quality | The callback sets the same backlight type as the working
-boot option. The entry follows the neighboring Acer quirk and changes no
-shared algorithm. The scope caveat is that `DMI_MATCH` uses substrings,
-so product-name suffix variants also match. [Selection
-order](/home/sasha/linux-cve/drivers/acpi/video_detect.c:1037) · [DMI
-matching](/home/sasha/linux-cve/drivers/firmware/dmi_scan.c:847) |
-
-### Phase 3 — Git history
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `fe7aebb40d42b` introduced NVIDIA EC detection. Ancestry
-places it after v6.0 and in v6.1-rc1. `3bd6bce36975f` introduced the
-native callback, and `525ba51157ac6` added the neighboring AN515-46
-entry. All three are ancestors of local `HEAD`. This dates the selection
-mechanism. The first release affected on the AN515-58 itself is
-unverified. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. |
-| 3.3 File history | The local history includes analogous Acer, HP and
-Dell native-backlight quirks. The more recent `3d7ed9b8ef47b` fixes PCI
-reference handling in the same file. The candidate changes only the
-table entry. |
-| 3.4 Author | A path-limited author search through the candidate found
-only this commit by Dirga Yuza under `drivers/acpi`. Local `MAINTAINERS`
-lists Rafael J. Wysocki as ACPI maintainer and Len Brown as reviewer.
-Wysocki signed off the commit. [ACPI maintainers](/home/sasha/linux-
-cve/MAINTAINERS:278) |
-| 3.5 Prerequisites | The DMI table, callback, native enum value,
-selection logic, and neighboring context all exist locally. No
-prerequisite patch or adaptation is needed. |
-
-### Phase 4 — Mailing-list investigation
-
-| Step | Record: |
-|---|---|
-| 4.1 Original discussion | `b4 dig` matched the patch ID. Its revision
-search found one v1 dated September 11, 2026. The retrieved mailbox and
-archive mirror contain the submission with zero replies. There was no
-NAK, requested revision, or reviewer stable nomination in that thread.
-[Original thread](https://lore-kernel.gnuweeb.org/linux-
-acpi/20260911143306.49015-1-dirgayuza123@gmail.com/T/) |
-| 4.2 Recipients | `b4 dig -w` and the mail headers identify Rafael J.
-Wysocki and Len Brown as direct recipients. The author copied `linux-
-acpi` and `linux-kernel`. The commit has the maintainer’s sign-off and
-no independent `Reviewed-by` or `Tested-by` trailer. |
-| 4.3 Bug report | The submission itself records the symptoms and
-successful boot-option workaround. It links no separate bug tracker or
-sanitizer report. The number of affected users is unknown. |
-| 4.4 Series | The archive and `b4` identify a standalone `[PATCH]`. An
-author-and-subject search found one matching ACPI submission. |
-| 4.5 Stable discussion | A stable-list message about the AN515-46
-mentions the AN515-58 as a sibling with the same failure mode. The
-search found no separate nomination or objection specific to this
-candidate. [Stable-list message](https://lore-
-kernel.gnuweeb.org/stable/20261019135441.1420968-190-sashal@kernel.org/)
-|
-
-### Phase 5 — Code semantics and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 Changed functions | None. The existing functions that give the new
-table entry its effect are `video_detect_force_native()` and
-`__acpi_video_get_backlight_type()`. |
-| 5.2 Callers | On the first backlight-type query, the selector calls
-`dmi_check_system(video_detect_dmi_table)`. The DMI walker invokes the
-callback on a match. Both Intel backlight registration and NVIDIA WMI
-probe consult this selector. [Detector
-initialization](/home/sasha/linux-cve/drivers/acpi/video_detect.c:1013)
-|
-| 5.3 Callees | The quirk callback assigns `acpi_backlight_native` and
-returns zero. The Intel driver checks
-`acpi_video_backlight_use_native()` before calling
-`backlight_device_register()`. The NVIDIA probe checks the selected type
-and can return on a brightness-level query error before registering its
-device. [Intel registration](/home/sasha/linux-
-cve/drivers/gpu/drm/i915/display/intel_backlight.c:946) · [NVIDIA
-probe](/home/sasha/linux-cve/drivers/platform/x86/nvidia-wmi-ec-
-backlight.c:90) |
-| 5.4 Reachability | Intel connector registration calls
-`intel_panel_register()`, which calls
-`intel_backlight_device_register()`. Provider selection happens during
-device registration. An ordinary desktop user encounters the consequence
-afterward when trying to adjust brightness. [Connector
-registration](/home/sasha/linux-
-cve/drivers/gpu/drm/i915/display/intel_connector.c:154) · [Panel
-registration](/home/sasha/linux-
-cve/drivers/gpu/drm/i915/display/intel_panel.c:607) |
-| 5.5 Similar patterns | The local table already groups native overrides
-for machines with unsuitable NVIDIA EC backlight selection, including
-the Dell G15 5515, HP OMEN 16-n0xxx, and Acer Nitro AN515-46. [Existing
-quirk group](/home/sasha/linux-cve/drivers/acpi/video_detect.c:887) |
-
-### Phase 6 — Applicability to the checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 Local code | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138e`. Its ACPI video detector contains the relevant selection
-path and has no AN515-58 entry. |
-| 6.2 Application | The local file and the candidate’s parent have the
-identical Git blob `e3b69f876d247`. `git apply --check --index` passed.
-A temporary copy of the patched file compiled to an x86-64
-`video_detect.o` against the local configuration, and the object
-contains the new model string. |
-| 6.3 Equivalent fix | The model-specific ACPI video history search
-found none. There is an AN515-58 entry in `acer-wmi.c`, but its data
-sets `predator_v4` and `pwm`. It does not select the ACPI backlight
-provider. [Existing Acer platform quirk](/home/sasha/linux-
-cve/drivers/platform/x86/acer-wmi.c:458) |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **IMPORTANT.** ACPI video selects the system’s
-backlight provider. This change affects that decision only for matching
-DMI strings. |
-| 7.2 Activity | The latest 20 local `drivers/acpi` commits include
-active fixes to video, platform profiles, PCI, and ACPICA. The video
-detector’s own history shows repeated use of this model-specific quirk
-mechanism. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Population | Users of matching Acer Nitro AN515-58 systems with
-the reported Intel-driven panel and ACPI video/backlight support. |
-| 8.2 Trigger | Normal device initialization with default provider
-selection is sufficient on the reported configuration. No privileged
-user action or timing race is required. Frequency across firmware and
-hardware variants is unverified. |
-| 8.3 Severity | **MEDIUM.** The reported failure removes both ordinary
-ways to adjust internal panel brightness. The author demonstrated the
-functional impact and recovery with the native override. |
-| 8.4 Benefit and risk | **High benefit for affected users, low
-regression risk.** The quirk restores a routine laptop function without
-a boot parameter. The main residual uncertainty is coverage of variants
-sharing the product-name substring. An explicit boot override remains
-available. |
-
-### Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** a concrete hardware failure, a reported
-working override, matching local code, an established callback, a clean
-application, and a successful object build. **Residual risk:** hardware
-coverage beyond the reported configuration is unknown. I did not boot
-the patched kernel on an AN515-58. |
-| 9.2 Stable checklist | **1. Correct and tested — PASS.** The quirk
-selects the author-tested setting, and the patched object builds. **2.
-Real user bug — PASS.** Keys and slider lose brightness control. **3.
-Important issue — PASS.** Complete loss of panel brightness adjustment
-qualifies as a hardware quirk under the local rules. **4. Small and
-contained — PASS.** Eight added lines in one table. **5. No new feature
-or API — PASS.** The existing provider and callback are reused. **6.
-Applies locally — PASS.** Identical preimage and successful apply check.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:9) |
-| 9.3 Exception | Model-specific hardware workaround for an existing
-driver. The local stable rules explicitly include hardware quirks. |
-| 9.4 Decision | Include the commit unchanged in the checked-out v7.3.6
-tree. |
-
-### Verification
-
-- **Phase 1:** Established the checkout from `git describe`, `HEAD`, and
-  the Makefile. Located the candidate by its exact subject in
-  `drivers/acpi/video_detect.c` and read its full commit message and
-  trailers.
-- **Phase 2:** Inspected the complete diff, `--numstat`, the parent’s
-  table and callback, the selector precedence, and the DMI matcher.
-  Confirmed one initializer, two substring matches, and no function
-  changes.
-- **Phase 3:** Ran line-limited blame, inspected the originating and
-  neighboring commits, checked ancestry with `git merge-base --is-
-  ancestor`, and searched path-limited file, function, and author
-  history. Checked the ACPI maintainer listing.
-- **Phase 4:** The initial `b4 dig` request returned HTTP 503. The retry
-  and `-a`, `-w`, and mailbox retrieval succeeded. Direct lore web
-  requests were blocked; the archive mirror independently confirmed the
-  message, recipient list, zero replies, and stable-list cross-
-  reference.
-- **Phase 5:** Semcode was unavailable. Used source searches and
-  function bodies to trace DMI dispatch, Intel connector-to-backlight
-  registration, NVIDIA probe exits, and the existing userspace
-  brightness attribute.
-- **Phase 6:** Compared Git blob IDs, checked the patch against the
-  index, searched for an equivalent model fix, compiled the candidate
-  source with local Kbuild, and inspected the resulting object.
-- **Phase 7:** Read `MAINTAINERS` and the latest 20 path-limited
-  subsystem and file commits to verify ownership, activity, and
-  comparable quirks.
-- **Phase 8:** Cross-checked the author’s hardware report against
-  Kconfig, the registration paths, and DMI matching semantics. The
-  laptop’s raw WMI response, exact probe error, and behavior across all
-  matching variants remain unverified.
-- **Phase 9:** Read the checkout’s stable rules and confirmed the
-  candidate is in mainline history. Hardware validation rests on the
-  author’s reported native-override result. Local validation covered
-  application and compilation.
-
-**YES**
-
- drivers/acpi/video_detect.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/drivers/acpi/video_detect.c b/drivers/acpi/video_detect.c
-index e3b69f876d247..3037fd18d4206 100644
---- a/drivers/acpi/video_detect.c
-+++ b/drivers/acpi/video_detect.c
-@@ -929,6 +929,14 @@ static const struct dmi_system_id video_detect_dmi_table[] = {
- 		DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN515-46"),
- 		},
- 	},
-+	{
-+	 .callback = video_detect_force_native,
-+	 /* Acer Nitro AN515-58 */
-+	 .matches = {
-+		DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
-+		DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN515-58"),
-+		},
-+	},
- 
- 	/*
- 	 * x86 android tablets which directly control the backlight through
--- 
-2.53.0
-
+On Thu, 2026-12-17 at 20:44 +0000, Theodore Winterbottom wrote:
+> Hi Alan,
+>=20
+> Thank you for reviewing the findings and providing your
+> interpretation.
+>=20
+> Your explanation regarding the underlying GPIO sources remaining
+> pending while the aggregate GPE status is cleared is consistent with
+> my experimental observations.
+>=20
+> I have uploaded the requested ACPI dump to the openSUSE Bugzilla
+> report:
+>=20
+> https://bugzilla.suse.com/show_bug.cgi?id=3D1295382
+>=20
+> The dump contains 48 tables, including the DSDT and all 25 collected
+> SSDTs. Only the MSDM table was excluded for privacy. All applicable
+> table checksums have been verified.
+>=20
+> ASUS Executive Care has also agreed to consult its R&D team regarding
+> the physical GPIO assignments and intended firmware configuration. I
+> have submitted the relevant technical questions.
+>=20
+> Thank you for pointing me toward NVIDIA issue #905. I would be happy
+> to test any relevant patches or perform additional diagnostics
+> following your review of the ACPI tables.
+>=20
+> Best regards,
+> Theodore Winterbottom
+>=20
+> ________________________________________
+> From: Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
+> Sent: Thursday, December 17, 2026 13:48
+> To: Theodore Winterbottom; Andy Shevchenko
+> Cc: Andy Shevchenko; linux-acpi@vger.kernel.org;
+> linux-gpio@vger.kernel.org; rafael@kernel.org; lenb@kernel.org;
+> mika.westerberg@linux.intel.com; andy@kernel.org
+> Subject: Re: [BUG] ACPI: Persistent GPE 0x6F interrupt storm on ASUS
+> N6506MJ (Meteor Lake), two pending GPIO SCI sources
+>=20
+> Hi Theodore,
+>=20
+> Thank you for the extensive report, this really helps in diagnosing
+> issues.
+>=20
+> Based on your evidence, it looks like wrong firmware configuration,
+> at
+> least for Linux. The GPP_B_20, GPP_D_23 pads are always pending and
+> look like they belong in tier-2 GPEs, so they end up triggering SCI
+> once the 0x6F GPE is enabled but firmware offers essentially empty
+> control method (_L06F). This causes interrupt storm because pads are
+> not really serviced and OS only clears the 'aggregate' GPE status.
+>=20
+> The runtime-suspend of RP12 only triggers this storm because kernel
+> enables specified 0x6F GPE during transition.
+>=20
+> This begs the question if 0x6F GPE should be enabled at all, or is
+> the
+> proper control method missing. Checking Windows behavior would give
+> us
+> another perspective, although I'm inclined to think its not an issue
+> there.
+>=20
+> Also I found related issue but on Lenovo laptops. Might be worth a
+> look:
+> https://github.com/NVIDIA/open-gpu-kernel-modules/issues/905
+>=20
+> Regardless of the cause, I would like to look into ACPI tables. Can
+> you
+> provide full ACPI dump?
+>=20
+>=20
+> On Tue, 2026-12-15 at 10:59 +0000, Theodore Winterbottom wrote:
+> > Hi Andy and Alan,
+> >=20
+> > I have some additional experimental results to share following
+> > Andy's
+> > suggestions.
+>=20
+> [...]
+>=20
+> >=20
+> > **5. Questions and further investigation**
+> >=20
+> > Alan, I would particularly appreciate your perspective on the
+> > following:
+> >=20
+> > - What would be the preferred method of directly identifying the
+> > GPE
+> > responsible for the non-EC ACPI wakeup during s2idle?
+>=20
+> Usually checking /sys/firmware/acpi/interrupts is enough. But I think
+> your test already proves its 0x6F. If I understand correctly,
+> disabling
+> RP12 wakeup makes 0x6F GPE EN bit not set during suspend which
+> prevents
+> instant resume, regardless of pads config.
+>=20
+> > - Could the shared GPE mapping between GPP_B_20, GPP_D_22 and
+> > GPP_D_23 explain why enabling RP12 system wakeup results in
+> > immediate
+> > resume?
+>=20
+> yes as above
+>=20
+> > - Given that selectively disabling the GPE routing of GPP_B_20 and
+> > GPP_D_23 eliminates the runtime interrupt storm while retaining
+> > GPP_D_22, would a platform-specific workaround be appropriate, or
+> > should this be handled differently?
+>=20
+> I would check with ASUS folks first. And check behavior on Windows.
+>=20
+> > - Are there additional ACPI or PMC diagnostics that would help
+> > distinguish the remaining S0ix failure from the GPE-related
+> > problems?
+>=20
+> The S0ix issue you mention is unrelated IMO. I would investigate it
+> separately.
+>=20
+> [...]
+> >=20
+>=20
+> Thanks,
+> Alan
