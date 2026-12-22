@@ -1,75 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797965932;
-	b=V+GyGy0XaVUx++qT5LWTXpc+O123H5isf0qduzBlWIEC7EgSNoE1iJ/pBuQsMTDkc6u0
-	 BQcQ6Rztwl5pNeGqX0QHiyXWV/qdSFbY9nLu8R/XkPbh6xMA3VYdb/326FqhXkx+YLQH+
-	 AWvDRgscQLQFSmktmU/L/0Ve/P72dozCexU0ZyRhovMJXQu0eshXjuLfCUE3i56fNKN1v
-	 HkJRpnhwbAay8UxY1EGK9x5Off/ZL38JvbwMY0v3Wsj4m2FsqCi12WC2Uc4SV0LKgeHoH
-	 4dOb55AcX59UWpj1oI3VWPoBjFVPAKTddl+HoUO4XnR866hwt/EzcBx+IeDNxQwc3jQ==
+	t=1797977194;
+	b=eOpWDvPU4q8M6itD8f6w+wD2gdd06efT3Krlb0eL5lReDodIDj90DBpDzYlg7SRLG72S
+	 9KY09g8KNUWaNlenmeUjH08xQ12+DmbgAGsDHT0XyIgYKrCSpqurdjf8/P0TTXfvR71lE
+	 IWviXzAV+CaKhP5cenlO3C2t7NY1/tp44xocJGaA9pP8mShTyNzE8aQxC9NEJk9y4y+M+
+	 H+obIfJ72Bn9tW49FAMrzL/0bY5Ht/8/O/7BHmiuUxCptSA7JDZ5mXCa2g1Y1Uq6nDagV
+	 zFf4RDNkAwPDYZ1Ug30VEqi4NKmpYkkC3dO6Rj8HISipu6rJQW3ep4FNVsf2JHOiqhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797965932;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=ib1/7idG23RCYgVuWTIcJ8zkf/UpMVzFy50opsZPra8=;
-	b=g4ex/TJHWQag82gDfFVTaCZRYlVdTnFL4D8nF5r5gEsCoXZXMi1lYtwtb6n0SGs6/Kpq
-	 LIHc1+n2s1s9WNy8Nh2hNf61QJNaG9BRHFEcGnY6X9NBYjiiHpmaF17CKKYdMSJFcEuH7
-	 diN90nUSsiPngRvVnwI/yAXR5wd/5cUULGS5pBM5tlBFR6RVY/wYjG7W8hhI5ux3tZHxT
-	 cxKTjiRrtR3nze8Uk25Hakiu7gM2+4Mr9pByIbn+GC17MwGO0Y5JuL6XTui36qVz4ZD3m
-	 qp3MiDo6AVybrnsPyVl60cO4KGxmBqY/ZFLSlpZWPQyvq256kQg/WmXam8rfJYAVDhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797977194;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Dvbm5CaD605Mz+yvY4LBp6JqhrUAo3+12m48cPJWpnA=;
+	b=2MY5yuX+Z1DIcgRJb7OmweJoRv7Zr6Miwqxu7IXN4uM9jMwdhgV+PXFoJmlMnlJ19ulk
+	 XdsTxu8wylEpnqnQfRDc7h8UYBmPCi4TN9sHdwnm/pi7rtaUacHpVQFDaddhTDZa3DIIq
+	 rdFpzWr7fCtKQ/Rawiys+PcVsGGIV2f1U+MkvFcWCvF6+FOQqrxf26ieQVeENE1wvbZz1
+	 pT16JvsVE/Yv01/4oR6qnlMHX8fGv1/KUPk9tQLB5/qYWCvIlbL+L+7QrVGk9C7k3ueJX
+	 jXQHX5RPUXlQXyTOknopDN/yq77AE6IjAC4tKL4WIeWMV2UIyoVtDg07gf9fM12CBLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o1QTfFaA;
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGrARAaL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B5E606A334
-	for <linux-acpi@vger.kernel.org>; Tue, 22 Dec 2026 18:58:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37B5E606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 43C4B606A31A;
+	Tue, 22 Dec 2026 22:06:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=o1QTfFaA
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f51aeea895so15887295ad.3
-        for <linux-acpi@vger.kernel.org>; Tue, 22 Dec 2026 10:58:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797965931; x=1798570731; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ib1/7idG23RCYgVuWTIcJ8zkf/UpMVzFy50opsZPra8=;
-        b=o1QTfFaACUypejR5wT51C+ogxNGcY8IVSSWDje1+aXUh4OCrj7ea8OPGeUc26dFl8D
-         QtUbcA5Igaj72dix+yspR5iT7GW2jamSFdnTuomGyhOO/h6P1/yMjepZYMQ2eF9SGlG4
-         4lXqQ470/ec/3ZXeMvnouCjSgRJsve77V4UZ7g7slVBrTlY77hj8aKSr6pey/TL410FA
-         na8N9tCWtYStXNAH2HJKxny9A9fDxBYdUNG2GOB4su5PwxyBYJziypbiyL5bHwPYc2KS
-         JxIkpFAlc9acu+l0SrGtyTNtlnyn5XAZKMXDN63fdmNmg3nm9O/+xh/hui16txqSDwuH
-         pvHA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797965931; x=1798570731;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ib1/7idG23RCYgVuWTIcJ8zkf/UpMVzFy50opsZPra8=;
-        b=x2RXOXVcjNDKSVdVx6e8k6C90Lekfrr6IuC5xetEyHsnTO5H2z4MFnPGrtxW9vmaeJ
-         1Ol2Ps+MOzLzQLL0L0L8lzS7LZWCWzRbdztvst6GCHskG2H3MujG+TWY4EgAJEYiO46A
-         SLPUB9Fd67FACWVw1oV4jXFX8h29b3dIKSvRCQtS8wTM+6Lg8TIUUWnXK9ASdhtk+8Wf
-         1AEBwGcw59ZClXthFWzy2dExUotpCjnHJXdQhY8HdU2g5vYkl9NDtEzScPIs4LV7qtDx
-         tkKj1QYSA+rTMCUmOjH/Cy9HFZdyzwgI5HTetlBEuwdUu4bnrwuLZnxpfGGO8sgkfS2i
-         CVgA==
-X-Forwarded-Encrypted: i=1; AL+hErH2WboFIndfaY4s6+zhFPNDSVbczpXJsgyWrpwK3JJhG0IFG/L1izLjXmbJvarS1DDhCFY4nrwBfvIP@vger.kernel.org
-X-Gm-Message-State: AB4q+uE85WRgQ6ZpRuAoCTh0qfSXVwh3PmC05Rpr4ghyzGNJZ9h95XZp
-	dQborfsNv5y/K5VR8jsd6M2AcxviTnQC2j07CXk3Imkr15cTwX4knAheQ62jdq+jh0deVEi75+V
-	0b4QOXeMkedA3buVoD1emNdVGrRTrsUiSfQ==
-X-Received: from pfbkt22.prod.google.com ([2002:a05:6a00:4bb6:b0:896:c545:14b])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:2784:b0:3b3:cde6:d8c8 with SMTP id 98e67ed59e1d1-3bbbb7daaa1mr2796248a91.46.1797965931350;
- Tue, 22 Dec 2026 10:58:51 -0800 (PST)
-Date: Tue, 22 Dec 2026 18:58:47 +0000
-In-Reply-To: <20261222111803.35010-1-loy.christoph@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGrARAaL
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D78171F000D9;
+	Tue, 22 Dec 2026 22:06:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797977193;
+	bh=Dvbm5CaD605Mz+yvY4LBp6JqhrUAo3+12m48cPJWpnA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fGrARAaLNrvOVMSaG1oR1KmLSu8xDolOnWDjfyXSLsKSXol56sz/2YHnsCl6ipvUb
+	 4QYcsLUtBzSRFC5eByM/mFuaC69Uf4RAaJ0Gpm7ThJbgBmPvVvjtUsUojGy4jX4M39
+	 XOSA/AzjRS+0RJ4+v+Rn1nro+62zTJGHC/BhBmBWWuAmNdvW8ywaM2IBo7uN0kv2FH
+	 EiL8/vEZr0xBVQf1+bMkRgpT7GCFWWLPwxnhd7qdI3EK64fEAjRm0Bbq2gPemxN6LH
+	 5M77/yBdlaceKT9y3R+GWhD8/H+smCWrc/jgUGcG+COXDuDY35GpNhiEDWCxhPS/VK
+	 R5ljp2DQ2GI5w==
+Date: Wed, 23 Dec 2026 00:06:29 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Brian Cardozo Unrein <cardozounreinbrian@gmail.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Peter Huewe <peterhuewe@gmx.de>, linux-acpi@vger.kernel.org,
+	linux-integrity@vger.kernel.org, regressions@lists.linux.dev,
+	Thorsten Leemhuis <linux@leemhuis.info>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Len Brown <lenb@kernel.org>
+Subject: Re: [REGRESSION] tpm_crb: missing /dev/tpm0 on MSFT0101 with _CID
+ PNP0C31 after platform_driver conversion
+Message-ID: <ayr0ZezQFInyqjLb@kernel.org>
+References: <CA+WDs20cUSM48PMf5yFuEpot1-Mz6v3FDpCkpnuj7nMSSrUagw@mail.gmail.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -78,27 +59,117 @@ List-Subscribe: <mailto:linux-acpi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261222111803.35010-1-loy.christoph@gmail.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261222185847.321391-1-rathodpriyank@google.com>
-Subject: Re: [PATCH] PCI: hotplug: Assign bridge windows when rescanning
- non-hotplug bridges
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Christoph Loy <loy.christoph@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
-	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CA+WDs20cUSM48PMf5yFuEpot1-Mz6v3FDpCkpnuj7nMSSrUagw@mail.gmail.com>
 
-Hey Christoph,
+On Sat, Dec 19, 2026 at 06:57:37PM -0300, Brian Cardozo Unrein wrote:
+> Hi,
+> 
+> Commit 48fe2cddc85c ("tpm_crb: Convert ACPI driver to a platform one")
+> caused a regression on systems whose firmware exposes Intel PTT (TPM 2.0
+> CRB) with both _HID=MSFT0101 and _CID=PNP0C31: /dev/tpm0, /dev/tpmrm0,
+> and /sys/class/tpm/tpm0 are no longer created on 7.x kernels (tested on
+> Arch Linux linux 7.3.6-arch1-2 and linux-cachyos 7.3.x; working on
+> 6.18.66-2-cachyos-lts).
+> 
+> #regzbot introduced: 48fe2cddc85c
+> #regzbot title: tpm_crb: missing /dev/tpm0 when MSFT0101 also declares
+> _CID PNP0C31
+> #regzbot link: https://github.com/CachyOS/linux-cachyos/issues/1200
+> 
+> Cause (still present on mainline a7074f67f842):
+> 
+> 48fe2cddc85c assumed that whenever struct acpi_driver binds to an ACPI
+> device object, the ACPI core already creates a corresponding platform
+> device. That does not hold when _CID is PNP0C31:
+> 
+> - drivers/acpi/acpi_pnp.c:25 lists {"PNP0C31"} in acpi_pnp_device_ids[],
+>   and acpi_pnp_attach() (lines 342-346) unconditionally returns true.
+> - In drivers/acpi/scan.c:2457-2464, because acpi_scan_attach_handler()
+>   returns > 0, acpi_default_enumeration() is never called and no
+>   platform_device is created for MSFT0101:00.
+> - tpm_crb_acpi (drivers/char/tpm/tpm_crb.c:919-929) is now a
+>   platform_driver matching MSFT0101, so crb_acpi_probe() (line 786)
+>   never runs.
+> - tpm_tis (drivers/char/tpm/tpm_tis.c:138-162) rejects the device with
+>   -ENODEV in check_acpi_tpm2() because the TPM2 ACPI table uses CRB
+>   rather than ACPI_TPM2_MEMORY_MAPPED.
+> - Booting with pnpacpi=off does not help: pnpacpi_disabled
+>   (drivers/pnp/pnpacpi/core.c:295-317) only skips PNPACPI registration,
+>   not acpi_pnp_init() (drivers/acpi/scan.c:2909), so acpi_pnp_handler
+>   still claims the ACPI device node and prevents platform device creation.
+> 
+> Observed state on my machine (Gigabyte H110M-H, BIOS F28a 07/31/2024,
+> Intel Core i5-7600, Intel PTT enabled, Device Select = TPM 2.0):
+> 
+>   Broken (7.3.7-2-cachyos; also reproduced on Arch linux 7.3.6-arch1-2):
+>     kernel: ACPI: TPM2 0x00000000AA57F978 000034 (v03 ALASKA A M I
+> 00000001 AMI  00000000)
+>     (no tpm_crb / tpm_crb_acpi messages at all)
+> 
+>     /sys/bus/acpi/devices/MSFT0101:00:
+>       status: 15
+>       hid: MSFT0101
+>       cid: PNP0C31
+>       path: \_SB_.TPM_
+>       modalias: acpi:MSFT0101:PNP0C31:
+>       physical_node -> ../../../pnp0/00:00
+> 
+>     /sys/bus/pnp/devices/00:00:
+>       id: PNP0c31
+>       resources: state = active, mem 0xfed40000-0xfed4087f
+> 
+>     With pnpacpi=off:
+>       /sys/bus/acpi/devices/MSFT0101:00/physical_node: No such file or directory
+>       /dev/tpm*: No such file or directory
+> 
+>     bootctl status: TPM2 Support: firmware only, driver unavailable
+> 
+>   Working (6.18.66-2-cachyos-lts):
+>     kernel: tpm_crb MSFT0101:00: [Firmware Bug]: ACPI region does not
+> cover the entire command/response buffer. [mem 0xfed40000-0xfed4087f
+> flags 0x200] vs fed40080 f80
+>     /dev/tpm0, /dev/tpmrm0 present
+>     /sys/class/tpm/tpm0/tpm_version_major: 2
+>     /sys/class/tpm/tpm0/pcr-sha256 present (PCR 0-23)
+>     bootctl status: TPM2 Support: yes
+> 
+> Other affected Intel 100-series AMI/PTT systems reported with the same
+> pattern (MSFT0101 + _CID PNP0C31, TPM2 start_method 7 / CRB, control
+> area 0xFED40040, no MSFT0101 platform device):
+> - Acer Aspire GX-783 (H110, i7-7700, BIOS F22)
+> - Gigabyte Z170X-Gaming 7 (i7-7700K, BIOS F22m)
+> - Gigabyte Z170X-Gaming 3 (i7-7700K, BIOS F22j)
+> - Gigabyte GA-Z170X-Gaming 3 (i5-6600K) and G1.Sniper B7 (B150, i7-6700):
+>   https://github.com/ublue-os/bazzite/issues/6435
+> 
+> Full CachyOS report and logs:
+>   https://github.com/CachyOS/linux-cachyos/issues/1200
+> 
+> Possible fix direction:
+> Removing PNP0C31 from acpi_pnp_device_ids[] unconditionally would break
+> legacy TIS/FIFO TPM devices bound via tpm_tis's pnp_driver. A minimal
+> fix for stable/mainline could have acpi_pnp_attach() return 0 when
+> id->id is "PNP0C31", acpi_device_hid(adev) is "MSFT0101", and the ACPI
+> TPM2 table exists with start_method != ACPI_TPM2_MEMORY_MAPPED, so
+> acpi_default_enumeration() creates the MSFT0101 platform device for
+> tpm_crb_acpi while leaving legacy PNP0C31 and FIFO MSFT0101 devices
+> untouched. Alternatively, reverting 48fe2cddc85c (and follow-up
+> ddd3380 "tpm_crb: Check ACPI_COMPANION() against NULL during probe")
+> would restore 6.18 behavior until a fuller conversion/fix lands.
+> 
+> I have not tested a vanilla mainline build or a patch yet, and I am
+> happy to test a proposed patch on the Gigabyte H110M-H.
+> 
+> Best regards,
+> Brian Cardozo Unrein
 
-+1 on all of Sashiko's findings.
+Please write something understandable in your own words.
 
-Note this also conflicts on pci/next after commit c72fca32f8d1 ("PCI:
-Add pci_bus_size_and_assign_resources()") updated
-acpiphp_native_scan_bridge(), and acpiphp_sanitize_bus(bus) in
-enable_slot() only walks &bus->devices rather than dev->subordinate if
-child BARs end up reset.
+I will otherwise have to rewrite that LLM dump into compreheable
+summary myself (manually otherwise there is no understanding).
+Not gonna do that.
 
-Thanks,
-Priyank
+Br, Jarkko
