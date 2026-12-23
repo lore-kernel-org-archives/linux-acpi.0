@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798009106;
-	b=tTLNIkugyzszAas46pC2XuRLi3nCJlxGHAJJuc8lQdQwa2wDrMo9S/mIyRtQ7Lh0YQ10
-	 yFejtOI0mSHkRRcOLlWluxOoy9EKAUPK6UJbxoCR0j8QoNWJYzvbVmWmns7HsjTvHb894
-	 QAZMel6EDIoe8t22o8NpsS5HaW27K9h0UDJUhvTJ4WYv9cV0GKOCCXHsxHs7DoE2X5aal
-	 uzHC++q9gR9eLb1yQv3+JWt/GCdE/Uq/28ZGNbiiStUOSrYuJspuKmcpPuI+r57S5x4bN
-	 C0dhDCOsI2rbd8jjWzVt53224WEFOy4/a40NJXGyFNuEtjardObJcyVpgAnvhQwcnJg==
+	t=1798009108;
+	b=JlGaxkeThTl35CzwTDrAFQFcouv9SICTnctd6gBEGz4VpS3nZkYA5Dm49KUsRcoMNWDJ
+	 M1uBws6m3ZinT78rs0gZSbY58XohEGZZuT2c9LCrMuAht6jDS7nYowKb4fmN7HZEgYfjm
+	 0mpYOzgoW7/KliKqphOxnqTK7V60hf6CCz1rLolpzV8Fu+ZxrrAK/ejT8iU1/PNU6FjuH
+	 t+b1uux8JNCnfhae/xAAdSVEgmE3H6wiywpLctvqMrdjCbPfFHkxr/zjlySDumMuTQGOy
+	 HPmWHrByioKcHxTN/KDjmUF+o5uoAIG/cZ4Qlo7+T65MOjyw6OhfUFol5QgHrS2c2EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009106;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798009108;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=QcpPwN3U/Q//znO5VeGZSSNHtSNd6xY3MD0SivDBijU=;
-	b=HdX3vu9uxTudxFe8WFIkFZ5baDDIR0gTlNMRfvKJijKVPoKQ92lNdSvAhsByuPYKXB4O
-	 gN0bwGSL7BLOuYyg+eHXo20qkGOsnPp+vNjimALB7E3tVjrubReZQanonU069seGt5HU2
-	 rLLw5D93+Ea00tEpR7+KEERielY2xKV9hRZRGXTzx4FOzlhC5hmbH+UfLKO1WXw6NYQZr
-	 Hn5ZiVwu65Jsot4mGwBh7sop0uxebwOUHEH3GbduH+8W7yNdxWUha6cwj0o3C/BqTFw1a
-	 i8n5g07Yy+RdGMLXxZ539UV1vusuMHlbTo6w9EQ8s5T/Hy59y2iboXV1SSHWsVQhWHg==
+	bh=2ygy7cb1gPLuopP6KMBPo9GHcWCZhgldAAVm5tSPqAs=;
+	b=YDOY28LwhFnJPRK51rpHLmUvJ0xSBWLUZErnwiqwxnv2jpKCWdIIldO7uRRNEhMnzHrD
+	 XMoZrVPxguQzrNiAn2l1AzKCodofRlOTDPdcuKIA2IsfLQangMWhhILdt/QtQBZPsmaOq
+	 MO7KNA/smftRcS5INQuV4+4Hi0+qO2jHcVweLz0u5pCTsYhxzEfLrlsBoag/QIMhcL4sJ
+	 zTe+uS5sJWhMpUxCDv0YxGZ8mvsy9DZMVbcRa7oHtlJRBhL9rh64xj6pAsedWzrcBap6p
+	 281FrPn3rNtqWxdBj/6xs7bD8FWUNWn7Ae6upRbs9VkXkXaxDnKFVHI9qlKAn66GSWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=open-hieco.net;
 	spf=pass smtp.mailfrom=open-hieco.net;
@@ -25,15 +25,15 @@ Received: from out28-98.mail.aliyun.com (out28-98.mail.aliyun.com [115.124.28.98
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4DED60A2606;
-	Wed, 23 Dec 2026 06:58:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4DED60A2606
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F43B606A69A;
+	Wed, 23 Dec 2026 06:58:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F43B606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.409682|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00323995-0.00153095-0.995229;FP=2849780470243755067|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kU9uOzY_1798009094;
-Received: from localhost.localdomain(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kU9uOzY_1798009094 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1546244|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00974713-0.0108375-0.979415;FP=2652306596636077187|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045023102;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kU9uP.7_1798009095;
+Received: from localhost.localdomain(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kU9uP.7_1798009095 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 14:58:15 +0800
+          Wed, 23 Dec 2026 14:58:16 +0800
 From: Lin Wang <wanglin@open-hieco.net>
 To: Borislav Petkov <bp@alien8.de>,
 	Yazen Ghannam <yazen.ghannam@amd.com>,
@@ -56,9 +56,9 @@ Cc: Pu Wen <puwen@hygon.cn>,
 	linux1394@lists.linux.dev,
 	linux-edac@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 03/11] ACPI: Preserve existing policies on Hygon
-Date: Wed, 23 Dec 2026 14:57:52 +0800
-Message-ID: <20261223065800.470334-4-wanglin@open-hieco.net>
+Subject: [PATCH 04/11] Bluetooth: btusb: Preserve the wakeup workaround on Hygon
+Date: Wed, 23 Dec 2026 14:57:53 +0800
+Message-ID: <20261223065800.470334-5-wanglin@open-hieco.net>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223065800.470334-1-wanglin@open-hieco.net>
 References: <20261223065800.470334-1-wanglin@open-hieco.net>
@@ -73,61 +73,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Hygon, ACPI uses the Zen flag to select C3 bus-master handling and
-the PS/2 IRQ override policy. It also uses the flag to force storage D3
-when the FADT advertises low-power S0 idle.
+On Hygon, the Zen flag enables the wakeup quirk for MT7922 and
+MT7925 devices connected directly to a USB root hub. The quirk
+prevents autosuspend when remote wakeup is required.
 
-Match Hygon explicitly so these policies no longer depend on Hygon
+Match Hygon explicitly to retain this behavior when Hygon stops
 setting the Zen flag.
 
 Signed-off-by: Lin Wang <wanglin@open-hieco.net>
 ---
- arch/x86/kernel/acpi/cstate.c | 3 ++-
- drivers/acpi/resource.c       | 2 +-
- drivers/acpi/x86/utils.c      | 3 ++-
- 3 files changed, 5 insertions(+), 3 deletions(-)
+ drivers/bluetooth/btusb_main.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/arch/x86/kernel/acpi/cstate.c b/arch/x86/kernel/acpi/cstate.c
-index 0281703da5e2..99d8ac5c31f3 100644
---- a/arch/x86/kernel/acpi/cstate.c
-+++ b/arch/x86/kernel/acpi/cstate.c
-@@ -89,7 +89,8 @@ void acpi_processor_power_init_bm_check(struct acpi_processor_flags *flags,
- 		 */
- 		flags->bm_control = 0;
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index 3da24026a4c2..24d4f7f819f3 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -3159,10 +3159,10 @@ static int btusb_send_frame_mtk(struct hci_dev *hdev, struct sk_buff *skb)
  	}
--	if (cpu_feature_enabled(X86_FEATURE_ZEN)) {
-+	if (cpu_feature_enabled(X86_FEATURE_ZEN) ||
-+	    cpu_feature_enabled(X86_FEATURE_HYGON)) {
- 		/*
- 		 * For all AMD Zen or newer CPUs that support C3, caches
- 		 * should not be flushed by software while entering C3
-diff --git a/drivers/acpi/resource.c b/drivers/acpi/resource.c
-index 2df99406a420..f6a61b003719 100644
---- a/drivers/acpi/resource.c
-+++ b/drivers/acpi/resource.c
-@@ -770,7 +770,7 @@ static bool acpi_dev_irq_override(u32 gsi, u8 triggering, u8 polarity,
- 	 * this override breaks active low IRQs on AMD Ryzen 6000 and
- 	 * newer systems. Skip it.
- 	 */
--	if (boot_cpu_has(X86_FEATURE_ZEN))
-+	if (boot_cpu_has(X86_FEATURE_ZEN) || boot_cpu_has(X86_FEATURE_HYGON))
- 		return false;
- #endif
- 
-diff --git a/drivers/acpi/x86/utils.c b/drivers/acpi/x86/utils.c
-index b6ef5dfb662a..56350ae0cf11 100644
---- a/drivers/acpi/x86/utils.c
-+++ b/drivers/acpi/x86/utils.c
-@@ -247,7 +247,8 @@ bool acpi_device_override_status(struct acpi_device *adev, unsigned long long *s
-  */
- bool force_storage_d3(void)
- {
--	if (!cpu_feature_enabled(X86_FEATURE_ZEN))
-+	if (!cpu_feature_enabled(X86_FEATURE_ZEN) &&
-+	    !cpu_feature_enabled(X86_FEATURE_HYGON))
- 		return false;
- 	return acpi_gbl_FADT.flags & ACPI_FADT_LOW_POWER_S0;
  }
+ 
+-static inline bool platform_is_ryzen(void)
++static inline bool platform_has_wakeup_quirk(void)
+ {
+ #ifdef CONFIG_X86
+-	return boot_cpu_has(X86_FEATURE_ZEN);
++	return boot_cpu_has(X86_FEATURE_ZEN) || boot_cpu_has(X86_FEATURE_HYGON);
+ #else
+ 	return false;
+ #endif
+@@ -3208,8 +3208,8 @@ static int btusb_mtk_setup(struct hci_dev *hdev)
+ 		 *
+ 		 * Their popularity on other platforms is unclear. While there
+ 		 * is still a chance that the quirk may exist on other
+-		 * platforms, be cautious and only apply the quirk to direct
+-		 * children of Ryzen platforms's root hubs for the time being.
++		 * platforms, limit the quirk to devices attached directly to a
++		 * root hub on AMD Zen or Hygon systems.
+ 		 *
+ 		 * In most cases the root hub is on the SoC or PCH, which needs
+ 		 * the quirk. Unfortunately, this can't distinguish root hubs on
+@@ -3222,7 +3222,7 @@ static int btusb_mtk_setup(struct hci_dev *hdev)
+ 		 * Theoretically, we could retrieve the root hub's PCI vendor ID
+ 		 * with some hierarchy magic, but that's too intrusive...
+ 		 */
+-		if (platform_is_ryzen() && is_direct_child_of_root_hub(data->udev))
++		if (platform_has_wakeup_quirk() && is_direct_child_of_root_hub(data->udev))
+ 			set_bit(BTUSB_WAKEUP_BROKEN, &data->flags);
+ 		break;
+ 	case 0x7663:
 -- 
 2.43.0
 
