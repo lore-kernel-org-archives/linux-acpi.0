@@ -1,39 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798009103;
-	b=m/nWWsoed8BFER9XmlwSMj+FpNna0sjv1Yf0oFUlh8Eud37OPYZnlK8LeAinc/OQKtYN
-	 K+Il09cOCUzLVBgXs+4WJO5eSbWmZmwojO7mESFhy3qy4vuYiNA/meHaMVNAyD+fpLVnN
-	 6YAbm/wsx+qh325yFXUG90fTi7JsLZZnyWr7EvRVY08yTUSMOOOLq8FTxqWPO989qPcBh
-	 dJuZxaAfKJykkdVcYp+3IPrI1E6gLlI01fP7EnnANas6to2A7XpM+EIwsqxK1HlCrqGvm
-	 qwjYnvAUhd2xr5cZz/QVqyZEe3x1pTrUzXUhZIbBGKhs/xy8iU1Ny0xNU0YduUr1oYw==
+	t=1798009106;
+	b=tTLNIkugyzszAas46pC2XuRLi3nCJlxGHAJJuc8lQdQwa2wDrMo9S/mIyRtQ7Lh0YQ10
+	 yFejtOI0mSHkRRcOLlWluxOoy9EKAUPK6UJbxoCR0j8QoNWJYzvbVmWmns7HsjTvHb894
+	 QAZMel6EDIoe8t22o8NpsS5HaW27K9h0UDJUhvTJ4WYv9cV0GKOCCXHsxHs7DoE2X5aal
+	 uzHC++q9gR9eLb1yQv3+JWt/GCdE/Uq/28ZGNbiiStUOSrYuJspuKmcpPuI+r57S5x4bN
+	 C0dhDCOsI2rbd8jjWzVt53224WEFOy4/a40NJXGyFNuEtjardObJcyVpgAnvhQwcnJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009103;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798009106;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qqsZa95cFRk6YoAdJbEIF0MUU6jfJYWl5gA530F3E7U=;
-	b=R4kojb7f+n+1iAtgROF0f4o8k9M5/giuQHv0FIBYUE6tgsxSymiU/PJ4adZWvE2efFBG
-	 AGgnHIZjpauWTgNyoLqMURAXmYZuwMDW/Qoz3VL+U5BQfjVrNk3fNY247uB6vDz2D5sKE
-	 c5JjCIw3etBJq49mgJZ2j/54sETP4GGJbpiZOsQkq3QF4hqsFNTjj3DLLd8kwgGq5BCl4
-	 KOvkIRCCa8/G3VU2LOCGxhmCGgvI5o/DSq8lpMhjMoPr13qOT1w+0wdMcO6ZSlo4e+0pi
-	 THzCcSphTWrrQ1dx8yz+x6vaGSmaPJqx8p3AajU4T6tGRG9WDwmLqyBujt+UtTadRLw==
+	bh=QcpPwN3U/Q//znO5VeGZSSNHtSNd6xY3MD0SivDBijU=;
+	b=HdX3vu9uxTudxFe8WFIkFZ5baDDIR0gTlNMRfvKJijKVPoKQ92lNdSvAhsByuPYKXB4O
+	 gN0bwGSL7BLOuYyg+eHXo20qkGOsnPp+vNjimALB7E3tVjrubReZQanonU069seGt5HU2
+	 rLLw5D93+Ea00tEpR7+KEERielY2xKV9hRZRGXTzx4FOzlhC5hmbH+UfLKO1WXw6NYQZr
+	 Hn5ZiVwu65Jsot4mGwBh7sop0uxebwOUHEH3GbduH+8W7yNdxWUha6cwj0o3C/BqTFw1a
+	 i8n5g07Yy+RdGMLXxZ539UV1vusuMHlbTo6w9EQ8s5T/Hy59y2iboXV1SSHWsVQhWHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=open-hieco.net;
 	spf=pass smtp.mailfrom=open-hieco.net;
-	arc=none smtp.remote-ip=115.124.28.193
-Received: from out28-193.mail.aliyun.com (out28-193.mail.aliyun.com [115.124.28.193])
+	arc=none smtp.remote-ip=115.124.28.98
+Received: from out28-98.mail.aliyun.com (out28-98.mail.aliyun.com [115.124.28.98])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91DFD606A33B;
-	Wed, 23 Dec 2026 06:58:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91DFD606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4DED60A2606;
+	Wed, 23 Dec 2026 06:58:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4DED60A2606
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1748756|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0219156-0.000968455-0.977116;FP=2945197403885022851|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kU9uP0K_1798009096;
-Received: from localhost.localdomain(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kU9uP0K_1798009096 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.409682|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00323995-0.00153095-0.995229;FP=2849780470243755067|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037071049;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kU9uOzY_1798009094;
+Received: from localhost.localdomain(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kU9uOzY_1798009094 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 14:58:17 +0800
+          Wed, 23 Dec 2026 14:58:15 +0800
 From: Lin Wang <wanglin@open-hieco.net>
 To: Borislav Petkov <bp@alien8.de>,
 	Yazen Ghannam <yazen.ghannam@amd.com>,
@@ -56,9 +56,9 @@ Cc: Pu Wen <puwen@hygon.cn>,
 	linux1394@lists.linux.dev,
 	linux-edac@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 05/11] firewire: ohci: Preserve the cycle-timer workaround on Hygon
-Date: Wed, 23 Dec 2026 14:57:54 +0800
-Message-ID: <20261223065800.470334-6-wanglin@open-hieco.net>
+Subject: [PATCH 03/11] ACPI: Preserve existing policies on Hygon
+Date: Wed, 23 Dec 2026 14:57:52 +0800
+Message-ID: <20261223065800.470334-4-wanglin@open-hieco.net>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261223065800.470334-1-wanglin@open-hieco.net>
 References: <20261223065800.470334-1-wanglin@open-hieco.net>
@@ -73,58 +73,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Reading the cycle timer on VIA VT630x controllers behind ASMedia
-ASM1083/1085 bridges can cause unexpected reboots on some AMD
-Ryzen systems. The Zen flag extends this workaround to Hygon.
+On Hygon, ACPI uses the Zen flag to select C3 bus-master handling and
+the PS/2 IRQ override policy. It also uses the flag to force storage D3
+when the FADT advertises low-power S0 idle.
 
-Keep the workaround on Hygon when it stops setting the Zen flag.
+Match Hygon explicitly so these policies no longer depend on Hygon
+setting the Zen flag.
 
 Signed-off-by: Lin Wang <wanglin@open-hieco.net>
 ---
- drivers/firewire/ohci.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ arch/x86/kernel/acpi/cstate.c | 3 ++-
+ drivers/acpi/resource.c       | 2 +-
+ drivers/acpi/x86/utils.c      | 3 ++-
+ 3 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/firewire/ohci.c b/drivers/firewire/ohci.c
-index 2b4452b3ac70..c6f1649797ea 100644
---- a/drivers/firewire/ohci.c
-+++ b/drivers/firewire/ohci.c
-@@ -311,12 +311,12 @@ static bool has_reboot_by_cycle_timer_read_quirk(const struct fw_ohci *ohci)
+diff --git a/arch/x86/kernel/acpi/cstate.c b/arch/x86/kernel/acpi/cstate.c
+index 0281703da5e2..99d8ac5c31f3 100644
+--- a/arch/x86/kernel/acpi/cstate.c
++++ b/arch/x86/kernel/acpi/cstate.c
+@@ -89,7 +89,8 @@ void acpi_processor_power_init_bm_check(struct acpi_processor_flags *flags,
+ 		 */
+ 		flags->bm_control = 0;
+ 	}
+-	if (cpu_feature_enabled(X86_FEATURE_ZEN)) {
++	if (cpu_feature_enabled(X86_FEATURE_ZEN) ||
++	    cpu_feature_enabled(X86_FEATURE_HYGON)) {
+ 		/*
+ 		 * For all AMD Zen or newer CPUs that support C3, caches
+ 		 * should not be flushed by software while entering C3
+diff --git a/drivers/acpi/resource.c b/drivers/acpi/resource.c
+index 2df99406a420..f6a61b003719 100644
+--- a/drivers/acpi/resource.c
++++ b/drivers/acpi/resource.c
+@@ -770,7 +770,7 @@ static bool acpi_dev_irq_override(u32 gsi, u8 triggering, u8 polarity,
+ 	 * this override breaks active low IRQs on AMD Ryzen 6000 and
+ 	 * newer systems. Skip it.
+ 	 */
+-	if (boot_cpu_has(X86_FEATURE_ZEN))
++	if (boot_cpu_has(X86_FEATURE_ZEN) || boot_cpu_has(X86_FEATURE_HYGON))
+ 		return false;
+ #endif
  
- #define PCI_DEVICE_ID_ASMEDIA_ASM108X	0x1080
- 
--static bool detect_vt630x_with_asm1083_on_amd_ryzen_machine(const struct pci_dev *pdev)
-+static bool detect_vt630x_with_asm1083_quirk(const struct pci_dev *pdev)
+diff --git a/drivers/acpi/x86/utils.c b/drivers/acpi/x86/utils.c
+index b6ef5dfb662a..56350ae0cf11 100644
+--- a/drivers/acpi/x86/utils.c
++++ b/drivers/acpi/x86/utils.c
+@@ -247,7 +247,8 @@ bool acpi_device_override_status(struct acpi_device *adev, unsigned long long *s
+  */
+ bool force_storage_d3(void)
  {
- 	const struct pci_dev *pcie_to_pci_bridge;
- 
--	// Detect any type of AMD Ryzen machine.
 -	if (!cpu_feature_enabled(X86_FEATURE_ZEN))
 +	if (!cpu_feature_enabled(X86_FEATURE_ZEN) &&
 +	    !cpu_feature_enabled(X86_FEATURE_HYGON))
  		return false;
- 
- 	// Detect VIA VT6306/6307/6308.
-@@ -337,7 +337,10 @@ static bool detect_vt630x_with_asm1083_on_amd_ryzen_machine(const struct pci_dev
- 
- #else
- #define has_reboot_by_cycle_timer_read_quirk(ohci) false
--#define detect_vt630x_with_asm1083_on_amd_ryzen_machine(pdev)	false
-+static inline bool detect_vt630x_with_asm1083_quirk(const struct pci_dev *pdev)
-+{
-+	return false;
-+}
- #endif
- 
- /* In case of multiple matches in ohci_quirks[], only the first one is used. */
-@@ -3752,7 +3755,7 @@ static int pci_probe(struct pci_dev *dev,
- 	if (param_quirks)
- 		ohci->quirks = param_quirks;
- 
--	if (detect_vt630x_with_asm1083_on_amd_ryzen_machine(dev))
-+	if (detect_vt630x_with_asm1083_quirk(dev))
- 		ohci->quirks |= QUIRK_REBOOT_BY_CYCLE_TIMER_READ;
- 
- 	/*
+ 	return acpi_gbl_FADT.flags & ACPI_FADT_LOW_POWER_S0;
+ }
 -- 
 2.43.0
 
