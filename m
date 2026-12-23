@@ -1,66 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.76.78.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797994564;
-	b=IC8K6fMmfIYK5Vu4VKEG7WZx0dbVbyz/8NrVQTVE4MxZAo2w3ZS6b1sK7pIgVeyBnBoh
-	 tPL4DHcl4tjeo7EnG47kif4kmdJ5gBnrbrd8XqseJG9NmiC9tRTxfcWiC6cUMChERTVnx
-	 m5Hla4ps4e4+B1JyVCD5jYr1bTAHJJM9Uot6o0HMCRpujBDQV32FdQVXBxBYMKOPerSC5
-	 nTQ1nQE6l/srRBALD1Nr4E5YBF+SInk+qvKiA+GL/iUHLS7pm2mqZdz1h5lfCIjRAzYo4
-	 4h/uRY6zDjpdl8lQhvl2bvhC2xoQg27xwAqOv+zu3ZuQmSjbogkCnf1MgRSMnEcIA7A==
+	t=1797998123;
+	b=FHn9Drx2ez9sB9qiw/VO/4dTVPcYH8bxKRmgCrBz7t/3czBu1EsP08y+gWAux/9uBfvT
+	 tHFDhaAKCCGAkt54LiN0vdUuPie5pyUPagvuDhNE4YEuM6HasOpn+dsf2lRsZdLj0/nYT
+	 6LTTxYm+M13eANMIJZUucJ5l7ACdrpHRX6wCOftzIMAnepBhcBwvKkqX6bhFFz21ud5cW
+	 5mMQ1itXdVobnnkXAHfcexpArwkgQQrvnZdzGzevKrUWiZnmX41fnyU3LHxTBoYONdsA0
+	 lsYhcdspldTULbIMXw0x0QzHi47b2UbCh8oGYyMF1CmIhsxMCIaRvqDuXTM9INOGFFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797994564;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Su1iK70/UoGvm0HxQY6yzxOXNvmqkywu3A1qc1sdXfo=;
-	b=0sYz9/sCaumoA/U8dFfUmrKRZl3FfDiAC2skC94WRdFhOHxdUHpaVLglrEp6WCBdMey0
-	 LQdrzUnfJO52DC+jEOwoD5NFlInQO71kaXhonazcxs+Q22quuE5//iFLh9rVuZBL7OXph
-	 Cu1Jh0VYxdXYXA13W5ZoP92NkDCBkdIMjlyvJ4FSv9Q3/pOL7ON5dhD2zFFajuRpf+37n
-	 fQTCztMMD/3l0bVphM6hrbVCOEIbcCHzrVEukEam7I7261w+IeaCWRLQZpMKP68nc4qKC
-	 0q+B9Alc2IWDdIs9vLWQX0IXSWCp7s7UyGtRsRWXYPzNBnmKFN/EmTlCjMdKJbVzVYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797998123;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer;
+	bh=SFiF/1rca4RUktrXBVW+oC5fbwKkyulkCXIrFrN6tXQ=;
+	b=MXUsk2LkU18i323coWmDrSKgt6s3WIK2DtCsKiATuDwPRS0EPK0VU5Vr+rgVm8l9tQmQ
+	 87G67nQXEwL2OmS1sY7/Nob8ppVD1V2bR1JxjQnd5pvsGKGl7Ri+E0eS9r+dZ2DbDqgkN
+	 inTEZasNs4la8Cjolkl8HPdBI7FTe8AlTT0cJFlRrcHvNFWwcJrfnPIGg2ejLyzDhG5dc
+	 7eAwbUXyBOmn5q2UyPDLic6tgWXXc1YOYylm3hvD8YxFb8b/f1jayVb+ln1wDhsrX/ulb
+	 mbRRZz0/5hUBtkzD3EO9ZwRIvqM/iu3Z19OIazDSORM15diPRu1JXwAd2rdZcv6QLBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=whu.edu.cn;
-	spf=pass smtp.mailfrom=whu.edu.cn;
-	dkim=pass header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Q3Npdr1x;
-	arc=none smtp.remote-ip=13.76.78.106
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [13.76.78.106])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E57DE606A31A;
-	Wed, 23 Dec 2026 02:56:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E57DE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=whu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=whu.edu.cn
+	dmarc=none header.from=marym.dev;
+	spf=pass smtp.mailfrom=marym.dev;
+	dkim=pass header.d=marym.dev header.i=@marym.dev header.a=rsa-sha256 header.s=fm1 header.b=biZX4X9P;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=z5+aQWjB;
+	arc=none smtp.remote-ip=202.12.124.144
+Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B4A606A31A
+	for <linux-acpi@vger.kernel.org>; Wed, 23 Dec 2026 03:55:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37B4A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=marym.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marym.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Q3Npdr1x
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version; bh=Su1iK70/UoGvm0HxQY6yz
-	xOXNvmqkywu3A1qc1sdXfo=; b=Q3Npdr1xRaEJhgS+el2izV7PByy753E+av5hi
-	iAGEM4YIyjjtTNIaauEh+/MHJwyhdbJouDBTBNTtFsBepGyERkE84rGgBYi5M99P
-	dKyZvDjMv6oB5Idx5YFxJg6ub4GmMZy4rt0gRt59S0fYfIq3GNr+5QM3MNUc3Zkb
-	NulRvg=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app1 (Coremail) with UTF8SMTP id Bg4BCgA3KCA8OCtradTBAA--.2434S2;
-	Wed, 23 Dec 2026 10:55:56 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.96.95])
-	by mtasvr (Coremail) with SMTP id _____wB3f18yOCtrTcIfAQ--.3910S3;
-	Wed, 23 Dec 2026 10:55:56 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>,
- Dave Jiang <dave.jiang@intel.com>,
- Alison Schofield <alison.schofield@intel.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Ira Weiny <iweiny@kernel.org>, Len Brown <lenb@kernel.org>,
- nvdimm@lists.linux.dev, linux-acpi@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH v2] acpi/nfit: register shutdown_dimm_notify per DIMM with
- devm_add_action()
-Date: Wed, 23 Dec 2026 10:55:41 +0800
-Message-ID: <179799454116.30141.9111426677119857050@whu.edu.cn>
-In-Reply-To: <179792580793.243262.7865154376873012493@whu.edu.cn>
-References: <179792580793.243262.7865154376873012493@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=marym.dev header.i=@marym.dev header.a=rsa-sha256 header.s=fm1 header.b=biZX4X9P;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=z5+aQWjB
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.stl.internal (Postfix) with ESMTP id 51F9C1D00313
+	for <linux-acpi@vger.kernel.org>; Tue, 22 Dec 2026 22:55:22 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Tue, 22 Dec 2026 22:55:22 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marym.dev; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1797998121; x=1798084521; bh=SF
+	iF/1rca4RUktrXBVW+oC5fbwKkyulkCXIrFrN6tXQ=; b=biZX4X9PYUnrwP2Mt0
+	EQdQQd5RcWoyB6Pj5+RYpGgiAC23bf4NYz/5mdIRBPmzAWjAD2WwkIZAAPGOS/+c
+	mTD5BH6PavjBcUYhmmblV+ERPm4FLfrRkTBbl+Q9uRevELcAze4ZoetQYm+HRmfP
+	0KdpTKWXAEu2n+yYPQnQrbbfNn3hDhsuuVx2iX/JoAE1710Sa//PRoBIFJiyCSol
+	IMGdXbo3s2xH+1g6sD0hrJH/mD3JoDxCpScUF51NaG0B0AgxsZMmpov5aAiMG91k
+	qn8QbRtABDEfa/Q0JISNufFDgxT5fCaXGPC6DN3JZwNWBoga+Idh9nRBMLVy0MFn
+	6LiA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm1; t=1797998121; x=1798084521; bh=SFiF/1rca4RUktrXBVW+oC5fbwKk
+	yulkCXIrFrN6tXQ=; b=z5+aQWjBWpDSxOeKOKHL/bUJmjqEKEjjFtUD4YMhRlbR
+	V/sKx0RXtA6KC1gtSnXIommfIXQVpwVXEw3sd6Tc/T557yfl/AvDH1QaYR82Xbgm
+	TISPO9F7+R94sLxRS8QAK553vmwykzdtJkPRlAHFKOCp6kvPVl2i4V2JMhPrGngd
+	3XGPbqkBPlcq2vG1k0S159d9RMCMJqHlZpFnia6zh8Hf447eAbOZ2Cb8/EZJN3QH
+	nXy6mIs/+mkChrMhc8fGaXLHtd9fXsvYjHD8dgNfa7muG9JZhlPAG/H9EIhLyEfR
+	WPPeF5u56/QT3jQL/bJ7r9d1tRmEB/odW4VMqDR+lA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=marym.dev a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797998121; d=marym.dev;
+	mf=PG1haWxAbWFyeW0uZGV2Pg==;
+	rt=PGxpbnV4LWFjcGlAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:Bo23doYTGvbAtjzPoQM4mIDDgUJ4+pyyRXKc1D02UH6Adv2
+	qVw3Uuu/B3BFo9c9q1HOqB0j1YjkVABwAcONNVkfxZlq3vbvRqhaaDBI1iDswE6r
+	o69ULAAz/Hh4KcKGLQmMtioTvX6W8YZWcYGCp1DSrv4OKGywpb+fZRrFglnRJXO0
+	5+qKYEIzbjUjWXLzU4BC/RbPcmecNVqRNcxCDiTXUmVU0QcjcFEFcBIzrRF0Eqc+
+	L+1uJZ+my01T3s6bUY5pSIij/VctrwjCbklxenkV1M456ffP1gN0u6XYkD+OEDXL
+	F8XOiGzyZRyaDBRSZW4AR/SbZA8nE+/+Aodsu7w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:yPKJRbFyZ8gHFMoipzrh7jpn7Gw5tkaS7nR0Ii8EswA=:Gk0FiJpz9aNgcF5ustt6QMDIZKYVxDuuIUHr6rtLPLI=;
+X-ME-Sender: <xms:KUYraxt2gno-VYLMe77lQxL6WDzeFmfAIQuosyM9UqMleWom9Vh-lw>
+    <xme:KUYra-LM_aGrpgnIeQQRRZRpSLzOrJB79g4L9C5Y56ql0cfwKGqSxhqn7D6Xahz2q
+    9ClzkpGzoRwS27gzqdORLYaPhQkDnVKwesJ4qpkALpyMRrJizKHPn54>
+X-ME-Received: <xmr:KUYra-miPiRm8SfZpsA0qqZRDqaEn_CnA4bgePAiqPqa-tkLfHFpy9hbEE4ZVl3YYTFqedwnTv8dzXFGu9CxyyZcdpELCnIkDrfkmw>
+X-ME-Proxy-Cause: dmFkZTFsJFBt+scDfq14DUgEwTgYcMyiAxaih/pc9gJAbLOesLLGb19gMivV8UZJRwBag/
+    JZf8t9WK4yTQmKyGl0N7YqIdMaQ1pBjdkmL68Ly1E6ewESyWrY9GanVynjX6BZWf4fMEKt
+    Fsa+4wMTqTe7F8peeeuV7Y/FpHNb1mYWlDKNoIdPOR5xIzFrKxHyYqr3bJtpFN8rf7/DRo
+    SJ6R5leqCjT2Lyd6ed9Rv7u/ACTRuTs0zenimQEFaQxkKTB5+CCsaB0ZKTOtNBMA0/GUmM
+    nflxzGKS81NrtxZ078uMpJS9i4POIUKB9O434Ail/5pUBK534CXTvFh+0zdIiSFIiA+iTi
+    SBeiABkZVugPu1jeoTA5kt9im5io0xQxPr0jH/IeZUTsYCfBD3mKHLxtQaZ9p1UWjw/HS3
+    W/bB45qtC1PtBlCohv+SG8dypDrUfYkQzOmUD5tkjX5cEfPV3uIv7uFvtMBI3Q9Qeq+8mO
+    pzqGGsNcL2ClNNmdIB7jAyKQ13Kaxir0sGCyzPjmf5ijdCZ5Dkf07PCjsMp1inRCsZg2FD
+    CghNn4eXWckguddzOZ1COsYYNQPtDUdU3FG2xq8wDii27+CPphqOux3rTzsXiAymzxMFOW
+    m5toNPsjgZu1OzsNGtoFeTuU28Ixsz6oRe5EbOGvTVyScMbSFZhTGV/yUF0g
+X-ME-Proxy: <xmx:KUYra_IiwtVVL6vw0QBmjg8KFA8oNRBs9S_mtxqy-2k3nScnnHxJ2Q>
+    <xmx:KUYraz4cnOjnU290qjPfxZRdTYZ3DrkiUneMEq62PprVWiTFUdvv6A>
+    <xmx:KUYraz3ZL6g5pYfF8t9e-_esgVDtazOcrCGJhhSb3qg6KbKdY1EUSg>
+    <xmx:KUYra5fD0NG6-TIeT20XDNVlZUstkIqKD5xZy8THXV_ONxQFOnAbzQ>
+    <xmx:KUYra_PWVay3bTvOWPdNyC91gUR10OHzbi9s8BfB0AoPvkpl-u_3HvzD>
+Feedback-ID: i55ae48f1:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 22 Dec 2026 22:55:20 -0500 (EST)
+From: Mary Marchini <mail@marym.dev>
+Date: Tue, 22 Dec 2026 19:55:15 -0800
+Subject: [PATCH] ACPI: AC: send wakeup event on state change
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -70,141 +118,99 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:Bg4BCgA3KCA8OCtradTBAA--.2434S2
-Authentication-Results: app1; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxWr45Jw48tw18KF4fJr4fZrb_yoWrZw13pF
-	W0kas3Krs7Gr4aqa1fWw45GFW5A3s7C3WIvr48u347Zwsruw1DtFn7KFyUGFy5t39Iyayj
-	vF1rJa4fCayUArUanT9S1TB71UUUUjUqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPmb7Iv0xC_KF4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
-	Av7VCY1x0262k0Y48FwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcVAKI48J
-	MxkF7I0En4kS14v26r1q6r43MxkIecxEwVCm-wCF04k20xvY0x0EwIxGrwCF04k20xvE74
-	AGY7Cv6cx26r4xMxC20s026xCaFVCjc4AY6r1j6r4UMxCIbckI1I0E14v26r1Y6r17MI8I
-	3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxV
-	WUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE2Ix0cI8I
-	cVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aV
-	AFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZE
-	Xa7IUjfgA5UUUUU==
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAQYKCGsql+UVtgABsU
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261222-wake-onac-v1-1-4f4882160a7a@marym.dev>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQrCMBAF0KsMf91AZ6ARchVxkaajjkIqiVah5
+ O6ldfk2b0XVYloRaEXRxarNGYG4I6R7zDd1NiEQpBfPIuK+8aluzjG5aZDE0fOJxx4d4VX0ar/
+ jOl/+rp/xoem9B2htA9N9R69tAAAA
+X-Change-ID: 20261222-wake-onac-d52c1a6171b0
+To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>
+Cc: linux-acpi@vger.kernel.org, 
+ Mario Limonciello <mario.limonciello@amd.com>, Armin Wolf <W_Armin@gmx.de>, 
+ Mary Marchini <mail@marym.dev>
+X-Mailer: b4 0.16.0
 
-acpi_nfit_init() acquires acpi_desc->init_mutex and calls
-acpi_nfit_register_dimms(), which registers shutdown_dimm_notify() via
-devm_add_action_or_reset().  If devm_add_action_or_reset() fails to
-allocate the devres action node, it synchronously invokes
-shutdown_dimm_notify(), which calls mutex_lock(&acpi_desc->init_mutex)
-and self-deadlocks (and would also call acpi_remove_notify_handler() ->
-acpi_os_wait_events_complete() while holding acpi_notify_lock, or even
-from kacpi_notify_wq during _FIT notifications).
+Plugging/unplugging a power adapter wakes the system from hardware sleep,
+but the Linux kernel will immediately and unconditionally put it back to
+sleep unless there's another interrupt active. In certain situations, fully
+waking up on AC state change is desirable though. For example, a closed-lid
+laptop turning on when plugged into a powered USB dock can be a better
+experience than having to open the lid for the laptop to wake up.
 
-Convert shutdown_dimm_notify() to operate on a single nfit_mem and
-register it via devm_add_action() per newly added DIMM right before
-acpi_nfit_add_dimm() (removing the unused devres action via
-devm_remove_action() if acpi_nfit_add_dimm() fails before installing a
-notify handler).  Because registration happens before
-acpi_install_notify_handler() and without a synchronous fallback,
-allocation failure cannot deadlock on init_mutex, acpi_notify_lock, or
-kacpi_notify_wq.  Registering per nfit_mem after nfit_mem_init() also
-guarantees devres LIFO teardown runs each DIMM's shutdown_dimm_notify()
-before that nfit_mem is freed, even across subsequent _FIT updates.
+Make the `ac` driver wakeup-capable, and then have it send a PM wakeup
+event on state change. The default behavior is preserved by having the
+device's `power/wakeup` set to `disabled` by default, so wakeup on
+plug/unplug is opt-in.
 
-Compile-tested only (no ACPI NFIT hardware available).
+Also add a `phys_dev` field to `struct acpi_ac` so that the device can be
+accessed in `acpi_ac_notify`, following the pattern already present in
+`drivers/acpi/battery.c` (where it's also used for wakeup events).
 
-Fixes: ba9c8dd3c222 ("acpi, nfit: add dimm device notification support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+Signed-off-by: Mary Marchini <mail@marym.dev>
 ---
-Changes in v2:
-- Convert shutdown_dimm_notify() to a per-DIMM devres action registered
-  via devm_add_action() right before acpi_nfit_add_dimm() (and removed
-  via devm_remove_action() if acpi_nfit_add_dimm() fails).
-- This avoids the LIFO devres UAF against devm-allocated nfit_mem
-  entries, avoids skipping registration on subsequent _FIT updates
-  after an OOM, and avoids ever invoking acpi_remove_notify_handler()
-  synchronously under acpi_notify_lock / kacpi_notify_wq.
+v1:
+Different implementation of [1], following Armin's and Rafael's suggestion
+to move the implementation to the ACPI power supply device and to use the
+existing `power/wakeup` machinery.
 
- drivers/acpi/nfit/core.c | 40 +++++++++++++++++++++++-----------------
- 1 file changed, 23 insertions(+), 17 deletions(-)
+[1]: https://lore.kernel.org/r/20250208162210.3929473-5-superm1@kernel.org
+---
+ drivers/acpi/ac.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/acpi/nfit/core.c b/drivers/acpi/nfit/core.c
-index 591d26083..7d3f6ec8a 100644
---- a/drivers/acpi/nfit/core.c
-+++ b/drivers/acpi/nfit/core.c
-@@ -1944,26 +1944,25 @@ static int acpi_nfit_add_dimm(struct acpi_nfit_desc *acpi_desc,
- 
- static void shutdown_dimm_notify(void *data)
- {
--	struct acpi_nfit_desc *acpi_desc = data;
--	struct nfit_mem *nfit_mem;
-+	struct nfit_mem *nfit_mem = data;
-+	struct acpi_nfit_desc *acpi_desc = nfit_mem->acpi_desc;
-+	struct acpi_device *adev_dimm;
- 
- 	mutex_lock(&acpi_desc->init_mutex);
- 	/*
- 	 * Clear out the nfit_mem->flags_attr and shut down dimm event
- 	 * notifications.
- 	 */
--	list_for_each_entry(nfit_mem, &acpi_desc->dimms, list) {
--		struct acpi_device *adev_dimm = nfit_mem->adev;
--
--		if (nfit_mem->flags_attr) {
--			sysfs_put(nfit_mem->flags_attr);
--			nfit_mem->flags_attr = NULL;
--		}
--		if (adev_dimm) {
--			acpi_remove_notify_handler(adev_dimm->handle,
--					ACPI_DEVICE_NOTIFY, acpi_nvdimm_notify);
--			dev_set_drvdata(&adev_dimm->dev, NULL);
--		}
-+	if (nfit_mem->flags_attr) {
-+		sysfs_put(nfit_mem->flags_attr);
-+		nfit_mem->flags_attr = NULL;
-+	}
-+	adev_dimm = nfit_mem->adev;
-+	if (adev_dimm) {
-+		acpi_remove_notify_handler(adev_dimm->handle,
-+					   ACPI_DEVICE_NOTIFY,
-+					   acpi_nvdimm_notify);
-+		dev_set_drvdata(&adev_dimm->dev, NULL);
+diff --git a/drivers/acpi/ac.c b/drivers/acpi/ac.c
+index cac01b97f690..cce118924f49 100644
+--- a/drivers/acpi/ac.c
++++ b/drivers/acpi/ac.c
+@@ -44,6 +44,7 @@ struct acpi_ac {
+ 	struct power_supply *charger;
+ 	struct power_supply_desc charger_desc;
+ 	struct acpi_device *device;
++	struct device *phys_dev;
+ 	unsigned long long state;
+ 	struct notifier_block battery_nb;
+ };
+@@ -135,6 +136,7 @@ static void acpi_ac_notify(acpi_handle handle, u32 event, void *data)
+ 		acpi_notifier_call_chain(ACPI_AC_CLASS, acpi_device_bid(adev),
+ 					 event, ac->state);
+ 		power_supply_changed(ac->charger);
++		acpi_pm_wakeup_event(ac->phys_dev);
  	}
- 	mutex_unlock(&acpi_desc->init_mutex);
  }
-@@ -2033,9 +2032,17 @@ static int acpi_nfit_register_dimms(struct acpi_nfit_desc *acpi_desc)
- 		if (mem_flags & ACPI_NFIT_MEM_NOT_ARMED)
- 			set_bit(NDD_UNARMED, &flags);
  
--		rc = acpi_nfit_add_dimm(acpi_desc, nfit_mem, device_handle);
-+		rc = devm_add_action(acpi_desc->dev, shutdown_dimm_notify,
-+				     nfit_mem);
- 		if (rc)
-+			return rc;
+@@ -218,6 +220,7 @@ static int acpi_ac_probe(struct platform_device *pdev)
+ 	if (!ac)
+ 		return -ENOMEM;
+ 
++	ac->phys_dev = dev;
+ 	ac->device = adev;
+ 
+ 	platform_set_drvdata(pdev, ac);
+@@ -240,6 +243,8 @@ static int acpi_ac_probe(struct platform_device *pdev)
+ 	pr_info("AC Adapter [%s] (%s-line)\n", acpi_device_bid(adev),
+ 		str_on_off(ac->state));
+ 
++	device_set_wakeup_capable(ac->phys_dev, true);
 +
-+		rc = acpi_nfit_add_dimm(acpi_desc, nfit_mem, device_handle);
-+		if (rc) {
-+			devm_remove_action(acpi_desc->dev,
-+					   shutdown_dimm_notify, nfit_mem);
- 			continue;
-+		}
+ 	result = devm_acpi_install_notify_handler(dev, ACPI_ALL_NOTIFY,
+ 						  acpi_ac_notify, ac);
+ 	if (result)
+@@ -274,6 +279,8 @@ static void acpi_ac_remove(struct platform_device *pdev)
+ 	struct acpi_ac *ac = platform_get_drvdata(pdev);
  
- 		/*
- 		 * TODO: provide translation for non-NVDIMM_FAMILY_INTEL
-@@ -2111,8 +2118,7 @@ static int acpi_nfit_register_dimms(struct acpi_nfit_desc *acpi_desc)
- 					nvdimm_name(nvdimm));
- 	}
- 
--	return devm_add_action_or_reset(acpi_desc->dev, shutdown_dimm_notify,
--			acpi_desc);
-+	return 0;
+ 	unregister_acpi_notifier(&ac->battery_nb);
++
++	device_init_wakeup(ac->phys_dev, false);
  }
  
- /*
+ static struct platform_driver acpi_ac_driver = {
 
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
--- 
-2.43.0
+---
+base-commit: 7161004595a766697526af856704f9cebad77ff6
+change-id: 20261222-wake-onac-d52c1a6171b0
+
+Best regards,
+--  
+Mary Marchini <mail@marym.dev>
 
