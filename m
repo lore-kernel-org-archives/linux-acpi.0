@@ -1,38 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798009102;
-	b=I9Cce3TNndKVQTM2433ezAKubj6IhO3v6kVaRqmpI7aEl7tnl+KYa1QB6ZrXhJM/sAJn
-	 UbV+SiirU9d1j5JjUteDoQvh8OkPzXgheEFBkjmKKlf6kEqanq1lJjfPiFUAAaNwS2XCp
-	 mfN2SGn+rB2q5kDP+7lpoevOi7S6eVR8k6WECaS6+Cuj6nYO6P07CW8ko6pqxmEk9ex2b
-	 N59qpNv0jHQsdQER7JgyUvMJilcKCzUq5F8swXdtvnx2ydyzhkmTRJpLMBXKbq7Uangre
-	 pYdI8VkxjkMPpciFv/XprY5Q++uWd4IjSrb9T63iT4qKqzc4q2U3wWCRK26SOzkANUw==
+	t=1798009103;
+	b=UlF/VoszvUgLPxSfMEp9aoUrXpBQkoujQ2lyj2vpTEeft8JJN/C6yW86HaMBIis1YaUe
+	 rbaRIGRnRGlTu3Apr6tckGuCIGKP3oJL7uhRc261HYSFj8duat2SMlaxvH/gpZvJHcVL2
+	 pV6Y87a6HljJpDQ9OsExZgTGycG3AhSQQ25inre5z7Wmayit50ZXJAL0pleOz9pOt60zl
+	 6ODDBAkkuy74fIlNrjdqtFmVQgeiyyhig+t44pCVhTUYzHVTOuw4ImUX98JwN71NramrM
+	 9Lxp3APUD5lQx61/ua0XkMbechbnakGkVTdhUQDXqEtd+MrObtzsINjBRKFE3oA4W6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798009102;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798009103;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=gT3iSROczVDjTjYy1Up4Fbhov1FN9vwV03aAwaJyJKw=;
-	b=HdCqsJLUKOjUapSZz7eUJIRvLCOr6NTPdmS49xy2m6MJuw/lvLjPx5N7z86fje19oI9d
-	 vs7Yupgn2T5GP8Qz/30U46TTWmWaV7gjZTwpXVTNSPNeVTAkX6ZbsPN6/HnpepM/JACYv
-	 bb9QyeW+P8cFi9vwUSCFTF92yKXYo18LvyvxrcWGzOKA1S5MsJ3Fe4jr9vlWYwpzDA+Gy
-	 UKJBXSq16SOfMHgiDbx2lw31uNV5Xgb1auI+NE/9Hb8py4YZT+Fho+GybxIzo4FCNFD+w
-	 MqaJs1io/UHOEushEWmCIRLALTD2ohQoAAL6/9nFbc5pl6CzyeR38eTjp1fummTreVQ==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DkJucOUjOhEJ8hL+VbeEK1BxE8MQj5VmB/727TvF07I=;
+	b=SZr/GmXAtHSD+cOHpXSovJIhuSF8wxa5fhsYtFdtvo8iCpsS8ZcBoZelyUuekUf4zJqS
+	 xZKKoZQlp0vFwVUU7vxtJtgfAWB91v71fyA9vnG8B+3buF/D/CGxhPuTpMHQDGMV0tfk0
+	 557FktFCwyqZrixEWUVWXt66Zu1HgAvq0+8jPwc3vA/6LB9aOqQFZ7ID1+4mSI1Yb5AFj
+	 llXaRmsNOcLrNyn9SiJPyXrDao7whxyHNWew4mWv9y/SrY6/S2H32B6FQjwI4pZYY/9un
+	 6y+SpPnxtugOVySnddYI8YP9v/rVpqOBzNMklZIKjVVeOE3dbNNWHHGoVKSg/niMTIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=open-hieco.net;
 	spf=pass smtp.mailfrom=open-hieco.net;
-	arc=none smtp.remote-ip=115.124.28.110
-Received: from out28-110.mail.aliyun.com (out28-110.mail.aliyun.com [115.124.28.110])
+	arc=none smtp.remote-ip=115.124.28.53
+Received: from out28-53.mail.aliyun.com (out28-53.mail.aliyun.com [115.124.28.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E70CC606A689;
-	Wed, 23 Dec 2026 06:58:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E70CC606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF4C606A33C;
+	Wed, 23 Dec 2026 06:58:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAF4C606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=open-hieco.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=open-hieco.net
-X-Alimail-AntiSpam:AC=SUSPECT;BC=0.6081725|-1;BR=01201311R541b1;CH=blue;DM=|SUSPECT|false|;DS=CONTINUE|ham_system_inform|0.00355165-0.000568858-0.995879;FP=6993079186503853520|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037033194;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kU9uOps_1798009084;
-Received: from localhost.localdomain(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kU9uOps_1798009084 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.3265696|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0784222-0.00544362-0.916134;FP=2561323680004573641|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045139068;MF=wanglin@open-hieco.net;NM=1;PH=DS;RN=21;RT=21;SR=0;TI=SMTPD_---.kU9uOx-_1798009091;
+Received: from localhost.localdomain(mailfrom:wanglin@open-hieco.net fp:SMTPD_---.kU9uOx-_1798009091 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 14:58:10 +0800
+          Wed, 23 Dec 2026 14:58:12 +0800
 From: Lin Wang <wanglin@open-hieco.net>
 To: Borislav Petkov <bp@alien8.de>,
 	Yazen Ghannam <yazen.ghannam@amd.com>,
@@ -55,10 +56,12 @@ Cc: Pu Wen <puwen@hygon.cn>,
 	linux1394@lists.linux.dev,
 	linux-edac@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 00/11] x86/cpu: Replace X86_FEATURE_ZEN with X86_FEATURE_HYGON on Hygon
-Date: Wed, 23 Dec 2026 14:57:49 +0800
-Message-ID: <20261223065800.470334-1-wanglin@open-hieco.net>
+Subject: [PATCH 01/11] x86/cpufeatures: Define X86_FEATURE_HYGON
+Date: Wed, 23 Dec 2026 14:57:50 +0800
+Message-ID: <20261223065800.470334-2-wanglin@open-hieco.net>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261223065800.470334-1-wanglin@open-hieco.net>
+References: <20261223065800.470334-1-wanglin@open-hieco.net>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -70,56 +73,30 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The kernel has set X86_FEATURE_ZEN on Hygon since Hygon CPU support
-was first added. This lets Hygon share code with AMD Zen CPUs, but
-it also selects AMD platform code such as SMN initialization.
+Hygon CPUs share the Zen flag with AMD CPUs. Some users of that flag
+rely on CPU behavior common to both vendors, while others assume an
+AMD platform.
 
-Switch Hygon to X86_FEATURE_HYGON while preserving the existing SSBD
-handling, ACPI policies and device workarounds. Use a Hygon-specific
-decoder for the S5 reset status register.
+Define a separate CPU flag so the shared code can identify Hygon
+before init_hygon() stops setting X86_FEATURE_ZEN.
 
-Clearing X86_FEATURE_ZEN alone prevents AMD SMN initialization on
-Hygon, but amd64_edac and AMD ATL can still match Hygon CPUs. This
-series therefore includes the EDAC, ATL, northbridge and SMN changes
-from the Hygon node series [1].
+Signed-off-by: Lin Wang <wanglin@open-hieco.net>
+---
+ arch/x86/include/asm/cpufeatures.h | 1 +
+ 1 file changed, 1 insertion(+)
 
-On older Hygon systems with an AMD-compatible DF layout, amd64_edac
-and AMD ATL no longer initialize. This series does not provide a
-replacement for either.
-
-[1] https://lore.kernel.org/20261029053313.46323-1-wanglin@open-hieco.net
-Link: https://lore.kernel.org/20261113050924.GDavabhDniAGJMUgtH@fat_crate.local
-
-Lin Wang (10):
-  x86/cpufeatures: Define X86_FEATURE_HYGON
-  x86/bugs: Preserve shared-core SSBD handling on Hygon
-  ACPI: Preserve existing policies on Hygon
-  Bluetooth: btusb: Preserve the wakeup workaround on Hygon
-  firewire: ohci: Preserve the cycle-timer workaround on Hygon
-  EDAC/amd64: Stop matching Hygon CPUs
-  RAS/AMD/ATL: Match AMD CPUs only
-  x86/amd_nb: Restrict the northbridge framework to AMD CPUs
-  x86/cpu/hygon: Use X86_FEATURE_HYGON instead of X86_FEATURE_ZEN
-  x86/amd_node: Limit SMN root discovery to AMD devices
-
-Mouse Zhang (1):
-  x86/cpu/hygon: Report the previous reset reason
-
- arch/x86/include/asm/cpufeatures.h |  1 +
- arch/x86/kernel/acpi/cstate.c      |  3 +-
- arch/x86/kernel/amd_nb.c           |  6 +--
- arch/x86/kernel/amd_node.c         |  3 +-
- arch/x86/kernel/cpu/hygon.c        | 72 +++++++++++++++++++++++++++++-
- arch/x86/kernel/process.c          |  3 +-
- drivers/acpi/resource.c            |  2 +-
- drivers/acpi/x86/utils.c           |  3 +-
- drivers/bluetooth/btusb_main.c     | 10 ++---
- drivers/edac/amd64_edac.c          |  4 --
- drivers/firewire/ohci.c            | 13 +++---
- drivers/ras/amd/atl/core.c         |  9 ++--
- 12 files changed, 99 insertions(+), 30 deletions(-)
-
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+diff --git a/arch/x86/include/asm/cpufeatures.h b/arch/x86/include/asm/cpufeatures.h
+index 303467a498b8..e087823f01c1 100644
+--- a/arch/x86/include/asm/cpufeatures.h
++++ b/arch/x86/include/asm/cpufeatures.h
+@@ -212,6 +212,7 @@
+ #define X86_FEATURE_MBA			( 7*32+18) /* "mba" Memory Bandwidth Allocation */
+ #define X86_FEATURE_RSB_CTXSW		( 7*32+19) /* Fill RSB on context switches */
+ #define X86_FEATURE_PERFMON_V2		( 7*32+20) /* "perfmon_v2" AMD Performance Monitoring Version 2 */
++#define X86_FEATURE_HYGON		( 7*32+21) /* Hygon processor */
+ #define X86_FEATURE_USE_IBRS_FW		( 7*32+22) /* Use IBRS during runtime firmware calls */
+ #define X86_FEATURE_SPEC_STORE_BYPASS_DISABLE	( 7*32+23) /* Disable Speculative Store Bypass. */
+ #define X86_FEATURE_LS_CFG_SSBD		( 7*32+24)  /* AMD SSBD implementation via LS_CFG MSR */
 -- 
 2.43.0
 
