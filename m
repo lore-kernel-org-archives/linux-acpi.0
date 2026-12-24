@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798094965;
-	b=VFQwONraPDaZEer9mkZk7/pL2NBKbJE1iG5lpPVkT7lmQUBXwHfZd6zPGSOGk7S16Mgn
-	 zz6VY4gUxFFiTRZlbb0w7qTV/dKRf/1Dd2JfgwJrqOJHMzwcaEwLws2cmAVMxJlDnED5W
-	 WfSpUR4zNBSKUEOVXVOR2L7zW110iy7AzA1Hllxq2J3czjVb0o/EpKpTwaglAELBZkZFk
-	 DwrSIfOSn85W/tG47yfucd91l1eVNSP25C9JQ8tRtsI9f/xXGis9RhQvbTwYqbQqGg7xw
-	 /3HKW4oocOLEmp+WImeXnkZrHqqJbGCaGOQFF/BsVDB8pagNhBajeaFTe/pSe3dpXJg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798094965;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DR4x0ubBJpeN4iBH9auTluc7eBIJjhQHoPR4BgOwSS0=;
-	b=krVLFuRqp7qo5ssBrrYNwPF0b67xY18QcVJcX+eyBV02XwC0Hew9Yd1qv5jgTd5Am6p/
-	 c/RMqdjS54HM+XHjdzaLhJeYHw/aLB2ZRASlNSg1WOYMCe2R+KGQk71gAXY7A097Ijpe+
-	 M+9DZS7QSkxgoVwFdI+eSsHkGjVYm0BHZZgds4JV67DXP4W72sIsBxmIZa1bieelQIJNS
-	 S2tj9oZrrlfP7KRl1owlhT2Bjg92ZhZS4nwG719LO2XAONzM0tEE3QZ2pOQjVvvM1V7F0
-	 G1CgZXuUBBobSIO4kK8Er5bfL8tFpCL2kNx3Gy/CN012jgbej/AyZTW2bE0EYgEHEbA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKYPkUfu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34882606A31A;
-	Thu, 24 Dec 2026 06:49:24 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKYPkUfu
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798094964;
-	b=w17Rcm2w4izSgTmWzdFjSwDLsZyJR+awy85mjPzTBPshlm5+W02UHbkhv+Iz9Sd9d7oT
-	 bZ23fjH2PMW1CQ5kPmQLfHr4jQEogeuB/MdphVrOGTcL4DfkCHR0cpxzKrp/KEejQWMNC
-	 S/25+LfxqPVLScKkZVxFBbsiSjV2GcIBpsuKmgG5B312Hr/wKBC6sLbUUr1gnBMc3u5y/
-	 DGsnhTZGwDhyOBgFbDTPMRu3QT9LC/6GW+DZJDCbyrVFVSIQuyVc9DnOT2rkbdug32LoI
-	 j0MPXZTALjdwBz2nJ40jMiKb+DzZnEP5EhgSeEgx4uKPJnVqN1TktTSlKQmvfQ9Hjmg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798094964;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=DR4x0ubBJpeN4iBH9auTluc7eBIJjhQHoPR4BgOwSS0=;
-	b=ndCNxGssqmXddu8gS3YcM+9RSMQjJSK7EI0UwzUgu6XEIQ3hqVsRCeIxRtZsjcFsjrGr
-	 CiZhoHjikA8Xu3IcdYBiXlCPo46mzzqSioVX+ChL5Mr9s15Tr48aAJjjG3qgdZjCPAw9y
-	 KTG+x8uWgcz2uZ2Te+t1LVXJgfMZA3nrTqE4aPLXou6G5arRK/DnkWnfDgK1Vki8Getfe
-	 58waY0PMF+uJekmal287AQTGrxbqDtXwIJsgX7WWp9GuiWClbvgbQx8FA0UuSpfQ386Zl
-	 tRtBZOW6juW220Siv01aSTzd9P/Y9zC0CXUIzLVRJr1wCmKTwjrZgcC0C4IpTlAIwnw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.3
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798104989;
+	b=j2jLxUEx1nurFqDMkLrAuXa7Avbt0uMsiKrXi2rYD6duJTRriwL8AmdzK0e8LmzjnqTz
+	 5Wq9HFF81vbjQCe4JxWDO0sXPtsKYlIRkzYG5WC/a7cyT7+w7yjErCu8CHDhRSgJ2XhGx
+	 Kp543qR+kDV7ha8yLrO5e04s2xv15ZS2Y4nwjE3Xj0Np47o0tKWT8aBa4QQLoWjlPVLUS
+	 gWBqL0WwoUudTh2XKKEYcCSBJK6EF8R5zg5G3ZvX5Y8AaNn9QT10TjgHegSdM2gwzZxSl
+	 O5e4ML9MF2zypbkOCd4waBF3A4Ay31thldYoSK0Wb65UVBfDtj0ayqqBxEXIZdSGARA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798104989;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=uQ0TahfJ42NUr/e38PvenxY5O6wQJAwmhXqJsi5KoxQ=;
+	b=qKyj86bPGyk1leaqMX5k2lbY2319Muu4t1CxDDv4K8kYW94ThKSunYiQTg2f4Dqrd+4e
+	 LGkDkvr6xLQZ2T/Ke6eWCTCosQnVKuVDMV6N8QyLgj36tHAA3uZpMam2mQY9zopp9Kny1
+	 l1fvEAcdnSw/rbEr94zxENpfyDAi3qE8u32pDgQf0IPo3ylETAUrQiQ8zg5TL0jmpKOh+
+	 eeo0UlmEdVYThQwdmCNpgCYt219zFCdRrczSEqKNZdqnnLYU+IpErGG8rGPvswP7M7P9d
+	 LDvfUY/s57F//muQjXAM040sZbBO0y3Y96snk71HkCw7jyPrLO40q/Hgdj9e/MuvrAA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=hieco.com.cn;
+	spf=pass smtp.mailfrom=hieco.com.cn;
+	arc=none smtp.remote-ip=115.124.28.3
+Received: from out28-3.mail.aliyun.com (out28-3.mail.aliyun.com [115.124.28.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1306C1F000D9;
-	Thu, 24 Dec 2026 06:49:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798094964;
-	bh=DR4x0ubBJpeN4iBH9auTluc7eBIJjhQHoPR4BgOwSS0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=BKYPkUfuPjxWPC0jNireezc9N01fjw5+E85Ro9sFPjy2SwxUspAbvQID4lAxywKh2
-	 LgDtLSqJb93CDtAnCE9f8fm5exMZXGb3FfohhuXbBvT5i5hMgsWQ5Pb38OKUqt4Jrt
-	 QL1cFsXp5zdqCRCsW9kb43NHNt/Oe90icS0W+EakLpWg2dy40yTRHltzZXSriM8+os
-	 EltT+9vYS+auP9tKq0klEeROexmu8cuJ9Olnirs8JVMDt4MpSQmo/ltQow1cTPJsW+
-	 QlQoLYQrubiYxhjhb79ASnFcGZmsESIJwOs3nbvyPalfN0M7RKYAhUXGIUumGIJVNk
-	 QLijas325FOhA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 99BE2573C2;
-	Thu, 24 Dec 2026 06:49:23 +0000 (UTC)
-From: Shubhakar Gowda via B4 Relay <devnull+shubakargowdaps.gmail.com@kernel.org>
-Date: Thu, 24 Dec 2026 06:49:19 +0000
-Subject: [PATCH RFC v2] ACPI: NFIT: core: Finish the tracked scrub once ARS
- is idle
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D4EA606A31A;
+	Thu, 24 Dec 2026 09:36:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D4EA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hieco.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hieco.com.cn
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436344|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00820247-0.00136484-0.990433;FP=3584625578957368827|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=zhangzihao@hieco.com.cn;NM=1;PH=DS;RN=8;RT=8;SR=0;TI=SMTPD_---.kV5xlGI_1798104981;
+Received: from localhost.localdomain(mailfrom:zhangzihao@hieco.com.cn fp:SMTPD_---.kV5xlGI_1798104981 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Thu, 24 Dec 2026 17:36:23 +0800
+From: Mouse Zhang <zhangzihao@hieco.com.cn>
+To: bhelgaas@google.com,
+	rafael@kernel.org
+Cc: lenb@kernel.org,
+	liuj97@gmail.com,
+	yinghai@kernel.org,
+	linux-pci@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	tingyin.duan@gmail.com
+Subject: [PATCH 1/2] PCI: acpiphp: Avoid probing function 7 for a wildcard _ADR
+Date: Thu, 24 Dec 2026 17:36:10 +0800
+Message-Id: <20261224093611.1563820-2-zhangzihao@hieco.com.cn>
+X-Mailer: git-send-email 2.39.3
+In-Reply-To: <20261224093611.1563820-1-zhangzihao@hieco.com.cn>
+References: <20261224093611.1563820-1-zhangzihao@hieco.com.cn>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -83,235 +58,234 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-nfit-ars-scrub-spa-v2-1-ca7450026645@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NzQ6CMBCEX4Xs2TW0AiaeTEh8AK+GQ2kXWCM/6
- QLREN7dgneP32RmvgWEPJPAJVrA08zCfRdAHyKwjelqQnaBQcc6U1or7Coe0XhBsX4qUQaDOqH
- EJSqNnU0hDAdPFb/30wfcbzkUv1Cm8kl23O62WsMy9v6zq2e1l/9ZZoUKT+fSURqEKqNr3Rp+H
- W3fQrGu6xeVouVwywAAAA==
-X-Change-ID: 20261221-nfit-ars-scrub-spa-24e4d4150dc5
-To: Dave Jiang <dave.jiang@intel.com>, 
- Alison Schofield <alison.schofield@intel.com>, 
- Vishal Verma <vishal@kernel.org>, Dan Williams <djbw@kernel.org>, 
- Ira Weiny <iweiny@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
- Len Brown <lenb@kernel.org>
-Cc: nvdimm@lists.linux.dev, linux-acpi@vger.kernel.org, 
- Shubhakar Gowda <shubakargowdaps@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798094962; l=9002;
- i=shubakargowdaps@gmail.com; s=20261221; h=from:subject:message-id;
- bh=cp35B1qS25bBmJacHxPmg4Nc8lazbmtNoSN13zfqCog=;
- b=y4TFM0Wz93Vcjq7C666+i54ntCABLc2AQnC0Bx813E/oMdTBbLypJp5V1/+5DLl630fjCPLze
- SezgMz7egwMAHv5EoN2OxwScFCv+cg+nJS50SLVKhheHf51hTSM6oIt
-X-Developer-Key: i=shubakargowdaps@gmail.com; a=ed25519;
- pk=XDfsxk/9EW/oYTxPllKS5sE2KyGwxHXWXFJQAO3cpq4=
-X-Endpoint-Received: by B4 Relay for shubakargowdaps@gmail.com/20261221
- with auth_id=1947
-X-Original-From: Shubhakar Gowda <shubakargowdaps@gmail.com>
-Reply-To: shubakargowdaps@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Shubhakar Gowda <shubakargowdaps@gmail.com>
+ACPI v6.6, Section 6.1.1, Table 6.2 specifies that a PCI _ADR
+Function Number of 0xffff refers to all functions of a device.
 
-A short scrub is started with ND_ARS_RETURN_PREV_DATA, which per ACPI
-(Start ARS, Flags Bit[1]) makes the firmware "return data from a
-previous scrub, if any, without starting a new scrub". ARS is system
-scope and only the results of the most recent scrub are kept, so the
-data returned can belong to a different SPA range than the one that was
-requested. ars_complete() however only completes the scrub tracked in
-acpi_desc->scrub_spa if the range reported by Query ARS Status overlaps
-and covers that SPA, and otherwise leaves scrub_spa set.
+When registering slots on a newly created PCI bus, acpiphp reads
+the Vendor ID to determine the initial slot state because PCI
+enumeration may not have completed yet.  This works for explicit
+function numbers.  However, when the _ADR function number is
+0xffff, PCI_DEVFN() maps it to function 7, which may not be
+implemented by the device.
 
-On a platform with NVDIMM-N and two SPA ranges the firmware is busy
-with its own ARS at nfit init time, so the scrubs are deferred to
-acpi_nfit_scrub(). Afterwards Query ARS Status keeps returning range 2
-(64G), the last scrub, even for the short scrub of range 1:
+On a system with a single-function PCIe storage controller
+[1000:10e2], firmware describes the slot with _ADR 0x0000ffff.
+After boot, the PCIe Device Status register reads 0x000c
+(Fatal Error Detected and Unsupported Request Detected), and
+the AER Uncorrectable Error Status register reads 0x00100000
+(Unsupported Request).  With the fix, both registers read zero
+after boot.
 
-  ARS: range 1 ARS start short (0)    <- scrub_spa = range 1
-  (ARS Status: range 2, 64G, status 0)
-  ARS: range 2 ARS start short (0)    <- WARN, scrub_spa still range 1
-  nd_region region1: scrub start while range 1 active
-  WARNING: drivers/acpi/nfit/core.c:__acpi_nfit_scrub+0x37a/0x3a0 [nfit]
+In QEMU, the same ACPI slot description causes a Vendor ID read
+at function 7 during boot.  The fix eliminates this read.
 
-so the next ars_start() trips dev_WARN_ONCE() (fatal with
-panic_on_warn), and NVDIMM_REVALIDATE_POISON is never sent for the
-region of range 1.
+Additionally, storing the function number in the u8 function field
+of struct acpiphp_func truncates 0xffff to 0xff.  Consequently,
+enable_slot() looks up function 7 and incorrectly clears SLOT_ENABLED
+if that function is absent.  Without _STA, get_slot_status() also
+issues a spurious configuration read to function 7 when userspace
+reads the adapter or latch sysfs attribute.
 
-__acpi_nfit_scrub() only gets past its -EBUSY and -ENOSPC checks when
-ARS is not running anymore, so a scrub started by the kernel is over
-even if its results could not be matched to scrub_spa. Finish the
-tracked scrub at that point, with the same bookkeeping and notification
-as ars_complete() (factored out into ars_finish()), instead of carrying
-it over to the next ars_start().
+Preserve all 16 bits of the _ADR function number.  For a wildcard,
+skip the Vendor ID read in acpiphp_add_context().  On a new bus,
+this callback runs before the PCI core scans the slots, so an empty
+device list does not imply an empty slot.  Probing function 0 here
+would duplicate the PCI core's Vendor ID read and miss devices for
+which a hypervisor exposes only nonzero functions to the guest.
 
-Only do so if the status query succeeded (or reported that no ARS has
-run yet). On any other error nothing is known about the state of ARS, so
-leave scrub_spa alone as before. This also makes ars_complete_all()
-redundant, as it could only ever act on scrub_spa: remove it.
-ars_complete(), which still checks the reported range, is kept for the
-synchronous short scrub in ars_register().
+Use SLOT_ENABLED_PENDING to distinguish an unknown initial state
+from an explicitly disabled slot.  While the flag is set, treat the
+slot as enabled if the PCI core has added at least one function in
+the slot and has not marked it disconnected.  Clear the flag when
+enable_slot() or disable_slot() updates SLOT_ENABLED.
 
-This patch and its analysis were produced with the help of an AI coding
-assistant (Devin).
+For a wildcard without _STA, check whether any enumerated function
+in the slot still responds.  Keep the existing function 0 fallback
+so a newly inserted device can be detected before it has been enumerated.
 
-Fixes: d3abaf43bab8 ("acpi, nfit: Fix Address Range Scrub completion tracking")
-Signed-off-by: Shubhakar Gowda <shubakargowdaps@gmail.com>
+Fixes: 3b63aaa70e1c ("PCI: acpiphp: Do not use ACPI PCI subdriver mechanism")
+Link: https://uefi.org/specs/ACPI/6.6/06_Device_Configuration.html#adr-address
+Signed-off-by: Mouse Zhang <zhangzihao@hieco.com.cn>
 ---
-Still sending as RFC: I could reproduce this on one platform only. The
-other platform I tried reports the requested range for short scrubs and
-never hits it; it was checked with a test shim that emulates the first
-platform's behaviour. The explanation in the commit message comes from
-debug traces and the ACPI Start ARS / Query ARS Status description. I
-have not tested panic_on_warn or other firmware.
+ drivers/pci/hotplug/acpiphp.h      |  3 +-
+ drivers/pci/hotplug/acpiphp_glue.c | 82 +++++++++++++++++++++++++-----
+ 2 files changed, 70 insertions(+), 15 deletions(-)
 
-A smaller alternative would be to only clear acpi_desc->scrub_spa at the
-same place (8 added lines). It silences the warning as well but does not
-send NVDIMM_REVALIDATE_POISON for the unmatched range, so I preferred
-finishing the scrub through the common helper. Happy to switch if you
-prefer the smaller change.
----
-Changes in v2 (thanks to the automated sashiko review of v1):
-- Only finish the tracked scrub when the status query succeeded or
-  returned -EAGAIN (no ARS this boot). Other query errors (-EIO, -ENOMEM)
-  do not show that ARS is idle, so the scrub is not finished there.
-  v1 could send NVDIMM_REVALIDATE_POISON and drop scrub_spa while a scrub
-  was still running.
-- Removed ars_complete_all(): it could only ever act on scrub_spa, so it
-  is redundant next to the new check. ars_complete(), which still checks
-  the reported range, is kept for the synchronous short scrub in
-  ars_register().
-- Added lockdep_assert_held() to ars_finish().
-- Dropped the Link: tag (not publicly readable) and moved the test
-  results out of the commit message.
-- Rebased onto current mainline.
-
-Testing. The shim is a test-only module parameter that overwrites the
-range reported by Query ARS Status, to emulate firmware that returns one
-global previous result (the real firmware of platform B does not):
-- Platform A (2 ranges, reproduces on stock): module reload and cold boot
-  cycles. Stock: "scrub start while range 1 active" in 3/3 runs (200 s
-  after reload). v2: 0/4 runs, all ranges started and completed, scrub
-  idle at the end (455-645 s).
-- Platform B (12 ranges) with the shim: stock warned (1/1), v2 did not
-  (0/1; 26 scrubs started and 25 completed when the 30 minute window
-  ended). With the shim plus an injected -EIO from Query ARS Status while
-  a scrub is tracked, v2 sent no completion while the error lasted,
-  exactly like stock; the warning that stock gives when the next range is
-  started follows as before.
-- nfit_test in a VM (PROVE_LOCKING), one boot per case, same test hooks:
-    case             stock           v1                 v2
-    no error         6/6 complete    6/6 complete       6/6 complete
-    range mismatch   WARN, 0 compl.  6/6, no WARN       6/6, no WARN
-    -EIO while busy  WARN, 0 compl.  6 compl. DURING    0 compl., WARN
-                                     the error (wrong)  (same as stock)
-  After clearing the error and requesting a rescan, v2 behaves like
-  stock.
-- ndctl v84 unit tests on nfit_test, stock vs v2: identical results.
-  create, inject-smart, monitor, label-compat, max_extent_ns, track-uuid,
-  sector-mode, btt-check, rescan-partitions, pfn-meta-errors and
-  btt-pad-compat pass; clear, pmem-errors, inject-error, btt-errors,
-  nfit-security and daxdev-errors fail identically on both in the VM
-  used; libndctl, dsm-fail and ack-shutdown-count-set are skipped.
-- W=1 build of drivers/acpi/nfit clean, checkpatch --strict clean.
-- Link to v1: https://patch.msgid.link/20261221-nfit-ars-scrub-spa-v1-1-37bde524e16e@gmail.com
----
- drivers/acpi/nfit/core.c | 50 ++++++++++++++++++++++++++++--------------------
- 1 file changed, 29 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/acpi/nfit/core.c b/drivers/acpi/nfit/core.c
-index 81f6a825f5d..6e1344a97ff 100644
---- a/drivers/acpi/nfit/core.c
-+++ b/drivers/acpi/nfit/core.c
-@@ -2434,13 +2434,29 @@ static int ars_get_status(struct acpi_nfit_desc *acpi_desc)
- 	return cmd_rc;
+diff --git a/drivers/pci/hotplug/acpiphp.h b/drivers/pci/hotplug/acpiphp.h
+index 5745be6018e1..0e0edd6119e4 100644
+--- a/drivers/pci/hotplug/acpiphp.h
++++ b/drivers/pci/hotplug/acpiphp.h
+@@ -101,7 +101,7 @@ struct acpiphp_func {
+ 
+ 	struct list_head sibling;
+ 
+-	u8		function;	/* pci function# */
++	u16		function;	/* low 16 bits of _ADR */
+ 	u32		flags;		/* see below */
+ };
+ 
+@@ -161,6 +161,7 @@ struct acpiphp_attention_info {
+ 
+ #define SLOT_ENABLED		(0x00000001)
+ #define SLOT_IS_GOING_AWAY	(0x00000002)
++#define SLOT_ENABLED_PENDING	(0x00000004)
+ 
+ /* function flags */
+ 
+diff --git a/drivers/pci/hotplug/acpiphp_glue.c b/drivers/pci/hotplug/acpiphp_glue.c
+index 78e3effbb32d..190a54f208f7 100644
+--- a/drivers/pci/hotplug/acpiphp_glue.c
++++ b/drivers/pci/hotplug/acpiphp_glue.c
+@@ -41,6 +41,9 @@
+ #include "../pci.h"
+ #include "acpiphp.h"
+ 
++/* ACPI 6.6, Table 6.2, PCI _ADR Function Number */
++#define ACPIPHP_ADR_ALL_FUNCTIONS 0xffff
++
+ static LIST_HEAD(bridge_list);
+ static DEFINE_MUTEX(bridge_mutex);
+ 
+@@ -329,8 +332,14 @@ static acpi_status acpiphp_add_context(acpi_handle handle, u32 lvl, void *data,
+ 	newfunc->slot = slot;
+ 	list_add_tail(&newfunc->sibling, &slot->funcs);
+ 
+-	if (pci_bus_read_dev_vendor_id(pbus, PCI_DEVFN(device, function),
+-				       &val, 60*1000))
++	/*
++	 * PCI_DEVFN() would turn a wildcard into function 7.  Let PCI
++	 * enumeration identify the functions in this slot instead.
++	 */
++	if (function == ACPIPHP_ADR_ALL_FUNCTIONS)
++		slot->flags |= SLOT_ENABLED_PENDING;
++	else if (pci_bus_read_dev_vendor_id(pbus, PCI_DEVFN(device, function),
++					    &val, 60 * 1000))
+ 		slot->flags |= SLOT_ENABLED;
+ 
+ 	return AE_OK;
+@@ -471,6 +480,39 @@ static void acpiphp_native_scan_bridge(struct pci_dev *bridge)
+ 	}
  }
  
-+static void ars_finish(struct acpi_nfit_desc *acpi_desc,
-+		       struct nfit_spa *nfit_spa)
++/*
++ * A wildcard may cover a slot with only a nonzero function.  For power
++ * status, use the devices added by PCI enumeration.  For presence, a
++ * device may have gone away since enumeration, so check that it responds.
++ */
++static bool acpiphp_slot_has_device(struct acpiphp_slot *slot, bool check_presence)
 +{
-+	struct nd_region *nd_region = nfit_spa->nd_region;
-+	struct device *dev;
++	struct pci_dev *dev;
 +
-+	lockdep_assert_held(&acpi_desc->init_mutex);
++	guard(rwsem_read)(&pci_bus_sem);
++	list_for_each_entry(dev, &slot->bus->devices, bus_list) {
++		if (PCI_SLOT(dev->devfn) != slot->device)
++			continue;
 +
-+	acpi_desc->scrub_spa = NULL;
-+	if (nd_region) {
-+		dev = nd_region_dev(nd_region);
-+		nvdimm_region_notify(nd_region, NVDIMM_REVALIDATE_POISON);
-+	} else {
-+		dev = acpi_desc->dev;
++		if (check_presence) {
++			if (pci_device_is_present(dev))
++				return true;
++		} else if (pci_dev_is_added(dev) && !pci_dev_is_disconnected(dev)) {
++			return true;
++		}
 +	}
-+	dev_dbg(dev, "ARS: range %d complete\n", nfit_spa->spa->range_index);
++	return false;
 +}
 +
- static void ars_complete(struct acpi_nfit_desc *acpi_desc,
- 		struct nfit_spa *nfit_spa)
- {
- 	struct nd_cmd_ars_status *ars_status = acpi_desc->ars_status;
- 	struct acpi_nfit_system_address *spa = nfit_spa->spa;
--	struct nd_region *nd_region = nfit_spa->nd_region;
--	struct device *dev;
++static bool acpiphp_slot_enabled(struct acpiphp_slot *slot)
++{
++	u32 flags = READ_ONCE(slot->flags);
++
++	return (flags & SLOT_ENABLED) ||
++	       ((flags & SLOT_ENABLED_PENDING) &&
++		acpiphp_slot_has_device(slot, false));
++}
++
+ /**
+  * enable_slot - enable, configure a slot
+  * @slot: slot to be enabled
+@@ -484,6 +526,7 @@ static void enable_slot(struct acpiphp_slot *slot, bool bridge)
+ 	struct pci_dev *dev;
+ 	struct pci_bus *bus = slot->bus;
+ 	struct acpiphp_func *func;
++	u32 enabled = SLOT_ENABLED;
  
- 	lockdep_assert_held(&acpi_desc->init_mutex);
- 	/*
-@@ -2470,13 +2486,7 @@ static void ars_complete(struct acpi_nfit_desc *acpi_desc,
- 	} else
- 		return;
+ 	if (bridge && bus->self && hotplug_is_native(bus->self)) {
+ 		/*
+@@ -532,18 +575,25 @@ static void enable_slot(struct acpiphp_slot *slot, bool bridge)
  
--	acpi_desc->scrub_spa = NULL;
--	if (nd_region) {
--		dev = nd_region_dev(nd_region);
--		nvdimm_region_notify(nd_region, NVDIMM_REVALIDATE_POISON);
--	} else
--		dev = acpi_desc->dev;
--	dev_dbg(dev, "ARS: range %d complete\n", spa->range_index);
-+	ars_finish(acpi_desc, nfit_spa);
- }
+ 	pci_bus_add_devices(bus);
  
- static int ars_status_process_records(struct acpi_nfit_desc *acpi_desc)
-@@ -2810,17 +2820,6 @@ static int ars_register(struct acpi_nfit_desc *acpi_desc,
- 	return acpi_nfit_register_region(acpi_desc, nfit_spa);
- }
- 
--static void ars_complete_all(struct acpi_nfit_desc *acpi_desc)
--{
--	struct nfit_spa *nfit_spa;
--
--	list_for_each_entry(nfit_spa, &acpi_desc->spas, list) {
--		if (test_bit(ARS_FAILED, &nfit_spa->ars_state))
+-	slot->flags |= SLOT_ENABLED;
+ 	list_for_each_entry(func, &slot->funcs, sibling) {
+-		dev = pci_get_slot(bus, PCI_DEVFN(slot->device,
+-						  func->function));
+-		if (!dev) {
+-			/* Do not set SLOT_ENABLED flag if some funcs
+-			   are not added. */
+-			slot->flags &= ~SLOT_ENABLED;
 -			continue;
--		ars_complete(acpi_desc, nfit_spa);
--	}
--}
--
- static unsigned int __acpi_nfit_scrub(struct acpi_nfit_desc *acpi_desc,
- 		int query_rc)
- {
-@@ -2851,7 +2850,16 @@ static unsigned int __acpi_nfit_scrub(struct acpi_nfit_desc *acpi_desc,
- 				query_rc);
++		if (func->function == ACPIPHP_ADR_ALL_FUNCTIONS) {
++			if (acpiphp_slot_has_device(slot, false))
++				continue;
++		} else {
++			dev = pci_get_slot(bus, PCI_DEVFN(slot->device,
++							  func->function));
++			if (dev) {
++				pci_dev_put(dev);
++				continue;
++			}
+ 		}
+-		pci_dev_put(dev);
++
++		/* Leave the slot disabled if any described function is missing. */
++		enabled = 0;
++		break;
+ 	}
++	slot->flags = (slot->flags & ~(SLOT_ENABLED | SLOT_ENABLED_PENDING)) |
++		      enabled;
+ }
+ 
+ /**
+@@ -569,7 +619,7 @@ static void disable_slot(struct acpiphp_slot *slot)
+ 	list_for_each_entry(func, &slot->funcs, sibling)
+ 		acpi_bus_trim(func_to_acpi_device(func));
+ 
+-	slot->flags &= ~SLOT_ENABLED;
++	slot->flags &= ~(SLOT_ENABLED | SLOT_ENABLED_PENDING);
+ }
+ 
+ static bool slot_no_hotplug(struct acpiphp_slot *slot)
+@@ -610,6 +660,10 @@ static unsigned int get_slot_status(struct acpiphp_slot *slot)
+ 						       "_STA", NULL, &sta);
+ 			if (ACPI_SUCCESS(status) && sta)
+ 				break;
++		} else if (func->function == ACPIPHP_ADR_ALL_FUNCTIONS) {
++			/* Unscanned slots use the function 0 fallback below. */
++			if (acpiphp_slot_has_device(slot, true))
++				return ACPI_STA_ALL;
+ 		} else {
+ 			if (pci_bus_read_dev_vendor_id(slot->bus,
+ 					PCI_DEVFN(slot->device, func->function),
+@@ -990,7 +1044,7 @@ int acpiphp_enable_slot(struct acpiphp_slot *slot)
  	}
  
--	ars_complete_all(acpi_desc);
-+	/*
-+	 * ARS is idle (-EBUSY and -ENOSPC returned above), so a scrub started
-+	 * by the kernel is over even if its results could not be matched to
-+	 * ->scrub_spa: a short scrub (ND_ARS_RETURN_PREV_DATA) may return the
-+	 * results of an earlier scrub of a different range. Do not do this
-+	 * if the status query itself failed, as then nothing is known about
-+	 * the state of ARS.
-+	 */
-+	if (acpi_desc->scrub_spa && (!query_rc || query_rc == -EAGAIN))
-+		ars_finish(acpi_desc, acpi_desc->scrub_spa);
- 	list_for_each_entry(nfit_spa, &acpi_desc->spas, list) {
- 		enum nfit_ars_state req_type;
- 		int rc;
-
----
-base-commit: 19ccdec18fd37b0d8444f1eccf231f2e344450a2
-change-id: 20261221-nfit-ars-scrub-spa-24e4d4150dc5
-
-Best regards,
---  
-Shubhakar Gowda <shubakargowdaps@gmail.com>
-
+ 	/* configure all functions */
+-	if (!(slot->flags & SLOT_ENABLED))
++	if (!acpiphp_slot_enabled(slot))
+ 		enable_slot(slot, false);
+ 
+ 	pci_unlock_rescan_remove();
+@@ -1046,7 +1100,7 @@ int acpiphp_disable_slot(struct acpiphp_slot *slot)
+  */
+ u8 acpiphp_get_power_status(struct acpiphp_slot *slot)
+ {
+-	return (slot->flags & SLOT_ENABLED);
++	return acpiphp_slot_enabled(slot);
+ }
+ 
+ /*
+-- 
+2.39.3
 
