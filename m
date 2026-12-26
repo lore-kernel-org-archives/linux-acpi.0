@@ -1,59 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.64.243
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.64.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798290866;
-	b=WSqVDfda2c5bvi5BRu9nJpCVmQOVBt+id4sVMSbELEOD9LuGn5IJLdOP2Xi6XSbPb3i/
-	 wzwW3TSfF9/jOaUuMvwCIZvT4cRXYeNFfMkAs9Nwd4uZ+m4Qb+aXLZkzS4lllLnTqWFgX
-	 HHdXnM16PnFwPUe8KmjizCLu6jVOgGmWUja3Mr6EXGayABIn4QF8N+sNk9SZbwy8PWARd
-	 0rcFQcjxGp0ATW2LvTlU400fdfgi0V224aMO7nZTQID4jUDb9W/fClsNpPy6J4Gj4w5DM
-	 5gGiHrVr4IhjSp9/3ccoSyoWnWX4fhWEQn3SjVvX56icARLtdJCUNSz57hw4u11fHoA==
+	t=1798290869;
+	b=JpTHUlmxZUD6HfqdwK0gXt7c8sFkEglaqYPHxKgGxQc0QNjhGwaM4vCcztcWKo3Oa3wu
+	 zz7pcakr5pwjTtnqTK4qnzE1jtpcXVgQI88xLZilzaSrurJ9ix7oF0lheJULRduMF1Js/
+	 MaTth8gD2mKYdgIO/RsGfsl16LF5rXgwGjCe4j0lix3OAFaGm1ePrUz+2NmI+iy3zxSiD
+	 oPJS04s/TARxNH1rh/ax45i86OIIziuRtsnkkIgleEBuvMIoyfG4yLq3Cclf8fjGQS5TY
+	 4S40Sllos5ZX8kPaX6A1sgAJ6OJpzJL3E0AOYJIGBlgLUBOT38AIcOjzrQZx60rWS5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798290866;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798290869;
 	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
 	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Info-Out:X-Proofpoint-GUID:
-	 X-JNJ;
-	bh=SpbSbAf94a5M6SKhmULJDYQ7jKWDaYxtlUVk4p2azoA=;
-	b=2ilxfaR3YDT7+ca5WtGDIglRsiyCuneocDv3LpohiE2uF/VfL20pylapOtQoSBIzx49j
-	 C9UhPly+p/Wwu/i+YLb/4tUttN56X/heo3XaIb4hxAuUGBEOrLaZIowVWeFgP5cMjsl8p
-	 r6ypfi2+Hurg7vLebRtsjvOcFdEJG+JyryCig7bNS6bJUJ3kIm8229KlTu2n8YfallsVv
-	 MDxLFy2ZaUTepyDoCpFzgEPJGQuyFxte8aDqNmhulpCXJWiHd1R5MiBdXt/mwwdPc9l+i
-	 rfmlGHqoA7sBHZlnn8UoBjBMyESe13bHTpKa0EjRUIouf9XgQECGAsElakpJSutt/Bg==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Info-Out:
+	 X-Proofpoint-ORIG-GUID:X-JNJ;
+	bh=bqfyvfQ0jA2mtdxgeIS5uoLq8nxgExROaJy4Dhdyexg=;
+	b=gai7Q4SSgmfnh0ZWWz+sCvyltN2vAld9V8fBElDOUKiPANZHlGs/PeJoDmdxv8w7Q1od
+	 eqDPANF82EHRpkHqplKfyzA4C46yw2j2naj5p5TR3Gxay7iqtIxs0Seu60qlVhvxQ/vu8
+	 GJJvg78zmAO8GVk4TE/1b8XXAUimv/NAzUP7lHn7K0MEVuDyvd9ZCjSdsL+EAf8hw84eL
+	 en0pIrMGywPU0YKHM8KM3lDwcDdTtByzQiJ7soBbuDNrIBPF6oCZ3KUvCtQiR3XxqalHx
+	 9JJu/+YfwGPcd8r9aKXzIvi/Avo7d79huNf7ZUI47F7cOwPa3iesdcbC3zeFBDcnosQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=macfixer.at;
 	spf=pass smtp.mailfrom=macfixer.at;
-	dkim=pass header.d=macfixer.at header.i=@macfixer.at header.a=rsa-sha256 header.s=sig1 header.b=D1yLRQsP;
-	arc=none smtp.remote-ip=57.103.64.243
-Received: from outbound.pv.icloud.com (pv-2002d-snip4-2.eps.apple.com [57.103.64.243])
+	dkim=pass header.d=macfixer.at header.i=@macfixer.at header.a=rsa-sha256 header.s=sig1 header.b=lCy9B+41;
+	arc=none smtp.remote-ip=57.103.64.134
+Received: from outbound.pv.icloud.com (pv-2002i-snip4-3.eps.apple.com [57.103.64.134])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B73F9606A31F
-	for <linux-acpi@vger.kernel.org>; Sat, 26 Dec 2026 13:14:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B73F9606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C352606A32E
+	for <linux-acpi@vger.kernel.org>; Sat, 26 Dec 2026 13:14:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C352606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=macfixer.at
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=macfixer.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=macfixer.at header.i=@macfixer.at header.a=rsa-sha256 header.s=sig1 header.b=D1yLRQsP
+	dkim=pass (2048-bit key, unprotected) header.d=macfixer.at header.i=@macfixer.at header.a=rsa-sha256 header.s=sig1 header.b=lCy9B+41
 Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-7 (Postfix) with ESMTPS id D78551800B68;
-	Sat, 26 Dec 2026 13:14:23 +0000 (UTC)
-X-ICL-RepId: 01a2b27c-f619-779b-b5bd-e895400d43ad
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=macfixer.at; s=sig1; t=1798290865; x=1829826865; bh=SpbSbAf94a5M6SKhmULJDYQ7jKWDaYxtlUVk4p2azoA=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=D1yLRQsP5Nfqqd2YqVHXECHnFIV2+YIZZd5YC+DJ/+L8LpcCwk27dofjE+fQJF+37+iSL5cBoW+kmB7oRXr4c+W3jNElMt4Ukak2zsQVggHCtmpPmu3jc9CCGFGxMTEszbDeY8xP6nt8X5gCkoQi0jSLSGyPzBI3jPCgPr778XJQLCx1BytXqDVxcqPvKFGhPg4mRQAFc29Dc6KpX7wNrd1x9B93l0SkKLOdc08/ows6+K0N44nCiob+QuYJ6xtVJ0ixtQwAuRZtomWyMs28VgK2oTFRGFHHhp67yZk+j7ZibNxFJ1hhegJ5sTqJD0mt6/Z2dD5xLzPjQVtH8oNSLg==
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-7 (Postfix) with ESMTPS id E5BAA180108D;
+	Sat, 26 Dec 2026 13:14:26 +0000 (UTC)
+X-ICL-RepId: 01a2b27d-02a0-76d8-ab8a-2948a36f12ad
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=macfixer.at; s=sig1; t=1798290868; x=1829826868; bh=bqfyvfQ0jA2mtdxgeIS5uoLq8nxgExROaJy4Dhdyexg=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=lCy9B+41rNyI6g1HDdLz/VhkxcNFUQktO2SiloOH6Ye+ygbXNXQDPec68kVlYLy1RKaLX36Rur3tHbZ4hTdr4hPNe9ipUU5vJStJw6EQn7DmQT7YOE4hRJcnMtFxqoiTrY6Tdc0uEt9Thvpf3xVgESDG4cKTBODtS/96QDFiooxkETV3ObBekQWMR20Et6SmDktzv2QDmvGkaFKlnOFlDvsA+aoASd5HLuRTbJZsGA07MIOzm9KNMFzFLBB4KU6+ptautIXQQMjJkJKkA/S/72RkrgUlRVPV6u+WXKjOMEKaWw6n/bBY88BjGT7ee+g27NIUyA94irlkduRz90QLsg==
 mail-alias-created-date: 1649092896769
 Received: from heidi-MacBook.telekom.ip (unknown [17.156.192.29])
-	by p00-icloudmta-asmtp-us-west-1a-60-percent-7 (Postfix) with ESMTPSA id 6B837180011C;
-	Sat, 26 Dec 2026 13:14:21 +0000 (UTC)
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-7 (Postfix) with ESMTPSA id F32711800813;
+	Sat, 26 Dec 2026 13:14:24 +0000 (UTC)
 From: Michael Kobler <office@macfixer.at>
 To: rafael@kernel.org,
 	linux-acpi@vger.kernel.org
 Cc: Len Brown <lenb@kernel.org>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] ACPI: SBSHC: Fix stalled battery updates on MacBook4,1
-Date: Sat, 26 Dec 2026 14:14:16 +0100
-Message-ID: <20261226131418.12050-1-office@macfixer.at>
+Subject: [PATCH 2/2] ACPI: SBSHC: Rate limit alarm callbacks
+Date: Sat, 26 Dec 2026 14:14:18 +0100
+Message-ID: <20261226131418.12050-3-office@macfixer.at>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261226131418.12050-1-office@macfixer.at>
+References: <20261226131418.12050-1-office@macfixer.at>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -64,74 +66,135 @@ List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: Q_ZztsWzPFa9yYJuGmgB68uneMTf1KrG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA1MSBTYWx0ZWRfX/aj7YJvBrZms
- /kI8O6VlvbzmYMJbPu/zNQIvZlwld+DTne9ravpilJ60f2JlsC4Zk87ugIHZzRWd2jWJzDYqMn4
- JFwC3epsPJO3nGMbX7gsxuubPwS/GMc=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA1MSBTYWx0ZWRfXxVwPB9Myl8ky
- Pl0oR6zrBSnJvy0c4pTUtr4dN5qKJqqnAb/q1aPpFqL8Jh7lJ1konGQMlCMdBDRDnIjOhRNa4cl
- rJqTOnnByvaEGVEVAX7X79u0mdXdt9OV4RYxnK10kSrlCGCIqoph5bQfv0thfm0qb4xXhNMbUcB
- pc52/JV/RspELMyzq8hEVRK5KciY8+6MM9p0/CjTL5usgyYZqQfJl9Ve4ULM4AaXcfNnTtyOux+
- LptzaVwP4xeRcAEzcGuRAQHAijgdKknKwOtDLgMY6wZkdR04riOcBE8mvQtcig0GF9g/wv/hhDk
- QeDcjuJnVtCEDsYbUQ/lJNzW6MBRK8gRIE9OtT4HbXQj0IxLtkFHdVSUiZz9fU=
-X-Authority-Info-Out: v=2.4 cv=H7xOUOYi c=1 sm=1 tr=0 ts=6b2fbdb0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI2MDA1MiBTYWx0ZWRfXzjI4qAvxhvOj
+ By6LBLPJwP6OFIEnJg5tPLN8TyUq4HTfC/E0KoiZRHpxxHDEVgUWf/XGs3N/BdiDdySC682HBLI
+ p+vXbzRgII1eUrYvv4JmMqFmgNT58hk=
+X-Proofpoint-GUID: cklN7zzqNi6h48SThIOKU4aT6-VNI-Ef
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI2MDA1MiBTYWx0ZWRfX7J5xCYayiwxI
+ 6nYvIFbHiV83QRtHE1S+Y+Kr89snnNV/kg9CmSAss2OG46Ef8W0q6tY1IlP9gceWIqxY/ZjNbJq
+ Ia3pJ2MryAsU4AWUsDCsJE/HZEYMI1oNiErFQQ9jFUg3qGhVVZXAfX9Hw/mRb8M6bQCQEJxhugp
+ WCz3E7Ra5hR3y9/IAxlHGcwHdtFE+6xM7xTHCQWG3rHsTLRyNIK12rTJcZngyh2p7SUrEOoLe1d
+ YEm2RRZ4G/5IfYSYsbSHaUGlUbBDYzU8kOZJhhbeHZbn0VDoYxgiHQusYH7uSFC7oPcBNu7/Wie
+ PtcMzxi4M8OuUbHBkaDzP9vWc4cMCMLGExx69D1VuVGifieFD1uj+7oR5K4efI=
+X-Authority-Info-Out: v=2.4 cv=B84sQ+tM c=1 sm=1 tr=0 ts=6b2fbdb3
  cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
  a=aW9mcIavGNWWFvFFKOxBSA==:17 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=kibvr5HLtuNvmma_iept:22 a=th0q2FIQvm5gKUiVmdG8:22 a=UQ0qUFWoU5iKOLOPSPIA:9
-X-Proofpoint-GUID: Q_ZztsWzPFa9yYJuGmgB68uneMTf1KrG
-X-JNJ: AAAAAAABWUra0JELODPl1OBSkRvF8fwYbYNa5ybmFKc1dJwtQXH59M5YqRg0vtr3qohde0
- EVe7vPw1un8MsAd49m1Cd95sy6Q6+RrL4S/IjpQi9Tou5jGCGyjfqY3qG9n/ok1zpFB8kU
- 0qz+Dbak2CuGHKWOUP4M0U0ue8IbybNmrwHQgYBGAaaXU7l750cz4vCKJHIMsANPlwMrVp
- uKAfc+dNDtQXaRKYPjtKMv8N9Z3j+FFOHexTTGCJbwfnAsmNNBr6d2tgCORKtuHJBh0J4I
- 0CncUQ3i3eRAv972Wvt8RNGXJPwenHghWUYo+xagbpxszUdoOvdpgANLYcY9y0ebFdZln/
- bJjs+kB1Eqejyj+nKt4rSp7ZsFhgmG8G1T6I3xIgAOrfgqtyx1GpOFMKQdAjiBp2NiH9+a
- 1gqkbV4aRhMgtZ00x1H6YbUtA88zBVFinBAqTINKckzcx7pXJwyKPo7Bml65wzjkhZ+bVl
- 1pI5qOhk5z/Y3qu0fBocSwO0MCIex0/xvm610RgAWkorlydmJtDdQExb0wwH2bwLP1xVJQ
- BoaFXPt+Td+5BtesvQKkCJ3S0N19sCHtXYmJIijiozp3L9YQvF0Ff1ervrfFRNaeb4YJdA
- s3TzHr22yz2CGJKes0IUDeRC46mTA4tcbUZxqzYmTE6oNJpOMFpvlTA+uXGKn6KMDq5fDG
- CRk6GDP8T38+vtCMEhmR6Hd6YyGjggwQPn3oUy9oe7+ovKrU4lT8w1W100tDFGLOFp21Yw
- Vz0soXegJ49P09zZ4LdsOuFVjORggYdO8VG7jncAcTot1q3AP86naQucIPINa4evDVtrKT
- otxztH5R8pqMqxNntM5w40kN+OMmIZcFvIYYsBDzgJDnB6I3t7MrUrroY/jSZfZoVEgNpY
- RtpnxWrlHAkAZiMfDw3ICC8QDlp5yTxUfO54AOrTUWD5A8acPUxqbdpoL/QHH+kDG488/i
- 3jO6bFjqs86D+bV9kvGR+2KWU4bBsNfTzllT89SXiHqDYHU/8Mj3WvrSkcFLJpICSa0WD5
- FpwUxQIIHcToPVoQIJ+ke4wxtNVCCxQCDNAmSDix/zbIXrh7u4327AUrUZsyfgmnqxZb/C
- GB8wS3RfO0wMV7s+De50/RFmm9LbybSaMazUH1F/ZNIcRTise30HOhGLbXvV4TYcm7kvIo
- MsherFSrtl5w6kpifFfoNQEqgzDPGoSLGjsOFU1LQMSXyW2vAm+r5q
+ a=c8vfPlyRl1mTKFn8zNL0:22 a=yT6sIdzOf0r-iBnXWO0s:22 a=KBuDIyZ65oXLZZb54p4A:9
+X-Proofpoint-ORIG-GUID: cklN7zzqNi6h48SThIOKU4aT6-VNI-Ef
+X-JNJ: AAAAAAAB3VYbLgJ7cyTksd9RwIaqFs7vcNGbt87Bc9aJn4w6flFJEFC0mvQNpwFHI8V5c6
+ NaXfUJNh6YO0s0GcRZYxNnZwU+71RN6fy31slPs43eRUwoxrE7O0rkHE/cMcLQ2K9Q+pS4
+ DjVnB6928JqFyOKWwWXNXrogCLfPSZsdJNFw7Zrqp6PXgAZAjLwl9muNCFk8/oGZi2hQzy
+ j/MIXlqFQkC8itwxZu/WLWpyDkYDzRV+nPZmEkM2t5NLcz3pIWGxEBvAo7QI+5Yfb4/JjL
+ rjz81Idu9lWfsdmQuNTacI9VC0XhUtpAbkMnS/AYGQmIKb9oKZ6xDZWvcBlPpaQyeaxEAW
+ /7XgZimQy4ATSGcMll1bBEit2DbZ5toWOutdRRK9gitNup4wud6MIT+l3nYLS2ZVNdZdvu
+ VorAkBqyCtykQ/gMAh2hhpIfrSt5OilZhIfUE35uCYFpKnFK8hzPAeY+kpH+Z7O08aSpof
+ iv93XumvmXrN2MPv0FiwuT8g2kgH2efntJje7wrkwZV3pGeEiubhi0Flv3/MQgUFQiI8pm
+ wsmYOjc610xSV6cW3VsncOZw099T1lHUDQybJtGvfkBAGH0giiDk6+2G0AEl41rnh6Ov3a
+ pE8VQHqWeCexnavI0prLg2TPG1pMfkiElZYuPvlXeu5qUr8tzgPLy6JMOBsoybhG2Ca+K+
+ kqF2HzJABCDRcmYQPootlgUWgTmWlejZ7msjpeYifUmoTibYNxWPoVa7
 
-On a MacBook4,1 (early 2008) the smart battery behind the EC raises
-SMBus alarms continuously. Because smbus_alarm() takes hc->lock in EC
-query context while acpi_smbus_transaction() holds that lock waiting
-for a completion notify that is delivered through the same query
-handler, the kec_query workqueue fills up with blocked workers. Every
-transaction then times out, battery values in sysfs freeze and the
-load keeps rising.
+On every SMBus alarm from the charger, the manager or a battery, the
+SBS driver re-reads the charger and all batteries, which takes a dozen
+or more SMBus transactions. Each of these transactions raises EC
+queries of its own.
 
-Patch 1 makes the query handler non-blocking by moving alarm handling
-to a work item. Patch 2 rate limits the resulting SBS callbacks to one
-every 2 seconds, because on this machine each re-read of the batteries
-triggers new alarms (about 4600 GPE/s without it, about 31/s with it).
+The battery in a MacBook4,1 raises alarms almost continuously. With
+alarm handling no longer blocking the EC query workers, nothing slows
+this loop down any more: we measured about 4600 GPE 0x17 interrupts
+per second and irq/9-acpi using several percent of a CPU while the
+machine was otherwise idle.
 
-Testing: an equivalent out-of-tree build of this driver (same logic,
-built via DKMS) was tested on a real MacBook4,1 with distribution
-kernels 6.14 and 7.0, on battery and with the adapter plugged in and
-unplugged; numbers are in the changelogs. These mainline patches were
-build-tested only (x86_64 defconfig plus ACPI_SBS=m, W=1, no warnings)
-and pass checkpatch --strict. They have not been booted on the
-hardware in this exact form. Other SBS machines were not tested.
+Coalesce alarms and call the SBS driver at most once every 2 seconds.
+AC adapter plug and unplug are still reported within that time.
 
-Tools: the analysis, both patches and these changelogs were written
-with the help of an AI coding assistant (Claude, model
-claude-opus-5-5), working from measurements on the machine
-(/proc/interrupts, D-state kworkers, power_supply sysfs values). I
-reviewed the result and take responsibility for it.
+With this change the same machine is down to about 31 GPE 0x17
+interrupts per second, battery values keep updating on battery power
+and the charging state is shown again after the adapter is plugged in.
 
-Michael Kobler (2):
-  ACPI: SBSHC: Do not block EC query workers in smbus_alarm()
-  ACPI: SBSHC: Rate limit alarm callbacks
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Michael Kobler <office@macfixer.at>
+---
+ drivers/acpi/sbshc.c | 37 +++++++++++++++++++++++++++++++++++--
+ 1 file changed, 35 insertions(+), 2 deletions(-)
 
- drivers/acpi/sbshc.c | 86 +++++++++++++++++++++++++++++++++++++-------
- 1 file changed, 73 insertions(+), 13 deletions(-)
-
+diff --git a/drivers/acpi/sbshc.c b/drivers/acpi/sbshc.c
+index 140e52671d8a7..2fc289a797f70 100644
+--- a/drivers/acpi/sbshc.c
++++ b/drivers/acpi/sbshc.c
+@@ -29,8 +29,13 @@ struct acpi_smb_hc {
+ 	void *context;
+ 	bool done;
+ 	struct work_struct alarm_work;
++	struct delayed_work callback_work;
++	unsigned long callback_last;
+ };
+ 
++/* Minimum interval between two alarm callbacks to the SBS driver */
++#define ACPI_SMB_CALLBACK_INTERVAL	(2 * HZ)
++
+ static int acpi_smbus_hc_probe(struct platform_device *pdev);
+ static void acpi_smbus_hc_remove(struct platform_device *pdev);
+ 
+@@ -207,6 +212,32 @@ static inline void acpi_smbus_callback(void *context)
+ 		hc->callback(hc->context);
+ }
+ 
++static void acpi_smbus_callback_work(struct work_struct *work)
++{
++	struct acpi_smb_hc *hc = container_of(to_delayed_work(work),
++					      struct acpi_smb_hc, callback_work);
++
++	hc->callback_last = jiffies;
++	acpi_os_execute(OSL_NOTIFY_HANDLER, acpi_smbus_callback, hc);
++}
++
++/*
++ * The SBS driver re-reads the charger and all batteries on every alarm,
++ * which takes a dozen or more SMBus transactions. Some batteries (seen on
++ * MacBook4,1) raise alarms almost continuously, and each re-read triggers
++ * further alarms. Coalesce alarms and run the callback at most once per
++ * ACPI_SMB_CALLBACK_INTERVAL; AC plug/unplug is still reported within it.
++ */
++static void acpi_smbus_schedule_callback(struct acpi_smb_hc *hc)
++{
++	unsigned long next = hc->callback_last + ACPI_SMB_CALLBACK_INTERVAL;
++
++	if (delayed_work_pending(&hc->callback_work))
++		return;
++	schedule_delayed_work(&hc->callback_work,
++			      time_after(next, jiffies) ? next - jiffies : 0);
++}
++
+ static void acpi_smbus_alarm_work(struct work_struct *work)
+ {
+ 	struct acpi_smb_hc *hc = container_of(work, struct acpi_smb_hc,
+@@ -226,8 +257,7 @@ static void acpi_smbus_alarm_work(struct work_struct *work)
+ 		case ACPI_SBS_CHARGER:
+ 		case ACPI_SBS_MANAGER:
+ 		case ACPI_SBS_BATTERY:
+-			acpi_os_execute(OSL_NOTIFY_HANDLER,
+-					acpi_smbus_callback, hc);
++			acpi_smbus_schedule_callback(hc);
+ 	}
+ unlock:
+ 	mutex_unlock(&hc->lock);
+@@ -282,6 +312,8 @@ static int acpi_smbus_hc_probe(struct platform_device *pdev)
+ 		return -ENOMEM;
+ 	mutex_init(&hc->lock);
+ 	INIT_WORK(&hc->alarm_work, acpi_smbus_alarm_work);
++	INIT_DELAYED_WORK(&hc->callback_work, acpi_smbus_callback_work);
++	hc->callback_last = jiffies - ACPI_SMB_CALLBACK_INTERVAL;
+ 	init_waitqueue_head(&hc->wait);
+ 
+ 	platform_set_drvdata(pdev, hc);
+@@ -303,6 +335,7 @@ static void acpi_smbus_hc_remove(struct platform_device *pdev)
+ 
+ 	acpi_ec_remove_query_handler(hc->ec, hc->query_bit);
+ 	cancel_work_sync(&hc->alarm_work);
++	cancel_delayed_work_sync(&hc->callback_work);
+ 	acpi_os_wait_events_complete();
+ 	kfree(hc);
+ }
 -- 
 2.43.0
 
