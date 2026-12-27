@@ -1,105 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.72.65
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798354575;
-	b=XyCxzqGCo6V6Q+W79QV/m134glLMr9SoX7+NKQRQWs/XkUSJZVjPN4Br10U33/ivvCij
-	 hnmaxQMqFOepoOWYoVPBt1qkfS57MOGxqdMvWJHRKPlGOM34UJGXOolZnL8IRBqkDVpxB
-	 oD+/jt+hda8hbiL7pVAbwV2wt/HTVf1HW5EUzTUnGvN5za2XPQ3MEiLR2mPEWw9Yr7CQJ
-	 hSGyZ8JkOGTHhFHxUNNWD56NUXCDZvAESD/1fKC2mFqDEMmf0HOtvP4mJFIetstxL8+tm
-	 ct0Xmjluxgp0e20ApaKzpLDRPG3gKTugOLAmAGnHUQyeFTtKiUwv0CQxFR/3/91ZhHg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798354575;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Face:Face:In-Reply-To:References:Content-Type:
-	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=cGacoil/fGde5j+YwdROCjpxN/sFeqNPaZ2eGqatuC8=;
-	b=3ABSG+GuZWpdhJrSWkWzSQ3ecJq/d2AcSCBclKcXLKe7Y+cF/IzrsxNUgzH4zrNzNV9s
-	 lpzjdZn38o9sL0kBvWaulNz/F+1gxS80JrDhsEG4m5fzAuNtuZbpfo9XJbjvFYL40Dmdw
-	 BGvg0SLd5+xDRRKaaSCWEWBsQbW7CshUFeAQTf4B2KObbK23EpM1Nf4hI354/eEJPKXrg
-	 GasLwOyfEUJpvTOZqbOt3bZnfkbKiIzbxua3pdEskUOEPTRVEYVzyLc9liksLlLxOtQRD
-	 gkYTIQ80ny5WoGk0/Beaya69+5sY6vCDSVIk4VdiqfZHBA4BeYiriOuauV+I7bKw13A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=cSs1C5F0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.72.65
-Received: from SY5PR01CU010.outbound.protection.outlook.com (mail-australiaeastazolkn19012065.outbound.protection.outlook.com [52.103.72.65])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798367063;
+	b=fEmcO4N5gHwGJJJu5V9wVSvDrOd5GZvB93X0BWZOevTvIjAsQxECI9YX03OpVw4Jl2cT
+	 CR3WtnZFukR8ZKHIWlCPUhxL0K8bjSXuj3rl9+dq5gPcP7LvZ1WEy/c1CzBX3OCqX/SeU
+	 aK1hynqWpXy8+rQKqV//ijq83P3GLUIJ19t86AhKpEe4vT1OxSLBVcee7ZI5gAbQawGMG
+	 zc0Tyd1XQQuZ6kQft1P6egEGlV4lBvBtzHb3YHx2qhHrTukJOng8wX3oFkYTcJON6vE0/
+	 fae24a7XqsxIKm42CQNUmKjwMX3wCNFx/5w+kOFvSV3gU0HOkyguY4Oem7Tej1rnzCg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798367063;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=w2phWDkLcLwLdaC3UsqyfI6p6D+e0GISv+c9iJwI/Rc=;
+	b=K4Fn1qn6SZ/CrSPJRD2z9SMIkehnOl0zsw+ZMKFUwyWZZ0pg1F05ienAaix+PoIHoVpG
+	 /R2TfjRhW7NGObmgLDi9jTDYnY2+y5KJailmBrTdM1ECiu/1DCiCTqnT6agCOZfNmbIjc
+	 r5Rr37quSZR8oXRHXtHdsgXv7bjXF650janPLFuWOQ0hE/0DZDkG9Ql6qk97OprAPbyoD
+	 6mt1Rj2wLpcEwwFav09jtlog9ml9v2FA97+8bmnNOEpSGtY2jZuH6308qTqHJ8m+Xrqtk
+	 94LUbzyWziyDY0luEPaRAF+P9PmmSC1SPzJkFRHqFtebTECmqEXDWStRVV4Tjh9WGvA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=joshuagrisham.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.219.42
+Received: from mail-qv1-f42.google.com (mail-qv1-f42.google.com [209.85.219.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F31B606A320;
-	Sun, 27 Dec 2026 06:56:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F31B606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=cSs1C5F0
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=rm1sybPg+d1AJGlcNNmONlMjG0i1IIJVbzJaox1tU8AR+PMn4M/ysR7Hsga2td4iKRHynrvxXVpK+lfm4a6d7JXygyfJ6ob8CJSe0t8zOHYTI75RWfFhaQItMbXdhJX6vcSd5JQUwL0/U097nNBAaJore+T6j6L0fGY47sQhrp2csqdDroUvg707veCMfNwCUClyfuW4g8Pq1s19uGKjTqXpr1YuqmPR1gp/KIO4Nna5LjGuO5UpoxvPSwBNIbU+Q4YhtNHUnce5iqZVJhzKGnkWJBKmPQYFm85JYoxrBi8A8t6vddlgs/uLEyYci1Bga53QWWIRqeEmIn9jeRU4fA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cGacoil/fGde5j+YwdROCjpxN/sFeqNPaZ2eGqatuC8=;
- b=JPzX3ENB5afHX1O08H1gHUenuwD493MQpf0qei+pWqEHtZMQVoaAbW55aj1wCv9xa0l7Kuo+2yU269Q9bV+wNOqgA9+KucwACc1QSswc0rf4dGH2LMEwIDE7X9G6dy4ivbS82h4zMIdN1Zg9CX7Cm+wqajm6blINxE52zLkzkZhi0bS35APxSq6jwanhB/UW4pU6xCOnjRvQ2lnLSk3uAhZ1I+fQ/rYPsMbI6CIsGodx3AhdsSBRJ++mliwblCELDP3AfkM2ZFOjIOTsE9rsJOiILWkc4NYGz7sQ+hdO3FJuyipBn0Ol23xelOgzrQuTkzMwQ6m/nIVMCjOzOKrM5w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=cGacoil/fGde5j+YwdROCjpxN/sFeqNPaZ2eGqatuC8=;
- b=cSs1C5F03axsGrTnitr2nFKfFZZkrR6ujxepSCdNiael3niyMH5O8S8x9VQqmvJuWQjtPNrlW1bFYP3PuC+4PbIWmt8ZFOT6z4AjjAfd0pTlFcoYnA1tFLafBOJD29cCZpjsNF24MUP/dejAVMEgWrE0+pxzw6esRo1+gWvvDWDdTPk+oQmxrDzrYCih5c86j2InkoDVeigq2nWXAs7moiL+mhdq9AClcMEA28uG60/GWYWoR/jxDP1SNfKQEYiCAjHd8iAC/uOxRi2lEPFEsrtAOkNoEBuYUhGW0l30DM9qXWs1C3KqQc4JYvaTupKnB1rwzNgdWKCRrVMWTdkwkA==
-Received: from SY0P300MB0771.AUSP300.PROD.OUTLOOK.COM (2603:10c6:10:284::7) by
- SY7P300MB0412.AUSP300.PROD.OUTLOOK.COM (2603:10c6:10:287::9) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.14; Sun, 27 Dec 2026 06:56:09 +0000
-Received: from SY0P300MB0771.AUSP300.PROD.OUTLOOK.COM
- ([fe80::93b8:8610:a0e1:8286]) by SY0P300MB0771.AUSP300.PROD.OUTLOOK.COM
- ([fe80::93b8:8610:a0e1:8286%6]) with mapi id 15.21.0755.013; Sun, 27 Dec 2026
- 06:56:09 +0000
-From: DeepChirp <DeepChirp@outlook.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>,
- linux-acpi@vger.kernel.org, Fedor Rodichev <fedorrodicev@gmail.com>
-Cc: Saranya Gopal <saranya.gopal@intel.com>, linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH] ACPI: x86: s2idle: Arm GPE 0x02 for wake on ASUS TUF Gaming F17
- FX707VV
-Date: Sun, 27 Dec 2026 14:55:57 +0800
-Message-ID:
- <SY0P300MB0771E8AE6271A8219008CAA08823A@SY0P300MB0771.AUSP300.PROD.OUTLOOK.COM>
-X-Face:
- #--}4&\,?~QV$[mO@&]Pcp)=,Iz9&,jUhXr,WB2`AphZ.WSuaj6,P\,&}>!?(T'gS(KMn^
- cD.O(HsjeXX[*W~`9lKlS(k/;r[P+Rkd3tNT$g!MC6L)9_XWgg5D"<Ku
-Face:
- iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAMFBMVEX////29vWOqNbg2eD5
- /f3Mx9S5s8auqbdPa5zEvM+Yk57+/v5JR07Lvr3fakpnstsL1xTMAAAAAW9yTlQBz6J3mgAAAhZJ
- REFUGBnNwcFLk2EcB/Dvy7s5WETvy3QjuuUf4DtedePFatELQYcxmb+9PS9EDtmGO20sNzQFrQ4T
- ukQ81ruTY62aDEryVLcuguxgeAsKI+hmBCF4e9PD6965ztHng/+GjBPD6CXIAFTAE0OPQSAgAyqA
- y3ARhVTlWBoJcRlu4VyGjj0rihLcpNCcRUQsu6CE4ZbAEDFrbTYpySJcvBeJTdLQKABBeosuMcu4
- xYmS6hibF9A1liFmcs6s7Cw3ZHSliCyTE1mMWCaNU4I1T8kQ8aShMmrOxODwsibl2zOt8fY2p5dM
- gmMg1YzsLJZa2ddti1dYAo7g+JxR9vJyQxP5XC43DUeqbGk1D8+/21Aok689gcNqVkITO80FsdNR
- 1byWhiPHm4877adLN1qLnRd5rQRH3qx34ojR5ldlol7WGnBEzEYhfrAvbP082NdWrSIcY7XVQvzL
- N+jfrxbgKxXhMNeC9+NyAfrelUEd9XtweBvBpa0AoAuj+q3d+hROVX4kNy8BOCd7RJ+BLmN78oMO
- H7ClGxUJXTfNCHQc0/3ROlx8gdvrOCG+Giigh1F9GMZ1rdrwo5cflZ1PnzfWE+gTfaQpzxX0EavL
- bKr6QMJZd49WFLX65jfOEEdGVgT/R9tW0Mtr20dK1LbtYfS6cPjenr5mz9u/4CKSGtk935CHaogE
- iBJwu7MHQFd30c8TAwT8TQz/2B9qxKeu/jc8owAAAABJRU5ErkJggg==
-In-Reply-To: <20261213140633.7889-1-fedorrodicev@gmail.com>
-References: <20261213140633.7889-1-fedorrodicev@gmail.com>
-Content-Type: multipart/signed; boundary="nextPartlgJUWxxZTVmuJ1pxGP8qCQ";
- micalg="pgp-sha512"; protocol="application/pgp-signature"
-X-ClientProxiedBy: PH7PR10CA0020.namprd10.prod.outlook.com
- (2603:10b6:510:23d::18) To SY0P300MB0771.AUSP300.PROD.OUTLOOK.COM
- (2603:10c6:10:284::7)
-X-Microsoft-Original-Message-ID: <CaYtji4zSKSgwyGvCVc_hQ@outlook.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEB9D606A31A
+	for <linux-acpi@vger.kernel.org>; Sun, 27 Dec 2026 10:24:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEB9D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=joshuagrisham.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-qv1-f42.google.com with SMTP id 6a1803df08f44-924848e9a9dso52421786d6.0
+        for <linux-acpi@vger.kernel.org>; Sun, 27 Dec 2026 02:24:22 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798367062; x=1798971862;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=w2phWDkLcLwLdaC3UsqyfI6p6D+e0GISv+c9iJwI/Rc=;
+        b=xNy4tuS852AiCQtw+wCjQ8W1JiBLGHBSKykejdsKKGp99cw7MZE9hyTHh5VxsSifom
+         L9T1IsHTn54jL20d7BW+yEMvB7b3L8t/nl6Mdag2G7iLYEg0Q8Zkmr4Qlc1Zp3u5cjIS
+         NEAUG2UvqOy7APjqwjLPV6OEmttlN9qTT4feytnrvZtAaRL7zB/RPSEuAns5M54Hy+T7
+         EZh2ePVahKeQyBiJrajJc5inDt47BUc5iiM8VWee1FqsDxnp0PtozWqKRDOVvf/d8LDG
+         NXgXHgaosGSjWLQVy27Co50su9FeUPmDl0mYUv88L3g5ksOh3AriqqWH2BlsRrSYgBY9
+         7SbA==
+X-Forwarded-Encrypted: i=1; AL+hErGLQAuNPB2+i9z3/Zc8sGeOjfND2gvh+Qj88KCMGMtyPKclcEdYvPPY776mOu+zZTVx9BXXT9Gk5VFO@vger.kernel.org
+X-Gm-Message-State: AB4q+uEd7G0titAC6NeneUmyYXnAHg//fPtS2EzpK6R18eEfsgiVpQVP
+	ADxor/nECZCLNDq+mqi5eq6dTTgdcIwQhBllbXAFVrWcQ0LBNLe4Pv11aYv2UQ==
+X-Gm-Gg: AZFdTZdqT7NG/pXEypI9Lx4gzXtICvpF2l8t9Ky/rGwqhptR7Su121tbeyl0qnEt7lK
+	O/FUJ5ClmnyPtvtDsqNHag/cIy+WtP0tsDM7fb5Pkw0Ss7rc0CE9x0UtuB/4m7ezLeunUh+L2SD
+	+LhJFr1boSmrPpeSrtnEARaennfuTMfknbPPL5GKgyg0b6fvBfx6A54K658E552YpmO6CWNVTVu
+	qRggWSR8YHhA++EVOhh09XgDh/CDgZArjcNKVlLyb3T2+Pdf1BUBnQf6IVdEiHkfEliH9YKAAHY
+	BQEgktEq7MNJd3ZduBLHSdFNqENn47DhqJFSFSswuj5fdSVlJTST6eSuPBLommEfXiYl/UzYWEy
+	Hsdq/ifUXuVAt5etJUkAR1ZggwvjiagiHXGcG05AmWVhBqJTnznxeujMCpLm/ZVmqkPoiUj0e7G
+	NL0ysx4EQ9ZfzfiFviHeitormi3Sry3IlPfOga1pg0lr+x0QXJrT9JpGgosgxrSz23fNK+Cx6p+
+	9gjqSecFNXpgRxjj0zr9fk2YJdIdOFDw6rxwq47zdoYPjD4Zox/4eM6ghl/eBv4wOQRLX/VTXsq
+	O0jhs81Paok/XWBXdItSaco3IvA/RH2UyYsGexb1ldLpfgEdEcIq4n02CzwuX9JllgcoOzOXc2s
+	Ht9wNy5Ai3V67Wr91oUA=
+X-Received: by 2002:a05:6214:62d:b0:923:c21c:5b74 with SMTP id 6a1803df08f44-9249fc5a427mr295123006d6.7.1798367061867;
+        Sun, 27 Dec 2026 02:24:21 -0800 (PST)
+Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com. [209.85.160.171])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef423d7sm203050166d6.36.2026.12.27.02.24.21
+        for <linux-acpi@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 27 Dec 2026 02:24:21 -0800 (PST)
+Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-5607935b21cso60511271cf.1
+        for <linux-acpi@vger.kernel.org>; Sun, 27 Dec 2026 02:24:21 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFypjlljIMFuYKhKldEU+P7cI5T/Sd5EROiV1nFojYNUtlYwSvh02sBdzXOJahYjH7Jez0UwJ91WGOF@vger.kernel.org
+X-Received: by 2002:ac8:5e4a:0:b0:55f:c851:8bc with SMTP id
+ d75a77b69052e-5608f4a288cmr275985141cf.65.1798367061444; Sun, 27 Dec 2026
+ 02:24:21 -0800 (PST)
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -109,119 +82,118 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SY0P300MB0771:EE_|SY7P300MB0412:EE_
-X-MS-Office365-Filtering-Correlation-Id: de9b6545-0d4d-45f6-dc3f-08df63e67c9b
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|25031999004|23021999003|25010399006|4140399003|24021099003|37011999003|12121999013|15080799012|261223233016899003|5072599009|24071999003|39105399006|20031999006|19110799012|8060799015|3412199025|440099028|40105399003;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?bW4wOHhRSTFsdHpsVEw4eFVRRmoydkxrT1dYOFl3TldhRHpIci9DVDA1ZnRE?=
- =?utf-8?B?STk1QU1PQUFiTW1kZ2c5ZHNNeWhlRFVCWHdNWXVRR3U3dG1DZE43SUJTbmdr?=
- =?utf-8?B?ZjRGeDM5MzdLRGdmUGxOTHdWVVIyVGtPTVhybEx4OU1VQU9ER3dCc1Rya1JQ?=
- =?utf-8?B?UFlzVzJ0ODN1REpEOE4wN3BFZTVWYmN1UVZzSjJCU0huTU5rWUpoY3lUTklw?=
- =?utf-8?B?Sm5mVVRsK2psSjZqcjRMNU5HSE5rZWxTVkxKTWdlTUN6MlcrUlJIWktGQzZX?=
- =?utf-8?B?RHBVcEd5TmtUcXROZVozWWhVVXpNZ01seXVoYTZUU1BXWkEyM0lZdS9XYXV4?=
- =?utf-8?B?SzlPMk9md0dPM1ExRFFibVYrVEphanh2YUhkWmhrS3Q0aUdzdWU5alVzUHVX?=
- =?utf-8?B?OGR6ZVFXbi91ajVCZTNpWVF1ZzFFelByeTRlRVNObERHV3kwdkR5RXhoNi84?=
- =?utf-8?B?dURCQ3BHaU8wbC94OExSMGt4MWpHUlhzRE1UbmJKNFp3am5DR2poTXcyd0Q5?=
- =?utf-8?B?VGplL2pEQ3Q5d3hZcVViOWVXQ2V6YzJuUXdRcWxGTE1lNVN2MVcwVlQxNWlN?=
- =?utf-8?B?U28xL2RsaVRpdUJsR2wycUd3Z3RRaDhZNGFWUWVJV3A4ZU5NSDlITVViUmpJ?=
- =?utf-8?B?Qm1iNm03T2FVdW91dkhkWitiLy9sSHBSZkJ1TDMzbW1Qa2ZUUnVGWGpJempW?=
- =?utf-8?B?YXdtS2t3RHI2TFZsUGRmRzdnT1IvRENhTzB5cHZVVElMcjVLRzBZa0lYYlRT?=
- =?utf-8?B?WWx6Y2ZYcy8rUkhsLzBWaFE0TVhLNlc1VXRmSDg3TFVUT0Zlek5USjZoQm1W?=
- =?utf-8?B?QXNadCtaK0NzY0VFQnN1UStpQVdmYSsrSjRPaHNwcWNqa0VaRXc2MEtDZHo0?=
- =?utf-8?B?SWNSb0JQNUFlL3VIYVNDN0l2Q2JmdGMxQmVPWmlGSDdhTk5DL3dZQzZwNjlH?=
- =?utf-8?B?ckd4TkI4SzRhalFqUGprRTNWS1RXWkRNZlhOSFAyTHJWdXE2OVZMd0NzRHE0?=
- =?utf-8?B?WWZDL3BSUFdIa000Y1Rwd0R3UWtTanJKc3h0Mkk3Nll6c0s0bGdqVkJZdjVm?=
- =?utf-8?B?cHlUQ0ZpNTFkTHFPeGRpVGVsRE5ZUUxtUXpBeFVXMXdtQVhmTDhPUHFqcXRl?=
- =?utf-8?B?Ry81N25pV3hEdVpjZi9OTmxVM3l6S05UN2g3U3h6V0l5MExuUE1lTkdlNkZt?=
- =?utf-8?B?Vk1QUmozdGJGQmszT0VCRTJ0ZDkrNzNienN4bkVvRDRUZDhVSzFxWHhlbjMv?=
- =?utf-8?B?L2lIanVZa1VuUDhxeHRsR21XemFrbHpZQ1dic0dsNXllNmRmK3NxSERCaDFi?=
- =?utf-8?B?VFVzcjF6VkNKanl5MGIwdmxJOWdlLzhrZXY3WEN5ZlgwU3ozTHRyU29wVllN?=
- =?utf-8?B?RFlOaXZUMkZZMkorb1RRNnlzaUJPRGUxSGc4UU5vbno0TWtmOFBZcnN2dDJj?=
- =?utf-8?B?NWtZTVFaMHN6d0JkWHU5U3VyWGNDdXlraWFsY3dpOTBNUExUamZHN2c2RmZZ?=
- =?utf-8?Q?Hjuh0w=3D?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Tjh5eWlwaUhLTzFaS2lUU0MxVExxMi9ra3lJWHoycnZwK2F4WjZOSzZ1a210?=
- =?utf-8?B?ZldTSlI2ZUl6UjB0azhKMStDeUYyV05wL1dtVEJFM2lRSEJMTENFN3lYSWpC?=
- =?utf-8?B?VjU4aTU1a29aRnB6M3owL1JNTFRod0cxR05wTGhuTktUOHpxMno2SjlVd0RV?=
- =?utf-8?B?YmtibDE1d1RQcU5CdDFZMjE3SWYwT1VhWkxuLzNWaU92RVJYakRhT2Jvc1Y1?=
- =?utf-8?B?cnpGOUhuWEdqVE80dWVhOGZyZXdsRGliOTJWbERyTlBwL20wMGc2UTdzRWJY?=
- =?utf-8?B?L0pyVTRvQ2pFdHB1VnRRVExLNFg1dlIwaGN5ajlsSzdyZXRiT2xBR0M5d1pZ?=
- =?utf-8?B?NnM5aGdzSHB3RmYzOHBhVFlmbFZLbm1HSWlSZXVVYTJxaldTVjNXd0YwS0Na?=
- =?utf-8?B?emw1cjcxcitRUysrVUxZL3JhL0JPekswVVVldmhkOGZ2VFZzZDNrSzhReDFq?=
- =?utf-8?B?eGhpTktSK29TUVQvNTdCRk53NlF1THR2T3ZxZmhGN3RTY2ZsbkVENTZXeS9J?=
- =?utf-8?B?NWQ0SjhUS3ZJQ3VZQ2JiQjRDbjlKZktqa3dMQU1zTGZDV0g2RFdacEZYRUtM?=
- =?utf-8?B?OG9xS2k0Mzhad1A4N1RRTlRWRVg0MUVvb09xNDA1b09hUVIwYm9mYm10cENI?=
- =?utf-8?B?K0JNUmZ4VmplTEJhLytxdWJKVVIvNDh5c0FJZ3pvQktwTmdxNUF4Rmtyc3lq?=
- =?utf-8?B?dUVESTg5YmRnb1NSWXZkV3E5ZVpsbTNNT0ZwaVhrRW81MStXMElPTXNNaStw?=
- =?utf-8?B?Uy9oQzZ4dXlQZG9hT2lHYmhtYXVPbDZiYWdtanJCR1RWUHczZU5HWmsvc1Y4?=
- =?utf-8?B?a001Ti9QWWlnSlJXdmRKbDdPMkpBcEN5Z3ozSVQ3dGRSdktQb2VteEpPdGFV?=
- =?utf-8?B?dTlIK0twanpib3lPMVIvSGEzbXcvM2haaHE0dk9MeGF1WnZFNTVySnBVNG9p?=
- =?utf-8?B?NkExbGdEcjJyN1hSUmVrQzREZXluenlSOENKSm1EcE9ZcFc0VFQ2RjNDd2ZQ?=
- =?utf-8?B?TDkwc2RVbERoQzZuUGtPeFljcEkyNFZvT3IvbkNzbHZPcU9pb2hQYWQzMUFK?=
- =?utf-8?B?M0lEUjBxS0ZoNmhoNTZ5KzdMR1ZYL2VpbkNrMVUvLzI5b01jTWRpczcxcXh1?=
- =?utf-8?B?MEhCZnE5eHArbUVnenE0Q0J6NTI5N3pBaVgwclpPTHZBUzZ2ckttWWk1SDZM?=
- =?utf-8?B?ME1OKzdmR05EckZnWjhhNDQ4bTZBeFJhNGVFUnlMc0p4b3k1cGFscWZwWUJ4?=
- =?utf-8?B?d21HT0VZNnQwYzc2OE0zK0hzbkFSRGpZNEcrVG1BSHU4RXpiMmFXTGJDZ1Bn?=
- =?utf-8?B?NXd0cHR6Z0tqRkZkRUtPcVhlOGFPWXp5U05LR25GMHZIaEY0ZVNaNHJjT3dX?=
- =?utf-8?B?VFJNeGY3cnNhRzQ4WC9na0dlZlMvVEJPbGVFTWhvK3N3cjRWNGtFQTVMNTVH?=
- =?utf-8?B?YithSDZUNUwyK0VtWHJaRDBwMnJNL0RKRzJ1dmtqdmtTTUJXMmFuWDFKUlpa?=
- =?utf-8?B?cXdRL1A1d05hemIyRzZvdUFpVWtHaXZnaVd3cG9GVFNLNXEwL0J2bnBheXFw?=
- =?utf-8?B?TGhGa3lMUnhsc1J3dWRpUDMzYnQ4Y1JBSElDcG1ndElmRmQ0V0pQQjRvM2N4?=
- =?utf-8?B?R0hsaVFjSjQyRXhoOHNRbnpaTkQvMlJkOFFmZW9WZ04xVVQ2aTRZTFBQRnZn?=
- =?utf-8?B?b0FRcWpNZTJYRjBNR3RGYjRSczVzdlpUeUt1WSswRkdkN0FyVXArTWw2UG9n?=
- =?utf-8?B?TEQ4d2J4REFIcmFobnlRK3BRcTdwL0JUMDNMR3Y1ZjJEQ1lFM292bEdCdkZO?=
- =?utf-8?B?RkJpL0Z6c2pvWWVlWlJMODNVejdKc1Rsd0dHd3pmM21DVktkci8zdlkwTVFK?=
- =?utf-8?B?eDFHdk81TUZHbkhGNWJpOW5YZ2lGSUZUYStPbDIrZldNWTBWTldUTTZSZWVS?=
- =?utf-8?Q?7Js2fn0SKSuRBvPq1AeXxkIC9RrCYMMZ?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: de9b6545-0d4d-45f6-dc3f-08df63e67c9b
-X-MS-Exchange-CrossTenant-AuthSource: SY0P300MB0771.AUSP300.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 27 Dec 2026 06:56:09.7333
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SY7P300MB0412
+References: <CA+Qax5=+tC_Us4sZ=QiKxVzYmYZ-W1+Sm8Abnderck4LNcnudQ@mail.gmail.com>
+In-Reply-To: <CA+Qax5=+tC_Us4sZ=QiKxVzYmYZ-W1+Sm8Abnderck4LNcnudQ@mail.gmail.com>
+From: Joshua Grisham <josh@joshuagrisham.com>
+Date: Sun, 27 Dec 2026 11:24:09 +0100
+X-Gmail-Original-Message-ID: <CAMF+KeYxyA=qinkQjsk1Jn8+TLka_agontgZ27r-FiWGdzTibg@mail.gmail.com>
+X-Gm-Features: Aa3M54oTBwgKIaDlYRf0o-KKv1QHPQfXymqFVqcM4HPx5kur3X8B7wy9TsRTVj4
+Message-ID: <CAMF+KeYxyA=qinkQjsk1Jn8+TLka_agontgZ27r-FiWGdzTibg@mail.gmail.com>
+Subject: Re: [BUG RESEND] ACPI: EC: Samsung DMI quirk breaks s2idle wakeup on
+ Galaxy Book2 (NP750XED)
+To: =?UTF-8?Q?Mart=C3=ADn_Murillo_Henr=C3=ADquez?= <martin.murilloh07@gmail.com>
+Cc: rafael@kernel.org, linux-acpi@vger.kernel.org, josh@joshuagrisham.com, 
+	"lenb@kernel.org" <lenb@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
---nextPartlgJUWxxZTVmuJ1pxGP8qCQ
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
-From: DeepChirp <DeepChirp@outlook.com>
-Cc: Saranya Gopal <saranya.gopal@intel.com>, linux-kernel@vger.kernel.org
-Date: Sun, 27 Dec 2026 14:55:48 +0800
-Message-ID: <CaYtji4zSKSgwyGvCVc_hQ@outlook.com>
-In-Reply-To: <20261213140633.7889-1-fedorrodicev@gmail.com>
-References: <20261213140633.7889-1-fedorrodicev@gmail.com>
-MIME-Version: 1.0
+Hi Mart=C3=ADn,
 
-Hi Fedor,
+Thank you for this, and for measuring it so carefully! Sorry for the
+slow reply.
 
-I have an ASUS TUF Gaming F17 FX707VVN (BIOS FX707VVN.332, board_name: 
-"FX707VVN", sys_vendor: "ASUSTeK COMPUTER INC.") with the exact same 
-\_GPE._L02 / missing _PRW issue.
+I think you are right. Two owners of a Galaxy Book4 (750XGK / NP750XGJ)
+have reported what looks like the same thing:
 
-I tested this patch on Linux 7.4.0 after adding an extra DMI_EXACT_MATCH 
-entry for "FX707VVN", and s2idle wake via lid, power button, and 
-internal keyboard all work cleanly.
+- acpi_ec_resume takes 2.5 s on every resume, with SCI_EVT=3D0 and OBF=3D0
+  the whole time:
+  https://github.com/joshuagrisham/samsung-galaxybook-extras/issues/104
+- about 30 s to wake up:
+  https://github.com/joshuagrisham/samsung-galaxybook-extras/issues/83
 
-Could you please also add FX707VVN?
+The quirk is also active on my Galaxy Book2 Pro (950XED). My logs have
+330 "stale EC events cleared" lines, including those from boot. 329 of
+them say 0 events, and one says 1.
 
-Tested-by: DeepChirp <DeepChirp@outlook.com>
---nextPartlgJUWxxZTVmuJ1pxGP8qCQ
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part.
-Content-Transfer-Encoding: 7Bit
+Rafael, would you prefer to exclude the newer models, for example by
+matching "Galaxy Book" in DMI_PRODUCT_FAMILY, or to have acpi_ec_clear()
+stop when SCI_EVT is not set? The first seems safer to me, as I don't
+know how the older models from bug 44161 behave. I'm happy to help test
+either one.
 
------BEGIN PGP SIGNATURE-----
+Mart=C3=ADn, would you like to send a patch, or would you prefer that I do =
+it
+and credit you? Either way is perfectly fine to me, just let me know
+which way you would prefer and I would be happy to help!
 
-iHUEABYKAB0WIQQd8ia2ouf7hbLmyPH4uz3YWQPZggUCazC2dAAKCRD4uz3YWQPZ
-gqthAP4+QxTSLF2xePipDJyqBTv7Z9qAkyY7m5dm2cszfn4V2wD+OknKaBE83wq6
-2v3EK3pUSc0p1bT1A7otD2PPPQKfqg8=
-=S0hd
------END PGP SIGNATURE-----
+Best regards,
+Joshua
 
---nextPartlgJUWxxZTVmuJ1pxGP8qCQ--
+
+Den tors 29 okt. 2026 kl 05:29 skrev Mart=C3=ADn Murillo Henr=C3=ADquez
+<martin.murilloh07@gmail.com>:
+>
+> Hello,
+>
+> Resending as plain text, the list rejected my first message because
+> it had an HTML part. Sorry for the duplicate if you already got it.
+>
+> For a few weeks my Samsung Galaxy Book2 (NP750XED) often failed to
+> wake up from suspend. After closing the lid the screen stayed black,
+> and the keyboard, the power button and opening the lid did nothing.
+> The only way out was a forced power-off. When it did wake up, it took
+> 10 to 45 seconds. Windows on the same machine wakes up instantly.
+>
+> I tracked it down to the Samsung quirk in drivers/acpi/ec.c
+> (ec_clear_on_resume, bugzilla 44161). It matches on DMI_SYS_VENDOR
+> only, so it also applies to this 2022 laptop, and here it has two
+> effects.
+>
+> First, it sets ec_event_clearing to "status". With that, wakeup
+> events from the keyboard or the lid reach the kernel late or not at
+> all, and pm_wakeup_irq shows 9 (the ACPI SCI). After switching back
+> to the default at runtime with
+>
+> echo query > /sys/module/acpi/parameters/ec_event_clearing
+>
+> a key press wakes the system immediately ("PM: Triggering wakeup
+> from IRQ 1"), 3 out of 3 times, instead of 11 s or more. Setting
+> acpi.ec_event_clearing=3Dquery on the command line does not help,
+> because the DMI callback runs later and overwrites it, so I set it
+> from a tmpfiles.d entry after boot.
+>
+> Second, EC_FLAGS_CLEAR_ON_RESUME makes acpi_ec_clear() send QR_EC on
+> every resume. This EC does not answer QR_EC when no event is pending,
+> so ec_poll() gives up after 5 tries of 500 ms each:
+>
+> ACPI: EC: controller reset, restart transaction (5 times)
+> ACPI: EC: Command(QR_EC) stopped
+> ACPI: EC: 0 stale EC events cleared
+> PM: resume of devices complete after 2511.998 msecs
+>
+> All 8 resumes I logged cleared 0 events. Only the drain at boot found
+> any (2). As a local test I cleared EC_FLAGS_CLEAR_ON_RESUME after
+> boot from a small out-of-tree module. Resume of devices went down to
+> about 153 ms, the screen comes back in about 1.4 s, and lid and
+> keyboard wakeup keep working.
+>
+> Maybe the quirk could be limited to the models from the original
+> report (530U, 535U, 540U, 550P, 900X), or acpi_ec_clear() could stop
+> when SCI_EVT is not set instead of sending QR_EC. It would also help
+> if an explicit ec_event_clearing=3D on the command line was not
+> overwritten.
+>
+> Machine details: board NP750XED-KC1CL, BIOS P15CFG.041.240910.HQ
+> (09/10/2024), Intel Core i7-1255U. Seen with 7.3.0 and 6.18.55 LTS
+> (CachyOS builds), with both s2idle and deep. The quirk is the same in
+> mainline.
+>
+> I can send acpidump output and full logs, and I am happy to test
+> patches on this machine.
+>
+> I used an AI assistant (Claude) to help with the analysis. All
+> measurements and logs come from this machine.
+>
+> Regards,
+> Mart=C3=ADn Murillo Henr=C3=ADquez
+> Chile
