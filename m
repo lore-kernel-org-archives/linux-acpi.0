@@ -1,97 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798415403;
-	b=Tlu/WD+JnRrnwTPDnStH9ZUYMvcGQehKBOHU7e3YgmvBMztIHBSVuAdX0qLyyiDKY7uL
-	 kYHyqiKkmCNlFthaeD8PPD67i4CTxiI/pPYDh6p2b3PtRr3xBl9BoUv5PIwYzMAagReqh
-	 nizezpet0o4275cpZUTfZ+E9TqrnppTxiwTtxDRsRxg6SpB1f+nlln03GpRBRf7azCnpP
-	 IYt6G2XjyHUlRgGmYLZK8mnkVDnYQJtSLaPEc1XVwL4hoMoqaThc57In9j8p4YfvWPXBl
-	 R70nhOY3dovJHGxo+Mo/waDqRi7yn434f1SrtCHrwtzKSCgswTGGtmJpqcdiE2djwRw==
+	t=1798415497;
+	b=MmSZcaAYbe6LYYvDwG63v6wiTxO9hRMUpdSq5bl7jCEYndfW8aGB/40FnVtqyunKq24+
+	 IYuWMpaq3wuRtZ9DbufG9J1IwyBozGFlD7/3Fd0KJqIdsPpVrMBiq9Gfhb62pU/rWqOts
+	 uJT5GMhKPCYsF9+/L9fLHoRtu6i/pFBPOoWCrtUxygMt8BNQg16eqVBYDiK87ergEPSIq
+	 FUQ9FmLrJY8PvHQe+pgF2uN2/n2iBCvOuFIra5f/2WOWGHqxOQo0QIoxt9Wb5V8qmfT0g
+	 f4vSv/SmnWfYI7JXTD9r91jNDdy2V0YAKw/If9rzooaT7O/StNnjV1yVAa67A3loViw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798415403;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798415497;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=AoIFW+6iqtBkXrtf4PCeA6XLjoFan3mEaZHy/IfGowQ=;
-	b=f5di2W18gDIjs6/x0W+XHrSxf65thvQiHBT9MsKaTLTtTMi6TxzFTnhCw8Gm5zzTTlIR
-	 KCbmkNVIOSg6oKJNOzrsAyPo0bhqV/7w3EeT+iZE0YqcDKNgNbfwugdTFQLXI0fVBLtb1
-	 xEktrs6BNCHUm4eT4WyZAo5dWuNMDj4AyYySIEV+7yHRcb5EEdBUcKzs6x/Ac8SzaxBIV
-	 6L4u+IABwVKy3RISnfSpHOAzBFtTUNOBAOaLiSG6JzM//aFZY+BUS5j1QG2czUktWCrMt
-	 Bf2PoxjnFiOLUQvtQqTfOsyzyEa7ViY+QYszj6oNLaErT/U2QFcdqbcu8IToIIMLz3w==
+	bh=thKBequnanEx4LtTaacZIwKbKcjHO+v1zsOmmoWtMiI=;
+	b=Y5RzbHJDPsS3P+v7nm6SpTZ/ZsTYzIk+n2IAEGABfkQn+XwezMs5QECGpNQn5F4NTX5d
+	 siGFkZ8iK9Mduh5BJP6pD1Gwx1zMOdg5MF7txguysZ3WNbe8edJ3D6Slbty/o/hJOv6Sw
+	 jv7tbKhsD1GWYOh48n2FJEl+6I2FuPJHxz8wOC/nHrHj584uubH3HyWSPWYpLvA/FiWN/
+	 9qNNHixmrzlUKoU8T7Ekpf5kLN74BG+t/yXfr9/sxeuKbv7UZBlXP9BBtt64rGLT9qNTE
+	 tJ8ZbS8yxFC/fvSxcNFDvtv0n0i8EcC66fkGiT0g9vm2mk/Ja5MispzwHtVHwf80sBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MWbzbyUi;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aZuWIK+h;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67A03606A31F
-	for <linux-acpi@vger.kernel.org>; Sun, 27 Dec 2026 23:50:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67A03606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07EEE606A32C
+	for <linux-acpi@vger.kernel.org>; Sun, 27 Dec 2026 23:51:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07EEE606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MWbzbyUi
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1bbf8d5afe9so2764786c88.0
-        for <linux-acpi@vger.kernel.org>; Sun, 27 Dec 2026 15:50:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aZuWIK+h
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a3a7cb097so9126885eec.0
+        for <linux-acpi@vger.kernel.org>; Sun, 27 Dec 2026 15:51:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798415402; x=1799020202; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798415496; x=1799020296; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=AoIFW+6iqtBkXrtf4PCeA6XLjoFan3mEaZHy/IfGowQ=;
-        b=MWbzbyUiY9teeuMneOyElzswUv9HXYGsB+Tn6U6QD85OLFGy5kRIw53UQrMtgCNYG+
-         opZTVQKznTOzLKoNZK2jwWvmUCHZGW9tKpYoD6HxH0JhcyrPlqX+yzFvhG8tELVrXmLW
-         OlHXPdeiAwTGDKin8d+GRdMkENuT3g7gvtLeA2ss4bGU4EQFIE16Mnaa/bJ0kfZO2r/N
-         FVMbJoY3wNcF1ImlCOBKDRUbJytJWK89LvrNLAGGxbze24WKce4FoAz3cEcPWph5yh6+
-         VTeEBh0/Jcyseh81/FOL+QJkdm7ocszgzoc/noh09EuH7YoUkfezMK/Hy5spP4V3e14S
-         Jwxw==
+        bh=thKBequnanEx4LtTaacZIwKbKcjHO+v1zsOmmoWtMiI=;
+        b=aZuWIK+h7lG2MLkxdKajZNNdy6CGx5oeHPI1dUgoWjNxneJr+8CV3ueoS4IZieKi3k
+         LYbIpoaZuz07kNfrO6xFbA4sCDOkyNldEriM7ucBQsqHKsNhbEpS4ooF58N49YZQ5m3a
+         YkNM+DXQJ7ra6i3bny95t4qq6LNelcr0qy2yWG0bT03WnzeUamBW+7GtFUN1xEh1Sof5
+         eRdqD10OCf7ZxXZDk6BdbLQzNvYG1BT1oi2mpDmPKkJ2WGm0K9suew0OmEtKHqnmh24g
+         8wJXUUmSxSLzBKkVeSefhmC7v39k5x0QI6PSbx/DYN88fN3MudbhYsVSNBz64ew7Uz13
+         Sm/Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798415402; x=1799020202;
+        d=1e100.net; s=20260707; t=1798415496; x=1799020296;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AoIFW+6iqtBkXrtf4PCeA6XLjoFan3mEaZHy/IfGowQ=;
-        b=AwKvGUR6pN27GsLlm9PUyMDA5+idyS0Cd9OzMxhK1wXs4jtbqgz6twim/7BwP4+oxO
-         R0IHXq0gT9TAe2Oqwjg1Au7ZFg6TIRfd7ZUadRzvdYOHr3NqRKe6fTFjbblDwE+n2eM8
-         rh2MUNDdFk0js/N0aQcaXWXcYmRhlmj7zXDPKnHxqSK8+SzwV9YxT8TEQpPc+nx3/Ebg
-         3ZDerGj1z5k39DSgDfoP/x+ile4t2QTjpj3wakJOsHSAVhLKeCiZIXrEW0GmVclDbD4a
-         GgOQykLzyP+b/T0dzQkwINm7u33NN3j8SA/z8ieSEVvsVP4XEvoul2dpLoMTBFLAQgXX
-         woRQ==
-X-Forwarded-Encrypted: i=1; AL+hErGQ5XMTfqk1fZlGALri6Q+p8W3O50lfRfTLsl0mRAtuQTW8uugpP+Cqa8OsJk3QnAtttbzVbDEanJ68@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmv9R5hDlFgHd8yWGwWquziswAZp5W5qxM5VRa0WRBVGV8szKi
-	GZMfSHDB/XXe3nR6t1AOQdeYb//mcPv8sk+xoniFuejWTeqrmRYSsi0K
-X-Gm-Gg: AZFdTZfBVE4zZpNAR57NRlBszYVXiEBD87E62DmKLkOqqo83ue/NNG09z4TUIP3C2tT
-	K6rZo3fP9eR+G8xzpw0A7IE+aj8DDh9wObey+VdRP29WVNYVXY4aVvBmA2GZe9BwKdvm6JVdnu5
-	GvQcueGuGixDaPKBQQPUkrgmEgM7Heid71docceqrw/fgYD0YwgA02aS0lHoPii6lHEwcDojHF6
-	ozQAx91YB9VU1XtZhvun7edUH/vH0ji8in//bhUTPaO2C9YBwJpNas5QCVtyCkeMzxqCC8LmrmI
-	j4sT1glZWzJ5N8j449t2XrfmDjvDWpGbikJRfqMbiOypqeNjXH9lNFEay0GG4qefs/1MbLLrTb0
-	SvpnLsWkWjD2yTpAkKlUiQHwBdioCSDIjD4Jm/5FlKk4ecpU3KwO6rUgvvPnljKzp2sYMkRISc3
-	/WsYFwwVIpGS+ttsgA/M6xN2hOQ6dyt1k3/0QDNNeM1h2xrDzPkPzOdVlkmYTW+WzvxH4NfwgSa
-	2rAa376H5yUYSpJ8cNeW3a1Z7Zd/6HzXZCIikejokjBGzgpIce79KGCKgoIWRoz7YSbnUtTeQpY
-	GRERJXPXoY4ydKPW0r+heZmTFwXDmcr8hf+ZMsh25qMknAnL2FV30NTOeg+IJ/aNGKg/qh0Qc0s
-	XKxeHEBmRBgc1EeOhwYUqFpn740FugazVD28/YYSHFzcDngypvN7ax1mIqk3WGMjoFJhf76DjGP
-	n4VLka/TQJlhDpbPYkeSISHLNbSXU=
-X-Received: by 2002:a05:701b:464e:20b0:1bb:388e:31bc with SMTP id a92af1059eb24-1c9b40ec13amr15709687c88.1.1798415402247;
-        Sun, 27 Dec 2026 15:50:02 -0800 (PST)
+        bh=thKBequnanEx4LtTaacZIwKbKcjHO+v1zsOmmoWtMiI=;
+        b=dJdBqw40MjlV0j/CHE3uEKYYJvfcah3Xc12ENJLaV/6jI0s7EoF7W6CelGcSaFWGGQ
+         lL30ZFus7jb4vefcV7ny2WpK4MfyDlT6ACC4u/iyHHP532yRTow8wO1bKcFU/eHSOQOM
+         e+ViKp2Tngr4k4rW+h2hXRZvawNYA4kBGhZ55I8LxZ9BBTYVe3xkfng70cc4lCNvkw2B
+         z57/a1/xalGgwYmv5xWS0cZDOtv+wSh5IvKzHSPpLvKxMoPnJew2ZCAxbOWlmJ6vkFYa
+         D3BdMRu6gbOoQMqYBfMT1VmYCv3XCfU0OJGoRMMJpQi3S84rx2KA3Qmipeq0uskixqqD
+         oucQ==
+X-Forwarded-Encrypted: i=1; AL+hErGX3MbVT6DnNtdLYCnRX8X0W0IyDHYWInVrI/XTMGcK9MnNgFwAv4QmlzGIEbbVdw3vmPkEYfzbacy6@vger.kernel.org
+X-Gm-Message-State: AB4q+uFoJ33wWrCPFDFbn/FhuSDtYLkJsP5WK3n1w9MWMzTKBY14xiec
+	0IXTX0S28Rio7BB1nuMq+h+qtnVWUzfKCLIxMltIk2dehwaUhgR0Utyw
+X-Gm-Gg: AZFdTZdVzCZQs5vsFTw6GNUl89t+Vl9Ma3dROJvl/vGSmqYaj53eTPyJ0sFD3pWcWRJ
+	cU0c14Dwsl8e7xuMiVn6d9Nx/XtjShrs+da/UCkbhKpldYKa+9aTtkZODEITRT8RaxKoQUKxC8q
+	HArPn2pxT02wHwTJPGLe5b8V66Qjl+PlI9L7gmrJd1QE4p+90lOh8fTqBSO2jaavSngs41Pj2bs
+	sxBS2di9FpviPwilwssUFvbkpH+zeABtUEC18AHwPpdfbZq8jhTcTYBdiMiZc4vcNPQvl1/4QZO
+	ey2P2T8+DGkgIKLo1TVH9ftobez8Kwd9kOzCLI/b4vlNdUaiE5e1+OiXx3FFecowpagY3NVl6QF
+	WiyXQEmmWSKHwjMf8+R5ni1si39SStlp/0qfuK2dTwmzbYkyYAt6YKh0HHxIZg0kjYWcHapkCwE
+	kf7CyQE022wqeGl5jdHJgQGa+vPCbE61kssiEPWBoebmWbhjtd0dKXF2CwTFRmfjbPYyELjx9QI
+	Len9iTnPHVl/5Ba6oHAFMovmWpOYXv/lmqZXpru32boSl46XKJS3n4BDIJNcedwcNWFTMgtI/Os
+	K3BQYaFUGnuSGiw3yJHOIu+fO1CN2EoNMaNCp+ROyi+xcfdA1rsdzWFO7cVlmNExKSkVptF4UHy
+	b6/aKMMzCMd/EAYXEnV5ljadhTTTkfmbIApZ27EUA5bKB9V1qVDkbYEtatbZxiwI0ayDPgPKki/
+	qkrUSkHYOd+cTAbrWE0526LeAzXpo=
+X-Received: by 2002:a05:7300:4349:b0:38a:ae80:a496 with SMTP id 5a478bee46e88-38b278aff55mr25353979eec.12.1798415495897;
+        Sun, 27 Dec 2026 15:51:35 -0800 (PST)
 Received: from cachyos-muri (pc-31-49-86-200.cm.vtr.net. [200.86.49.31])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm86242909c88.8.2026.12.27.15.50.00
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm78092779c88.7.2026.12.27.15.51.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 15:50:01 -0800 (PST)
+        Sun, 27 Dec 2026 15:51:35 -0800 (PST)
 From: =?UTF-8?q?Mart=C3=ADn=20Murillo=20Henr=C3=ADquez?= <martin.murilloh07@gmail.com>
 To: rafael@kernel.org
 Cc: josh@joshuagrisham.com,
 	lenb@kernel.org,
-	linux-acpi@vger.kernel.org
-Subject: Re: [BUG RESEND] ACPI: EC: Samsung DMI quirk breaks s2idle wakeup on Galaxy Book2 (NP750XED)
-Date: Sun, 27 Dec 2026 20:45:37 -0300
-Message-ID: <20261227234537.6555-1-martin.murilloh07@gmail.com>
+	linux-acpi@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ACPI: EC: Skip the clear-on-resume quirk on Samsung Galaxy Book
+Date: Sun, 27 Dec 2026 20:50:02 -0300
+Message-ID: <20261227235002.8396-1-martin.murilloh07@gmail.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <CAMF+KeYxyA=qinkQjsk1Jn8+TLka_agontgZ27r-FiWGdzTibg@mail.gmail.com>
-References: <CAMF+KeYxyA=qinkQjsk1Jn8+TLka_agontgZ27r-FiWGdzTibg@mail.gmail.com>
+In-Reply-To: <CAJZ5v0gHuStZ8+rWVGNDEzFBf77Xa_g0P-LvmOU+efgTC+KJkw@mail.gmail.com>
+References: <CAJZ5v0gHuStZ8+rWVGNDEzFBf77Xa_g0P-LvmOU+efgTC+KJkw@mail.gmail.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -104,31 +105,96 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Joshua, hi Rafael,
+The ec_clear_on_resume quirk was added for old Samsung notebooks whose
+EC stops reporting events when too many of them accumulate during sleep.
+It matches on DMI_SYS_VENDOR only, so it also applies to the much newer
+Galaxy Book laptops, where it causes two problems.
 
-Thank you both for the replies, and thank you Joshua for connecting
-this with the Galaxy Book4 reports.
+First, acpi_ec_clear() sends QR_EC on every resume, but the EC in these
+machines does not respond to it when no event is pending. Every resume
+is delayed by five 500 ms timeouts:
 
-I would like to send the patch myself. It is my first kernel patch, so
-please tell me if something is not done the right way. I will send it
-as a reply in this thread.
+  ACPI: EC: controller reset, restart transaction (5 times)
+  ACPI: EC: Command(QR_EC) stopped
+  ACPI: EC: 0 stale EC events cleared
+  PM: resume of devices complete after 2511.998 msecs
 
-It excludes the machines with "Galaxy Book" in DMI_PRODUCT_FAMILY, as
-you suggested. I tested it on my Galaxy Book2 and it woke up
-immediately 11 out of 11 times. Joshua, if you have time to try it on
-your Book2 Pro, that would help a lot.
+Second, it changes ec_event_clearing to "status". On a Galaxy Book2
+(NP750XED), a key press or opening the lid then wakes up the system from
+suspend only after 11 to 45 seconds, or not at all, in which case a
+forced power-off is needed. With the default "query" timing, a key press
+wakes it up immediately.
 
-I also noticed something else, which happens with and without the
-patch. The first time I close the lid after booting is ignored, and the
-laptop does not suspend. The cause seems to be that the firmware starts
-with the wrong lid state. Right after boot, with the lid open,
-/proc/acpi/button/lid/*/state says "closed", even after a full power
-off. So the first close is not a change for the firmware, and it
-apparently sends no event. When I open the lid again, the kernel logs
-"Unexpected lid state reported by firmware", because it already assumed
-open (the 750XED has an entry for that in dmi_lid_quirks). From then on
-both agree and the lid works normally. This is a separate problem, so I
-left it out of the patch.
+The quirk cannot simply be removed, because the old models still need it.
+See commit b6a3e1475b02 ("Revert "ACPI / EC: Remove old CLEAR_ON_RESUME
+quirk"").
 
-Regards,
-Martín
+Add an entry matching "Galaxy Book" in DMI_PRODUCT_FAMILY before the
+generic Samsung one, with a callback that returns a nonzero value, so
+that dmi_check_system() stops there and the quirk is not applied. This
+also skips the drain at boot on these machines.
+
+Tested on a Galaxy Book2 (NP750XED). It woke up immediately in 11 out of
+11 s2idle cycles, using both the keyboard and the lid, including on
+battery with the low-power platform profile. Resume of devices now takes
+about 153 ms. Brightness keys and AC adapter events keep working.
+
+The problem was analyzed and this patch was written with the help of an
+AI assistant (Claude). The tests were run by me on real hardware.
+
+Fixes: b6a3e1475b02 ("Revert "ACPI / EC: Remove old CLEAR_ON_RESUME quirk"")
+Closes: https://lore.kernel.org/linux-acpi/CA+Qax5=+tC_Us4sZ=QiKxVzYmYZ-W1+Sm8Abnderck4LNcnudQ@mail.gmail.com/
+Link: https://github.com/joshuagrisham/samsung-galaxybook-extras/issues/104
+Suggested-by: Joshua Grisham <josh@joshuagrisham.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Martín Murillo Henríquez <martin.murilloh07@gmail.com>
+---
+ drivers/acpi/ec.c | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/drivers/acpi/ec.c b/drivers/acpi/ec.c
+index f5e23e994..2b34c0777 100644
+--- a/drivers/acpi/ec.c
++++ b/drivers/acpi/ec.c
+@@ -1929,6 +1929,18 @@ static int ec_clear_on_resume(const struct dmi_system_id *id)
+ 	return 0;
+ }
+ 
++/*
++ * The EC in Samsung Galaxy Book laptops does not respond to QR_EC when no event
++ * is pending, so polling it on resume only adds a delay, and wakeup events may
++ * be delayed or lost with the "status" event clearing timing. Return a nonzero
++ * value to stop the DMI table walk before the generic Samsung entry is reached.
++ */
++static int ec_skip_clear_on_resume(const struct dmi_system_id *id)
++{
++	pr_debug("Detected system not needing EC poll on resume.\n");
++	return 1;
++}
++
+ /*
+  * Some ECDTs contain wrong register addresses.
+  * MSI MS-171F
+@@ -2040,6 +2052,17 @@ static const struct dmi_system_id ec_dmi_table[] __initconst = {
+ 			DMI_MATCH(DMI_PRODUCT_NAME, "82C5"),
+ 		},
+ 	},
++	{
++		/*
++		 * Samsung Galaxy Book laptops, must come before the generic
++		 * Samsung entry below
++		 */
++		.callback = ec_skip_clear_on_resume,
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "SAMSUNG ELECTRONICS CO., LTD."),
++			DMI_MATCH(DMI_PRODUCT_FAMILY, "Galaxy Book"),
++		},
++	},
+ 	{
+ 		/*
+ 		 * Samsung hardware
+
+base-commit: 7161004595a766697526af856704f9cebad77ff6
+-- 
+2.98.0
+
