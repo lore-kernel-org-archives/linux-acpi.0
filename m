@@ -1,101 +1,147 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798523018;
-	b=sPUUtF5SG547TDF9ZTF0qSw9IVWiagvSOOLDsP9HNwtUBiaE+Z0DY0kUCxPX5OGIKPrx
-	 k+K9v/mQGb/xNTEV12+llC2jij/sjlUx8aaguEVCkmfglzHRKnaO2o/rIt4R+GSTNq8qN
-	 mEYmXuMZWN1Fd+hp+qamgss5ysRPeiHNJgkUB5Sdj9CXFcqQ4xRF2SJSMGNsNZniLcHq3
-	 4CcRdJg34aanZDwy50wjzH7KHCwzRLC6z7OTMtkyQQLWbyI2TCe0qY951vTaju7x6HI+N
-	 gyW7orggkZV3oPxtO//6CB84q4SKuwwu9cxgqtf8SE7gMIaBgQDSAuKvCmdrXJuJ0UQ==
+	t=1798525467;
+	b=HJwtR8ZI6d95MaLE8cCDO2YSHbQpObodw+1VSXfnT9q5OnKmigKmlzgLPOdOFxu0va1Y
+	 MB7GxjgokmDxoy2Aj5mIhYLYXw6yezJ49CquuDrlRXKqrQYsDhfKqy9u8KLZ5r8b2Ekdr
+	 RE+7c0XvpC802FNTq6kg+j9ulTg5dKyWRtBRL9Fn4NoodD7yec5IbPLixH4b8xp4KId6e
+	 RY5Z3C2lqhIyoWI1k9vPHWA89SzueHXW00gzvn4kiRCxKdRdVMtVxPOWSE6PRan2y0KJJ
+	 +EfL6lilMenzS+QWiu7b6FHQnIDGpw+c86nuEfTRLyarUCjoVuspzM3YwO1dem3Ci2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798523018;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Content-Disposition;
-	bh=s8Y5RYbBej8QNE34SY1iy4buPmkS5F2ZurwjFUlD9Q4=;
-	b=iKlVtTacMUqvvXgax0uy+ruX7bjv5lvUE4t8rxtnUfLymWupwFKpLMHR8waUZqknUcD8
-	 w0ZHT1criEjYgd5v09s1+yLkuaR91vmFKJVvLMo00VITa0MELJHy4X+kATES1TNSoXiOj
-	 vfMHcBVhyn+4XPggvDr/6qf8GbGlMsV1jud0cJI+j5G3QGWPBZpVHXTOXpOamohe1+ldf
-	 mquiv8xhuSnspIy7TPfMniGMhmIM0qWyxcZ/ZnoMhN+N6Xw236jzGtGRs9iJ97LIwVnwl
-	 q1J+Rn1214kqWNr9kHMYTFDdbBwbC/d/WiEy95rQxm7CXsfzBKbcg+dZ9cCqLHtZJpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798525467;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=E/3SB6Pnz97Hir2Z78t+afad7HhX8WvJDzc2BPya33U=;
+	b=1Qd2naozJTBLmJmIMxJ7X6WNZV3GcJniY/8ngkpFpRpfSR6DoOaA12YRF0sJwFUZGzAq
+	 ChmBdUoXE93dU4QK/0bimaO69kZwvrPmkUqCwQmEMIhdzX7BAWIPhbJ0qD5O/HPLA8vfb
+	 AVutQWeuQwF02rDO/ocAo8GgyeNI2yatpxSGzfSISeepDxCEf88Cuhhk94S4bYI2cbUOJ
+	 vB4L73fvGQAPOKwrCl4sKNczx1bROdnso3+t6LSjKT2YOL5HSOHuTFmTUmQpNekmxFI6/
+	 ynRozb2bOO7LVTkiE1IvNRyCvdhqs0NVQpoccV/MY/Y25D7nVjQJ5lvfWC24HKjmMwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v8IDBm5s;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=sakamocchi.jp;
+	spf=pass smtp.mailfrom=sakamocchi.jp;
+	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=mElYwwqA;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FNX3j8Tp;
+	arc=none smtp.remote-ip=103.168.172.151
+Received: from fout-a8-smtp.messagingengine.com (fout-a8-smtp.messagingengine.com [103.168.172.151])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CB8D606A330
-	for <linux-acpi@vger.kernel.org>; Tue, 29 Dec 2026 05:43:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CB8D606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD30606A31F
+	for <linux-acpi@vger.kernel.org>; Tue, 29 Dec 2026 06:24:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBD30606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v8IDBm5s
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso10592086eec.0
-        for <linux-acpi@vger.kernel.org>; Mon, 28 Dec 2026 21:43:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798523016; x=1799127816; darn=vger.kernel.org;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=s8Y5RYbBej8QNE34SY1iy4buPmkS5F2ZurwjFUlD9Q4=;
-        b=v8IDBm5sldN4HK0AHZ8Nuh8fBCFldIscmH8POB0Kk0Mv91xyZHcW+G7+JWfemCm3vB
-         DIj7LoLxPeRVDoOqEcg4ZVPgmQvErUP4jlgfKGe1A9T5UNcXNsu8zEnZWe4ASnyRgPWi
-         SYAWebRRddq2LlMQIcIqWQp+wUlzPtDZ2rd3SYdthtx5qToPINShywTzQj7bcaMRU7pE
-         SOvmTEOehioS8FHdXq/ikdjsyCg+achj0shBmwta/AtGrHGp27X9LL24xNGVInxjmFZg
-         N4Lk33bCFYgZRdhSLDj69WZrEI/7rfYDjJp9145yznPvCKB7xBPNxLaSmnB4iN/c7vPg
-         yenQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798523016; x=1799127816;
-        h=content-disposition:content-transfer-encoding:content-type
-         :mime-version:references:in-reply-to:subject:cc:to:from:message-id
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=s8Y5RYbBej8QNE34SY1iy4buPmkS5F2ZurwjFUlD9Q4=;
-        b=JYa5YW7jOO14m5oB9Ci3yKuVMYgU1ceqK5DXRe8vhNgwEGH4RK2u2RSpI8TMaQT7kl
-         /htUEuwsWXYUWbWA9v1m/reU1ztN0D9peEI6HsjYGUFcDExK4pBemWr8LhSxyq67HK+u
-         PIm/4YaL75n/v+3r8mVIvoUV7u8iV8nhzE+9aFWFy1/lxae0T32Oz0F//EqgrWZQNzMv
-         KH7UHQCGf8jz2JLxYOjZg7haj/eUyrkwncOC6THuB/l9Cke2ethSX96UBed2uE7aIum9
-         2If3UxRN1uVAuQH8+pas+W1QFjnvsbUqcp6VghGCbSWs0WReurlYniJmUYg9f5fpgPpb
-         sQoQ==
-X-Forwarded-Encrypted: i=1; AL+hErHZ4cmCFvG+edsABR9SWJDNpzD+zZY+gpcWl22Qs/NFSnFeZVLRzLGoOmDmn+yMUigE1GGWd3DROASf@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsVLJM75f7ZFCZ2u97S4sZomZfgzSanAid+2A1lULCGd1tLhRv
-	WAmYisknazxAt0VXvkOzWuDrVnAFw9QFhim85fCOj5bVeFY9TBFIBPOR
-X-Gm-Gg: AZFdTZdq6IP68dT81ECehQSzvBtUsMEjbb73FEiM8cNNDOne2wNDoVaUfqF9sd5Hu0O
-	HiSbXai8gXMy9K8ekSkNfU4cjXb/RP5H8A5u9ggDsQFeUyNM4ebvHM5WiDVGaLQEbK3jQAl1ROE
-	gT94Lw4i6lTIxS2zMjxV470aVniEhhMae0Mr57DF/OyqA1uMxvjhSpScjMZnHPZjeR8+x8jUPMF
-	zK+VDo7T6eQjhvKmVEUtno99L1jbMFWCbNpK8IU2HdYzd8esnqZKC8JJL7sgVU0acs1EB66maW3
-	6LLKXGCkjF2aU1sq35S9NSzAnuwaety8BWG2CAuwIhNzmzFI+SLU0aQqzrCtLLLOEbknz8PSglT
-	M3cRLiiCWyQMm+ug3E7EqXwZwHDnc72bLDaCcxG8uvQtk7wvCr1r0vNMS9PvnullIAOOuAFMvwW
-	ddqZvP60gqF2O/NNWE1qPG1E9k6kKwZ7KW6JSaEJWTQyRQdaE38ZgCNv7JwhKJC/r/fpO/9OINy
-	XRkhRO8WhZ6sBgVnP1I59RNQqd1iRnqGIAAIMafpTYCmHGe6TSMn/cGjbGFqkj//31I29/ge/YW
-	S5oNxuyUWoVdb5R47gW5qGuuszTLO9zEKmuk57ihO/GLEKxS6TuuCZru5kwIXjSyfuBAVvPb5ZF
-	GH8qBGB07v2a1abQ=
-X-Received: by 2002:a05:7301:1695:b0:36c:a321:9fbc with SMTP id 5a478bee46e88-38b181e7623mr34897563eec.1.1798523015558;
-        Mon, 28 Dec 2026 21:43:35 -0800 (PST)
-Received: from localhost ([2a00:79e0:2ebe:8:6960:a960:f197:a848])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c49572fea9sm77842799c88.4.2026.12.28.21.43.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 21:43:35 -0800 (PST)
-Date: Mon, 28 Dec 2026 21:43:34 -0800
-Message-ID: <6c8d375d0d3ccad9a6c689935863fd2d@gmail.com>
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-To: nick.hirras@gmail.com
-Cc: linux-input@vger.kernel.org,
-	linux-i2c@vger.kernel.org,
-	linux-acpi@vger.kernel.org,
-	jikos@kernel.org,
-	bentiss@kernel.org,
-	westeri@kernel.org,
-	andi.shyti@kernel.org,
-	wenst@chromium.org
-Subject: Re: [BUG] ACPI Chromebooks: probing an absent touchscreen powers off the fitted one (shared GPIOs), i2c_hid_acpi fails with -121
-In-Reply-To: <179843212657.591534.2875498004648797609@gmail.com>
-References: <179843212657.591534.2875498004648797609@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=mElYwwqA;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FNX3j8Tp
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.phl.internal (Postfix) with ESMTP id DC674EC03E2
+	for <linux-acpi@vger.kernel.org>; Tue, 29 Dec 2026 01:24:24 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-02.internal (MEProxy); Tue, 29 Dec 2026 01:24:24 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
+	 h=cc:cc:content-type:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1798525464; x=
+	1798611864; bh=E/3SB6Pnz97Hir2Z78t+afad7HhX8WvJDzc2BPya33U=; b=m
+	ElYwwqAGF9ECmgc/0PwGCAnMIBrjurt+1GVMjBMc6qjS/w8weYxFdeY6KGQ1suQG
+	HouHP+92qnaxMMnxc0aUh2z3s7U5hz1+vhQ3MmdjpRESQH4QzJzcZYIht8uKMIXn
+	CXUNhCCtJATOnFDhjC8+yxGbGWFeG4cQcWyogsvkGqwOr5orbIuHPrTnWKUihJT4
+	MXazTx6XTcmwVLQZBgyRfxGxvFIFxObAJNIP+vMW0iY0trKKCbZK6K609B5qGih1
+	T90WPaGTHqKlWSolqEwR/lgQrFFrh18qpLAZLXYMC9HMtkYERRjKdulMw7WbFOeG
+	w+X86ZRgKXFx7jhdcJwSg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1798525464; x=1798611864; bh=E/3SB6Pnz97Hir2Z78t+afad7HhX8WvJDzc
+	2BPya33U=; b=FNX3j8TpTSWYNwkjuLDJbBeW2lhfPJ/Rz/nnbOBEQlQviiScnrT
+	mvFLqIP7epuA1omtknskR3Ke+saW4y7jy1SRodNSrmFQgm8A/LrRIaZaHFnWUc0s
+	b1svl8vxQrltNBjDlXACXmoD2aPtVZpI64Wds4OfGhDnRQkHRErhuhCvbEU4vxw2
+	ArKhKhLxDbJ/tLhn/Mo+b9K83qKfvqQHfBbo0E/GZ+AK8bCqazNR3SGeMOCvZyNk
+	Ade+myVb3fBseUHjUnPR6HR51Q/50cOTkLCkfJdXO5klyTSB7ITJM1JHLhFW9npl
+	+imat+Ue9rGOXCX0w6khmqFeds3uIpm4fkQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=sakamocchi.jp a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1798525464; d=sakamocchi.jp;
+	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
+	rt=PGxpbnV4LWFjcGlAdmdlci5rZXJuZWwub3JnPg==;
+	s=fm1:rsa-sha256:dEl9dqLwjuSIhWpFI8FRlrOWUXuH44W7JkQnWjUabK8ex0s
+	1DUzrOcjWXZl+fkmuXvgRerFedcGBoh36kcVQHAniOAuRrqd6ouzrtD10FHpDHyu
+	Raeo6ZJSbS1vn4Qe2t10x0N6gd7n2zBVrdjJEkGbPvSQaza4lW4jb+e9aZXUzzOX
+	0j+oWsZktS6YBXcsQPUws4eTtNlPGvANfMIucLMZmIzPuAGuszWV8nZh0qDX2Bgw
+	SY+4HIB71c5R/70RpokadLAlOan7CjOrKtldNxR35RtcW/TtpgbsWAUmmTvMT8F5
+	NhnlXvNImlnUlR2DynBmoMqO6uBNBn3Oa7rCZlQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,mail-followup-to,message-id,mime-version,references,
+	subject,to;
+Message-Instance: m=1; h=sha256:etnnBGrLewnwSBTwPE98it1GMNXYlO/UxJbr0X2zsCQ=:Z4bjoxnu6YbB7hDoLx8GW2oLBBgkOTy1b5i2SCxb54c=;
+X-ME-Sender: <xms:FVIza-kRb_XtHTroK5n9MtUuBnicz9ndYZsr2Hv2Nyur711UZ3x4yw>
+    <xme:FVIza2S9mvadRAyR-ZN9xqPImv6-ST6ZJ6OA8pdIsuUXo0AuuL7oTeFhmD-SLTPMR
+    OMwGb1fg5ulpBNoQ5VnEChQnGTb8ROPhYeFVuXen14SRwnvsqR4y-o>
+X-ME-Received: <xmr:FVIzayG_-Crr97ovTfrRAH0_8VgoBxVSwqW16jFUxwuR_BexcekpeEdASsLR8Vo-bAiigWvHYHWjNDl63YkqS7duJk0>
+X-ME-Proxy-Cause: dmFkZTEwT9EJziyviyGVtsMI2MOuJ1W4D705spup97BwQuJWzrv3MszC49XzvLq2jmaaWu
+    uob9RDkayMcpbfxJ8g3v7vkKgc0UAHjyGgxqK8yIkZhXKFFFyTHgwCVaO/sTKnXF6deYOB
+    NZoFZM+fL2GGIX90khsbMDLxlZ0rCjaLRRRPeFadoShtHuMe0yYA6+AiqnsgIsI8U8hvOd
+    darvBrSlpd6rYz7b4uejd3GvCUxocG2K6e+vyjg0n2L4/hhnLleU4NrRGasx5wcwBmc4+k
+    HF066d4pBfiWMKCjdVXpJvcJH/vmSF4uIZu7KwBx2v95NeqOHOyJNYIWja+DFUx8izT6gs
+    hNQoaKWruWtaf1RroXFPk7i4wiFTB2jRUPkTfCOsv8cfJp7kzKmGnYKOqxHu4w+AXHVH17
+    App24zuyPhB8kEuv1jZytiVKCf7K0XWGMqRjQV7+bkQWlWPkbUrE7YozkkyXeGZGgsY3DH
+    ugWfTpoXT9P7ZDO5rFHiGDj79cBTl18Bq2A5y27M/olTGXJZovLpkdcN0+58TeFobpjNhr
+    Nl5TuPQG3aaDlrcyOIjZhgan1S5d4Wc44ECVRi5vk2Ffk2SmOdc1nla0cMc7izuPhhqCrA
+    r7P8wLNmubuSnsXJjryicDUEjhrFAu+cZMiIYTzjAB8gln54MtFJUYYWK1lg
+X-ME-Proxy: <xmx:FVIzawheRa4qc9CSUx636hDNw7AW9taCT2fYC6pGblWDmf1YIo-kNQ>
+    <xmx:FVIzawqyGx2YTHnX1skGt5Xhkmn6pUFCpisWUwCVuDnw3oMrhw66Fg>
+    <xmx:FVIza4TRwClfLN6ZOLf7ZxurTYTsqtvtO1E-kyJkbIOQoy0P2GZfWQ>
+    <xmx:FVIza5Syxwc_69o92jKxWMd7ZfBGnMKW9prCvrtEX5KSCXvKWUeeXA>
+    <xmx:GFIzaz6cDWRhzmb5NAFG5uZG4sOUsrNBaIuqkbNfODfLsWouHbCOg5_r>
+Feedback-ID: ie8e14432:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 29 Dec 2026 01:24:17 -0500 (EST)
+Date: Tue, 29 Dec 2026 15:24:15 +0900
+From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+To: Lin Wang <wanglin@open-hieco.net>
+Cc: Borislav Petkov <bp@alien8.de>, Yazen Ghannam <yazen.ghannam@amd.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Pu Wen <puwen@hygon.cn>, Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Tony Luck <tony.luck@intel.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Mouse Zhang <zhangzihao@hieco.com.cn>, x86@kernel.org,
+	linux-acpi@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+	linux1394@lists.linux.dev, linux-edac@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 05/11] firewire: ohci: Preserve the cycle-timer
+ workaround on Hygon
+Message-ID: <20261229062415.GA92166@sakamocchi.jp>
+Mail-Followup-To: Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Lin Wang <wanglin@open-hieco.net>, Borislav Petkov <bp@alien8.de>,
+	Yazen Ghannam <yazen.ghannam@amd.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Pu Wen <puwen@hygon.cn>, Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Tony Luck <tony.luck@intel.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>, Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Mouse Zhang <zhangzihao@hieco.com.cn>, x86@kernel.org,
+	linux-acpi@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+	linux1394@lists.linux.dev, linux-edac@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+References: <20261223065800.470334-1-wanglin@open-hieco.net>
+ <20261223065800.470334-6-wanglin@open-hieco.net>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -106,192 +152,75 @@ List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
+In-Reply-To: <20261223065800.470334-6-wanglin@open-hieco.net>
 
-Hi Nick,
+Hi,
 
-On Sun, Dec 27, 2026 at 10:28:46PM -0600, nick.hirras@gmail.com wrote:
-> On a Lenovo Flex 5i Chromebook (Google Taeko, brya, stock firmware) the
-> touchscreen does not work after boot. The firmware lists two alternative
-> touchscreens, and only one of them is fitted. Both ACPI nodes drive the
-> same enable and reset GPIOs from their power resources. When the driver
-> for the absent one gives up, the fitted one loses its power in the
-> middle of its own probe. That probe fails and is never tried again.
-...
-> Earlier discussion
-> ------------------
->
-> In 2021 the ChromeOS patch that honors "linux,probed" was posted here
-> [3]. Dmitry objected that the I2C core cannot power up and reset a
-> device properly, and that without the patch there would only be devices
-> in sysfs with no hardware behind them, which cause no problems [4].
->
-> With shared GPIOs, probing such a device does cause a problem: it takes
-> the power from the one that is fitted. The ChromeOS tree still carries
-> the patch. It was reverted there and then restored in late 2024 [5].
->
-> Questions
-> ---------
->
-> Which way would you like to see this solved? I can think of these, and I
-> do not know the code well enough to choose:
->
-> - an ACPI counterpart to the OF component prober
->   (drivers/i2c/i2c-core-of-prober.c), which seems to address the same
->   second-source problem on device tree machines,
-> - not probing "linux,probed" nodes on the same adapter in parallel, and
->   trying the ones that failed again if none of the others was bound,
-> - honoring "linux,probed" as ChromeOS does, given the firmware that has
->   already shipped.
->
-> Probing one after the other would not be enough by itself. If the fitted
-> device is bound first, the absent one still cuts its power afterwards.
+I have a small nitpick in the change.
 
-Thanks for the detailed report.
+On Wed, Dec 23, 2026 at 02:57:54PM +0800, Lin Wang wrote:
+> Reading the cycle timer on VIA VT630x controllers behind ASMedia
+> ASM1083/1085 bridges can cause unexpected reboots on some AMD
+> Ryzen systems. The Zen flag extends this workaround to Hygon.
+> 
+> Keep the workaround on Hygon when it stops setting the Zen flag.
+> 
+> Signed-off-by: Lin Wang <wanglin@open-hieco.net>
+> ---
+>  drivers/firewire/ohci.c | 13 ++++++++-----
+>  1 file changed, 8 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/firewire/ohci.c b/drivers/firewire/ohci.c
+> index 2b4452b3ac70..c6f1649797ea 100644
+> --- a/drivers/firewire/ohci.c
+> +++ b/drivers/firewire/ohci.c
+> @@ -311,12 +311,12 @@ static bool has_reboot_by_cycle_timer_read_quirk(const struct fw_ohci *ohci)
+>  
+>  #define PCI_DEVICE_ID_ASMEDIA_ASM108X	0x1080
+>  
+> -static bool detect_vt630x_with_asm1083_on_amd_ryzen_machine(const struct pci_dev *pdev)
+> +static bool detect_vt630x_with_asm1083_quirk(const struct pci_dev *pdev)
+>  {
+>  	const struct pci_dev *pcie_to_pci_bridge;
+>  
+> -	// Detect any type of AMD Ryzen machine.
+> -	if (!cpu_feature_enabled(X86_FEATURE_ZEN))
+> +	if (!cpu_feature_enabled(X86_FEATURE_ZEN) &&
+> +	    !cpu_feature_enabled(X86_FEATURE_HYGON))
+>  		return false;
+>  
+>  	// Detect VIA VT6306/6307/6308.
+> @@ -337,7 +337,10 @@ static bool detect_vt630x_with_asm1083_on_amd_ryzen_machine(const struct pci_dev
+>  
+>  #else
+>  #define has_reboot_by_cycle_timer_read_quirk(ohci) false
+> -#define detect_vt630x_with_asm1083_on_amd_ryzen_machine(pdev)	false
+> +static inline bool detect_vt630x_with_asm1083_quirk(const struct pci_dev *pdev)
 
-Coreboot did eventually switch from "probed" to runtime "detect", where
-firmware probes the bus itself and omits absent devices from the SSDT.
-Unfortunately, Taeko's shipped 14505.704.0 firmware predates the brya
-backport of that change, and older branches like volteer never received
-it, so there are still plenty of machines in the wild with this broken
-ACPI setup.
+Within the same translation unit, the inline function specifier is
+generally unnecessary, as the compiler may inline the function at call
+sites as part of its optimization process.
 
-I still do not want to support "linux,probed" generically. Besides
-encouraging new boards to rely on it instead of fixing firmware, it is
-fragile. i2c_new_scanned_device() only works here because
-PowerResource._STA unconditionally returns 1, which causes
-acpi_device_init_power() to run _ON early at boot. Once _STA reports
-actual device state, scanning fails because the device is still powered
-off.
+> +{
+> +	return false;
+> +}
+>  #endif
+>  
+>  /* In case of multiple matches in ohci_quirks[], only the first one is used. */
+> @@ -3752,7 +3755,7 @@ static int pci_probe(struct pci_dev *dev,
+>  	if (param_quirks)
+>  		ohci->quirks = param_quirks;
+>  
+> -	if (detect_vt630x_with_asm1083_on_amd_ryzen_machine(dev))
+> +	if (detect_vt630x_with_asm1083_quirk(dev))
+>  		ohci->quirks |= QUIRK_REBOOT_BY_CYCLE_TIMER_READ;
+>  
+>  	/*
+> -- 
+> 2.43.0
+> 
 
-An ACPI counterpart to drivers/i2c/i2c-core-of-prober.c would not help
-with already-shipped tables because there is no clean way to tell which
-devices are mutually exclusive or share GPIOs; _STA returns 0x0f for all
-of them and the pins are hidden inside separate AML power resources.
-Serializing probes does not work either. As you noted, if the fitted
-device binds first, the absent one still cuts its power afterward. If
-the absent one runs first, its _OFF cuts power while ACPI still
-considers the fitted device to be in D0, so it never re-runs _ON.
+Thanks
 
-We have historically worked around firmware bugs on shipped hardware, so
-I think a closed DMI quirk is probably the lesser of evils here. We can
-honor "linux,probed" via i2c_new_scanned_device() only for affected
-legacy Chromebook families matching DMI_BIOS_VENDOR "coreboot" and
-DMI_PRODUCT_FAMILY values like "Google_Brya", "Google_Volteer", and
-"Google_Dedede". We should log a FW_BUG notice and keep the list closed
-to newer platforms. Once firmware moves to "detect", "linux,probed"
-disappears from the SSDT anyway, so the quirk becomes a no-op on fixed
-firmware.
-
-Mika, Andi, what do you think about scoping "linux,probed" behind a DMI
-quirk in drivers/acpi/x86/utils.c, something like below?
-
-Thanks.
-
--- 
-Dmitry
-
-diff --git a/drivers/acpi/x86/utils.c b/drivers/acpi/x86/utils.c
---- a/drivers/acpi/x86/utils.c
-+++ b/drivers/acpi/x86/utils.c
-@@ -631,6 +631,47 @@ bool acpi_quirk_skip_acpi_ac_and_battery(void)
- }
- EXPORT_SYMBOL_GPL(acpi_quirk_skip_acpi_ac_and_battery);
- 
-+/*
-+ * Legacy Chromebooks whose coreboot firmware does not detect I2C devices
-+ * at boot list all second-source devices in the SSDT with a "linux,probed"
-+ * property and shared GPIO power resources. Keep this list closed: newer
-+ * boards must detect devices in firmware and only expose present ones.
-+ */
-+static const struct dmi_system_id acpi_quirk_i2c_probe_dmi_ids[] = {
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_BIOS_VENDOR, "coreboot"),
-+			DMI_MATCH(DMI_PRODUCT_FAMILY, "Google_Brya"),
-+		},
-+	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_BIOS_VENDOR, "coreboot"),
-+			DMI_MATCH(DMI_PRODUCT_FAMILY, "Google_Volteer"),
-+		},
-+	},
-+	{
-+		.matches = {
-+			DMI_MATCH(DMI_BIOS_VENDOR, "coreboot"),
-+			DMI_MATCH(DMI_PRODUCT_FAMILY, "Google_Dedede"),
-+		},
-+	},
-+	{}
-+};
-+
-+bool acpi_quirk_i2c_client_needs_probe(const struct acpi_device *adev)
-+{
-+	if (acpi_dev_get_property(adev, "linux,probed", ACPI_TYPE_ANY, NULL))
-+		return false;
-+
-+	if (!dmi_check_system(acpi_quirk_i2c_probe_dmi_ids))
-+		return false;
-+
-+	pr_warn_once(FW_BUG "using legacy \"linux,probed\" I2C probing quirk\n");
-+	return true;
-+}
-+EXPORT_SYMBOL_GPL(acpi_quirk_i2c_client_needs_probe);
-+
- /* This section provides a workaround for a specific x86 system
-  * which requires disabling of mwait to work correctly.
-  */
-diff --git a/drivers/i2c/i2c-core-acpi.c b/drivers/i2c/i2c-core-acpi.c
---- a/drivers/i2c/i2c-core-acpi.c
-+++ b/drivers/i2c/i2c-core-acpi.c
-@@ -278,6 +278,8 @@ static void i2c_acpi_register_device(struct i2c_adapter *adapter,
- 				     struct acpi_device *adev,
- 				     struct i2c_board_info *info)
- {
-+	struct i2c_client *client;
-+
- 	/*
- 	 * Skip registration on boards where the ACPI tables are
- 	 * known to contain bogus I2C devices.
-@@ -288,7 +290,15 @@ static void i2c_acpi_register_device(struct i2c_adapter *adapter,
- 	adev->power.flags.ignore_parent = true;
- 	acpi_device_set_enumerated(adev);
- 
--	if (IS_ERR(i2c_new_client_device(adapter, info)))
-+	if (acpi_quirk_i2c_client_needs_probe(adev)) {
-+		const unsigned short addrs[] = { info->addr, I2C_CLIENT_END };
-+
-+		client = i2c_new_scanned_device(adapter, info, addrs, NULL);
-+	} else {
-+		client = i2c_new_client_device(adapter, info);
-+	}
-+
-+	if (IS_ERR(client))
- 		adev->power.flags.ignore_parent = false;
- }
- 
-diff --git a/include/acpi/acpi_bus.h b/include/acpi/acpi_bus.h
---- a/include/acpi/acpi_bus.h
-+++ b/include/acpi/acpi_bus.h
-@@ -721,6 +721,7 @@ int acpi_disable_wakeup_device_power(struct acpi_device *dev);
- bool acpi_device_override_status(struct acpi_device *adev, unsigned long long *status);
- bool acpi_quirk_skip_acpi_ac_and_battery(void);
- int acpi_quirk_skip_serdev_enumeration(struct device *controller_parent, bool *skip);
-+bool acpi_quirk_i2c_client_needs_probe(const struct acpi_device *adev);
- #else
- static inline bool acpi_device_override_status(struct acpi_device *adev,
- 					       unsigned long long *status)
-@@ -737,6 +738,11 @@ acpi_quirk_skip_serdev_enumeration(struct device *controller_parent, bool *skip)
- 	*skip = false;
- 	return 0;
- }
-+static inline bool
-+acpi_quirk_i2c_client_needs_probe(const struct acpi_device *adev)
-+{
-+	return false;
-+}
- #endif
- 
- #if IS_ENABLED(CONFIG_X86_ANDROID_TABLETS)
+Takashi Sakamoto
