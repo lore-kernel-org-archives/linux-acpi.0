@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798507835;
-	b=jV2cz/6ohkl1azP4BQpLvNC9TdEURuJq93CyvS2YPyagR1mk+5rHzvnJcjYEaOpHYi2w
-	 91l3BiKyS/FMX11MksOGsqGknmcpSW4o4eIgvT89jGU+IRrwHTYRWNXfy5oB2CC+gBWKi
-	 lqh30OImfMHdzZCH1DAIfficTepm1Oh9G9FqOPfF2pZpYmTxV8YWXhVdU5GSDmSWPfMzI
-	 S0+euJhfwm3ZaH35JSeXggIh4GlT8DBkrf1Pv+ReCM+LODEPtEZ4ziGN3H+EWVRZAy+sn
-	 lqH99gH4pSFJ0TpeYpwfif06Jv0LPp7Fwbt4PGpH8GgbT3Jl4lo6AvRTTEpMXT6VMhw==
+	t=1798507851;
+	b=iTD3vOSPUB2CH8l/LuUS3G6KON7cSD5wHdqnlTShCjqLyWmxaSapAT/5uxgXCLqvT999
+	 oCBHBJLCxo/kuoQ4fsnzL2QuyNcFZ9P3jkL2IResKB9uNjwKuKHbOW/CSPkeO8jsT+1PN
+	 VgJgn5/Ujj4ZDDa4B7F15vprCxU4FxzVQiHTaSeGw0jkGHznDIvjfbYeNLDS2TxwHBkKD
+	 vfjIt0XGUsD2197dAEE3tRAz1Q7jlHJ7Y+qgdmSqtu2qUSJOrJqu3u9Z9/wrmjmxOAK12
+	 NPvP6fHquYO7Ugw+2eESissD8yctcXQg6r2IguEQOUC0NbAsZ1bRg9NvB3B/V1LhUZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507835;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798507851;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=i32c0122rMnERa1ln3DFm4oqEPdmtRfWmg3gUnFF4QU=;
-	b=n9Y/IO3pYOnyjGwApY5NXDzlEZhUNzOdVZoA3z+7MlrvVqZ7RpuuLb9hSqHCmZe9pPqm
-	 QQ3enGcD54ku9BFgX6W9RiysmxLQjqofpDNFqu5RfTVYzha99dyON1EwS9gWzRC/bHjrj
-	 Y0jEg9tjp5gQefWPoBqK+njZilWWKEZ7PxcnT20pwO9HyPoIFf5E0YMv8f9qTalBoFUe1
-	 YKSt/8q8Hn9g4PWikpTcwVTXZznrOOPgUP73AfUZ4popkmoPrV2e90i8RXRjsOBPMxT9M
-	 gvsCLnpfRyO5JHPct3O8eUGOXbLi42dASRjQ8Ilnyg4b9tI7nDEL/uZxWpnQni6deYg==
+	bh=IZ2cdcQE5c4qGa8d+uYVOo6uBPa++QUePSeoA/X4IQk=;
+	b=QFpTs1uO6a5EKiWP7p3YJmnAJ4ggEZ6t98/UJL+VrzefKYC1MIGdSsZvXI9YkrB8erip
+	 HIdHkk4L99f1bY2sabm1ShIrDFPVc3hnJ1QUpiBEEZ7sHfqFNHgxA3926pxM3d8EfWzNv
+	 aiQ4c7lzLAOhFb6R2QFAROvB+P5qYexVKYLHD972gMwEca5aFx+WWqhCUyAq4WXlZp7hs
+	 3TjiwZrq5EFSfOSXkMUhhTb+pMp/yjeHpmqQ1cb5DJiArPwokKsdY9EmasUo7wZNqg4Mr
+	 1AT4AYIBeZWiin0NseSdZKypsSPsrWVmjPYfWjetBsloCrq9zeDAhMrlMacrxZXdC0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NxG3Pce2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3S1exzD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC31606A335;
-	Tue, 29 Dec 2026 01:30:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44EDE606A689;
+	Tue, 29 Dec 2026 01:30:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NxG3Pce2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D54171F00AEC;
-	Tue, 29 Dec 2026 01:30:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3S1exzD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 161A01F000DE;
+	Tue, 29 Dec 2026 01:30:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798507834;
-	bh=i32c0122rMnERa1ln3DFm4oqEPdmtRfWmg3gUnFF4QU=;
+	s=k20260515; t=1798507851;
+	bh=IZ2cdcQE5c4qGa8d+uYVOo6uBPa++QUePSeoA/X4IQk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NxG3Pce2T+2xoGUUf5SCcfjN5UnmYxj7bnpnL81V1tRhqHBxwlWV7bwer8mI3ujEu
-	 ATScLKbi28m0bJ7Hb3JU5xatu/6XMY24ZdmIfID5JB9kqd2kyHPM/2LDb8VGWKrEsR
-	 0yf34slJjGz9lgty64A2MmblFYSeYQxNBI4DrJYCNUr8gYRtf22EMBhYIM2T8b5uDA
-	 RH5+1SgTwAIaiXV1FO0fINBlf1fIGlMABLSOqkFbhk9QuoGune6lnHZQP+ns+9yPH1
-	 bxW7yb+Vy+5h7jTtvjI5DJPnHGrDBwfi7HiwRW+8GxbSJqNXf6veZY1e4bhu1OaX09
-	 Y+Gn880UFBQPw==
+	b=o3S1exzD+Gi8rEAEKTK/MVmrGGDgMYTVO8Yhfv8WkzmZSK/LgtHe0SusHhc2c0P9t
+	 SxrYPfnpIpqmBSDFJSqsto7vNwyFndHnZyezIDV0xLKjdCBdFYObvVO6vJVy9ymV0d
+	 Y9iaZQeYxfWmEjPYNfdd01FA91uZ5opKlzxag/FHSj0Cz1BtKCXKqwsqhpVyTJ5wRi
+	 b5xEUpMVFHuF6KPujsAlXdePz/Zu7tPpAa4zH8anMEhLkVsuskMcsfh4wLYrHjLqGO
+	 kQvcz8cGW+Y42vAcSOluVhUiQJ81HoTOvSzrAsIUNL9DLMVc7FUDUOoxGsQdo0tVDn
+	 7Pgz47kmDrJmw==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	artem.bityutskiy@linux.intel.com,
@@ -86,9 +86,9 @@ Cc: bsegall@google.com,
 	sheng@linux.intel.com,
 	vbabka@kernel.org,
 	vschneid@redhat.com
-Subject: [PATCH v3 03/19] cpu/hotplug: Add arch hooks around offline and online transitions
-Date: Mon, 28 Dec 2026 20:30:03 -0500
-Message-ID: <20261229013019.4014719-4-tatashin@kernel.org>
+Subject: [PATCH v3 08/19] x86/smp, acpi: Flush or clear deferred WBINVD on CPU hot-unplug
+Date: Mon, 28 Dec 2026 20:30:08 -0500
+Message-ID: <20261229013019.4014719-9-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261229013019.4014719-1-tatashin@kernel.org>
 References: <20261229013019.4014719-1-tatashin@kernel.org>
@@ -103,211 +103,242 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Deferring WBINVD on offline x86 CPUs leaves a race against global cache
-flushes while a CPU is mid-transition, after leaving or before joining
-the online mask and outside the parked MWAIT loop. Architectures need a
-way to serialize those narrow windows against concurrent flushers
-without holding a lock across unrelated startup callbacks.
+When an offline x86 CPU defers WBINVD inside mwait_play_dead(), its
+private caches stay dirty until it comes back online or a global flush
+wakes it. Physical CPU hot-unplug breaks that assumption in two ways:
+ejecting an offline CPU can drop dirty lines before firmware powers it
+down, and a surprise-removed or unmapped CPU can no longer answer a
+flush wake, leaving stale deferred state in its mailbox to stall future
+flushes or linger when a hot-added CPU later reuses that slot.
 
-Add weak offline and online lock and unlock hooks around CPU teardown
-and single-phase bringup, leaving them as no-ops unless an architecture
-overrides them. Both lock hooks return true only when a lock was taken,
-and their matching unlock hook is called strictly once, tracking the
-online lock state in struct cpuhp_cpu_state so early unlock after
-bringup and fallback unlock on early failure never double-unlock.
+Add weak arch_cpuhp_offline_deferred(), arch_cpuhp_offline_flush(), and
+arch_cpuhp_offline_clear() hooks, with x86 implementations serialized
+by mwait_dead_rwsem, so generic ACPI code can handle both cases without
+calling into x86 SMP directly and can skip AML _STA evaluation when
+deferred flushing is inactive. Clear the mailbox when unmapping a
+hot-unplugged APIC as well so a newly added CPU never inherits stale
+state.
 
-On teardown, the hooks bracket the transition from before stopping the
-CPU through completion or rollback on failure. On single-phase bringup,
-they start just before kicking the AP and release once it is safely
-online or if startup fails early. Two-phase bringup stopping at
-CPUHP_BP_KICK_AP, such as boot-time parallel bringup or manual stepping
-under CONFIG_CPU_HOTPLUG_STATE_CONTROL, skips the online lock so it is
-never held across separate bringup calls. Document the locking and sleep
-contract alongside the hook declarations.
+On ACPI processor detach, refresh _STA unconditionally because
+hot-remove, trim, and eject retries after a failed or incomplete _EJ0
+can otherwise leave device->status stale. Flush whenever _STA fails or
+reports the device present or enabled (a logged timeout cannot abort
+_EJ0 because detach cannot fail, and leaving the mailbox intact avoids
+racing with a delayed CPU while the stuck flag prevents later flushes
+from re-waiting). When the target CPU is deferred and not stuck, flush
+all deferred offline CPUs together under one timeout so multi-CPU
+container eject does not serialize wakeups or multiply the timeout
+across CPUs. That can also wake unrelated deferred offline CPUs on a
+single-CPU or single-socket eject (already-stuck CPUs are still
+skipped), which is acceptable because bare-metal physical CPU hot-unplug
+is rare (hypervisors are excluded) and this avoids adding a subtree
+pre-detach pass and cpumask allocation in the ACPI scan core. Clear the
+mailbox on detach only when _STA succeeds and reports the device both
+absent and disabled.
+
+Gate the detach work on CONFIG_HOTPLUG_CPU rather than
+CONFIG_ACPI_HOTPLUG_CPU, and provide a matching post-eject clear when
+CONFIG_ACPI_HOTPLUG_CPU is disabled, so eject still flushes before _EJ0
+and clears the mailbox afterward when ACPI processor driver support is
+disabled while intel_idle is enabled. Because deferred WBINVD stays
+behind a disabled static key until a later patch, this causes no
+behavior change on its own or on platforms without deferred WBINVD.
 
 Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 ---
- include/linux/cpuhotplug.h | 18 ++++++++++++
- kernel/cpu.c               | 57 ++++++++++++++++++++++++++++++++++----
- 2 files changed, 70 insertions(+), 5 deletions(-)
+ arch/x86/kernel/cpu/topology.c |  1 +
+ arch/x86/kernel/smpboot.c      | 41 +++++++++++++++++++++++++++
+ drivers/acpi/acpi_processor.c  | 52 ++++++++++++++++++++++++++++++++--
+ include/linux/cpuhotplug.h     | 21 ++++++++++++++
+ kernel/cpu.c                   |  3 ++
+ 5 files changed, 116 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/cpuhotplug.h b/include/linux/cpuhotplug.h
-index 1b6dba159bb2..5b77f3d21874 100644
---- a/include/linux/cpuhotplug.h
-+++ b/include/linux/cpuhotplug.h
-@@ -516,4 +516,22 @@ static inline void cpuhp_ap_report_dead(void) { }
- static inline void arch_cpuhp_cleanup_dead_cpu(unsigned int cpu) { }
- #endif
+diff --git a/arch/x86/kernel/cpu/topology.c b/arch/x86/kernel/cpu/topology.c
+index 68337da5aa09..ab7d4bc5d8b8 100644
+--- a/arch/x86/kernel/cpu/topology.c
++++ b/arch/x86/kernel/cpu/topology.c
+@@ -401,6 +401,7 @@ void topology_hotunplug_apic(unsigned int cpu)
+ 	if (apic_id == BAD_APICID)
+ 		return;
  
-+/*
-+ * Optional architecture hooks bracketing CPU teardown and single-phase
-+ * bringup (target >= CPUHP_BRINGUP_CPU). All four run under
-+ * cpu_add_remove_lock and cpu_hotplug_lock (write); the bracketed regions
-+ * sleep and acquire sparse_irq_lock, so any lock taken must be sleepable
-+ * and ordered between cpu_hotplug_lock and sparse_irq_lock.
-+ *
-+ * Each *_lock() hook returns true only when it acquired a lock, in which
-+ * case its matching *_unlock() hook is called exactly once (with @dead
-+ * true after teardown completed and false on rollback). Two-phase bringup
-+ * stopping at CPUHP_BP_KICK_AP (such as boot-time parallel bringup or
-+ * CONFIG_CPU_HOTPLUG_STATE_CONTROL) skips arch_cpuhp_online_lock().
-+ */
-+bool arch_cpuhp_offline_lock(unsigned int cpu);
-+void arch_cpuhp_offline_unlock(unsigned int cpu, bool dead);
-+bool arch_cpuhp_online_lock(unsigned int cpu);
-+void arch_cpuhp_online_unlock(unsigned int cpu);
-+
- #endif
-diff --git a/kernel/cpu.c b/kernel/cpu.c
-index cb08b1784f54..2126d3f4f9ef 100644
---- a/kernel/cpu.c
-+++ b/kernel/cpu.c
-@@ -54,6 +54,7 @@
-  * @rollback:	Perform a rollback
-  * @single:	Single callback invocation
-  * @bringup:	Single callback bringup or teardown selector
-+ * @arch_online_locked:	arch_cpuhp_online_lock() is currently held
-  * @node:	Remote CPU node; for multi-instance, do a
-  *		single entry callback for install/remove
-  * @last:	For multi-instance rollback, remember how far we got
-@@ -73,6 +74,7 @@ struct cpuhp_cpu_state {
- 	bool			rollback;
- 	bool			single;
- 	bool			bringup;
-+	bool			arch_online_locked;
- 	struct hlist_node	*node;
- 	struct hlist_node	*last;
- 	enum cpuhp_state	cb_state;
-@@ -459,6 +461,11 @@ static DEFINE_MUTEX(cpu_add_remove_lock);
- bool cpuhp_tasks_frozen;
- EXPORT_SYMBOL_GPL(cpuhp_tasks_frozen);
- 
-+bool __weak arch_cpuhp_offline_lock(unsigned int cpu) { return false; }
-+void __weak arch_cpuhp_offline_unlock(unsigned int cpu, bool dead) { }
-+bool __weak arch_cpuhp_online_lock(unsigned int cpu) { return false; }
-+void __weak arch_cpuhp_online_unlock(unsigned int cpu) { }
-+
- /*
-  * The following two APIs (cpu_maps_update_begin/done) must be used when
-  * attempting to serialize the updates to cpu_online_mask & cpu_present_mask.
-@@ -819,6 +826,15 @@ static int bringup_wait_for_ap_online(unsigned int cpu)
- 	return 0;
++	arch_cpuhp_offline_clear(cpu);
+ 	per_cpu(x86_cpu_to_apicid, cpu) = BAD_APICID;
+ 	clear_bit(apic_id, phys_cpu_present_map);
+ 	set_cpu_present(cpu, false);
+diff --git a/arch/x86/kernel/smpboot.c b/arch/x86/kernel/smpboot.c
+index e93a967f42c7..6a935186c6a5 100644
+--- a/arch/x86/kernel/smpboot.c
++++ b/arch/x86/kernel/smpboot.c
+@@ -1536,6 +1536,47 @@ static int __smp_wbinvd_mwait_play_dead(const struct cpumask *mask)
+ 	return mwait_dead_wait_wbinvd(mask);
  }
  
-+static inline void cpuhp_arch_online_unlock(unsigned int cpu,
-+					    struct cpuhp_cpu_state *st)
++bool arch_cpuhp_offline_deferred(void)
 +{
-+	if (st->arch_online_locked) {
-+		st->arch_online_locked = false;
-+		arch_cpuhp_online_unlock(cpu);
++	return static_branch_unlikely(&mwait_wbinvd_supported);
++}
++
++void arch_cpuhp_offline_flush(unsigned int cpu)
++{
++	struct mwait_cpu_dead *md = per_cpu_ptr(&mwait_cpu_dead, cpu);
++
++	if (!static_branch_unlikely(&mwait_wbinvd_supported))
++		return;
++	down_read(&mwait_dead_rwsem);
++	if (cpu_present(cpu) && !cpu_online(cpu)) {
++		/*
++		 * Pairs with smp_store_release() in mwait_play_dead() so
++		 * WBINVD completes before _EJ0 when already WAIT. Flush all
++		 * deferred CPUs under one timeout so container eject does not
++		 * serialize wakeups or multiply the timeout.
++		 */
++		if (smp_load_acquire(&md->status) == CPUDEAD_MWAIT_DEFER &&
++		    !READ_ONCE(per_cpu(mwait_dead_stuck, cpu))) {
++			__smp_wbinvd_mwait_play_dead(NULL);
++		}
++	}
++	up_read(&mwait_dead_rwsem);
++}
++
++void arch_cpuhp_offline_clear(unsigned int cpu)
++{
++	struct mwait_cpu_dead *md = per_cpu_ptr(&mwait_cpu_dead, cpu);
++
++	if (!static_branch_unlikely(&mwait_wbinvd_supported))
++		return;
++	/* Exclude concurrent flushers and hotplug while zeroing the mailbox. */
++	down_write(&mwait_dead_rwsem);
++	WRITE_ONCE(md->status, 0);
++	WRITE_ONCE(md->control, 0);
++	WRITE_ONCE(per_cpu(mwait_dead_stuck, cpu), false);
++	up_write(&mwait_dead_rwsem);
++}
++
+ void smp_call_with_mwait_wbinvd(const struct cpumask *mask,
+ 				void (*func)(void *), void *info)
+ {
+diff --git a/drivers/acpi/acpi_processor.c b/drivers/acpi/acpi_processor.c
+index 98432e3af1ab..68411e708882 100644
+--- a/drivers/acpi/acpi_processor.c
++++ b/drivers/acpi/acpi_processor.c
+@@ -471,6 +471,42 @@ static int acpi_processor_add(struct acpi_device *device,
+ 	return result;
+ }
+ 
++/* Flush deferred offline caches before _EJ0, or clear if already gone. */
++static void acpi_processor_detach(struct acpi_device *device)
++{
++	struct acpi_processor *pr;
++
++	if (!IS_ENABLED(CONFIG_HOTPLUG_CPU) ||
++	    !arch_cpuhp_offline_deferred() || !device ||
++	    !acpi_driver_data(device)) {
++		return;
++	}
++
++	pr = acpi_driver_data(device);
++	if (pr->id >= nr_cpu_ids)
++		return;
++
++	/*
++	 * Re-evaluate _STA unconditionally so an eject retry after a failed or
++	 * incomplete _EJ0 cannot act on stale cached status; treat AML errors
++	 * as potentially live rather than clearing the mailbox.
++	 */
++	if (acpi_bus_get_status(device) ||
++	    acpi_device_is_present(device) ||
++	    acpi_device_is_enabled(device)) {
++		/*
++		 * .detach() is void and runs mid-teardown without rollback, so
++		 * a flush timeout (already logged) cannot abort _EJ0;
++		 * leave the mailbox intact so a delayed AP cannot lose WAIT or
++		 * skip WBINVD (timed-out CPUs are marked stuck so later flushes
++		 * do not re-wait). post_eject clears the slot after _EJ0.
++		 */
++		arch_cpuhp_offline_flush(pr->id);
++	} else {
++		arch_cpuhp_offline_clear(pr->id);
 +	}
 +}
 +
- #ifdef CONFIG_HOTPLUG_SPLIT_STARTUP
- static int cpuhp_kick_ap_alive(unsigned int cpu)
- {
-@@ -849,6 +865,7 @@ static int cpuhp_bringup_ap(unsigned int cpu)
- 		goto out_unlock;
- 
- 	irq_unlock_sparse();
-+	cpuhp_arch_online_unlock(cpu, st);
- 
- 	if (st->target <= CPUHP_AP_ONLINE_IDLE)
- 		return 0;
-@@ -857,6 +874,7 @@ static int cpuhp_bringup_ap(unsigned int cpu)
- 
- out_unlock:
- 	irq_unlock_sparse();
-+	cpuhp_arch_online_unlock(cpu, st);
- 	return ret;
+ #ifdef CONFIG_ACPI_HOTPLUG_CPU
+ /* Removal */
+ static void acpi_processor_post_eject(struct acpi_device *device)
+@@ -515,6 +551,19 @@ static void acpi_processor_post_eject(struct acpi_device *device)
+ 	free_cpumask_var(pr->throttling.shared_cpu_map);
+ 	kfree(pr);
  }
- #else
-@@ -893,6 +911,7 @@ static int bringup_cpu(unsigned int cpu)
- 		goto out_unlock;
++#else
++static void acpi_processor_post_eject(struct acpi_device *device)
++{
++	struct acpi_processor *pr;
++
++	if (!IS_ENABLED(CONFIG_HOTPLUG_CPU) || !device ||
++	    !acpi_driver_data(device))
++		return;
++
++	pr = acpi_driver_data(device);
++	if (pr->id < nr_cpu_ids)
++		arch_cpuhp_offline_clear(pr->id);
++}
+ #endif /* CONFIG_ACPI_HOTPLUG_CPU */
  
- 	irq_unlock_sparse();
-+	cpuhp_arch_online_unlock(cpu, st);
+ #ifdef CONFIG_ARCH_MIGHT_HAVE_ACPI_PDC
+@@ -640,9 +689,8 @@ static const struct acpi_device_id processor_device_ids[] = {
+ static struct acpi_scan_handler processor_handler = {
+ 	.ids = processor_device_ids,
+ 	.attach = acpi_processor_add,
+-#ifdef CONFIG_ACPI_HOTPLUG_CPU
++	.detach = acpi_processor_detach,
+ 	.post_eject = acpi_processor_post_eject,
+-#endif
+ 	.hotplug = {
+ 		.enabled = true,
+ 	},
+diff --git a/include/linux/cpuhotplug.h b/include/linux/cpuhotplug.h
+index 5b77f3d21874..450f056ad4bb 100644
+--- a/include/linux/cpuhotplug.h
++++ b/include/linux/cpuhotplug.h
+@@ -534,4 +534,25 @@ void arch_cpuhp_offline_unlock(unsigned int cpu, bool dead);
+ bool arch_cpuhp_online_lock(unsigned int cpu);
+ void arch_cpuhp_online_unlock(unsigned int cpu);
  
- 	if (st->target <= CPUHP_AP_ONLINE_IDLE)
- 		return 0;
-@@ -901,6 +920,7 @@ static int bringup_cpu(unsigned int cpu)
- 
- out_unlock:
- 	irq_unlock_sparse();
-+	cpuhp_arch_online_unlock(cpu, st);
- 	return ret;
- }
++/*
++ * Optional architecture hooks for physical CPU hot-unplug. Both run in
++ * sleepable context under the device/firmware hotplug locks (without
++ * necessarily holding cpu_hotplug_lock), though arch_cpuhp_offline_clear()
++ * may also run under cpu_add_remove_lock and cpu_hotplug_lock (write), so
++ * any lock taken must nest below cpu_hotplug_lock.
++ *
++ * arch_cpuhp_offline_deferred() reports whether the architecture may hold
++ * deferred offline cache state, so callers can skip work such as AML _STA
++ * evaluation when inactive. arch_cpuhp_offline_flush() drains deferred
++ * offline cache state for @cpu before eject/power-off; it may flush other
++ * offline CPUs together under a single timeout (e.g., during container
++ * eject) and leaves timed-out mailboxes intact so a delayed CPU cannot
++ * lose its state. arch_cpuhp_offline_clear() discards stale deferred state
++ * for a CPU that is already gone or being unmapped without trying to wake
++ * it.
++ */
++bool arch_cpuhp_offline_deferred(void);
++void arch_cpuhp_offline_flush(unsigned int cpu);
++void arch_cpuhp_offline_clear(unsigned int cpu);
++
  #endif
-@@ -988,12 +1008,33 @@ static int __cpuhp_invoke_callback_range(bool bringup,
- 	return ret;
- }
+diff --git a/kernel/cpu.c b/kernel/cpu.c
+index 2126d3f4f9ef..7baee51a4c7d 100644
+--- a/kernel/cpu.c
++++ b/kernel/cpu.c
+@@ -465,6 +465,9 @@ bool __weak arch_cpuhp_offline_lock(unsigned int cpu) { return false; }
+ void __weak arch_cpuhp_offline_unlock(unsigned int cpu, bool dead) { }
+ bool __weak arch_cpuhp_online_lock(unsigned int cpu) { return false; }
+ void __weak arch_cpuhp_online_unlock(unsigned int cpu) { }
++bool __weak arch_cpuhp_offline_deferred(void) { return false; }
++void __weak arch_cpuhp_offline_flush(unsigned int cpu) { }
++void __weak arch_cpuhp_offline_clear(unsigned int cpu) { }
  
--static inline int cpuhp_invoke_callback_range(bool bringup,
--					      unsigned int cpu,
--					      struct cpuhp_cpu_state *st,
--					      enum cpuhp_state target)
-+static int cpuhp_invoke_callback_range(bool bringup,
-+				       unsigned int cpu,
-+				       struct cpuhp_cpu_state *st,
-+				       enum cpuhp_state target)
- {
--	return __cpuhp_invoke_callback_range(bringup, cpu, st, target, false);
-+	enum cpuhp_state kick = IS_ENABLED(CONFIG_HOTPLUG_SPLIT_STARTUP) ?
-+				CPUHP_BP_KICK_AP : CPUHP_BRINGUP_CPU;
-+	int ret;
-+
-+	/*
-+	 * Skip two-phase bringup that stops at CPUHP_BP_KICK_AP (boot-time
-+	 * parallel bringup or CONFIG_CPU_HOTPLUG_STATE_CONTROL) so the arch
-+	 * lock is never held across separate cpu_up() calls.
-+	 */
-+	if (!bringup || st->state >= kick || target < CPUHP_BRINGUP_CPU)
-+		return __cpuhp_invoke_callback_range(bringup, cpu, st, target,
-+						     false);
-+
-+	ret = __cpuhp_invoke_callback_range(true, cpu, st, kick - 1, false);
-+	if (!ret) {
-+		st->arch_online_locked = arch_cpuhp_online_lock(cpu);
-+		ret = __cpuhp_invoke_callback_range(true, cpu, st, target,
-+						    false);
-+		/* Also unlocks if kick or bringup exited before unlocking. */
-+		cpuhp_arch_online_unlock(cpu, st);
-+	}
-+	return ret;
- }
- 
- static inline void cpuhp_invoke_callback_range_nofail(bool bringup,
-@@ -1302,10 +1343,12 @@ static int take_cpu_down(void *_param)
- static int takedown_cpu(unsigned int cpu)
- {
- 	struct cpuhp_cpu_state *st = per_cpu_ptr(&cpuhp_state, cpu);
-+	bool arch_locked;
- 	int err;
- 
- 	/* Park the smpboot threads */
- 	kthread_park(st->thread);
-+	arch_locked = arch_cpuhp_offline_lock(cpu);
- 
- 	/*
- 	 * Prevent irq alloc/free while the dying cpu reorganizes the
-@@ -1317,6 +1360,8 @@ static int takedown_cpu(unsigned int cpu)
- 	if (err) {
- 		/* CPU refused to die */
- 		irq_unlock_sparse();
-+		if (arch_locked)
-+			arch_cpuhp_offline_unlock(cpu, false);
- 		/* Unpark the hotplug thread so we can rollback there */
- 		kthread_unpark(st->thread);
- 		return err;
-@@ -1341,6 +1386,8 @@ static int takedown_cpu(unsigned int cpu)
- 	__cpu_die(cpu);
- 
- 	cpuhp_bp_sync_dead(cpu);
-+	if (arch_locked)
-+		arch_cpuhp_offline_unlock(cpu, true);
- 
- 	lockdep_cleanup_dead_cpu(cpu, idle_thread_get(cpu));
- 
+ /*
+  * The following two APIs (cpu_maps_update_begin/done) must be used when
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
