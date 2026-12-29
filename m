@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798507861;
-	b=n5wil28mD3xsgvWSAHCsj+GWlD3JC6yIqxmXkLRCPNmnBiAyGvuIozfeIPCjrh87UCBZ
-	 LuKyEFY7MhqU9Obsch4fUj7nAQd91H6FOvK1nD6x+UQqNNjcTEd1t6gfqg1LsJ1G94KW1
-	 f1ZG8jU7uPn+kN3R3Yj/J2qsSKLEMbw0m1VTf0174HmXFWncT9iXAtKAQjwJAbgUVc1ov
-	 UlaamD3vYUNFXsKwSqcGaxN72q24AdJ99Taff3XQqSZToG8qpl9xbEN3UDq0ZwwAqNQSY
-	 k8CGTxRJSjZEnNyd5ODUp1E9wB3aoeN+vzsY2b+bag0tFO2VMniNDFGabRfmoD0BIdA==
+	t=1798507868;
+	b=Fn/C3ZGPw2WhfetO3z/9MOUp1bshqq29VHUtfHtehNrw+H8Z7rXLREh4oGE1tqPx/J8S
+	 ozby05YuVKcHZdjF7sZYi38jxAWJf7yKpJrIb9KPsYFDXRATgUoHBJzYnyfU7x1Mgsas7
+	 P2NjQFUGOVH5BjjM/mgbhVFkRyT8bSSyVVP4n4fQxRaakz6DJW0zZAnw2AmkWat2g/HU5
+	 AYkmCv8kCEY82ShEAP/GlF1s24sijoZCQ55GX8powaS3HsEOcQoCBHecgLhS8upeaRgtH
+	 MMjmr0CiAMw7G4Cc1QEmkHhw1twpn1WhHoDlWJboaRoQJs/7L9U50hj1MHDmGmgNC+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798507861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798507868;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=YfK3aCHqPMzAFMNFkTiF3+0Cz/mn144PgsKCvGTWgvI=;
-	b=b8AB24zm/wnQfo8EjrKSW9oC+Wz8cgq9qpP6WhTfkxGSEdtbThYlxMMhJfs+V+qDss8S
-	 zEl7PzwomcZKdGM8lqrzuDD2MROdl8xuxAsv3JVvVC195UqE0jXAgWIBOnndN316SqnZN
-	 +aaxmJiMP/nMvJuTwx2U72itz3dzMYcqdy7xq6HAMEkqAYV66N4kggHkPsIAWL+nhtSzg
-	 DitCwNX1q6N4ltvKMEW6OMlGCp2HjJkP56YX+yc1F3xF/agQ3c1SZGu63nANDCOt5+z7N
-	 oIL7Beu3Zb17Jsh//2+w3BzrRhwnVIsEwobTIfqFWWH3iUJKMLGlC2lr6hWn6VTUBwQ==
+	bh=FJet1n1DrF2orYUO0q2kZPliiThYzO+L+N1jxymeec8=;
+	b=2vfoDWNx1aMt+YhnJ/b1CKRNOVUT2zZKBoCb8ztqLHBgzqMtso8d3pWCX4ZjXdsy4JuE
+	 8GQTcC+I/TxGjSKXalkeJBLbs5vFqZGbSjsXZzq19hfXHTYz1g2uVzaVa+PTPa4njXJGL
+	 bTXskCG824TkarKsZ7egZnrcyh728OKAzAd8RxnOP3iDHb7nM3xoNnlukSQk9OcFouJ5F
+	 S5fDqPdSXMNFLWZQuJYxwGjtuGZeBjpFSsPvxcxU7jEpl5wJ+kq8+CJg8/IlXNm6rGukD
+	 LTr+0aqa4jxzGoZlCILtWnmdDS2QdRJeNJ+j0eKd8njmL/5N1A1BkiYoy0m6knuAH/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGFT9Oc8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXLKwyjH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 259F0606A6A8;
-	Tue, 29 Dec 2026 01:31:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 112C5606A335;
+	Tue, 29 Dec 2026 01:31:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SGFT9Oc8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBD641F008B4;
-	Tue, 29 Dec 2026 01:30:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YXLKwyjH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D6F81F000DA;
+	Tue, 29 Dec 2026 01:31:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798507861;
-	bh=YfK3aCHqPMzAFMNFkTiF3+0Cz/mn144PgsKCvGTWgvI=;
+	s=k20260515; t=1798507867;
+	bh=FJet1n1DrF2orYUO0q2kZPliiThYzO+L+N1jxymeec8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SGFT9Oc8cUl9dA/21giJEfe5ifrKu3I+gvxgQvyp883FCeSuA6cxuxPhpLdez849x
-	 6Rox3QsULUDIRwj8elYZixD6R3JaXnJYLF+6G1814ZJ4URQak5S/MEOAYzUZU0clZ6
-	 cNTCNWWk3R1AW7oDMCEdIN3lDkASTdYLRqTaAJww0p36RzJy4kdmXZqG2iInOTFCJx
-	 EXN1lCEtaBXy702XKpGb8wlSkT86p8i0c5P7+YO2HLiGDsSpSSi3+T5Q9V+SeYLcSL
-	 2uEPztPnbMurFiaqDJYTwxgSwf/Xp2ctgKt2FWsi4BBIoVp2P41braobwtrf75mRYM
-	 k0aKvg3YDW8IQ==
+	b=YXLKwyjHFeFLlhRKx1NKesb01WnxG5OQi9GeXPXlnCptSq9UaJ6tZFph/vcdlPpo0
+	 eEJ1S4ojlM+GTRBuYQmEi9yJ4Ovifx1w88CVcxYsSX3jVSG9t4Vx98fNgPPX+fUDFx
+	 2YU3+zfHJnNMv/ItMNnIXxkFl1ImMv78Qkm7NCIVh+0cZwr9v/IAvPrxzMPG8HZ9bR
+	 9vk0T4g0O646Tyb8JNl91ybYTZYF3GwrlHe3XnBzxhJjtMUH81mubJN44Nr264g1NT
+	 axeV7dXMnikSRLozBi0BGu6veifnnyDuWQDlZGgpD5auxBrp4Gry3KmnG8LQVmDU+y
+	 0RqBFH48rx5Hg==
 From: Pasha Tatashin <tatashin@kernel.org>
 To: akpm@linux-foundation.org,
 	artem.bityutskiy@linux.intel.com,
@@ -86,9 +86,9 @@ Cc: bsegall@google.com,
 	sheng@linux.intel.com,
 	vbabka@kernel.org,
 	vschneid@redhat.com
-Subject: [PATCH v3 11/19] KVM: x86: Inhibit deferred mwait_play_dead() WBINVD without WBINVD exit
-Date: Mon, 28 Dec 2026 20:30:11 -0500
-Message-ID: <20261229013019.4014719-12-tatashin@kernel.org>
+Subject: [PATCH v3 13/19] x86/realmode: Remove unnecessary WBINVD from AP startup trampoline
+Date: Mon, 28 Dec 2026 20:30:13 -0500
+Message-ID: <20261229013019.4014719-14-tatashin@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 In-Reply-To: <20261229013019.4014719-1-tatashin@kernel.org>
 References: <20261229013019.4014719-1-tatashin@kernel.org>
@@ -103,57 +103,154 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Without WBINVD exiting, KVM must flush the previous physical CPU when
-a vCPU with non-coherent DMA migrates. This runs with preemption
-disabled, so wbinvd_on_cpu() uses smp_call_function_single() and cannot
-reach a CPU parked in MWAIT. With WBINVD exiting, KVM can instead flush
-dirty offline CPUs on demand during preemptible WBINVD emulation.
+trampoline_start executes WBINVD in 16-bit real mode before switching to
+protected mode. This WBINVD was originally added in the 1990s for
+Sequent NUMA-Q hardware (as noted by the comment in trampoline_32.S:
+"Needed for NUMA-Q should be harmless for others"), whose cross-quad
+caches came up non-coherent prior to OS initialization. Sequent NUMA-Q
+support (CONFIG_X86_NUMAQ) was removed in commit b5660ba76b41
+("x86, platforms: Remove NUMAQ").
 
-On CPUs without WBINVD exiting, inhibit deferral while a VM has
-non-coherent DMA registered. This flushes any already-dirty offline CPUs
-and ensures that a CPU going offline flushes its caches instead of
-leaving them dirty in MWAIT.
+Per the Intel SDM (Vol. 3A, Table 10-1, note 2) and AMD APM, the INIT
+IPI used to wake secondary CPUs preserves cache contents and leaves
+CR0.CD and CR0.NW unchanged (0, as already enabled by firmware or the
+kernel). Neither the SEV-ES nor the direct 64-bit startup trampoline
+executes WBINVD.
 
-When the VM loses its last non-coherent device, wait for an RCU grace
-period if deferral is active so in-flight vCPU loads finish before
-deferral resumes. Keep the wait per VM so re-enabling stays lockless
-without risking a global 1-to-0 ABA race.
+On modern multi-core processors with large shared last-level caches
+(such as 504 MB shared L3 per socket on Intel Xeon 6985P-C), WBINVD is
+not harmless: each execution flushes and invalidates the entire
+socket's shared caches and takes over 100 ms per CPU while disturbing
+active workloads on online CPUs.
+
+Remove the unconditional WBINVD from the 64-bit kernel's 16-bit startup
+trampoline, keeping it only when an incoming CPU can still hold stale or
+non-coherent cache lines: ACPI S3 resume (where firmware may leave
+caches disabled or interrupts enabled), kdump capture kernels (where the
+crashing kernel halts APs without flushing, and flushing inside the
+crash NMI handler would risk its timeout), and AMD SME systems without
+hardware cache coherency across encryption bits (including kexec
+transitions between encrypted and unencrypted kernels). Leave
+trampoline_32.S untouched, since 32-bit x86 does not carry the
+trampoline header flags field and still needs the flush for kdump.
+
+kdump and non-coherent SME request the flush through a flag in the
+trampoline header checked before taking the trampoline lock, so parallel
+AP bringups do not serialize on it. The S3 resume stub skips its own
+flush when that flag is already set.
+
+2-socket, 480-CPU Intel Xeon 6985P-C (N=479, mean of 10 runs):
+  Offline:  10.62 s -> 10.52 s (-1.0%)
+  Online:   66.16 s -> 10.12 s (-84.7%)
+  Total:    76.78 s -> 20.64 s (-73.1%)
 
 Signed-off-by: Pasha Tatashin <tatashin@kernel.org>
 ---
- arch/x86/kvm/x86.c | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ arch/x86/include/asm/realmode.h      |  2 ++
+ arch/x86/realmode/init.c             | 13 +++++++++++++
+ arch/x86/realmode/rm/trampoline_64.S | 11 ++++++++++-
+ arch/x86/realmode/rm/wakeup_asm.S    |  7 +++++++
+ 4 files changed, 32 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index 8b07d582e7dc..411fb9c34183 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -10731,14 +10731,24 @@ static void kvm_noncoherent_dma_assignment_start_or_stop(struct kvm *kvm)
+diff --git a/arch/x86/include/asm/realmode.h b/arch/x86/include/asm/realmode.h
+index e406a1e92c63..e4210f1143e8 100644
+--- a/arch/x86/include/asm/realmode.h
++++ b/arch/x86/include/asm/realmode.h
+@@ -8,6 +8,8 @@
+  */
+ #define TH_FLAGS_SME_ACTIVE_BIT		0
+ #define TH_FLAGS_SME_ACTIVE		BIT(TH_FLAGS_SME_ACTIVE_BIT)
++#define TH_FLAGS_WBINVD_BIT		1
++#define TH_FLAGS_WBINVD			BIT(TH_FLAGS_WBINVD_BIT)
  
- void kvm_arch_register_noncoherent_dma(struct kvm *kvm)
- {
-+	if (!kvm_x86_call(has_wbinvd_exit)())
-+		smp_mwait_wbinvd_disable();
- 	if (atomic_inc_return(&kvm->arch.noncoherent_dma_count) == 1)
- 		kvm_noncoherent_dma_assignment_start_or_stop(kvm);
- }
+ #ifndef __ASSEMBLER__
  
- void kvm_arch_unregister_noncoherent_dma(struct kvm *kvm)
- {
--	if (!atomic_dec_return(&kvm->arch.noncoherent_dma_count))
-+	bool inhibit = !kvm_x86_call(has_wbinvd_exit)();
+diff --git a/arch/x86/realmode/init.c b/arch/x86/realmode/init.c
+index d97ec1b0bf91..8f9d70eb1afc 100644
+--- a/arch/x86/realmode/init.c
++++ b/arch/x86/realmode/init.c
+@@ -3,7 +3,9 @@
+ #include <linux/slab.h>
+ #include <linux/memblock.h>
+ #include <linux/cc_platform.h>
++#include <linux/crash_dump.h>
+ #include <linux/pgtable.h>
++#include <linux/processor.h>
+ 
+ #include <asm/set_memory.h>
+ #include <asm/realmode.h>
+@@ -171,6 +173,17 @@ static void __init setup_real_mode(void)
+ 	 */
+ 	for (i = pgd_index(__PAGE_OFFSET); i < PTRS_PER_PGD; i++)
+ 		trampoline_pgd[i] = init_top_pgt[i].pgd;
 +
-+	if (!atomic_dec_return(&kvm->arch.noncoherent_dma_count)) {
- 		kvm_noncoherent_dma_assignment_start_or_stop(kvm);
-+		/* Drain per-VM; lockless global 1->0 grace periods race ABA. */
-+		if (inhibit && smp_mwait_wbinvd_active())
-+			synchronize_rcu();
-+	}
-+	if (inhibit)
-+		smp_mwait_wbinvd_enable();
- }
++	/*
++	 * Flush AP caches on entry when kdump halted them without flushing, or
++	 * on non-coherent SME (cache_state_incoherent also covers kexec from
++	 * SME-on into mem_encrypt=off, set from CPUID during early AMD init).
++	 */
++	if (is_kdump_kernel() ||
++	    ((cc_platform_has(CC_ATTR_HOST_MEM_ENCRYPT) ||
++	      raw_cpu_read(cache_state_incoherent)) &&
++	     !cpu_feature_enabled(X86_FEATURE_SME_COHERENT)))
++		trampoline_header->flags |= TH_FLAGS_WBINVD;
+ #endif
  
- bool kvm_arch_has_noncoherent_dma(struct kvm *kvm)
+ 	sme_sev_setup_real_mode(trampoline_header);
+diff --git a/arch/x86/realmode/rm/trampoline_64.S b/arch/x86/realmode/rm/trampoline_64.S
+index 14d9c7daf90f..3f96d7bbdbea 100644
+--- a/arch/x86/realmode/rm/trampoline_64.S
++++ b/arch/x86/realmode/rm/trampoline_64.S
+@@ -60,7 +60,6 @@
+ 	.balign	PAGE_SIZE
+ SYM_CODE_START(trampoline_start)
+ 	cli			# We should be safe anyway
+-	wbinvd
+ 
+ 	LJMPW_RM(1f)
+ 1:
+@@ -69,6 +68,16 @@ SYM_CODE_START(trampoline_start)
+ 	mov	%ax, %es
+ 	mov	%ax, %ss
+ 
++	/*
++	 * Flush stale incoherent cache lines when requested (kdump capture or
++	 * non-coherent AMD SME), prior to acquiring tr_lock so parallel APs do
++	 * not serialize.
++	 */
++	btl	$TH_FLAGS_WBINVD_BIT, tr_flags
++	jnc	.Lno_wbinvd
++	wbinvd
++.Lno_wbinvd:
++
+ 	LOCK_AND_LOAD_REALMODE_ESP
+ 
+ 	call	verify_cpu		# Verify the cpu supports long mode
+diff --git a/arch/x86/realmode/rm/wakeup_asm.S b/arch/x86/realmode/rm/wakeup_asm.S
+index 02d0ba16ae33..3bc908af7c5b 100644
+--- a/arch/x86/realmode/rm/wakeup_asm.S
++++ b/arch/x86/realmode/rm/wakeup_asm.S
+@@ -8,6 +8,7 @@
+ #include <asm/page_types.h>
+ #include <asm/pgtable_types.h>
+ #include <asm/processor-flags.h>
++#include <asm/realmode.h>
+ #include "realmode.h"
+ #include "wakeup.h"
+ 
+@@ -133,6 +134,12 @@ SYM_CODE_START(wakeup_start)
+ 	ljmpl	$__KERNEL_CS, $pa_startup_32
+ 	/* -> jmp *%eax in trampoline_32.S */
+ #else
++	/* Preserve S3 resume cache flush unless trampoline_start runs it. */
++	cli
++	btl	$TH_FLAGS_WBINVD_BIT, tr_flags
++	jc	2f
++	wbinvd
++2:
+ 	jmp	trampoline_start
+ #endif
+ SYM_CODE_END(wakeup_start)
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
