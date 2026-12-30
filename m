@@ -1,95 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798655843;
-	b=wQJz+rNj6SJZ4/aserlYOEV77O1wofA2nMXj0SmQer2igD444K5zQk/pyRTgsj+6oWk3
-	 GpDF5YFsaUDeCeQnTGU3ql9GgZ0Vw1sp7jX2I6X1i06SsELxLKbNkI9Jb8OyVJ2CwKTkh
-	 XDaGYISAJnMUEKoCJhB9PG7SuGnHnJPr4I/jXYPGPEOaMocflUaZ6AUdgyVPe4itonBer
-	 t5gkW7+uVqHnGsWbTJMrDfX0QARXrwVJgFJz8IsChPDBRdjBTrnmS0l+iy8oXtiKJYsex
-	 t2nbyJGdokh9AUhVmF9myAQBQjVgvtxS/3NABlUOJJn9oAIiZk4n5dhhLlL6219EmkA==
+	t=1798655844;
+	b=A5gWzfuFNsgrjgZCzQkoCVkaFavK1WL0o8Be5vXIsEk3wipYqvu1Zg70M9suoD4GlyUU
+	 eIDI+zewKN6ca28DXiFKewH8OlfubzU5kmk8fnODILinDWf3qjhMeo6yKdzG/Bae8Yz1m
+	 kFGiOXi6lTK3zvJCh+1GokmTGb5YhAmGruvHogOFcNRakem+ioGDxc8aMyPiQ0GilnWGP
+	 3CkI+WKy7PznlL1gfUcWrchRK7ePNi+Y3f2McSTK0/eqfOOUEABZvjvpor7mmqup/g84Y
+	 R3fSIkQ4UkrUFBZQIlZyIyjkF/l9WqekWSYd7YV/1gyQfspmVbIwuV9zorr+9ODczoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798655843;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655844;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=qCJz7+dsNhY0hAV3AL/U0XHS1ui/fms/kbfDKGwmGpg=;
-	b=f4CF59LpLF7yW3//Eb9mvS1Y166dV+9gemTl9GfZN2PZ0TYVIJEyMox0N/PDO1j7HrTt
-	 gFUSfGLOBwQiC4YohXeBTHHm6TrGdJ0NDGYnSmTH/tiEgPsCBeA39nn6yr8ULKh+eC2Lt
-	 cwaX+nchbtmv7AoIXS+J3sqBdbBzuXSOxaof541xnWg/+VQwuoiIeZAtXqnuwOQI3RCHH
-	 fiwImyLL0QwFwOZ7D8G/G7N2b2GtTRg42MB5gpR6Al5ws1QMkkIKH4M8Dd2Jhy3IEeZt1
-	 XLE2z10tSGdQOoNnxbv90ss5LZFoIV+b476Wya/jO01gzLtOsQLhEzF4ihMgfDoBWRg==
+	bh=T0Xg7CCxuqBJ41d4Zu05cJxoIOFq3R98TxIB2wpHwWw=;
+	b=11Sgfo7xn6g6Ony5vkpd8RoaMG5Yrn4q6bX/MWUIa3iovmhhb4knEA9ckor5dQL5LWzF
+	 V/nbT5RhN7k+4P1juQ5xD6vz0CfdGteS3WPETIxBPfA23/S5lfPK/wqSVF34YDu4hq4NM
+	 g6sUqymWcrghXgjXHCikN/k8RprtKwWohr+UVeKZAInKU5KxgAhTZW3rBZX1h/uPzTzRi
+	 B5ZTnO2ZNpoy/Mma+yUe9SKIs2JgpJn++SYus7QFPoxpca9mUB5Zo7tF2yEUveWSVBHfT
+	 db3aImh9J9pJw4kR1Pvub+8yc7ke7lrB5I/g5Hh3bgl3G3thfzmtSLPr9doOS9Vn1HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lqJx7RR2;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Hn4mIl+/";
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19FB606A68B
-	for <linux-acpi@vger.kernel.org>; Wed, 30 Dec 2026 18:37:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C19FB606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C971F606A697
+	for <linux-acpi@vger.kernel.org>; Wed, 30 Dec 2026 18:37:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C971F606A697
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lqJx7RR2
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bdd1aca78bso48808295e9.3
-        for <linux-acpi@vger.kernel.org>; Wed, 30 Dec 2026 10:37:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hn4mIl+/
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bdc09f8e68so65781535e9.1
+        for <linux-acpi@vger.kernel.org>; Wed, 30 Dec 2026 10:37:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798655841; x=1799260641; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798655842; x=1799260642; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qCJz7+dsNhY0hAV3AL/U0XHS1ui/fms/kbfDKGwmGpg=;
-        b=lqJx7RR23gi+h2Xe+3Av9JO9tcoyPoim+g3wiPpbfKZGb3MQNCqR0foG7MsfXBH5q+
-         QeioHpFtcgZ6KkbeFpsq5QsIQyQ0p3glBVnG2/yFGaTdS5q2HfJNVq8ltV2+xNVP1TGo
-         E+4ZmMiQ/vFMmktoXAilfpxQcSsVRWqpH5cHaWIgro37k3CVB/fdLay8d6WeWxmiOuBm
-         EvWs7rX0JfqMFSRjMy/yM6QST/J4YyOpgKDczCR+UfA0DsvJRWyAzRS/Yad4oc2FaTG/
-         iwo8m+rvn4QxFwsWoLrH/zBmgAQz5xJ1bi6HZqxqbImpaORCsudXNLB0vKS26caEQSfj
-         Japg==
+        bh=T0Xg7CCxuqBJ41d4Zu05cJxoIOFq3R98TxIB2wpHwWw=;
+        b=Hn4mIl+/pjjl4aVbLchSAuWzOV3i9CR3/9cAjxZcAfO0XyCL1cgt+ZEvfq2mM/wqHf
+         DID7J7jX98/g+U9fdzIJhpbLZJAzyqCq1ZqbR0tctHobtcDtMRDBjWw4hk17aZIX+vos
+         rrv1RKRrFs14wKrUMcbBdiSOKwPaGiGHYKdZqi01O+C7OypihDN48vute5THvlH8NAoI
+         TAkyE4TKlZndNj+2zGsYKE45A+v8LwGJtWPKDHlugF1dLNY6WiP6lPAQZ+5o0xYsrr8E
+         ftz4uh/3hOJwK9lJCqqlntc6vCDuerCC2Lu6Oun2Ql7x1LvtIUKEyootEjYtn8m/jNhP
+         5Mbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798655841; x=1799260641;
+        d=1e100.net; s=20260707; t=1798655842; x=1799260642;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qCJz7+dsNhY0hAV3AL/U0XHS1ui/fms/kbfDKGwmGpg=;
-        b=E21LuN46/kvXtOLOCkhKa8i5vlHsh2FIs21qCVWlfMapvBeeRTRwAwDSi6Zzn/q93y
-         RxEn1VRu9RiftpmY5FgSBoE+AkalHK9dlmW7LaonKCqEBy2MVPJfhuMZpBZRTE0xQX1a
-         ccrwRmgmbjdfMCOqncg+GMIVQdXE3+Zze3M+oq53L3pg4ByIrQPnxE9Kx0Ko/8wFvC20
-         NoiA4JIOceJFHz4ibpJVgVc47vIwBD4Ged4hvK2EaZBlawFq85fS3Pddk/jxp5rWVKUK
-         cGRzZJls6NOZJTykagGSrvSgnlufz/2j3ddj2f1wjN9mr16gxzhc9eHGPD1v8oA0edfQ
-         VlLg==
-X-Forwarded-Encrypted: i=1; AL+hErGVOFadldZt5wszEZjB1WgzXS9BkGB7ZpoTXSqYiT6xM5jJXIb+ZaJJWfn+2aORBZ2BQVRB+w+5/Nke@vger.kernel.org
-X-Gm-Message-State: AB4q+uH9NlXh6N54Y2ZlTMSa44u+I5XKIgUdhkjdrcFCnlSqMw79nqbv
-	wHbOw34pfYM4QNn7J2BSbSNQQyV9RfSmPn94C16PUkRm8dXQ5clmJLX3
-X-Gm-Gg: AZFdTZe21suze3TSz16M2QwYYzkcn1bhtSGiahuZCn25whfXJUxTf7nBZv8Ny3o+OcC
-	ZokGOQxLogghuFy6MkPWVWEta041gQuC8B2I4H5GU1DbDR3kS+5sJPFmdxEovauOdzyyPYK77Xe
-	13xVql4Ik7U1d1zsid24AKv4e5QNckTlD5r9wkxktO4eMBgMRcXT3qosfGGu55Y9VF/5HzGpu2f
-	VmvnJ73NqzTc0fk5T4KtlmSbrNv5wF6hEqMbTidxSVNyR9zWnNYaqQ3goJFYPM6agYUZuQQdlpA
-	9DqXig5QZ24patGob++7+W1Dm4JkQNmI0WCT8tI8638nHXkozwS7PvXndVo63siTq1aHFDCEao+
-	tMYF2ck9eTzJBPss8XzdRlmcw58aN7Zhi39z3z2RxQ/dn3RC7KUJYgcWV5s50hm01seDA4HOSdm
-	JZmtbxVmT5SHb3hECCJ2LxuGi/1Is3BCKYl9K9EbFB59jwQp14dvDwwlXKtnJgnt5kmU3IpV8AF
-	c5hXbvfR6xHYJRS5Mcxv+y1Dmzpo9MdDPmohBvlBu9pzKemM6Yb78G8OGzFQgR39S4wy8V9hD+w
-	2he0xiM+WFgMEKY98DEyDc2o7Feo5QD4BbrRDL1NUKWRYC4J8h2MkpxwWgofiFuV7mSpR8ZGD12
-	rtKkFH3XW6yYkIm3WH2+tCQHWnDO4YEOrdy3dlPuCT0WIoDnAAPPkz0WvwXtmN3c4+hq/ILHRoi
-	6/6SKUG3kw7n0fkQ==
-X-Received: by 2002:a05:600c:3b8c:b0:4bd:90cb:d5b6 with SMTP id 5b1f17b1804b1-4bdcf8dd21dmr419540895e9.26.1798655840906;
-        Wed, 30 Dec 2026 10:37:20 -0800 (PST)
+        bh=T0Xg7CCxuqBJ41d4Zu05cJxoIOFq3R98TxIB2wpHwWw=;
+        b=m+B73eA2ysflmucR5+SAAoDOMW7K62RFMSrdoS/1WJn2u6pWW8Ob9WcYcaZAZ/q587
+         ZViTT4rUU8vSRs3Kb9qufzCCaXd+TjmJ0FU7E/TJqabtll+NCq1vCgqVcKUwBbp3fdH1
+         cIUywTGQjAhsjS5WAqC+a+GwQRlXvEOBAcqc35njrDbPwhigGjZh8cwenjlt8Ll5Wl0Z
+         qiKARbKQGgQAaQL3pEVf2IoIazVgtydCDCE01LGRJ8eAsOnt5WNWFZm8zCU0Un08cx6c
+         0KJR1dFHqGPPJPIMZtxwvYFWCQ7QtLXRwtu5TxdKxNN1LnXqBQj1k/WuVOk1ujNHWuxy
+         vgEw==
+X-Forwarded-Encrypted: i=1; AL+hErEoXa3lwLWeKB4LBiIFw/lElPoyOIIAn3pVvuRI7JfWQEydhYiKVuD6mSH+3vzQ+j5La4rys9abw03c@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVL2tC1X9Aao0ksu1mSphGlYYhtbWUCloy0/ecPB2bNIgMzqwL
+	/SueitWMhV93H/Uje61QCnsua4wwWyhgsF2Y520Dk4oymct5AtWEQVcQ
+X-Gm-Gg: AZFdTZc2pJG9MR7yMpiH3kHQU/rQd305Fr6WnSaTHjxoLHmwoL/lbILr419+j5d+vKn
+	pMtOk5RdMmH26VbE50pjXVkycHtyjpgUCYd+GZT4zT+LObjUfCBwY0xwXSzwkredb6uvzruBZ6o
+	+1VOGKplbrAfLJfIpqvNwqXy+HeRbQr1wGTPHtPfIlnsCGO2Ar43zwLrrmnbsdsva+JRzvp9EpZ
+	2nupPnMli2oV0313tMVS7aL9C1XMB1+GHZpySABjlkgl5CI1s0sOEM+0qv+B32csliR8+MhIrwW
+	YX3jEkPoW4fJdMVjoTfWTk2U5C3tbvMtvemlSBUkOcIVuJRdDjXnjpFJxJ0MCLh9pJe681VvWI+
+	PkcBR2e8aRN1Ope8mK/cRESSYAgW987+8/7J3+T7fmFfFggNBdty/GHT1PnG2QAZcUspenTBSIS
+	AScYSUx82Re4ryqyiJGjzBFJG9zEtjbie8FjNcPT/m4C9JVAKxdBDonQ5oZmyPsMAI/Vfpw2b55
+	GwLxAY2y1QvOAoDRPHsV0NF1rZLCdPOOVjuKjgtecdnm48w73Ini3ZNVyfezrxBSe4l7spsq6w+
+	hJZ43PqP9gwMeW/e/ylQvtHaDs0/hAIpUT6viX2DvV4dfHh9QfcrPwMG5sqq3hPxjpHGIrkKYvn
+	7H5rAh9bQS0qMhrBHfCGdEbU/ZNbk3XAovzqn6J6zZp7XyFHQmDLpkaBw4aYdNIITNOXL70zDgc
+	h5Jsw5u3qchM8y7YnAoz9JlprdlB2Fj9xj3wk=
+X-Received: by 2002:a05:600c:a00e:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bdcf8be546mr433998105e9.28.1798655841969;
+        Wed, 30 Dec 2026 10:37:21 -0800 (PST)
 Received: from fedora.tail98ccd.ts.net (p200300e12739940006e5a3585e9de5de.dip0.t-ipconnect.de. [2003:e1:2739:9400:6e5:a358:5e9d:e5de])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcebd9c2csm550995455e9.2.2026.12.30.10.37.20
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcebd9c2csm550995455e9.2.2026.12.30.10.37.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 10:37:20 -0800 (PST)
+        Wed, 30 Dec 2026 10:37:21 -0800 (PST)
 From: Christoph Loy <loy.christoph@gmail.com>
 To: bhelgaas@google.com
 Cc: linux-pci@vger.kernel.org,
 	linux-acpi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	rathodpriyank@google.com,
-	Christoph Loy <loy.christoph@gmail.com>
-Subject: [PATCH 1/4] PCI: Don't release windows outside the reassigned hierarchy
-Date: Wed, 30 Dec 2026 19:37:01 +0100
-Message-ID: <20261230183704.20702-2-loy.christoph@gmail.com>
+	Christoph Loy <loy.christoph@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 2/4] PCI: hotplug: Assign bridge windows when rescanning non-hotplug bridges
+Date: Wed, 30 Dec 2026 19:37:02 +0100
+Message-ID: <20261230183704.20702-3-loy.christoph@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230183704.20702-1-loy.christoph@gmail.com>
 References: <20261222111803.35010-1-loy.christoph@gmail.com>
@@ -105,94 +106,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-pci_prepare_next_assign_round() releases bridge windows so a failed
-resource assignment can be retried with a larger window.  It selected
-the window on fail_res->dev->bus unconditionally.
+On a Dell XPS 15 9570 with an Alpine Ridge Thunderbolt 3 controller,
+hot-plugging a Thunderbolt dock after boot left the Thunderbolt host
+controller (NHI, 8086:15d9) unusable: boltctl list did not show the dock
+and the thunderbolt driver failed to probe the NHI.  Booting with the
+dock already attached worked.
 
-For pci_assign_unassigned_bridge_resources(), the next round only
-reassigns resources below the bridge being assigned.  If the bridge's
-own window fails to fit in its parent bus, fail_res->dev is the bridge
-itself, so the current code releases the parent bridge's window with
-whole_subtree.  That also disables unrelated sibling subtrees below
-the parent bridge, which the next round never reassigns.
+The root port is managed by pciehp.  The NHI sits behind 03:00.0, a
+non-hotplug bridge that pciehp does not enumerate.  The Thunderbolt
+firmware powers the NHI up a few seconds later and sends an ACPI Notify
+event, which makes acpiphp_native_scan_bridge() rescan that bridge.
+Because the bridge was empty during the initial scan, its memory window
+had been disabled as unused:
 
-Pass the root bus of the hierarchy that will be reassigned (the bus
-for pci_assign_unassigned_root_bus_resources(), and
-bridge->subordinate for pci_assign_unassigned_bridge_resources()) to
-pci_prepare_next_assign_round() and skip releasing bridge windows on
-buses outside that hierarchy.
+  pci 0000:03:00.0: disabling bridge window ... (unused)
 
-This is a prerequisite for assigning the bridge's own windows from
-acpiphp_native_scan_bridge(); without it, a failure to fit a
-non-hotplug bridge's window in its parent could tear down sibling
-subtrees.
+acpiphp_native_scan_bridge() then only sized and assigned resources for
+the subordinate bus:
 
+  pcibios_resource_survey_bus(dev->subordinate);
+  pci_bus_size_bridges(dev->subordinate);
+  pci_bus_assign_resources(dev->subordinate);
+
+pci_bus_size_bridges() turns the bridge window into a request with a
+size and alignment but no parent, and pci_bus_assign_resources()
+allocates the NHI BAR inside that unallocated window.  The allocator
+treats the sizing value as a real address and places the BAR at
+0x00100000, inside system RAM, while the bridge hardware does not
+forward that range at all:
+
+  pci 0000:04:00.0: BAR 0 [mem 0x00100000-0x0013ffff]
+  thunderbolt 0000:04:00.0: BAR 0: can't reserve [mem 0x00100000-...]
+  thunderbolt 0000:04:00.0: error -EBUSY: cannot obtain PCI resources
+
+Assign resources for the bridge itself as well, using the helper that
+pciehp and shpchp already use.  pci_assign_unassigned_bridge_resources()
+sizes the bus below the bridge, allocates the bridge window on its
+parent bus, assigns the devices below the bridge inside that window,
+and programs the bridge's base/limit registers.  The NHI then lands in
+the free hole of the parent window:
+
+  03:00.0 window -> [mem 0xca000000-0xca0fffff]
+  04:00.0 BAR 0  -> [mem 0xca000000-0xca03ffff]
+
+Calling the helper on the enclosing hotplug bridge is not an option:
+commit 77adf9355304 ("ACPI / hotplug / PCI: Allocate resources directly
+under the non-hotplug bridge") moved away from that because resizing
+all hotplug bridges could reserve extra I/O space over ACPI GPE
+registers.  Assign resources only for the non-hotplug bridge that
+gained a new child.
+
+acpiphp_sanitize_bus() only walked &bus->devices.  Since enable_slot()
+now also assigns resources below bridges on that bus via
+acpiphp_native_scan_bridge(), a child below such a bridge whose
+assignment failed would never be checked, and the recursive
+pci_bus_add_devices(bus) would add it anyway despite its required
+resources not having been assigned.  Recurse into dev->subordinate in
+acpiphp_sanitize_bus() so such devices are removed before they are
+added, matching the existing cleanup for devices directly on the bus.
+
+Fixes: 77adf9355304 ("ACPI / hotplug / PCI: Allocate resources directly under the non-hotplug bridge")
+Cc: stable@vger.kernel.org
 Signed-off-by: Christoph Loy <loy.christoph@gmail.com>
 ---
- drivers/pci/setup-bus.c | 27 ++++++++++++++++++++++++---
- 1 file changed, 24 insertions(+), 3 deletions(-)
+ drivers/pci/hotplug/acpiphp_glue.c | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-index e9b6fe8ee52..33cf2629a6b 100644
---- a/drivers/pci/setup-bus.c
-+++ b/drivers/pci/setup-bus.c
-@@ -2184,9 +2184,19 @@ pci_root_bus_distribute_available_resources(struct pci_bus *bus,
- 	}
- }
- 
-+static bool pci_bus_is_within(struct pci_bus *bus, struct pci_bus *root)
-+{
-+	for (; bus; bus = bus->parent) {
-+		if (bus == root)
-+			return true;
-+	}
-+	return false;
-+}
-+
- static void pci_prepare_next_assign_round(struct list_head *fail_head,
- 					  int tried_times,
--					  enum release_type rel_type)
-+					  enum release_type rel_type,
-+					  struct pci_bus *assign_root)
- {
- 	struct pci_dev_resource *fail_res;
- 
-@@ -2200,6 +2210,16 @@ static void pci_prepare_next_assign_round(struct list_head *fail_head,
- 		struct pci_bus *bus = fail_res->dev->bus;
- 		struct resource *b_win;
- 
-+		/*
-+		 * Do not release bridge windows outside the hierarchy that
-+		 * the next round will reassign.  For example, if a bridge's
-+		 * own window fails to fit in its parent bus, releasing the
-+		 * parent bridge's window would also disable unrelated sibling
-+		 * subtrees, and the next round would not restore them.
-+		 */
-+		if (!pci_bus_is_within(bus, assign_root))
-+			continue;
-+
- 		b_win = pbus_select_window_for_type(bus, fail_res->flags);
- 		if (!b_win)
- 			continue;
-@@ -2281,7 +2301,8 @@ void pci_assign_unassigned_root_bus_resources(struct pci_bus *bus)
- 		if (tried_times + 1 > 2)
- 			rel_type = whole_subtree;
- 
--		pci_prepare_next_assign_round(&fail_head, tried_times, rel_type);
-+		pci_prepare_next_assign_round(&fail_head, tried_times, rel_type,
-+					      bus);
- 	}
- 
- 	pci_bus_dump_resources(bus);
-@@ -2334,7 +2355,7 @@ static void pci_bridge_size_and_assign_resources(struct pci_dev *bridge)
+diff --git a/drivers/pci/hotplug/acpiphp_glue.c b/drivers/pci/hotplug/acpiphp_glue.c
+index fc95d5814ec..3d9af2dc6a8 100644
+--- a/drivers/pci/hotplug/acpiphp_glue.c
++++ b/drivers/pci/hotplug/acpiphp_glue.c
+@@ -465,7 +465,14 @@ static void acpiphp_native_scan_bridge(struct pci_dev *bridge)
+ 		max = pci_scan_bridge(bus, dev, max, 1);
+ 		if (dev->subordinate) {
+ 			pcibios_resource_survey_bus(dev->subordinate);
+-			pci_bus_size_and_assign_resources(dev->subordinate);
++			/*
++			 * The bridge may have been empty during an earlier
++			 * scan, leaving its windows unassigned (e.g. the
++			 * Thunderbolt NHI appearing after the root port was
++			 * hot-added).  Assign the bridge itself as well,
++			 * not just the devices below it.
++			 */
++			pci_assign_unassigned_bridge_resources(dev);
  		}
- 
- 		pci_prepare_next_assign_round(&fail_head, tried_times,
--					      whole_subtree);
-+					      whole_subtree, parent);
  	}
  }
+@@ -736,6 +743,15 @@ static void acpiphp_sanitize_bus(struct pci_bus *bus)
+ 	unsigned long type_mask = IORESOURCE_IO | IORESOURCE_MEM;
  
+ 	list_for_each_entry_safe_reverse(dev, tmp, &bus->devices, bus_list) {
++		/*
++		 * Assignment in enable_slot() also covers devices below
++		 * bridges on this bus, so sanitize those hierarchies too;
++		 * otherwise pci_bus_add_devices() would add a device
++		 * whose required resources were never assigned.
++		 */
++		if (dev->subordinate)
++			acpiphp_sanitize_bus(dev->subordinate);
++
+ 		for (i = 0; i < PCI_BRIDGE_RESOURCES; i++) {
+ 			struct resource *res = &dev->resource[i];
+ 			if ((res->flags & type_mask) && !res->start &&
 -- 
 2.56.1
 
