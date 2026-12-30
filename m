@@ -1,90 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798645735;
-	b=ubrILKeg0AKbfE6qllC6niIZD26d/IUY9lk//GO1rqrSI8DDmLg1GLOosMlF/wWdnrq4
-	 yxa0hf8fx6HL20RxZVdYuVO81pyKIh7+j6FNtEYVXLyaArhATpV0fPtMuWjeKYxntLg3l
-	 NY49ADZQya0w1D99veo4u0bqHtOMrp4o4h3v6f5c5MZm/e3LsGSa5bJczo98MAuvuHHh7
-	 ugUGRb/SzUNI1osprT3BCrovJWi8O9CV7cNovssbdVPM25YVY7ri676lz9phffhps01Ab
-	 G+udzBrcwq0VnicUA61kR+zsRMWTSF8JJL2MkBaOnbErmwXyDSeYnGNayH9yQ5SV5rw==
+	t=1798655839;
+	b=DmRDUx4x0c9/hfbauHr1d4gZqmBzhLmo8dFnDQ1uuVHTqDDI6hfDGitQGiOVSzMu7+43
+	 AfWxpvwlZ/FsOrPlQXRf3KhyZKju8P91G70+uLYVoc6JELRttL7tIZRDlb5dpfQ+8vREG
+	 16Gzp0fKamQAo2v2iMj4RIC6ZFdZVkWqcnpsLpegK/ckwZY7go5c32QUbbGZa8ORM8I+5
+	 3QcbOpNqo6iUUT+dO4xrKwBuFGDs0QulJpVR5CsRb1F51nMbtF2Espqhofw3UGSllCrVl
+	 R3CS6+/djOPo/NL+j3HKdoic00VgmA6MLyI8IJ0jHIj903EGssA70H0HC0xC/tTs8fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798645735;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798655839;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gUr1VVtlb7eTYLM6dq/olUAmTmd7ls24GYDyEg2wlrA=;
-	b=t8zzaCRZEPI6TDJbCAuccnLZNswIeQYYUEiahyfnaTcIGF0jRMlBwVKb09pzpZ//iyQs
-	 xZ6Qata4m2PCbb0sOeZcqRfN8DROFEGwfQZMWQyF+XpKQ3emHOeKKfwibtIzNZnekAyUQ
-	 azxEBnqYfwTWkjp5ZRl+C9qzwhvAz5hQ+GcM9kJ6Ghq+9zOG0brPhQ7Xo3IUw7GJhjf0P
-	 cxoczUln9MC3RDcV58JrbGjTzHjsmI5Zixi3fNzX4J9wJKoGfE6mGmRPyoSPOnb/DUmuL
-	 I0FabKV4x1usq5lvFVeFyr9P9ltrh/afLOyJ+WGT/PZMoaXm5OuSsXEToZSQ6K6Pw8w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=x5D76UBrWqtJVmGXozcmJPl4f4yDHVYUfOBlzm1n1LU=;
+	b=lHf36hmkyjfMZc+MW5Y6jtc6ERBF8LFey8GSNWVVom7l17cW8tH6IjIJtIiyDqkGDa0a
+	 GBCyBYNFF5CB89jB1QOqNJoBjqnCF2MsZeDj3A0foJB5rBnG/a/bn2j10JXSFL+8CwR+W
+	 +2Wgi/jnx5fMKWxr5mrtJJH53pHSTCXXYEvaPeu3uPiKr09VRUo43YYG43tVJVd1TfKuk
+	 s570Hp5LRiXEuKuI72X6uvcIJlh6h5ETRVQlWeQG9fyRJEDrB8Wajx2g4+I3nM1GjBiiQ
+	 kfQsNd6MBSeqRboVa1+rOFuah4FAAsOkMUt5wbWh6QSiTcaXQSOFCgVyRI+bjlKpnWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iz3ejpaL;
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b5k5MaVf;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D368606A31F
-	for <linux-acpi@vger.kernel.org>; Wed, 30 Dec 2026 15:48:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D368606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F343606A684
+	for <linux-acpi@vger.kernel.org>; Wed, 30 Dec 2026 18:37:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F343606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iz3ejpaL
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-ce1d4b727daso3896421a12.1
-        for <linux-acpi@vger.kernel.org>; Wed, 30 Dec 2026 07:48:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b5k5MaVf
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so66970235e9.3
+        for <linux-acpi@vger.kernel.org>; Wed, 30 Dec 2026 10:37:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798645735; x=1799250535; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gUr1VVtlb7eTYLM6dq/olUAmTmd7ls24GYDyEg2wlrA=;
-        b=iz3ejpaL9PUj3XOfjY0L+JBUSc6BF/sNNQm31KWLATE4hVa4n4T6hjmZovtM2UWZKv
-         7ksB86qV88UHH0CBgLlv2hJ+WLsTabDZQsJZWFSLRZ99p0Mll4q3D1WTTuVBhYtcFgoE
-         vPU2RqceYXzYgcWmBJXfcMPRgM3bxVfJFwgAY8MvTOk0LOu/brXVX7hHsL4gue1xyfoG
-         jd3UwjJ6HZxsgA/SAfnuXQqvW+qx+mLDneJWOy9aBn3WA6Knhj3C796b178iiacpxtWI
-         PX0qMVeogrW7DW9d8kwmbi76B20bN6AQ487aNjLb9gPRM35/dbhK+rOO9q2+k9tplfwl
-         ofGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798645735; x=1799250535;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798655838; x=1799260638; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gUr1VVtlb7eTYLM6dq/olUAmTmd7ls24GYDyEg2wlrA=;
-        b=nLUhVhgkOwM/77LZjlkC/InyGi83c4J3/GTYTObLcem1gW/4o9e68ulEsdKAfaJCKt
-         KrVUi9ZpWl3YaDpuht1ruFLylRvla/+R0lqpYMuWAUZIEkMf4V+m79aNkBj+DFynXeKZ
-         x8Mmmq3/yhK2osO69qTpDtDcbclbum3TfSwBlO7KuBhTE7ityFs9gpV6+GwcWF5TVW0+
-         Q0y8Mv2lwqLgvXSUX8n1nBQmJUJHwQtEdhXJc3PMGRdrcn6F8Y0CobYwZWBD2g67X8wl
-         kBF9cEjBd/TNQpvqswcypmTY0pNMEq/JMrGaAJe2VkKK1cpo0UAwXg48+RIeYoszm9A0
-         8++Q==
-X-Forwarded-Encrypted: i=1; AL+hErHuiYE7rUKj8IJ8NroCn1l/w1vgSvayIuM/jy/C7XM+iB99o4fob35M9Ou61T2UWKmo3aa4lPc9IQ6P@vger.kernel.org
-X-Gm-Message-State: AB4q+uHAxjwl6sS3RIIQgdXLaHdtE+EqzzV1ilomKA+MAjSQ5lFuSEzB
-	PMCTPy1agSDKbrM2wwsC63VWMtNKiZpeilq6RyKpf+RUaapMSdr777akS6vl5RIPY6o=
-X-Gm-Gg: AZFdTZc+z45UymvjFbb+9+Neeado9u9SrpNe7zBkTDytZs8VOP8WYQljGdAu1NTFT6T
-	cgtfRXGFLknEifrZilaqV+GRT9Fan4fXO74OneHE8ymSUd5HbnngRvVGpkpTVKWi7hIkxoBltZZ
-	QbnF0IkUx6ndjHi2Y0AYnKAOYwm2sN+wwhnS6geHPHkLKISLTkXE0L9lO7ehRU3+kgMnw+2iDgf
-	UCWGJsMz/pZSA2exIVgjllO/wawWhYNbXFEkz1CmbFIRVnDOoU4+ASy4U2RbrHVGaxaldLpmf2J
-	scWmgrDiX1o/NC5+xhaBX87B4pE2+lOsCGHhxhg6Hzh5+TJlPgOtfGyX0yq6jVqQHeHk6cdb45v
-	hiQxDxeYsX8WlMBgxABZrbxNAZCVSA9jcJdYMeoDanTn6ajZ2Os/I/IUzfKUeuEeqgxgzHmcSPx
-	SfeCZAHT52eT6KWjL5+Sfzr2oWjtRFITc0MayLHdz2xrqEgYBsUtfmQGXYuvTLd9qZD0suc3tTg
-	YSPs3SrpHljbUARwVhfVmE1f1h+XaO912Tc+zAQnOQMz+3oelgX0blhVPE0G78E6JnWDUTpFSoF
-	zRJna5ukpFVdrj1ZhuqLNKqxcF7br9DMMSJFvHbsRDDlh0rk5QcO89c=
-X-Received: by 2002:a05:6300:2752:20b0:445:eb52:9f09 with SMTP id adf61e73a8af0-445eb52a398mr57131637.33.1798645734601;
-        Wed, 30 Dec 2026 07:48:54 -0800 (PST)
-Received: from cqian-s3.. ([175.159.214.250])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce4a0a998f2sm3994335a12.16.2026.12.30.07.48.52
+        bh=x5D76UBrWqtJVmGXozcmJPl4f4yDHVYUfOBlzm1n1LU=;
+        b=b5k5MaVfnf93xaDwcWh58yyq1wKkbwY9iDzlKOU4Yl0uxg7VVFjzc3vBnjlW1FgW+J
+         4NIuaRFNW/HynKKFKW9O1JxGy9+MwI0yMJefficCRsf8JefEoJ16rjV/uWIw8ZxbENTW
+         bHPtTTcf4MmdZLv50bMvIo4oHzTYZ3LTt6/5REzzCUyhYOy2O4raT37hAa2OS91ppY7E
+         yf23z6ER9mRNOnT8vL3+u5/BDWAbKoYlXQu8AOzrBK3WNUTsowGNHq5kHNUx1jgcQ658
+         cH0XMbg3mFXeY4BKw6C1qoOUtC0vU09xy2vr0kNj4OjQeseuqImxGsI6I/4/+rIXRO2Z
+         r1bg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798655838; x=1799260638;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=x5D76UBrWqtJVmGXozcmJPl4f4yDHVYUfOBlzm1n1LU=;
+        b=jZtaOHwzhNxYtKGboQQ7XvGlXAzn9D0tnRF2sDqfJRPA7ZhN2Bb69kMg61qQV3VB+X
+         OKGVGHWunxXnWm3ACSAxuYuNx0NeYb7GeoCWPoMmL4gBsS8BU0EqrHi9E5dYofaiLRkm
+         +46ulR9scHMiuY97f9suUeecRvp5wHhsFbPF5vn0fnI+YrYIw7yoM/Kl1ajvWTPrrSBv
+         OUEPeG7q6dj3qka5xY0YFbSg1zBx3rfFkLLIB6qM/eBLQkai6a9xkRSXpu6+Ru5z7Lt8
+         jbxB5zi1hyDlWjxg2cVBtNf3X8kRYjxMmFIyAQHoA9qddpmoq8M90P9H1iMgPFEwsQx+
+         qTLA==
+X-Forwarded-Encrypted: i=1; AL+hErFJt0cmE5gHIymYkrBmEb/M1q2LqGl++HZi9tXi15N19q/iiY6sG/NToeDsTXb2eKERIdVFo6B5CYjE@vger.kernel.org
+X-Gm-Message-State: AB4q+uETtsi9ppdf8CBMgdaKskRnnx15Dzw4r4H+i5Cs20Yp6FK27Bk9
+	MA8NVXMT5IOYGQZXy5XDUK7Lckrk679p8LrodI82fJe4KbY6FIL9bBOM
+X-Gm-Gg: AZFdTZeEDJnYI3UMlU6S26XhWXNp3oBTqHKqQyVWGm/p5Wm+QmSSYLuwxN9tbaveEq0
+	6H4i3/XQjrRzLZqMUXRbyrD4QMdwwX1ZVGoAwXznlMcKXTbwXpgxEfsXkUfVJV3tPlmV1eD8RmT
+	fCgmBBLv/tutSuxBn3u9FXM/8byKLAT6VESET9QKw/6Sz/NKLr8jNAbLJHuhcTl5RSjyux4azwY
+	88j/dK7+VEJl+ntt6HUGvIf4Pby8yvryhrPUc9mIbko2zzZlO3m9CJCeWjbq7RZnqt3SDyIGtDl
+	/btqMKL8uu8HPldAysq6DtGgrMDxRb3HHz7KUnMu20beIzaYainkeYg2jZ9JD7FMLkHziMi/iZq
+	QtsDhWVFbQ7NfPnhxlVFEGin5P0UivspOULkJKfEf465qz/iTsM9wrLWA1Dz+ybaTDRxwx2Zn1o
+	8r21EfEOTYe8lP9wGSlOMTCGqAIF9O1M10rBCWSXwu6zVSrt49L61H3mjqsouIu+WjyFJNgmVG8
+	Lh2YgOvBrowuB6fG6yMUE7d5eJE3ZWJd1hzxrTrJbtuPHOUOI02Sjh0Lu3OO8r9mv3jDOVzQQx9
+	e0Q9paiLS7Vu6YF9GxTAW49KZOJ63BoumuyQRmeU2Ve0QPVevjSvEFOoCa+ecuT+T6sVbzZuWQJ
+	1/u7L8B4tA+sR5rrhcIhbDdhrFv6TQF3jNzqA30oZIgfAq3cMfduJgi1xT/cMat+rXKGEBJYtyu
+	uXzsVcieDdCiF0ow4=
+X-Received: by 2002:a05:600c:4f88:b0:4bf:3c2f:a18c with SMTP id 5b1f17b1804b1-4bf3c2fab1fmr140527535e9.14.1798655837551;
+        Wed, 30 Dec 2026 10:37:17 -0800 (PST)
+Received: from fedora.tail98ccd.ts.net (p200300e12739940006e5a3585e9de5de.dip0.t-ipconnect.de. [2003:e1:2739:9400:6e5:a358:5e9d:e5de])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdcebd9c2csm550995455e9.2.2026.12.30.10.37.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 07:48:54 -0800 (PST)
-From: Ginger Li <ginger.jzllee@gmail.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Len Brown <lenb@kernel.org>,
-	linux-acpi@vger.kernel.org
-Subject: [PATCH] ACPI: processor: perflib: Take performance_mutex for _PPC changes
-Date: Wed, 30 Dec 2026 23:48:49 +0800
-Message-Id: <20261230154849.620955-1-ginger.jzllee@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        Wed, 30 Dec 2026 10:37:17 -0800 (PST)
+From: Christoph Loy <loy.christoph@gmail.com>
+To: bhelgaas@google.com
+Cc: linux-pci@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	rathodpriyank@google.com,
+	Christoph Loy <loy.christoph@gmail.com>
+Subject: [PATCH v2 0/4] PCI: acpiphp: Fix bridge window assignment on rescan
+Date: Wed, 30 Dec 2026 19:37:00 +0100
+Message-ID: <20261230183704.20702-1-loy.christoph@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261222111803.35010-1-loy.christoph@gmail.com>
+References: <20261222111803.35010-1-loy.christoph@gmail.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -96,75 +104,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-acpi_processor_ppc_has_changed() checks pr->performance without a lock
-and then it uses pr->performance again:
+This series fixes Thunderbolt 3 dock hotplug on a Dell XPS 15 9570
+with an Alpine Ridge controller: the NHI behind the non-hotplug
+bridge 03:00.0 was assigned a BAR inside system RAM
+([mem 0x00100000-0x0013ffff]) and the thunderbolt driver failed to
+probe, because acpiphp_native_scan_bridge() only assigned resources
+below the bridge and never allocated or programmed the bridge's own
+windows after they had been disabled as unused while the bridge was
+empty.
 
-CPU0 								CPU1
-  acpi_processor_ppc_has_changed()  acpi_processor_unregister_performance()
-  check pr->performance
-                                      mutex_lock(&performance_mutex);
-                                  	  kfree(pr->performance->states);
-                                      pr->performance = NULL
-									  mutex_unlock(&performance_mutex);
-	acpi_processor_get_platform_limit(pr)
-    if (ppc >= pr->performance->state_count)
-		-> NULL pointer dereference
+Patch 1 is a prerequisite in PCI core resource assignment: do not
+release bridge windows outside the hierarchy that the next
+assignment round will reassign, so a failure to fit a bridge's own
+window cannot tear down sibling subtrees.
 
-Hold the performance_mutex, which acpi_processor_unregister_performance()
-takes, for acpi_processor_ppc_has_changed(). cpufreq_update_limits() stays
-outside, because cpufreq calls the driver with its own locks held. The
-other callers of acpi_processor_get_platform_limit() either hold the mutex
-already or run under the init functions.
+Patch 2 switches acpiphp_native_scan_bridge() to
+pci_assign_unassigned_bridge_resources(dev) and recurses
+acpiphp_sanitize_bus() into dev->subordinate so children below the
+bridge with failed assignment are removed before being added.
 
-Found by an experimental static analyzer for concurrency bugs. The patch
-is manually written, with partial textual assistance from Claude. The
-bug was examined through source-code inspection.
+Patch 3 gates the assignment to bridges that actually need it
+(window unassigned, new child discovered, or unassigned required
+child resource), leaving already-active unchanged bridges alone.
 
-Fixes: ba1edb9a5125 ("ACPI: processor_perflib: Do not send _PPC change notification if not ready")
-Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
----
- drivers/acpi/processor_perflib.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Patch 4 holds the bridge resumed across the survey and assignment
+to close a runtime-suspend race with bridge_d3.
 
-diff --git a/drivers/acpi/processor_perflib.c b/drivers/acpi/processor_perflib.c
---- a/drivers/acpi/processor_perflib.c
-+++ b/drivers/acpi/processor_perflib.c
-@@ -48,6 +48,9 @@ MODULE_PARM_DESC(ignore_ppc, "If the frequency of your machine gets wrongly" \
+Tested on Dell XPS 15 9570 with a ThinkPad Thunderbolt 3 Dock
+(hotplug works, NHI probes, boltctl lists the dock).
 
- static bool acpi_processor_ppc_in_use;
+Known limitation, pre-existing and not addressed here: bridges are
+still assigned immediately in bus-list order inside the rescan loop
+rather than two-phase by descending alignment; with two previously
+empty bridges gaining children in a tight parent window this could
+fragment alignment for a later sibling. I kept this out of this 
+patch series to keep the change focused.
 
-+/* Protects pr->performance */
-+static DEFINE_MUTEX(performance_mutex);
-+
- static int acpi_processor_get_platform_limit(struct acpi_processor *pr)
- {
- 	acpi_status status = 0;
-@@ -124,7 +127,9 @@ void acpi_processor_ppc_has_changed(struct acpi_processor *pr, int event_flag)
- {
- 	int ret;
+v2:
+- Rebased on pci/next (resolves conflict with
+  pci_bus_size_and_assign_resources()).
+- Add prerequisite setup-bus guard (finding: parent-window release).
+- Squash acpiphp_sanitize_bus() recursion into patch 2 (finding:
+  reset child BARs below bridges).
+- Gate assignment to bridges that need it (findings: disruption of
+  active bridges, failed child BAR teardown).
+- Hold bridge resumed across survey+assignment (finding: runtime
+  suspend race).
 
-+	mutex_lock(&performance_mutex);
- 	if (ignore_ppc || !pr->performance) {
-+		mutex_unlock(&performance_mutex);
- 		/*
- 		 * Only when it is notification event, the _OST object
- 		 * will be evaluated. Otherwise it is skipped.
-@@ -135,6 +140,7 @@ void acpi_processor_ppc_has_changed(struct acpi_processor *pr, int event_flag)
- 	}
+Christoph Loy (4):
+  PCI: Don't release windows outside the reassigned hierarchy
+  PCI: hotplug: Assign bridge windows when rescanning non-hotplug
+    bridges
+  PCI: acpiphp: Only assign bridge resources when needed
+  PCI: acpiphp: Hold bridge resumed during resource assignment
 
- 	ret = acpi_processor_get_platform_limit(pr);
-+	mutex_unlock(&performance_mutex);
- 	/*
- 	 * Only when it is notification event, the _OST object
- 	 * will be evaluated. Otherwise it is skipped.
-@@ -221,8 +227,6 @@ void acpi_processor_ppc_exit(struct cpufreq_policy *policy)
+ drivers/pci/hotplug/acpiphp_glue.c | 118 ++++++++++++++++++++++++++++-
+ drivers/pci/setup-bus.c            |  27 ++++++-
+ 2 files changed, 141 insertions(+), 4 deletions(-)
 
- #ifdef CONFIG_X86
-
--static DEFINE_MUTEX(performance_mutex);
--
- static int acpi_processor_get_performance_control(struct acpi_processor *pr)
- {
- 	int result = 0;
---
-2.46.0
+-- 
+2.56.1
