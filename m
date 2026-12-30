@@ -1,95 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798658723;
-	b=Q2L1DPT8ajHQAQ3rFqKouDJg3AxilE7JyzwgKdjRkfnjJOBnJ9PCjv7jYK0EVczn1rJq
-	 v3jHub3rSndNsoN57YeR7UVdZiBP2qyDVpUnB8QpQK7Aqly3Y1moQOpU/tb6Ov0rZZELh
-	 2sYFmUhIE1jtLiRzTOoapTczyZdjhW1mWkR9Y/wU8yeSNCqGDw71uKb8Nq8VJ1VtGjCTG
-	 WDWbcPrhGPb64C6+5vlRPkKkPEkY/HLIJVnCNpA/JWqEvnvUgl/FJrF364gQ+Br9r1Jcg
-	 FxXWaIc2t/cHf/aI4ydDBgql/PbXX0dU0JHJ03q+3lWT2E4o/eSGXB4X0ZEurhLXshQ==
+	t=1798659740;
+	b=qpRau/wm54E59Ok+i2oHCKEx1eeHbgQce5keR8lC+BuwEVDETnULBTmAdIN6df90/p6V
+	 7hZOEf5mMR637uA4NjKPrtAT4LUOeFFIXC/SGsbGevHTywU1jiMuNl0XEuU7P2uFs+QbN
+	 VA2BAYhmqjmRic7Qxli3iZuFxJE4vWKLy7ozPbqhsfiilImn21pG0uZok5mDZYzlB8n4B
+	 M/Y5rDpB1xDiPx02peA6GMVsyi0YGZIce5UCZC773RKmBGOipyIFNRzxdgnxuBBkxpXoz
+	 BpUs6Z8pknhV6Ltigl1MdY/5UWX6Qzldfyj3qbgj0k0OyI89CU3FYArPM95RoRqpRNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798658723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798659740;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8gsGJlFwHwc/EDocNMuvxOvxLMtL62eCJvms03GDSuI=;
-	b=HGr3WABdbpyYwA20GW3BkPvkLRQof1zh2xvJus/C5Edw944T0GdF44qdk+Dwhps1m1Z9
-	 ttU6yuA6zipQCo9Fsh5uIvCKi8Ew1En9x7oasbwIkWRhIz+lVKRYwDn1JjTbm8XwWUSla
-	 B4H0COGqfRdZrO2fbmrYXSAfRkbUlwRup65DCqs3vgfs2jxwDI5ejyVud8FtB6jS7t8kS
-	 cTP5JqhE8pl41GaxxLURRaAgPE1AIoVqRPc4lxrPReP/54ThB7AflCMSYqcXWgt+NjS5r
-	 1R1aG5gK1ORHQWzgHApa0n6h1c6Hfx8+5bnuZot7ZeCl6BK9hWDuAs0AbhlipxY4eig==
+	bh=9FxO4UtlMOa4/wm6WSt03NShmwBoofHnFLKLHO40u+Q=;
+	b=LigTP9Y0jAj/XFoz0eohbl1lZgeIUL0LqhUdjUyTteAHS61a9FCrm/mmKJltZPye5fzY
+	 FUQmMFcG9fhqe5+I3Jume0BsLpujnPeHBOj9JY7H+BlQSAFfO43ZZAfN2cgKWw5zKefZN
+	 4wwJvndJrij2Gg1RYZ9M0ZcAE3WjzlfE6voV5+T9r6KteeZOolwlxnNWO5U3kcs5/8HPz
+	 vVdeZDgwlkePh1PzyOLYftYZy7s3On1MBLD67drIdD8uigZtS+Oekn+fWCD8G+eTVbEVx
+	 fISziFyGOyJXlCWi1yZd+FUxLOSp94wnXDlTzybrteuJfrlIIPgYcuMzsfjZVsecE5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kygf8mOK;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V5qTXQLm;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4096F606A31F
-	for <linux-acpi@vger.kernel.org>; Wed, 30 Dec 2026 19:25:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4096F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 379E5606A685
+	for <linux-acpi@vger.kernel.org>; Wed, 30 Dec 2026 19:42:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 379E5606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kygf8mOK
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1d46385cc95so4910442c88.0
-        for <linux-acpi@vger.kernel.org>; Wed, 30 Dec 2026 11:25:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V5qTXQLm
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38abd922fc3so11737807eec.0
+        for <linux-acpi@vger.kernel.org>; Wed, 30 Dec 2026 11:42:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798658722; x=1799263522; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798659739; x=1799264539; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8gsGJlFwHwc/EDocNMuvxOvxLMtL62eCJvms03GDSuI=;
-        b=kygf8mOK4NUbWGrRaktMDcg2pYkIUGfU6GWLa0Y/cfvPe4WkDPvHAimpl1FRLdF46b
-         EMUOzZlQ01+V1J7xX0JDBqHeG8w0JA2EVOOVSuX3YsV+vilDEFSxRtKNHGtF5l5c246u
-         zfZRP6q2gxwRbFhpxcCTpt/3KUXBljsMbzZIIiaN6CXXEkMnoHK14E4FOBzd0X61RzqI
-         QWX0V/+A4ZU+BKL7Coj8q/eSrWmvPbug4SUWs0dgeBwKsv0dxpZ/VNMTFSSoBaY9/aiH
-         n7BILPVw0vFULqxyTK1OaeDDN3JRWgLS/MBWlk86QcS5wSPRcaGzO/jXBNtlRVLRE3Aa
-         HdGQ==
+        bh=9FxO4UtlMOa4/wm6WSt03NShmwBoofHnFLKLHO40u+Q=;
+        b=V5qTXQLmWf0F02fiw+BgHn1Fg0o+PlomAm1G2Qr6ajcUoS75EFhAbfs/xzQVQjQBzS
+         AwrprsLBhCOKpmNhtANs80bUJwwbjSxi3tODCllpixpWzVGXJntKlnYl62a0YruokrkE
+         fnZAl8Trq/BJjz94gA3uuJnRtDiOV+DEgZSacCmAt13JiG6WQ1nVQCLLhdQtgMvrzADF
+         O8HcbRqgnhVe8tayTMUSrDz70jtXq3Ii8wHSAE4L8yw4TuzhlbBIkncRfzojVOT62mAC
+         ypFIVBCT90EmRWD2PPNtugH9/rKhDJr/KeS8mW8AMUaTs+VUbvAh3NNru9NNBO7b+JNR
+         BSoQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798658722; x=1799263522;
+        d=1e100.net; s=20260707; t=1798659739; x=1799264539;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8gsGJlFwHwc/EDocNMuvxOvxLMtL62eCJvms03GDSuI=;
-        b=woqUBU0kAjqVxni1ff1bRbcsVpeAUd2tBviXAn1+e1OJUuNATJVVWrcFbU8Fr+G0+O
-         tThL+OajA/Ylkvq3iOMpdJHoisFrl5szSGBV1Yu8KaTwhavD77KVCiFoUEDddCysFbeT
-         PhMCgMpP9aO6nV53u8nBY8+lRlV1DcXlq98O9EvgaH2UM8t+LeD/JZ7cmX4xpUzHVpOJ
-         9fWyl/bRCGwXV/ZqKA1lxlfypiR2ENDsaeIVLzZzVnlp1ncIPmexgacGws1zONSC+Bh5
-         GDtp0Ea9zQMZ0V+V321Vnl98Rszi3TSsVavJBZXgdOXELOJjTENeZuMOG3FvxDgIgJZW
-         fOOA==
-X-Forwarded-Encrypted: i=1; AL+hErHLoSgv1lX+qS46ZNyiVGVQ1s5BrPuviU0JVXTpDrMu6rJwwaOxTAtaaQIY3dfMacpxsA51m2Qitj5M@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpRxM+TExNm1URWgl+hXsKdXY92Fby3imLYs/tx2SVBnJsnHHz
-	iSgzAVcUCze6GVplqybjRoKWCjf75JlMsxT2zuuviQdyKz6cP11MJbYO
-X-Gm-Gg: AZFdTZcBFuAC9T1CXSzl1ov7th3mtEaVssZHOMPMAanRkn4TwuWAl2eLiSe2U+Ygzda
-	jUuaDNqjzEgXpdBB7g6KGyvbSB3D5Kp+KrwD3QPWAzcCVBx3okIA1UF1ONzwC6eBqobg3szQ5FD
-	DKrK+aiTtGpHeajo3l0W8iHCwz/dlWdRTgT2vZb1O1N5+7f0cvYolskxT6W4gBq43I4ovN/TKVW
-	YfefqJAviwdkEhuhJ6v6So6MuGKG4fMyLtaXIT3KpqiXFkmJHjZC45b/egsBIuEZLlYhT0LykfH
-	XkIHZcH0nrS4397Ni1h32Zb6d2uG1+ZY9pBcPNKbsg7ODO4GEvzffHEXsFQH0apAx1ePH4JJHiy
-	rxAybVlUcnzIHgVEKu7PaTmb9SsdwEfQHIz5n94z9EyyCitGe2wR94d6NCkegTf9Zp5IbvHxdgI
-	n0MChPz5MW4ixY9H8VN/g1bJy7NkByIUtVuCtiEXslKKo+m62jWFfzHWacItbD0ebT1jzT1k96d
-	2ex0NoIfRHrnU6TS/a0ud739rWORYe0ldhetwwJLFeZ5oVGtcrbl2NcEQ9JAlmWIbpsZicbTviz
-	mi+cKGxA6MT6RAs7gRlRj6SPud72588xgVgCCiM2HbzERixWJH1u28PTgu8piMTb8Uwrxiijv04
-	XZNaHYHD1lUxoHwB/+XMQ98OLOKncUavwm4+ixISWMGktffP1U9tVyUK4L+r+Pvtp7MHqo8CT2Q
-	b7aRHDrJk5W2MctX2IpGjiuGHtOsia5xkrxNpk3L8l0NR770ZL7CPERwZnl3anFHLHNCIMLmH1H
-	5Duxw==
-X-Received: by 2002:a05:7022:b147:20b0:179:a1d0:be39 with SMTP id a92af1059eb24-1c9b96cc5e1mr22891216c88.29.1798658722089;
-        Wed, 30 Dec 2026 11:25:22 -0800 (PST)
+        bh=9FxO4UtlMOa4/wm6WSt03NShmwBoofHnFLKLHO40u+Q=;
+        b=A/zWYr7DLtCbhln+KKi3AIxaLGtpCf8/fw4d+R5FnAmqfqsMx/w7zoaVbVMXItGV+z
+         IAOivqKizVbh5k0s2/NDhjyypNfo4NDxwo4vLRv9b0ewiHJBdyqLLeMz4lnUiVh8kcZx
+         h4xNeDDiDpnlZrbHQb2R5m06rId4gk+4bfP3MfPuBobZgUftMW67X1zCjcjlxQGVDCvP
+         Wq3V6t2G4XnDn1QmEpXFJzgbkjqSaZTC30FkYphLeqIpZA2Rjgp2vG0E7sUALSLCKkvr
+         68ytzxBFCs/r9Z2uZpvgtlx57vZSkbMoiKgnZvBC5IBiRG521bitItrLnpXUhgSvNyNv
+         3NYg==
+X-Forwarded-Encrypted: i=1; AL+hErHO0/p8MlVCdF7kf7hTDPEVw5wCcw/kYbzanHhF6appoGE58wi9QvNp+uKP0JUnloy9EbRUMHE3rD6T@vger.kernel.org
+X-Gm-Message-State: AB4q+uHn2Tm8zQEEw1Z6xSHl4awvc+9+dH+eSmiuJ1J5R89qYGhk4Q+K
+	NVgjdhRXEYYp/WoljkzneuT2ILmD0CHFJFkDcyuQ+a6U6bXMXNDCyGFPXdWooVZx
+X-Gm-Gg: AZFdTZdlsL3sX7KAhMNpHCHcX+tP9+E3gG77Y2hpeV5teAcrHqIMfI5pPqfmdSSGIdO
+	DzKpf2NZhd8q5TiZqOwOTd+t4S00XbHkPkuC7NzgM4gczKpLx+PFi6+pIRTA8afM92vbUJ+gY+8
+	pFEbcDu28J3O4L5K9vBZDxhJ2r930OY3v04BDj5x1LQCD1UiOtkDjw2OMqN7u9cI3Er99M39qcl
+	sdIJJnvOrrlbE0mCL1DsodkQzEsJoaP3l/YbZ/863E7JaKP7viOjZhTq6X4LPMwc3rq8zRXLtdQ
+	ALL/vsMQHFWpNPGqoi1r5e0puTH7BHiVr1JZEW9sZ2L06OjuaovrM5EtY+nyNWXDbsJ1QiQaLn2
+	LFtIZw3+aj4Cs/icdWwjPNUPckBD4FnboFAbJdENG3eJ1YPCT9V13UmUAlj7UF8BukBV2ciNUnt
+	jaKYW8l3usKEVl/4JwesLoMBy6M6zQ3J6u4zAZxXmc83CRxQM8C5QsgaUfdOrnFd8JVqJy+hdwz
+	/S5+mZCqsicWMFNhvFYUh56dTWJU6NUvmVc2YlnalWrEqMTZGb/i6vJGJ3A9ufcEwwXkk4Uxrku
+	ZN874rnbgLxcq/dPn9yJMY0j0O/5Fw35B5YWVsdO9pp6pJcZ+QL/OYMkcc1RIQ7aiPxOQ8KwECi
+	FFpQd2zq+LOCqZWBl1QcTVtcan5L7F9QLdF8etZxBOWkUnGLP6cyqcBe7AfmsodUjqJ9i/dXbs+
+	ONw8kaj6o/zbFgL9m/ISlJeXXqEY506ZOGIF5GtBJ7YwQ7CVzlKNPByhuY
+X-Received: by 2002:a05:7300:2302:b0:38a:3d57:ac0 with SMTP id 5a478bee46e88-38b145b171cmr35646792eec.0.1798659739027;
+        Wed, 30 Dec 2026 11:42:19 -0800 (PST)
 Received: from seppy ([2600:8800:206:8e00::fc6f])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm111785392c88.8.2026.12.30.11.25.21
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d372e570esm50639480eec.21.2026.12.30.11.42.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 11:25:21 -0800 (PST)
+        Wed, 30 Dec 2026 11:42:18 -0800 (PST)
 From: Ethan Jimmy <duhxu0@gmail.com>
 To: Guenter Roeck <linux@roeck-us.net>
 Cc: linux-hwmon@vger.kernel.org,
 	linux-input@vger.kernel.org,
 	linux-acpi@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	Ethan Jimmy <duhxu0@gmail.com>
-Subject: [PATCH v3] hwmon: (acer-aspire14-ec) Add platform profile support
-Date: Wed, 30 Dec 2026 12:24:59 -0700
-Message-ID: <20261230192459.252105-1-duhxu0@gmail.com>
+	linux-doc@vger.kernel.org
+Subject: [PATCH v4] hwmon: (acer-aspire14-ec) Add platform profile support
+Date: Wed, 30 Dec 2026 12:42:17 -0700
+Message-ID: <20261230194217.26073-1-duhxu0@gmail.com>
 X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
@@ -120,12 +118,18 @@ in drivers/acpi/platform_profile.c and is available only when
 CONFIG_ACPI is enabled. Select ACPI_PLATFORM_PROFILE only when ACPI is
 enabled, and guard the platform profile handler with
 IS_ENABLED(CONFIG_ACPI_PLATFORM_PROFILE) so the driver still builds and
-exposes the fan sensor with CONFIG_ACPI=n.
+exposes the fan sensor with CONFIG_ACPI=n. Skip registering the handler
+when ACPI is disabled at boot, since the platform profile core is not
+initialized in that case.
 
 Runtime tested on an Acer Aspire A14-52MT.
 
 Signed-off-by: Ethan Jimmy <duhxu0@gmail.com>
 ---
+Changes in v4:
+- Skip platform profile registration when ACPI is disabled at boot
+  (acpi=off); the platform profile core is not initialized in that case.
+
 Changes in v3:
 - Drop the hard "depends on ACPI" dependency.
 - Select ACPI_PLATFORM_PROFILE only when ACPI is enabled, and guard the
@@ -142,8 +146,8 @@ Changes in v2:
 
  Documentation/hwmon/acer-aspire14-ec.rst |  36 ++++-
  drivers/hwmon/Kconfig                    |   9 +-
- drivers/hwmon/acer-aspire14-ec.c         | 174 ++++++++++++++++++++---
- 3 files changed, 196 insertions(+), 23 deletions(-)
+ drivers/hwmon/acer-aspire14-ec.c         | 184 ++++++++++++++++++++---
+ 3 files changed, 206 insertions(+), 23 deletions(-)
 
 diff --git a/Documentation/hwmon/acer-aspire14-ec.rst b/Documentation/hwmon/acer-aspire14-ec.rst
 index 73acfb181c39..6630eed8bbeb 100644
@@ -226,10 +230,10 @@ index 2513ad19b0f5..93233c689ab7 100644
  	  registers only on the Aspire A14-52M and A14-52MT, where it also
  	  provides the keyboard. Other machines stay with hid-generic.
 diff --git a/drivers/hwmon/acer-aspire14-ec.c b/drivers/hwmon/acer-aspire14-ec.c
-index 58a60f1c6d4d..9141b772532b 100644
+index 58a60f1c6d4d..84b66426aa10 100644
 --- a/drivers/hwmon/acer-aspire14-ec.c
 +++ b/drivers/hwmon/acer-aspire14-ec.c
-@@ -11,12 +11,18 @@
+@@ -11,12 +11,19 @@
   *
   * Fan speed is read with one feature report: A0 00 A0 08 00 02 02. The
   * reply carries a little-endian status word, command id, and RPM.
@@ -239,6 +243,7 @@ index 58a60f1c6d4d..9141b772532b 100644
 + * current mode is returned in byte 5 of the reply.
   */
  
++#include <linux/acpi.h>
 +#include <linux/bitops.h>
  #include <linux/dmi.h>
  #include <linux/hid.h>
@@ -248,7 +253,7 @@ index 58a60f1c6d4d..9141b772532b 100644
  #include <linux/string.h>
  #include <linux/unaligned.h>
  
-@@ -24,30 +30,42 @@
+@@ -24,30 +31,42 @@
  #define ACER_ASPIRE14_PID 0x174b
  #define ACER_ASPIRE14_REPORT_ID 0xa0
  #define ACER_ASPIRE14_PREFIX 0xa0
@@ -297,7 +302,7 @@ index 58a60f1c6d4d..9141b772532b 100644
  
  	ret = hid_hw_raw_request(data->hdev, ACER_ASPIRE14_REPORT_ID, data->buf,
  				 data->report_len, HID_FEATURE_REPORT,
-@@ -67,12 +85,23 @@ static int acer_aspire14_fan_rpm(struct acer_aspire14_data *data, long *val)
+@@ -67,12 +86,23 @@ static int acer_aspire14_fan_rpm(struct acer_aspire14_data *data, long *val)
  	if (ret < ACER_ASPIRE14_MIN_REPLY)
  		return -EIO;
  
@@ -325,7 +330,7 @@ index 58a60f1c6d4d..9141b772532b 100644
  	*val = get_unaligned_le16(&data->buf[ACER_ASPIRE14_RPM_OFFSET]);
  	return 0;
  }
-@@ -106,6 +135,93 @@ static const struct hwmon_chip_info acer_aspire14_chip_info = {
+@@ -106,6 +136,93 @@ static const struct hwmon_chip_info acer_aspire14_chip_info = {
  	.info = acer_aspire14_info,
  };
  
@@ -419,7 +424,7 @@ index 58a60f1c6d4d..9141b772532b 100644
  static const struct dmi_system_id acer_aspire14_dmi_table[] = {
  	{
  		.matches = {
-@@ -144,7 +260,6 @@ static int acer_aspire14_probe(struct hid_device *hdev,
+@@ -144,7 +261,6 @@ static int acer_aspire14_probe(struct hid_device *hdev,
  			       const struct hid_device_id *id)
  {
  	struct acer_aspire14_data *data;
@@ -427,7 +432,7 @@ index 58a60f1c6d4d..9141b772532b 100644
  	long rpm;
  	u32 report_len;
  	int ret;
-@@ -187,15 +302,28 @@ static int acer_aspire14_probe(struct hid_device *hdev,
+@@ -187,15 +303,37 @@ static int acer_aspire14_probe(struct hid_device *hdev,
  	else
  		hid_dbg(hdev, "initial fan speed %ld RPM\n", rpm);
  
@@ -442,26 +447,35 @@ index 58a60f1c6d4d..9141b772532b 100644
 +		ret = PTR_ERR(data->hwmon_dev);
 +		hid_warn(hdev, "failed to register hwmon: %pe\n",
 +			 data->hwmon_dev);
-+		goto stop;
-+	}
-+
-+#if IS_ENABLED(CONFIG_ACPI_PLATFORM_PROFILE)
-+	data->ppdev = platform_profile_register(&hdev->dev, "acer-aspire14-ec",
-+						data,
-+						&acer_aspire14_profile_ops);
-+	if (IS_ERR(data->ppdev)) {
-+		ret = PTR_ERR(data->ppdev);
-+		hid_warn(hdev, "failed to register platform profile: %pe\n",
-+			 data->ppdev);
-+		hwmon_device_unregister(data->hwmon_dev);
  		goto stop;
  	}
 -	data->hwmon_dev = hwmon_dev;
++
++#if IS_ENABLED(CONFIG_ACPI_PLATFORM_PROFILE)
++	/*
++	 * The platform profile core is not initialized when ACPI is disabled
++	 * at boot; registering would touch the missing ACPI kobject. Skip it
++	 * and keep the fan sensor working.
++	 */
++	if (!acpi_disabled) {
++		data->ppdev =
++			platform_profile_register(&hdev->dev,
++						  "acer-aspire14-ec",
++						  data,
++						  &acer_aspire14_profile_ops);
++		if (IS_ERR(data->ppdev)) {
++			ret = PTR_ERR(data->ppdev);
++			hid_warn(hdev, "failed to register platform profile: %pe\n",
++				 data->ppdev);
++			hwmon_device_unregister(data->hwmon_dev);
++			goto stop;
++		}
++	}
 +#endif
  
  	return 0;
  
-@@ -208,8 +336,16 @@ static void acer_aspire14_remove(struct hid_device *hdev)
+@@ -208,8 +346,16 @@ static void acer_aspire14_remove(struct hid_device *hdev)
  {
  	struct acer_aspire14_data *data = hid_get_drvdata(hdev);
  
@@ -480,7 +494,7 @@ index 58a60f1c6d4d..9141b772532b 100644
  	hid_hw_stop(hdev);
  }
  
-@@ -251,5 +387,5 @@ late_initcall(acer_aspire14_init);
+@@ -251,5 +397,5 @@ late_initcall(acer_aspire14_init);
  module_exit(acer_aspire14_exit);
  
  MODULE_AUTHOR("Ethan Jimmy <duhxu0@gmail.com>");
