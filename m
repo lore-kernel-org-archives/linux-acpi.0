@@ -1,55 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798742551;
-	b=YX2j/8M6fjXJAb587wjQBHVzvi7YRSH3+6iVtuD/m8DtLFygtM696MpEqRjBDMHs9X4I
-	 kk5sCCu96AyT91D4mvL7lOqtd6Lur4H0l4j9XJTH9eELeAgvoLfoEJl9/lhQ8lFYCpRI+
-	 I7V/dZREX3Z7XR5p6hj6NcFc8mlDadib5wdyrm66rq943jPZORb3j4rBqvXO5wNyv6V2G
-	 0DjugkWfkbBoWeJR8ZuixPx3fxh9wylK58wgxev8l/5XgaQ9X/V2+GN6MMpLA4N8F7C3C
-	 OVLgsUQKibR08jYqADxdLt6aBZFiJFjid3X4qWUUsiRRMOm1e00LikAoRKyLN0Kumxg==
+	t=1798745500;
+	b=RAOe+9cc8b5secEy+pA+utfUXM0URFqUUbXONZ9JEqtKTxEnCS9PXZa9dqW0ZIFNnZKe
+	 biJkMh0BZ4BddfO18KQ0RmQk+NLl1HIlof9IDWIMmGpzI+S3djNQ+IgapDZkunpfWKCZJ
+	 jFGhjJZeUKcdoBVYCflMUO9MQj8kLWn30uOQyrcD2Dr1hga/v6zWbO+MGPTyTLUNW9xh+
+	 UdIj8WskDNnoFoEuXeIPdGhqq/rAYp/3b1IDplXl9Fd23hm08creoYFmBQcglx/bIx1if
+	 BXokgi4WIum7wxoRNvIcvKGoYhEBFieSOrlOEQf9SSeN3Ex3DFxvcLoFo2S66ltdCTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798742551;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IbA+dXgfoUdBpmGs+yraMrVesMrX8owx69kuKbZmU7Q=;
-	b=zbPEmR3zOngDUmLaXvuG6tcPM0x52n/QuDUsrnmvXZD7mE57DwTmKKVAVtnTCcDSuU1F
-	 XQCeiZIqgHniVHa6t0X7AXbkhVejPLbOyA2RCJfVQI2JzdsNvDjyIogcBNCGdHts0iogf
-	 z6MGszh83j62c6QdGwNOMrIuUZtk2hfLyjVtKFYZcTM8BVHAthmPV+9rMdYH3OL71hYDx
-	 Qt9Ca4OIKowgU6TLq8uvttYyobwjsQbZQ2dAyfbtam3G0v3idGXpaNI9DlRK9H+ryhPdq
-	 zVQECZrQYnUp+/rKLWVWjPDHQOTSpTtvSnRsuD+qP/cbkAN0IzdWQxHOQEkhUAR1IGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798745500;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 Organization:MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=kJBPxYIbxlSN8qktRHKFkTvxG1gvR/qn7ZcbickD+5M=;
+	b=OumDR0hYBEbhQ+Z729JEuGlfZVK7EfXymA6AKi51nI8MXKidSi0+0kmB4uwikDC5dt1M
+	 KhDJOqhNs66tZC5VuID+S7WMLWYXm+FqNQrr7WU8NeQZ0yXkbRt9vExwHvyEs74KINpkO
+	 asir7hw+Ne6IWQCad1BXv2F6KU3Ez72K0gLMWdVk2lA1muWCyTYcspASlxxPecq+ClPL1
+	 ZK4fuJVTUu8612lSf+sAOt6TJv5stR5mbI7aJbZDPi9Vv/+idcj3BxYMi8e/B9ivJca0g
+	 Z0QSXymML4CDNA08jgoutm51J3ctsvemYjCjiZX+M6uxNy0/KJqcX2PU1zon78QUSTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FgrUim6v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="f9apLks/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5CAA606A687
-	for <linux-acpi@vger.kernel.org>; Thu, 31 Dec 2026 18:42:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C92E9606A31F;
+	Thu, 31 Dec 2026 19:31:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FgrUim6v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 629D61F000D0
-	for <linux-acpi@vger.kernel.org>; Thu, 31 Dec 2026 18:42:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f9apLks/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F4F31F000C4;
+	Thu, 31 Dec 2026 19:31:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798742546;
-	bh=IbA+dXgfoUdBpmGs+yraMrVesMrX8owx69kuKbZmU7Q=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=FgrUim6vkhZyBJJIokaCPqemFE1zYwLaR6neJHNtyVDhP5rtu+YxDZEKtphlPy2U2
-	 P5+rn35YNb/an2NeVw5FD7Va06JwwGOTno6S2a5fZ9JwM7rt3PQnuaKT0YnA6W4KcQ
-	 m0G6zoRSQ4w8mHH3waoHnA9ZIZwt4JZEHe3lYevZ2LMK066kHuw2nEdeygOGiKaI4e
-	 dNSDmog80g29Hd6ceRggU6JHuZSsSWHOF1L1qdd6lH8yZHL6ge23lRlRad/Hg2iwVG
-	 54/Nv4CC5TFD49oZGj9915WiGUtBP4yjjC9yJNjH8HB7SobSUTndbRWTqRfSJF9fAE
-	 2MKOYbyR7wbhA==
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3c574cc21ffso42618831fa.0
-        for <linux-acpi@vger.kernel.org>; Thu, 31 Dec 2026 10:42:26 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH3itRx94fjwCwv/WAZsCuNGmFwOt2A7zkCMzSzZjDkK6YkzENZbkeZ/QM5f7TJtUZJHEzaFKeeIm2R@vger.kernel.org
-X-Gm-Message-State: AB4q+uH9Hz8UXv4KaAOtUuMOmaTtXZV9Yrhf6Sf7aJRW/pBvWw46++Xb
-	lE6WuwA9TrKAYS6rvOxrxWg0+gBIQzpksAH3bOOBNfHOLE4g5Y6gu1/ajrSVzYzTQDx1eq6fZ+5
-	3WDSnV6BdFXuMtDfRv0E92uMfb+ktrYk=
-X-Received: by 2002:a05:6512:b11:b0:5c7:7a12:88d3 with SMTP id
- 2adb3069b0e04-5c77a1289e3mr315256e87.4.1798742544751; Thu, 31 Dec 2026
- 10:42:24 -0800 (PST)
+	s=k20260515; t=1798745500;
+	bh=kJBPxYIbxlSN8qktRHKFkTvxG1gvR/qn7ZcbickD+5M=;
+	h=From:To:Cc:Subject:Date;
+	b=f9apLks/kti0JoNELYckYaBewVHeNovvSpZxOyLXp9t6d4sjv3NC3J0djiinVh7IF
+	 bULfL/OOWvQ6JF+s1w4y6JWv0FMJyU33iGwd9QQXwuSUFMSGB3Tt6iPwbHekz/NbKm
+	 9xO/H8CpIeiwlds7BIF6j0H7nLRLWIMH3nhlrNqRVc2Me5sA8pVAMZiFGhsxq+L4Bf
+	 bVE0WvhkDzLzI9FmBs0+yZwz4WURBT0A7TgyxfnsHfqiV2S8q+I7Ie2zuDF7sB+AOg
+	 rBCb8TOiaUZa5J59Uy8va0w55mVnv6pvHwM3Tqkyio8hLN0hY6bp0VU/OQYjO43gLl
+	 lSwDEqO8+WO3g==
+From: "Rafael J. Wysocki" <rafael@kernel.org>
+To: Linux ACPI <linux-acpi@vger.kernel.org>
+Cc: LKML <linux-kernel@vger.kernel.org>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Brian Cardozo Unrein <cardozounreinbrian@gmail.com>
+Subject: [PATCH v1] ACPI: PNP: Do not use acpi_pnp_handler unnecessarily
+Date: Thu, 31 Dec 2026 20:31:36 +0100
+Message-ID: <13049360.O9o76ZdvQC@rafael.j.wysocki>
+Organization: Linux Kernel Development - Intel
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -59,179 +56,43 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <2437768.ElGaqSPkdT@rafael.j.wysocki> <1978286.tdWV9SEqCh@rafael.j.wysocki>
- <bd737336-a27f-dc47-46f7-c21e8946b04a@linux.intel.com>
-In-Reply-To: <bd737336-a27f-dc47-46f7-c21e8946b04a@linux.intel.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Thu, 31 Dec 2026 19:42:12 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0ijqio+SSZmx4xCNnqOkqZ_QEJf0RoNwh8=uEsaKGAT1g@mail.gmail.com>
-X-Gm-Features: Aa3M54rVXhck93CiyvBK0SHKV-UWtkcSKvNX5iS_mJD4DEGE3bWD9Pmn_T6ve6k
-Message-ID: <CAJZ5v0ijqio+SSZmx4xCNnqOkqZ_QEJf0RoNwh8=uEsaKGAT1g@mail.gmail.com>
-Subject: Re: [PATCH v3 1/2] PCI: acpiphp: Add requisite locking to acpiphp_enable_slot()
-To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Linux PCI <linux-pci@vger.kernel.org>, 
-	Bjorn Helgaas <bhelgaas@google.com>, Linux ACPI <linux-acpi@vger.kernel.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Mika Westerberg <westeri@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7Bit
+Content-Type: text/plain; charset="utf-8"
 
-Hi Ilpo,
+From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-On Wed, Dec 30, 2026 at 1:12=E2=80=AFPM Ilpo J=C3=A4rvinen
-<ilpo.jarvinen@linux.intel.com> wrote:
->
-> On Mon, 28 Dec 2026, Rafael J. Wysocki wrote:
->
-> > From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-> >
-> > Even though acpi_bus_scan() is required to be called under
-> > acpi_scan_lock, acpiphp_enable_slot() calls it without that
-> > lock by mistake.
-> >
-> > Address that by making acpiphp_enable_slot() use a new function
-> > called acpi_scan_lock_acquire_sysfs(), defined by analogy with
-> > lock_device_hotplug_sysfs(), for acquiring acpi_scan_lock.
-> >
-> > Using plain acpi_scan_lock_acquire() in acpiphp_enable_slot() might
-> > cause it to deadlock with acpiphp_unregister_hotplug_slot() that runs
-> > under acpi_scan_lock and acquires the kernfs lock of the "power" slot
-> > attribute in sysfs that is held when acpiphp_enable_slot() runs.
-> >
-> > Fixes: 3757b94802fb ("ACPI / hotplug: Fix concurrency issues and memory=
- leaks")
-> > Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-> > ---
-> >  drivers/acpi/scan.c                |   11 +++++++++++
-> >  drivers/pci/hotplug/acpiphp_glue.c |   19 ++++++++++++++++---
-> >  include/acpi/acpi_bus.h            |    1 +
-> >  3 files changed, 28 insertions(+), 3 deletions(-)
-> >
-> > --- a/drivers/acpi/scan.c
-> > +++ b/drivers/acpi/scan.c
-> > @@ -7,6 +7,7 @@
-> >
-> >  #include <linux/async.h>
-> >  #include <linux/auxiliary_bus.h>
-> > +#include <linux/delay.h>
-> >  #include <linux/module.h>
-> >  #include <linux/init.h>
-> >  #include <linux/slab.h>
-> > @@ -59,6 +60,16 @@ void acpi_scan_lock_acquire(void)
-> >  }
-> >  EXPORT_SYMBOL_GPL(acpi_scan_lock_acquire);
-> >
-> > +int acpi_scan_lock_acquire_sysfs(void)
-> > +{
-> > +     if (mutex_trylock(&acpi_scan_lock))
-> > +             return 0;
-> > +
-> > +     /* Avoid busy looping (5 ms of sleep should do). */
-> > +     msleep(5);
-> > +     return restart_syscall();
-> > +}
-> > +
-> >  void acpi_scan_lock_release(void)
-> >  {
-> >       mutex_unlock(&acpi_scan_lock);
-> > --- a/drivers/pci/hotplug/acpiphp_glue.c
-> > +++ b/drivers/pci/hotplug/acpiphp_glue.c
-> > @@ -982,19 +982,32 @@ void acpiphp_remove_slots(struct pci_bus
-> >   */
-> >  int acpiphp_enable_slot(struct acpiphp_slot *slot)
-> >  {
-> > +     int ret;
-> > +
-> > +     /*
-> > +      * Ensure proper synchronization with ACPI device enumeration and
-> > +      * hotplug, but avoid deadlocking with acpiphp_unregister_hotplug=
-_slot()
-> > +      * invoked via acpi_device_hotplug() and acpi_pci_root_remove().
-> > +      */
-> > +     ret =3D acpi_scan_lock_acquire_sysfs();
-> > +     if (ret)
-> > +             return ret;
-> > +
-> >       pci_lock_rescan_remove();
-> >
-> >       if (slot->flags & SLOT_IS_GOING_AWAY) {
-> > -             pci_unlock_rescan_remove();
-> > -             return -ENODEV;
-> > +             ret =3D -ENODEV;
-> > +             goto unlock;
-> >       }
-> >
-> >       /* configure all functions */
-> >       if (!(slot->flags & SLOT_ENABLED))
-> >               enable_slot(slot, false);
-> >
-> > +unlock:
-> >       pci_unlock_rescan_remove();
-> > -     return 0;
-> > +     acpi_scan_lock_release();
-> > +     return ret;
->
-> Hi Rafael,
->
-> Is this enough or is there similar problem with pci_rescan_remove_lock
-> wrt. remove so should both locks do the trylock-delay dance?
->
-> Quoting LLM analysis:
->
-> "v3 fixes only the wait for acpi_scan_lock. After getting it, both
-> function still block in pci_lock_rescan_remove() with the kernfs active
-> reference of "power" held:
+Do not build acpi_pnp.c if CONFIG_PNP is unset and do not add
+acpi_pnp_handler in acpi_pnp_init() if pnpacpi_disabled is set.
 
-Even so, I'd rather limit this particular series to acpi_scan_lock,
-since the underlying issue is the missing acpi_scan_lock locking in
-acpiphp_enable_slot().
+Link: https://lore.kernel.org/linux-acpi/CAJZ5v0ipvau+qJ-ievph_+rGDstAn5X_tbcwqU0tebFWh9L1Xw@mail.gmail.com/
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+---
+ drivers/acpi/Makefile   |    2 +-
+ drivers/acpi/acpi_pnp.c |    3 +++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
->     CPU0: power_write_file() [active ref]
->             acpiphp_enable_slot(): acpi_scan_lock taken
->               pci_lock_rescan_remove()                      waits for CPU=
-1
->     CPU1: remove_store() of a bridge above the slot
->             pci_stop_and_remove_bus_device_locked()         rescan lock h=
-eld
->               pci_remove_bus() -> pcibios_remove_bus() -> acpi_pci_remove=
-_bus()
->                 acpiphp_remove_slots() -> acpiphp_drop_bridge()
->                   cleanup_bridge() -> acpiphp_unregister_hotplug_slot()
->                     pci_hp_deregister() -> pci_hp_del() -> fs_remove_slot=
-()
->                       sysfs_remove_file("power")            waits for CPU=
-0"
->
->
-> I'm preparing similar series to fix sysfs writes vs remove deadlocks usin=
-g
-> trylock + small delay similar to your approach so alternatively I could
-> base my series on top of yours and add acpiphp rescan trylock fix into my
-> series so we don't need to agree on how to trylock pci_rescan_remove_lock=
-:
+--- a/drivers/acpi/Makefile
++++ b/drivers/acpi/Makefile
+@@ -51,7 +51,7 @@ acpi-$(CONFIG_PCI)		+= pci_root.o pci_li
+ obj-$(CONFIG_ACPI_MCFG)		+= pci_mcfg.o
+ acpi-y				+= acpi_apd.o
+ acpi-y				+= acpi_platform.o
+-acpi-y				+= acpi_pnp.o
++acpi-$(CONFIG_PNP)		+= acpi_pnp.o
+ acpi-y				+= power.o
+ acpi-y				+= event.o
+ acpi-y				+= evged.o
+--- a/drivers/acpi/acpi_pnp.c
++++ b/drivers/acpi/acpi_pnp.c
+@@ -359,5 +359,8 @@ EXPORT_SYMBOL_GPL(acpi_is_pnp_device);
+ 
+ void __init acpi_pnp_init(void)
+ {
++	if (pnpacpi_disabled)
++		return;
++
+ 	acpi_scan_add_handler(&acpi_pnp_handler);
+ }
 
-Sounds good to me.
 
-> 554dd9241d03 (pci-sysfs-rescan-deadlock) PCI/IOV: Avoid deadlock between =
-sriov_vf_msix_c$
-> 083e3a65bb4e PCI/IOV: Avoid deadlock between sriov_numvfs write and devic=
-e removal
-> 91b907013030 PCI/sysfs: Avoid deadlock between rescan and device removal
->
->
-> >  }
-> >
-> >  /**
-> > --- a/include/acpi/acpi_bus.h
-> > +++ b/include/acpi/acpi_bus.h
-> > @@ -639,6 +639,7 @@ static inline bool acpi_bus_can_wakeup(a
-> >  #endif
-> >
-> >  void acpi_scan_lock_acquire(void);
-> > +int acpi_scan_lock_acquire_sysfs(void);
-> >  void acpi_scan_lock_release(void);
-> >  void acpi_lock_hp_context(void);
-> >  void acpi_unlock_hp_context(void);
-> >
-> >
-> >
-> >
+
