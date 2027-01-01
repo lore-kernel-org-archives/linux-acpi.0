@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798801612;
-	b=Dqlw1DK9Ek51wSAmd6vbBDHrSlvYfxKko75gX7II3dxq0lBovR3oxWHYJwLm2Nb2GAQM
-	 zKDw8zoU2lDu7OC9guddxnWxMZu/TtmBzyte/VSwUqtQRjvL25tizDr6d3cbUCZmWvp2d
-	 gETEfv8w8fd2yIXQ8yf1OTwjc9W0HWx3SClJ4JrpgoBBPhcRyrtbrhkAlQXf39uSMS98L
-	 rVWcroDPuektXGXpQ+DsjRag/AA0XIwB0LJHfs+1E0v9FGB9ENGtMyUAeDOXKd7EW5Hkq
-	 98CulsNZ9LDGYpFviLuat9zi6UMK2ZMO09wg11knb2WvW04DZbLF/0JQZ3jfVIa7FTA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798801612;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=McA0Cc+zBejuFyoLUUCcj0+Ccydrz28CxoOhQ4vyKRI=;
-	b=ac8KF3OmWvgT2qLG70XUzaECjkx4HfjjE0VXY9JGhBAOpkvXXq+uiY+RNMFILNMnsmX2
-	 W25jZIiqObMos+a9caJWE4/Or8NwKA1OQp+bAjUsc9EjedFoE8uHndNtrq6KG3StOUAVb
-	 MhfAlruMp/Z2XI7B374BNQ7OY/bUBgwQ+Hx4wwcwfNGBkUkvrIjVmoFJcF38Jldxpwe93
-	 Q5g2zfqbIGP5KJqL3tEDmqYkv6XC0SRzxvrLS4h5NYUn9qs1mXtRDdPo2AVn2rf/B9GkT
-	 6r6lFl4D6a8MH50xNGGSldn+bEXYbbResaPWZt+pKqL+z/580dxXhoxvZNTT3LpLsqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mcYKvYnN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F72F606A31F
-	for <linux-acpi@vger.kernel.org>; Fri,  1 Jan 2027 11:06:51 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mcYKvYnN
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798801611;
-	b=HbIMUqa0cYy+XOhfMTFQdmZqI2RO0HDCm1WZTLd2mgvY7Ilsd6Oa5FNJQ6Ett4zJvZRd
-	 yDcRFIyLJtRFiMwRCiwpNfVw48IKHAUL3CBa57G8qfqtvYbFgeWLL76NocSWys6zI/Ct4
-	 hNiyaUPuDAyjRXgWLvc5iKHbp8tn4sASBPq9lbP8i5oEtC9MgGyaYa7DNip54mTPUC6Z5
-	 hhAphqTciFFQX/Ukb2/RbqzS0AbATrt40GSl4M0WFm4H33Ehhdr/t4sQKveEJdBQGBs9j
-	 hF5CpEKopmOFa3FjlYf2QQrdAtRZ2sZ4Ri4zFjfcqWQdi+xP9+2x2n9iA3KcDmdk/BQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798801611;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=McA0Cc+zBejuFyoLUUCcj0+Ccydrz28CxoOhQ4vyKRI=;
-	b=i3BnvMm0LlJnk3lORr/LDSSh6/1CqtU2Fd3NFtRAy1wNpvIAxMGUkfYx7+b8riR88f+I
-	 9xNXTfBrqFBIbEpeTYPsmSBlbokWzuoaRYIwLx8NV+60TjZgtmo1zLI2AbcIGmD314WUo
-	 P5bYi//GgWlVrJ6XzVt8rAm+RUeP0sFkLSFmGLkGFLue45yOZJwnwmGW3l6ccGk0TF8/x
-	 YB2u82gifdXOa4oOsHD5LDh/5ra+TspV0R9lZDX8wNjgfd3avSRybI55j5//Ri22FXmAZ
-	 kniqqZGsO/18A5AjfKXgHGobygwVhmKzkm8CLovWQBPr8b2vr5VloHBa/VwkZ5rpMLg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.79
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798805510;
+	b=gaztx2rft7sXGg09y8Kf4gQU/eoBSb1WSqmCK7/HjVy7dnHcfRlxxihOetWFBvndJWD8
+	 wkWX1d2OfZTSUhxbGRUPOOLIKg4rc6bV+Lx4Fnadkpob9zB8HW8IbVrgWHprDhyKbIqKA
+	 3L61+LA+evNe16+FL+O++DpuJBKfXP81XbQfD2y03flqSOuxMsNRWUUj9wv3Zt+fKbV6m
+	 XKO9RRIGL4BZgPNzsr3AEMiQPX8Kx6n4FX7tIZHyW8fMWHWIxyXxKbq9z8pR47G4BV0Ho
+	 TR6bo3rt/L2nPusP4UVQemvTN852cr4vT26ZeOqOMPA+ZIgcFBvTcDI0yd2gtdIQWeA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798805510;
+	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
+	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Info-Out:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-JNJ;
+	bh=/JICvKOFxwvsxHtWrmcdxTujOKA1j1rB8k4P07G3grQ=;
+	b=i+1anT48yHkepVPEhAJFJfH/mnMaMxrLYYfTYTLQZlYWkTxgBln0h8lnMHxs6vz1p1vL
+	 yupLdul6Hn84dfq1FcSV+IvG4I9Gyde23jUnbf9WukoQdvO4nrCkLiEr7Lsv4c89kZgv6
+	 elYJYeUIwPo7qTyX51wSH8mkQQTbojhgVZfbRykytzScdsU/n8881fhyGgYWyWnNmYItA
+	 qqKQ2sCWCXjixpqvPsixKqf0WbKw1jqukXZS2SPw/mxO19hYIE1bJ9YLKDwgWdoJlhKkH
+	 M2D/DQwW2qD/DFDch/VUTmRpTI6LEucCxos24H5fczBNfVeVYXngcpOySfYT0MEcEzA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=macfixer.at;
+	spf=pass smtp.mailfrom=macfixer.at;
+	dkim=pass header.d=macfixer.at header.i=@macfixer.at header.a=rsa-sha256 header.s=sig1 header.b=ILFGlIMQ;
+	arc=none smtp.remote-ip=57.103.78.79
+Received: from outbound.st.icloud.com (st-2002j-snip4-6.eps.apple.com [57.103.78.79])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BF09F1F000CA;
-	Fri,  1 Jan 2027 11:06:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798801611;
-	bh=McA0Cc+zBejuFyoLUUCcj0+Ccydrz28CxoOhQ4vyKRI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=mcYKvYnNZ5Duikdi0o0IGuwcMRblKW0FT0TnQO0ip73RdeA4VKzKeGP7EPCFL/50E
-	 oHm3r7L/249LnFVi57b4o5sMXII7XsPvq2OktT3a+nwjS6aP5+5hbwBMd0mIyrhJ4h
-	 n22yuxq/bRcGjW0pIHYBJ/upfr0snmp77EShxqfM4nNSWWZYCA6mC1HfLOIBoRpmwP
-	 f6zdiLeXZnxNeZ5KeGmgA7h9m9OXIhqRXfGlLlDGUt1qcb1QovnTKksVO3PN8DMYmN
-	 klZaHQWD9EGa+SZPQpUHxvBCmRAPS6GI6hMcvQRnLUNRrQDPSJ6Eld3NBKjAWJDSKC
-	 Snfed7CAdPiNg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1A2BB55074;
-	Fri,  1 Jan 2027 11:06:50 +0000 (UTC)
-From: Chanwoo Park via B4 Relay <devnull+pcw1658.gmail.com@kernel.org>
-Date: Fri, 01 Jan 2027 20:06:48 +0900
-Subject: [PATCH v2] ACPI: battery: fix signed 16-bit mA*mV power rate
- overflow
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50A6D606A31F
+	for <linux-acpi@vger.kernel.org>; Fri,  1 Jan 2027 12:11:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50A6D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=macfixer.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=macfixer.at
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=macfixer.at header.i=@macfixer.at header.a=rsa-sha256 header.s=sig1 header.b=ILFGlIMQ
+Received: from outbound.st.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-0 (Postfix) with ESMTPS id 97D8E1800168;
+	Fri, 01 Jan 2027 12:11:46 +0000 (UTC)
+X-ICL-RepId: 01a2d129-c9e6-7921-b1e0-bdc4a15328b7
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=macfixer.at; s=sig1; t=1798805508; x=1830341508; bh=/JICvKOFxwvsxHtWrmcdxTujOKA1j1rB8k4P07G3grQ=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=ILFGlIMQODXUqJFXi+zVaBv/KIAdFBzH0zWphG4A7OAXbhgIh31M8BXbyBhpt7At6oArXs+zfS/aNroXtxPZE9tVZHuYBuZv3WqIkNXVBX9wN387Ljwio8ZleI4XfSEAKPO5Lfk9c0dPbLykX5dR5DYiTd9NoO+mo2T9jPTyBvgphisXIqp+jOBojW3Dq5xFNyvb9wYm48HgWBntBZREESugzvupsOKlj1U75iWLOe+H2rdwzCPmKHG6hk2LjGZM9kbPT3I0zEQIdLRwRTUw8Fo2kdbb0/ZA7JOUt1eJ5SOMItLDECGvPICfjnG99YiarL27iT3ndiGzKiAooDr9WQ==
+mail-alias-created-date: 1649092896769
+Received: from heidi-MacBook.telekom.ip (unknown [17.156.216.30])
+	by p00-icloudmta-asmtp-us-east-1a-10-percent-0 (Postfix) with ESMTPSA id 0A0D4180020A;
+	Fri, 01 Jan 2027 12:11:44 +0000 (UTC)
+From: Michael Kobler <office@macfixer.at>
+To: Armin Wolf <W_Armin@gmx.de>
+Cc: rafael@kernel.org,
+	Len Brown <lenb@kernel.org>,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] ACPI: SBSHC: Fix stalled battery updates on MacBook4,1
+Date: Fri,  1 Jan 2027 13:11:41 +0100
+Message-ID: <20270101121141.48406-1-office@macfixer.at>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261226131418.12050-1-office@macfixer.at>
+References: <20261226131418.12050-1-office@macfixer.at>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -83,107 +66,90 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-acpi-battery-s16-mw-v2-1-82858d88cc8b@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32Nyw6CMBBFf8XM2jGdQhVd+R+GRRkLjJFH2ooSw
- r8LuHd5knPPnSA4Ly7AZTeBd4ME6doF9H4HXNu2cij3hUErfVKkCC33goWN0fkRAx2xeaM5K0p
- 1mRlVaFiWvXelfLbqLf9xeBUPx3FNrUYtIXZ+3G4HWr3/DwMhoWY2Ji2zhJPkWjVWngfuGsjne
- f4CvPCyR8gAAAA=
-X-Change-ID: 20270101-acpi-battery-s16-mw-590142f850b2
-To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>
-Cc: linux-acpi@vger.kernel.org, Chanwoo Park <pcw1658@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798801609; l=2982;
- i=pcw1658@gmail.com; s=20261231; h=from:subject:message-id;
- bh=xLDXXWbs+VXSHzT7uHxaMYSrLyaMyCV2uM+l+fb7KW0=;
- b=FuzXWr9Bisvk1oQiC3Yav17toXFDR5ljlxKrez5Uxo+Eip17tM4+siqh+imCpF5UzNNE51LA3
- bRtU3ATx2oFCg7+cXb5Qy7ScuB20V/+ug3DUKLQZSpJkAJN6tb5vHec
-X-Developer-Key: i=pcw1658@gmail.com; a=ed25519;
- pk=nhPk1g8Olo1Anc9sKGQp99ThZKX06Z4+sUzzZslmvmU=
-X-Endpoint-Received: by B4 Relay for pcw1658@gmail.com/20261231 with
- auth_id=2066
-X-Original-From: Chanwoo Park <pcw1658@gmail.com>
-Reply-To: pcw1658@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: 2pi4xw4VBRPuBNZpGL01VNNC1S6futnC
+X-Authority-Info-Out: v=2.4 cv=aev0Dhot c=1 sm=1 tr=0 ts=6b379803
+ cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
+ a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=YY_-XKmoFe4A:10 a=6gVrcd9FczAA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22 a=yaxh6YJ_awPas7vOTcGR:22
+ a=8LzPSA9oDpZ29W11igkA:9 a=NWVoK91CQySWRX1oVYDe:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjcwMTAxMDA0OCBTYWx0ZWRfX3x/heppn2oc9
+ Zixf4of2no0sQCscyMPNXrSC426WPfiicbTkLCq2ZheKx8ky8uboQks09vZjq2TQZgHxT7Gisvr
+ PdNUKf2HkMpl34Q6dmFK31bl6KE584YUKCpUs5nJJXTETOSRQSlMM+kZmTY2T3OFbwSI1k+pWYz
+ L3I9Z9XcFjgOhRUW74aidgT38XiSNigv6lPkL6wNZxCu34mLnsDTxJD050VOrs3vvb5HF16qxhz
+ 0Ok7MGgi4bNS8T/2AYvJDOmXJpPcSUwP5XmFng49+roEGbICYHZp/TE+1zaHf8WpGqZ6VjKtlpL
+ 3xBU3I6YNyfCN08MnHTmE6FEsSloOodnvQhfbZFasvYtd8vK1F0MnRMvm4QcJk=
+X-Proofpoint-ORIG-GUID: 2pi4xw4VBRPuBNZpGL01VNNC1S6futnC
+X-Proofpoint-Spam-Info: AW1haW4tMjcwMTAxMDA0OCBTYWx0ZWRfX9U4cplQK0c4A
+ u73ym22ZhgUR6tQPPVLPwdUD4K2YBZ8FCxxGGIJN9kNcdBYXixGpjkJxjEttslfoIJMhobjYUBW
+ RMUmcYxDNHYqiBwLStYter+oZdCQsU0=
+X-JNJ: AAAAAAAB7i01t12x0Z+La5h+t12UbOp7r6ClPgOPeu/tUOa1EUE4NsY3zLhVQ4CZfoFaNF
+ zq8IYC7tfOmLOOjzYt/0holYU/9a/S/8FocNhGcovH0oU0KYVeLjFFA6oCs+XA3GiCffCw
+ oqs+jr+gCQ6sRSWZN03+lYz1XdrciqwwsK1a86GgPhpbGvjEYzJRmMGfsr7dm+daclf7fS
+ WveG7ijUAvPaIEnv1XS8UqQbJa9ATSJytCgQo/Ia9Deqai1EHiyJ4oZVmHRX5rQlsHKN7M
+ o5wFF2o4NRyRXGPGaQMmoy9M9P8IzeuVMGl6wXmuHLgzd7AEE3LwcsaefEnB2oHxGsNrq6
+ T+lyIKuoWrn5/FAplVoiC7TpRZHD6gw3iBxXeREOnzIGmxIa4D73n9EaoImEdw5A4mvMRS
+ S3qq26ouQyuRN0hLoJNyMkVpaIHpmlgjS4XuihNQYbrwYo+K5ZIpjcG+sUmpAaWVuMlNXi
+ Jvzg5a7SbTuveERdh1voDaxldfZWhrBAMv6CXRTcsg7bYxg3mII4Io2CQT3i74GuQ0nzVj
+ oXwYJixlfb81LnKTSX1nVsGvpRx/zO56qaT2G3Ir9xkc1mnYNlISt7oq4PurpNIcXYMEXU
+ DLZB56MmOnVP/xqPgmxiSEt5Pu/es3tNk4p8XbD3N3lgH8MT/+/B7Wtzj5948pqDnuuGOm
+ cvrb2HEF9Y23EOOSucSbYnQ3xE4FNaTJXzMCHPEw14j/DegaKAItsso+omkiecsYZtmVUT
+ 0fS19idjaGXrLYGQQgu2K30LOF8qpqJMbdLdZOHzbYrGXVsKBjDjoEgF1Bvb5hryzk9YPp
+ Wq2UxlIkNi+T1sWGGOPzxLh6y07VsjRUmD60KIsnq6gJIut04lLduGbe+9k6zsNZaDnNk/
+ Axd30cLes31EEqxq038OEQJ84ZWWFc+Ck/l2KEws1MDPH3Gcu/5nKYdeB6rtM88CAncE3F
+ jnf4RAR7d674B1TYs6l1lnnfnZ+QnjjlmLPKOPGExdtuO+k2Ih69gXv1NCTTzoSApyDdUb
+ Vm2442z1gk3+fUNyQCt/172wiDNtFom4baWG+EChj11vAfDskcn4dGX4zSUlAz7UyMn0Wh
+ vwYyLJ82OpQrIVovSgGd6nSet1Yx8McgHX61oQ1yHN2lytcI2EPxZ0JRUBTkweCW87p01A
+ FHcUdA5Zk5ATapb6yNGxmVemcG33DVaa532L0mGHG2fojRH62Lxy8Ihr5Cjy/OZBA/adl+
+ vF5Z76ws3s6iK2Skm4hPYTE=
 
-From: Chanwoo Park <pcw1658@gmail.com>
+Hi Armin,
 
-ACPI battery already corrects buggy DSDTs that expose a negative signed
-16-bit current as a large positive value when reporting in mA
-(ACPI_BATTERY_POWER_UNIT_MA).
+(Sent again as plain text, because the mailing lists rejected my first
+copy. Sorry for the duplicate.)
 
-However, some firmware (observed on HP OmniBook 5 Laptop 14-mh0xxx/9022,
-BIOS F.03) reports power in mW (power_unit == 0) after multiplying a raw
-16-bit two's-complement current by voltage, resulting in transient ~765 W
-readings whenever the underlying s16 current is negative.
+> Please check if replacing smb_hc_write(hc, ACPI_SMB_STATUS, status.raw)
+> with smb_hc_write(hc, ACPI_SMB_STATUS, 0x00) inside smbus_alarm() fixes
+> the issue.
 
-When reporting in mW with an implausibly large rate (> 500 W), recover the
-implied raw mA value; if it is negative as s16, recompute the rate using
-abs((s16)raw_ma) and log a one-time FW_BUG warning.
+It does. Thank you!
 
-Tested on HP OmniBook 5 14-mh0xxx: reliably catches and corrects the
-transient ~765 W spikes in daily use.
+I tested this today on the MacBook4,1 (kernel 7.0.0-56) with a module
+that can switch between both values at runtime. It also has my patch 1,
+so that the old value can be measured without blocked workers. Idle, 8
+seconds for each step, in this order:
 
-Signed-off-by: Chanwoo Park <pcw1658@gmail.com>
----
-Changes in v2:
-- Use !battery->power_unit instead of undeclared ACPI_BATTERY_POWER_UNIT_MW
-  (reported by kernel test robot <lkp@intel.com>).
-- Explicitly include <linux/math64.h> for div_u64().
-- Link to v1: https://patch.msgid.link/20270101-acpi-battery-s16-mw-v1-1-2cc554f83c33@gmail.com
+  value  charger    SMB_STS  alarms  EC GPEs
+  0x80   plugged    0xc0     1265    36760
+  0x80   unplugged  0xc0     1272    36606
+  0x80   plugged    0xc0     1272    36449
+  0x00   plugged    0x80     0       0
+  0x00   unplugged  0x80     0       0
+  0x00   plugged    0x80     0       0
 
-To: "Rafael J. Wysocki" <rafael@kernel.org>
-To: Len Brown <lenb@kernel.org>
-Cc: linux-acpi@vger.kernel.org
----
- drivers/acpi/battery.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+The loop stopped as soon as I switched to 0x00. After that, each charger
+change raised only one or two alarms.
 
-diff --git a/drivers/acpi/battery.c b/drivers/acpi/battery.c
-index ab1a7a0db..e37ddbb44 100644
---- a/drivers/acpi/battery.c
-+++ b/drivers/acpi/battery.c
-@@ -18,6 +18,7 @@
- #include <linux/kfifo.h>
- #include <linux/list.h>
- #include <linux/lockdep.h>
-+#include <linux/math64.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
- #include <linux/platform_device.h>
-@@ -735,6 +736,25 @@ static int acpi_battery_get_state(struct acpi_battery *battery)
- 		pr_warn_once(FW_BUG "(dis)charge rate invalid.\n");
- 	}
- 
-+	/* Some ECs (e.g. HP OmniBook 5 14-mh0xxx) report power in mW but
-+	 * compute mA * mV from an unsigned 16-bit two's-complement mA reading,
-+	 * producing bogus ~765 W spikes when the underlying signed 16-bit
-+	 * current is negative.
-+	 */
-+	if (!battery->power_unit &&
-+	    battery->rate_now != ACPI_BATTERY_VALUE_UNKNOWN &&
-+	    battery->voltage_now > 0 && battery->rate_now > 500000) {
-+		u32 raw_ma = div_u64((u64)battery->rate_now * 1000 +
-+				     battery->voltage_now / 2,
-+				     battery->voltage_now);
-+		if ((s16)raw_ma < 0) {
-+			battery->rate_now = div_u64((u64)abs((s16)raw_ma) *
-+						    battery->voltage_now,
-+						    1000);
-+			pr_warn_once(FW_BUG "(dis)charge power rate invalid (signed16 mA*mV).\n");
-+		}
-+	}
-+
- 	if (test_bit(ACPI_BATTERY_QUIRK_PERCENTAGE_CAPACITY, &battery->flags)
- 	    && battery->capacity_now >= 0 && battery->capacity_now <= 100)
- 		battery->capacity_now = (battery->capacity_now *
+I also tested the 7.0 driver without my patches, with only the write
+changed to 0x00. It was idle as well (0 alarms and 0 GPEs in 10
+seconds), alarms still arrived when I plugged and unplugged the charger,
+and no kec_query worker was blocked.
 
----
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20270101-acpi-battery-s16-mw-590142f850b2
+One more detail: when I booted on battery, the machine was quiet even
+with the old value. The loop seems to start with the first real alarm,
+for example a charger change, because ALARM then stays set.
 
-Best regards,
---  
-Chanwoo Park <pcw1658@gmail.com>
+So I would drop both of my patches and send a v2 with only your change.
+smbus_alarm() would still take hc->lock in EC query context, but with
+only a few alarms that did not cause any problem here. If you would
+still like to have patch 1 as well, please tell me.
 
+Is it OK for you if I add this tag to v2?
 
+  Suggested-by: Armin Wolf <W_Armin@gmx.de>
+
+As before, an AI assistant (Claude) helped me with the test, the
+analysis and this mail.
+
+Thanks,
+Michael
