@@ -1,81 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.238.129.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798777117;
-	b=WvJlWmWwQLaofNiT+36dOqYCUvAd9lMmmGr+vu9bsd0qSi/8a9M1mph7TKnNsSjYcZh0
-	 1WVatJojvuOLvUwYNaS/L3/RKX78H2PEplrTxKPPXfP/vfZJ3pCDFSH59OH1Y5Q7VVKL9
-	 KRoYUZvxAZWaYx4pyIvU3R1DVrBv/45wzFU176gKuA4JvJvpF0jrOExEynR5urHmfyWjG
-	 pcZKSIoDKLQ5rLaowzVBfC/Gt/oNQexTvjIRWaPyCZngL2miGVuTqdDeAB1sB9MJXYUBl
-	 jwbHl0VMtQ3dz00R57vrmBFul8UXW57yJQveAeYYesqxFgm8yQZiwLEujzwaHf4j9Ww==
+	t=1798797455;
+	b=M0LhR6tPVUGBMA+YrykAR0zoHVBxjPtGQDInWsGYi+NimHhHi1SOzd6zTXiJuVz7mxzB
+	 IS9eDRDFz3R7y0iRJnb/fWOf3wBBpnb6/3cGPSPy+emuJou3W96nuOH5XL/YpXnqqNqar
+	 DOOh072wt4Ahde/0KCdqggZQsIMmCgVSu2Gd+5KbskkwfmssK02O4m77CUMD1sVcLIoMF
+	 A4oNn0g8tCJhZtNJUEfbmpQHEW6YxV68N7erWIb9pZs2ofgshBr9pb7sjMylM+85RcFjr
+	 8rr3wHvEYcTP0V3ptzdQPc+ONf1fXyoFHk0qqJnidVfO8nHre/98xBLNNtdrENxrONA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798777117;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=7tWd8ZKHHMxv4zNbJqlJ/8wH3ElrnPJx5rydL80BESQ=;
-	b=ahXttKyT8FO6tp0MUuWOVwsgR5DHp//5g08tuNqIS4nF9lkzb/JLiLjTSxHyyCuvkusA
-	 D+QNF4YG/wa6Sv1lmHEnlKmX8cssJVY0RmAM4aCjCteBxuhFF2R+934zSnSopzsHwHnUw
-	 iRVdK9OWCtkF9Q0FRqrqGVE+6H/leW5mL12nCteX86qm7zIHOvStgootZHeBygXy4V+2Q
-	 /513ZZmyep512rhEuPC8Msxw1hY2cVOpPcFN/GUFkPaBM8VTvUtd+cyykIJJaXmF6U5p7
-	 MDfjV8xO/8805VKNf1hSuiVitWQOYng1MSNk9v4q4+mNiUUFdkeV/IWj3euzQORIdTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798797455;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=H9suXqgFucvhdYcyWhQ5S8D+MibdMl3YJSO/o4dXmbw=;
+	b=ET2rs2uM+kv8Fa2muSaz8cmH//sHbDeYXfkiW+toDD3MxLDilcb2K6E1KrxLWZ4dvigR
+	 +YTgRO+ntHSWcNneKXiIuwFmichPeJCOcihfU9bXh6lzGQU7l0Bxzt5xpC1hHrTbW7bSC
+	 jTQNs4sdXopCGhY4z8PH6XjaAEP2NJ2GBrHEeVQTJb5f2+XbXHJQWywEgaAsIGGkEux9W
+	 gnCtTG+lWCW8edVL6So/wlPusMVPldRY0+ux+dh5eEpdpW4PyzdjZLtrf+FiOImbsZ9aw
+	 +JRXuctPR/lpjOgszxGN1TVGZDtuUHMsSfBrUsIWTQw78nJ50c2yeY6jegVzk1ET5hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BPw0Wjie;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	dmarc=pass header.from=schinagl.nl;
+	spf=pass smtp.mailfrom=schinagl.nl;
+	dkim=fail reason="signature verification failed" header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=gxrw91SD;
+	arc=none smtp.remote-ip=185.238.129.13
+Received: from 7of9.schinagl.nl (7of9.schinagl.nl [185.238.129.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52B28606A683
-	for <linux-acpi@vger.kernel.org>; Fri,  1 Jan 2027 04:18:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52B28606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D00EB606A31F;
+	Fri,  1 Jan 2027 09:57:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D00EB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=schinagl.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=schinagl.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BPw0Wjie
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798777116; x=1830313116;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=7tWd8ZKHHMxv4zNbJqlJ/8wH3ElrnPJx5rydL80BESQ=;
-  b=BPw0Wjie1+Ykq1M407sHjedmEO0HwzD5CZOti3QL2Hn584u4HlcwpwMC
-   9kEgMly4OJsnufSU3qpe0bj1Mn7wJgobRtJWkfzuHj4YxRd41yp223tHT
-   uwkNj5js42h8f51O0oMXZj+iDknPF+Orom7QBtUnKmkDBgGFoC08E5QjK
-   2sXfq2nWc2nMXRXlYW2nY620DXJlybQwY/9pqrz/wZUVc/zBsuPjFl5DK
-   yIBzxqs/w1dwr0EPqJ+e1ii4acFXBueMOFAqiERUS0vte51jpnWm7sd9+
-   Yg94LhSPBOUA19WvZOun6vdRSuGl+Evv5LgX+SN7Q6SabIv4LJWeEMvYg
-   A==;
-X-CSE-ConnectionGUID: qqAAzOS8SUGRbfjGTI0h6A==
-X-CSE-MsgGUID: W9hEojXxSumLOtYNYNQvlg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7733006"
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="7733006"
-Received: from fmviesa002.fm.intel.com ([10.60.135.142])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 20:18:35 -0800
-X-CSE-ConnectionGUID: 97n7AOZZTyWrNwWBA8Ar8w==
-X-CSE-MsgGUID: cQh7HcMtRZyzCB4FqRew4g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
-   d="scan'208";a="17691039"
-Received: from lkp-server01.sh.intel.com (HELO 037ba506300c) ([10.239.97.150])
-  by fmviesa002.fm.intel.com with ESMTP; 31 Dec 2026 20:18:32 -0800
-Received: from kbuild by 037ba506300c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xjU62-000000002uX-0ykA;
-	Fri, 01 Jan 2027 04:18:30 +0000
-Date: Fri, 1 Jan 2027 12:18:21 +0800
-From: kernel test robot <lkp@intel.com>
-To: Chanwoo Park via B4 Relay <devnull+pcw1658.gmail.com@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Len Brown <lenb@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-acpi@vger.kernel.org,
-	Chanwoo Park <pcw1658@gmail.com>
-Subject: Re: [PATCH] ACPI: battery: fix signed 16-bit mA*mV power rate
- overflow
-Message-ID: <20270101121416.4P43Ftxy-lkp@intel.com>
-References: <20270101-acpi-battery-s16-mw-v1-1-2cc554f83c33@gmail.com>
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=schinagl.nl header.i=@schinagl.nl header.a=rsa-sha256 header.s=mail-9296dc5e header.b=gxrw91SD
+Received: from localhost (7of9.are-b.org [127.0.0.1])
+	by 7of9.schinagl.nl (Postfix) with ESMTP id 9A6F422E1A46;
+	Fri,  1 Jan 2027 10:57:32 +0100 (CET)
+X-Virus-Scanned: amavisd-new at schinagl.nl
+Received: from 7of9.schinagl.nl ([127.0.0.1])
+	by localhost (7of9.schinagl.nl [127.0.0.1]) (amavisd-new, port 10026)
+	with LMTP id Gtgxq9PHpjzY; Fri,  1 Jan 2027 10:57:32 +0100 (CET)
+Received: from dovecot.schinagl.nl (riley.are-b.org [10.2.12.48])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(Client CN "dovecot.schinagl.nl", Issuer "dovecot.schinagl.nl" (not verified))
+	by 7of9.schinagl.nl (Postfix) with ESMTPSA id AE89B22E1A43;
+	Fri,  1 Jan 2027 10:57:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=schinagl.nl; s=mail-9296dc5e;
+	t=1798797451;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=1OEQtbG6HdlW4ZeaNfpfrEzPYiRy+A5LCjdsaRnb51k=;
+	b=gxrw91SD9bmMsAXMCLzg/1K5zEVPImmLWwJDl5MhYqps+Nv/NOSk2fEcqIv3c+vhOB50da
+	F2L4K5O/Oo3El9/B05neoWVuBazp10HcW6UGVaU7hZG11Omli7SnfHOyqDaJ1qy9OimMs6
+	/FrJlRPb22Pnwk7jI3TjDSeS6GWEXTf86FhMtzUwadJbTlAejeKVIvQvgYapT9a30cnBJM
+	EfX7MhBVXves5P53ZFfiJ+p7j+xdICY4YcicEWyX1t4LzILqrVQCgEf12fqZXY/rPHGCuD
+	mFCsNn0B67/l9dnTG2YXP6TO94fGfYTV889nvKiqs8seNUfMlG/1bXsMkvPqnA==
+From: Olliver Schinagl <oliver+list@schinagl.nl>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Olliver Schinagl <oliver@schinagl.nl>,
+	Len Brown <lenb@kernel.org>,
+	linux-acpi@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] ACPI: sleep: Power off instead of S4 for hibernation on Macs
+Date: Fri,  1 Jan 2027 10:57:25 +0100
+Message-ID: <20270101095727.53114-1-oliver+list@schinagl.nl>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -85,120 +75,59 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20270101-acpi-battery-s16-mw-v1-1-2cc554f83c33@gmail.com>
+Content-Transfer-Encoding: quoted-printable
 
-Hi Chanwoo,
+From: Olliver Schinagl <oliver@schinagl.nl>
 
-kernel test robot noticed the following build errors:
+On Intel Macs, macOS hibernates by powering off (S5), not by entering
+ACPI S4. S4 on these machines does not power everything down the way S5
+does.
 
-[auto build test ERROR on f69035c81d74357401522b7e4275fa6d7f482a85]
+Do what macOS does: do not register the ACPI hibernation platform ops on
+x86 Macs, so hibernation ends with a regular power off. Resume is not
+affected, as it always starts from a cold boot.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Chanwoo-Park-via-B4-Relay/ACPI-battery-fix-signed-16-bit-mA-mV-power-rate-overflow/20270101-002225
-base:   f69035c81d74357401522b7e4275fa6d7f482a85
-patch link:    https://lore.kernel.org/r/20270101-acpi-battery-s16-mw-v1-1-2cc554f83c33%40gmail.com
-patch subject: [PATCH] ACPI: battery: fix signed 16-bit mA*mV power rate overflow
-config: x86_64-rhel-10.3 (https://download.01.org/0day-ci/archive/20270101/20270101121416.4P43Ftxy-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101121416.4P43Ftxy-lkp@intel.com/reproduce)
+Signed-off-by: Olliver Schinagl <oliver@schinagl.nl>
+---
+With S4, a MacBookPro12,1 keeps its Force Touch trackpad powered after
+hibernation; it keeps clicking on its own and draining the battery while
+the machine is supposedly off. With this patch the machine is fully off
+after hibernation and resume works as before.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20270101121416.4P43Ftxy-lkp@intel.com/
+Matching all Macs follows what macOS does on every Intel Mac.
 
-All errors (new ones prefixed by >>):
+The same result can be had from userspace by writing "shutdown" to
+/sys/power/disk (or HibernateMode=3Dshutdown in systemd's sleep.conf), bu=
+t
+that is a workaround every Mac user has to know about; the default
+should do the right thing.
 
-   drivers/acpi/battery.c: In function 'acpi_battery_get_state':
->> drivers/acpi/battery.c:743:36: error: 'ACPI_BATTERY_POWER_UNIT_MW' undeclared (first use in this function); did you mean 'ACPI_BATTERY_POWER_UNIT_MA'?
-     743 |         if (battery->power_unit == ACPI_BATTERY_POWER_UNIT_MW &&
-         |                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~
-         |                                    ACPI_BATTERY_POWER_UNIT_MA
-   drivers/acpi/battery.c:743:36: note: each undeclared identifier is reported only once for each function it appears in
+ drivers/acpi/sleep.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
+diff --git a/drivers/acpi/sleep.c b/drivers/acpi/sleep.c
+index 7c1fb5b..ee23998 100644
+--- a/drivers/acpi/sleep.c
++++ b/drivers/acpi/sleep.c
+@@ -20,6 +20,7 @@
+ #include <linux/acpi.h>
+ #include <linux/module.h>
+ #include <linux/syscore_ops.h>
++#include <linux/platform_data/x86/apple.h>
+ #include <asm/io.h>
+ #include <trace/events/power.h>
 
-vim +743 drivers/acpi/battery.c
+@@ -1058,6 +1059,10 @@ static void acpi_sleep_hibernate_setup(void)
+ 	if (!acpi_sleep_state_supported(ACPI_STATE_S4))
+ 		return;
 
-   695	
-   696	static int acpi_battery_get_state(struct acpi_battery *battery)
-   697	{
-   698		int result = 0;
-   699		acpi_status status = 0;
-   700		struct acpi_buffer buffer = { ACPI_ALLOCATE_BUFFER, NULL };
-   701	
-   702		lockdep_assert_held(&battery->property_lock);
-   703	
-   704		if (!acpi_battery_present(battery))
-   705			return 0;
-   706	
-   707		if (battery->update_time &&
-   708		    time_before(jiffies, battery->update_time +
-   709				msecs_to_jiffies(cache_time)))
-   710			return 0;
-   711	
-   712		status = acpi_evaluate_object_exclusive(battery->device->handle, "_BST", NULL, &buffer);
-   713		if (ACPI_FAILURE(status)) {
-   714			acpi_handle_info(battery->device->handle,
-   715					 "_BST evaluation failed: %s",
-   716					 acpi_format_exception(status));
-   717			return -ENODEV;
-   718		}
-   719	
-   720		result = extract_package(battery, buffer.pointer,
-   721					 state_offsets, ARRAY_SIZE(state_offsets));
-   722		battery->update_time = jiffies;
-   723		kfree(buffer.pointer);
-   724	
-   725		/* For buggy DSDTs that report negative 16-bit values for either
-   726		 * charging or discharging current and/or report 0 as 65536
-   727		 * due to bad math, or that negate the zero-extended 16-bit value
-   728		 * (0xfc5a becomes 0xffff03a6), which leaves the magnitude in the
-   729		 * low 16 bits and makes the rate negative.
-   730		 */
-   731		if (battery->power_unit == ACPI_BATTERY_POWER_UNIT_MA &&
-   732			battery->rate_now != ACPI_BATTERY_VALUE_UNKNOWN &&
-   733			((s16)(battery->rate_now) < 0 || battery->rate_now < 0)) {
-   734			battery->rate_now = abs((s16)battery->rate_now);
-   735			pr_warn_once(FW_BUG "(dis)charge rate invalid.\n");
-   736		}
-   737	
-   738		/* Some ECs (e.g. HP OmniBook 5 14-mh0xxx) report power in mW but
-   739		 * compute mA * mV from an unsigned 16-bit two's-complement mA reading,
-   740		 * producing bogus ~765 W spikes when the underlying signed 16-bit
-   741		 * current is negative.
-   742		 */
- > 743		if (battery->power_unit == ACPI_BATTERY_POWER_UNIT_MW &&
-   744		    battery->rate_now != ACPI_BATTERY_VALUE_UNKNOWN &&
-   745		    battery->voltage_now > 0 && battery->rate_now > 500000) {
-   746			u32 raw_ma = div_u64((u64)battery->rate_now * 1000 +
-   747					     battery->voltage_now / 2,
-   748					     battery->voltage_now);
-   749			if ((s16)raw_ma < 0) {
-   750				battery->rate_now = div_u64((u64)abs((s16)raw_ma) *
-   751							    battery->voltage_now,
-   752							    1000);
-   753				pr_warn_once(FW_BUG "(dis)charge power rate invalid (signed16 mA*mV).\n");
-   754			}
-   755		}
-   756	
-   757		if (test_bit(ACPI_BATTERY_QUIRK_PERCENTAGE_CAPACITY, &battery->flags)
-   758		    && battery->capacity_now >= 0 && battery->capacity_now <= 100)
-   759			battery->capacity_now = (battery->capacity_now *
-   760					battery->full_charge_capacity) / 100;
-   761		if (test_bit(ACPI_BATTERY_QUIRK_THINKPAD_MAH, &battery->flags) &&
-   762		    battery->power_unit && battery->design_voltage) {
-   763			battery->capacity_now = battery->capacity_now *
-   764			    10000 / battery->design_voltage;
-   765		}
-   766		if (test_bit(ACPI_BATTERY_QUIRK_DEGRADED_FULL_CHARGE, &battery->flags) &&
-   767		    battery->capacity_now > battery->full_charge_capacity)
-   768			battery->capacity_now = battery->full_charge_capacity;
-   769	
-   770		return result;
-   771	}
-   772	
++	/* Like macOS, power off (S5) after hibernation instead of using S4. */
++	if (x86_apple_machine)
++		return;
++
+ 	hibernation_set_ops(old_suspend_ordering ?
+ 			&acpi_hibernation_ops_old : &acpi_hibernation_ops);
+ 	sleep_states[ACPI_STATE_S4] =3D 1;
+--
+2.98.0
 
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
