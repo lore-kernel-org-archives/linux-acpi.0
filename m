@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=50.31.205.207
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798768014;
-	b=oOAeG3uW3Y41uyOcF0tLPKWQL2MYygyhZX8apo44rrD86Ngqc7FO6VdQHqmc6oG6d6Fz
-	 sQtYDJ3J+RlbiZSAp6eYR7wdZsivjCUG1BCotiaec4lsrAob6XgIaJtV8XHRIg1WelJpn
-	 zIeYAq1waCdW6bthfyJ9+ucSuR1MAXVXCTRpvE8KImO1Z5KYaGGrZMFwv+F6Lhzf5fylq
-	 gZUf0r30Z+FFaSqqnlOPdjZSmlN01YzvOVmHahy4lVMJ6WseT0z4eUmkAmQXA8O/DVBUz
-	 HaJgpnHXaju0YxK4LOsr4jrA6pZVhLcjCHb2ob0r98rYLssduVf82nyF3IBf4jRZj4Q==
+	t=1798777117;
+	b=WvJlWmWwQLaofNiT+36dOqYCUvAd9lMmmGr+vu9bsd0qSi/8a9M1mph7TKnNsSjYcZh0
+	 1WVatJojvuOLvUwYNaS/L3/RKX78H2PEplrTxKPPXfP/vfZJ3pCDFSH59OH1Y5Q7VVKL9
+	 KRoYUZvxAZWaYx4pyIvU3R1DVrBv/45wzFU176gKuA4JvJvpF0jrOExEynR5urHmfyWjG
+	 pcZKSIoDKLQ5rLaowzVBfC/Gt/oNQexTvjIRWaPyCZngL2miGVuTqdDeAB1sB9MJXYUBl
+	 jwbHl0VMtQ3dz00R57vrmBFul8UXW57yJQveAeYYesqxFgm8yQZiwLEujzwaHf4j9Ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798768014;
-	h=DMARC-Filter:X-KumoRef:DKIM-Signature:Received:DKIM-Signature:From:
-	 Date:Subject:Message-Id:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:Feedback-ID:X-Complaints-To:X-Job:X-PM-Message-Id:
-	 X-PM-RCPT:X-PM-Message-Options:MIME-Version:X-virtual-MTA:
-	 X-PM-MTA-Pool:Content-Type:Content-Transfer-Encoding;
-	bh=Rl2KHVO1LglwUKW0ZjKbCnXwPyxikuM1paTy0pmefsg=;
-	b=l0erJkcOMwEjalr05/JKW5SsLYUvLwoVWgBDJxl6vb4V311K/MyvHEO9UAJPrEYI4L7a
-	 8Xt9S1JBBR9ZIpka5F1CyH/0h2XzAvTfheeOK+vojAB0zgG5F+qeEPGRFigC7giRIqZ/G
-	 fxX4Gcig4Z98JYZrSXWwxeLUHAmWqjlbT1OZCKtqKLuKa3zk+vpAXsBBlYehiFdllTb+y
-	 aMTmFDNRpxjhAC84Bl+uTH9C7ahaAYmr4Z+E30jMugNKgI7x2NzxGmrQg0DXr5+dmGHen
-	 SZGDniuazEJF2+mNHI+rRYMY00BR3ZeniPGGPc+heBeQaxDLpjPr738azvzDwkoWnbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798777117;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=7tWd8ZKHHMxv4zNbJqlJ/8wH3ElrnPJx5rydL80BESQ=;
+	b=ahXttKyT8FO6tp0MUuWOVwsgR5DHp//5g08tuNqIS4nF9lkzb/JLiLjTSxHyyCuvkusA
+	 D+QNF4YG/wa6Sv1lmHEnlKmX8cssJVY0RmAM4aCjCteBxuhFF2R+934zSnSopzsHwHnUw
+	 iRVdK9OWCtkF9Q0FRqrqGVE+6H/leW5mL12nCteX86qm7zIHOvStgootZHeBygXy4V+2Q
+	 /513ZZmyep512rhEuPC8Msxw1hY2cVOpPcFN/GUFkPaBM8VTvUtd+cyykIJJaXmF6U5p7
+	 MDfjV8xO/8805VKNf1hSuiVitWQOYng1MSNk9v4q4+mNiUUFdkeV/IWj3euzQORIdTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=brokengadgets.io;
-	spf=pass smtp.mailfrom=pm-bounces.brokengadgets.io;
-	dkim=pass header.d=pm.mtasv.net header.i=@pm.mtasv.net header.a=rsa-sha256 header.s=pm20250806 header.b=CtFdyGhE;
-	dkim=pass header.d=brokengadgets.io header.i=ian-linuxml@brokengadgets.io header.a=rsa-sha256 header.s=20260408040707pm header.b=cxoX+ZVF;
-	arc=none smtp.remote-ip=50.31.205.207
-Received: from mta207-ab1.mtasv.net (mta207-ab1.mtasv.net [50.31.205.207])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BPw0Wjie;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BF12606A31F
-	for <linux-acpi@vger.kernel.org>; Fri,  1 Jan 2027 01:46:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BF12606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=brokengadgets.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm-bounces.brokengadgets.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52B28606A683
+	for <linux-acpi@vger.kernel.org>; Fri,  1 Jan 2027 04:18:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52B28606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pm.mtasv.net header.i=@pm.mtasv.net header.a=rsa-sha256 header.s=pm20250806 header.b=CtFdyGhE;
-	dkim=pass (1024-bit key, unprotected) header.d=brokengadgets.io header.i=ian-linuxml@brokengadgets.io header.a=rsa-sha256 header.s=20260408040707pm header.b=cxoX+ZVF
-X-KumoRef: eyJfQF8iOiJcXF8vIiwicmVjaXBpZW50IjoibGludXgtYWNwaUB2Z2VyLmtlcm5lbC5vcmcifQ=
-	=
-DKIM-Signature: v=1; a=rsa-sha256; d=pm.mtasv.net; s=pm20250806; c=relaxed/relaxed;
-	bh=Rl2KHVO1LglwUKW0ZjKbCnXwPyxikuM1paTy0pmefsg=;
-	h=from:to:subject:date:mime-version:content-type:sender:cc:date:message-id;
-	t=1798768013; x=1799372813;
-	b=CtFdyGhEuApuN+WfGeJV+3zHspYARzNY4JBj5o/PYWsVK+Cj6QL4aMYgvU2gNvR+Z5YJmkDlT
-	bt5+GAC4TNmOnXGl9Lt6xWxJOYPnxDqq71UHXhQByp3SnJEBaOsit8fqiU16MZqwFhjIz0unWIK
-	2nEQMh5XzlmAZQ19iRTTawGoiG37l7J1/FMkmxgRoPvN+Ssspx95gNKeP8CsQ98KpbH1ZNKUDMu
-	uGnyu5NADu2Ns5fmIl2uPlcBUDLxTtkhnZF7B0IbdyY/RHFWbatkeuVh4CH4cy5htynrKKs8sEE
-	ZAOJA3PJbzgvyT+e/uNCDd7ikdQXcQOvLXGSIkWbXD0w==;
-Received: from ip-172-26-23-94.us-east-2.compute.internal (172.26.23.94)
-  by production-pmta-useast2.internal.postmarkapp.com (KumoMTA 10.97.243.192) 
-  with ESMTP id 3845fb89058511f2b66902fff743b9cf for <linux-acpi@vger.kernel.org>;
-  Fri, 1 Jan 2027 01:46:53 +0000
-DKIM-Signature: v=1; a=rsa-sha256; d=brokengadgets.io; s=20260408040707pm;
-	c=relaxed/relaxed; i=ian-linuxml@brokengadgets.io; t=1798768013;
-	x=1798940813;
-	h=date:date:from:from:message-id:reply-to:sender:subject:subject:to:to:cc:
-	feedback-id:mime-version:content-type:content-transfer-encoding;
-	bh=Rl2KHVO1LglwUKW0ZjKbCnXwPyxikuM1paTy0pmefsg=;
-	b=cxoX+ZVFxlVD8N6ucdxyk8o1HWNyxXWRrJpoWr4mIhmFN8hdW+ZMNJIfwyqyaaTzoW/UE8LsHz9
-	PKUrQ0eITnuIKnjn0/MLbhJlGJ/8NJPFLx0Z0nCNnt6FSC8gTmbSMddVrSRqOEnepN9NSQywJ9255
-	+Jz48ii26QUOQLkFUZ8=
-From: Ian Trentshire <ian-linuxml@brokengadgets.io>
-Date: Fri, 01 Jan 2027 01:46:52 +0000
-Subject: [RFC PATCH] ACPI: EC: Log AML query evaluation failures
-Message-Id: <98aa028e-969a-4d19-93f6-192aa9ea1304@mtasv.net>
-To: rafael@kernel.org
-Cc: lenb@kernel.org, linux-acpi@vger.kernel.org
-X-Mailer: git-send-email 2.56.1
-X-Developer-Signature: v=1; a=openssh-sha256; t=1798767888; l=3495; i=ian-linuxml@brokengadgets.io; s=linuxml; h=from:subject; bh=Oq1/ENzVWRhd5PzEQHDXn7jW63pI4tmaqeAD/kxID/U=; b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAgOfQMPL59JvOnii89ST5yMg2yp3tvH ykw/mgxmjcSSIkAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA QJ1Zb5wjA78i5lO0hfyvps1gjThryMbvbzHVX/+E4bG5TeD5O81ydwYt/cmZ0u7k/51lW/baKqS mxq9iyqPyVA8=
-X-Developer-Key: i=ian-linuxml@brokengadgets.io; a=openssh; fpr=SHA256:n3wOBvGgWZ5NPlv9uTYVk6ruJO8qOUcW0RjvKyZ7S10
-Feedback-ID: s18830016-_:s18830016:a502405:postmark
-X-Complaints-To: abuse@postmarkapp.com
-X-Job: 502405_18830016
-X-PM-Message-Id: 98aa028e-969a-4d19-93f6-192aa9ea1304
-X-PM-RCPT: |bTF8NTAyNDA1fDE4ODMwMDE2fGxpbnV4LWFjcGlAdmdlci5rZXJuZWwub3Jn|
-X-PM-Message-Options: v1;2.F3RPUQpW4_wV4QwPNw1kqA.PpWh7iNcN-j1DbE84AVzSnEsltanvvGxjQ9pgMU1p3VgJHPvRn4K2geYjd6EljHFKIikhg1W5gpIYveekXUgRbGMLajIFtKjZgbevf95yAOQnxoK4svJPd1QeklCS_Q-iW77xEDl5iOXKYm7tHKZ-UsKEecmyn1qdOJjWuI6yOLz9JfRLh8QIG0lcbIv_JcI
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BPw0Wjie
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798777116; x=1830313116;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=7tWd8ZKHHMxv4zNbJqlJ/8wH3ElrnPJx5rydL80BESQ=;
+  b=BPw0Wjie1+Ykq1M407sHjedmEO0HwzD5CZOti3QL2Hn584u4HlcwpwMC
+   9kEgMly4OJsnufSU3qpe0bj1Mn7wJgobRtJWkfzuHj4YxRd41yp223tHT
+   uwkNj5js42h8f51O0oMXZj+iDknPF+Orom7QBtUnKmkDBgGFoC08E5QjK
+   2sXfq2nWc2nMXRXlYW2nY620DXJlybQwY/9pqrz/wZUVc/zBsuPjFl5DK
+   yIBzxqs/w1dwr0EPqJ+e1ii4acFXBueMOFAqiERUS0vte51jpnWm7sd9+
+   Yg94LhSPBOUA19WvZOun6vdRSuGl+Evv5LgX+SN7Q6SabIv4LJWeEMvYg
+   A==;
+X-CSE-ConnectionGUID: qqAAzOS8SUGRbfjGTI0h6A==
+X-CSE-MsgGUID: W9hEojXxSumLOtYNYNQvlg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7733006"
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="7733006"
+Received: from fmviesa002.fm.intel.com ([10.60.135.142])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 31 Dec 2026 20:18:35 -0800
+X-CSE-ConnectionGUID: 97n7AOZZTyWrNwWBA8Ar8w==
+X-CSE-MsgGUID: cQh7HcMtRZyzCB4FqRew4g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,139,1794902400"; 
+   d="scan'208";a="17691039"
+Received: from lkp-server01.sh.intel.com (HELO 037ba506300c) ([10.239.97.150])
+  by fmviesa002.fm.intel.com with ESMTP; 31 Dec 2026 20:18:32 -0800
+Received: from kbuild by 037ba506300c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjU62-000000002uX-0ykA;
+	Fri, 01 Jan 2027 04:18:30 +0000
+Date: Fri, 1 Jan 2027 12:18:21 +0800
+From: kernel test robot <lkp@intel.com>
+To: Chanwoo Park via B4 Relay <devnull+pcw1658.gmail.com@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Len Brown <lenb@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-acpi@vger.kernel.org,
+	Chanwoo Park <pcw1658@gmail.com>
+Subject: Re: [PATCH] ACPI: battery: fix signed 16-bit mA*mV power rate
+ overflow
+Message-ID: <20270101121416.4P43Ftxy-lkp@intel.com>
+References: <20270101-acpi-battery-s16-mw-v1-1-2cc554f83c33@gmail.com>
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -85,89 +85,120 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-virtual-MTA: mta207-ab1
-X-PM-MTA-Pool: transactional-3
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20270101-acpi-battery-s16-mw-v1-1-2cc554f83c33@gmail.com>
 
-The EC query worker currently discards the result of AML method
-evaluation. The existing started and stopped debug messages describe
-the work item lifetime, but a stopped message does not indicate whether
-the evaluation succeeded.
+Hi Chanwoo,
 
-On an MSI Delta 15 running Linux 6.18.71, a retained trace has ten
-instances of query 0x9a being scheduled, followed by a SystemCMOS
-region handler error and an AE_NOT_EXIST abort of _Q9A. For example
-(hostname and pointer token redacted):
+kernel test robot noticed the following build errors:
 
-[28846.111085] ACPI: EC: Query(0x9a) scheduled
-[28846.120556] ACPI Error: No handler for Region [VRTC] (redacted) [SystemC=
-MOS] (20250807/evregion-131)
-[28846.120651] ACPI Error: Aborting method \_SB.PCI0.SBRG.EC._Q9A due to pr=
-evious error (AE_NOT_EXIST) (20250807/psparse-543)
+[auto build test ERROR on f69035c81d74357401522b7e4275fa6d7f482a85]
 
-Capture the returned acpi_status in the AML branch of the worker.
-Log failed evaluations with the query number and ACPICA exception
-name through the existing event debug facility. This provides a
-query-specific diagnostic without changing evaluation count, handling,
-callbacks, or workqueue lifetime.
+url:    https://github.com/intel-lab-lkp/linux/commits/Chanwoo-Park-via-B4-Relay/ACPI-battery-fix-signed-16-bit-mA-mV-power-rate-overflow/20270101-002225
+base:   f69035c81d74357401522b7e4275fa6d7f482a85
+patch link:    https://lore.kernel.org/r/20270101-acpi-battery-s16-mw-v1-1-2cc554f83c33%40gmail.com
+patch subject: [PATCH] ACPI: battery: fix signed 16-bit mA*mV power rate overflow
+config: x86_64-rhel-10.3 (https://download.01.org/0day-ci/archive/20270101/20270101121416.4P43Ftxy-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101121416.4P43Ftxy-lkp@intel.com/reproduce)
 
-Tested against the ACPI maintainer tree at
-2e13bf5f7450a05370abd83c2518b83e6ff698b2 (Linux 7.4-rc6):
-compiled drivers/acpi/ec.o with and without CONFIG_DYNAMIC_DEBUG;
-booted baseline and patched minimal kernels in QEMU. A test-only
-fixture dispatched the real EC query worker against actual AML.
-An unhandled SystemCMOS region returned AE_NOT_EXIST, and a divide
-by zero returned AE_AML_DIVIDE_BY_ZERO. The patched worker emitted
-the corresponding query diagnostics only when debug was enabled.
-A successful AML method and a registered C callback completed
-unchanged, with all query work drained. Additional object builds
-on x86-32 and arm64 and Sparse checks passed. The QEMU test also
-passed with SMP/PREEMPT/lockdep, on a uniprocessor configuration,
-and on linux-next (next-20261229).
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101121416.4P43Ftxy-lkp@intel.com/
 
-The same logging change, backported to Linux 6.18.71, was also
-exercised on the MSI Delta 15. Two naturally occurring 0x9a queries
-produced the new query-specific AE_NOT_EXIST diagnostic, and an
-ordinary 0xa1 query completed without a failure diagnostic.
+All errors (new ones prefixed by >>):
 
-This doesn't change SystemCMOS handler scope or the underlying AML
-and is not a proposed fix for the firmware error itself.
+   drivers/acpi/battery.c: In function 'acpi_battery_get_state':
+>> drivers/acpi/battery.c:743:36: error: 'ACPI_BATTERY_POWER_UNIT_MW' undeclared (first use in this function); did you mean 'ACPI_BATTERY_POWER_UNIT_MA'?
+     743 |         if (battery->power_unit == ACPI_BATTERY_POWER_UNIT_MW &&
+         |                                    ^~~~~~~~~~~~~~~~~~~~~~~~~~
+         |                                    ACPI_BATTERY_POWER_UNIT_MA
+   drivers/acpi/battery.c:743:36: note: each undeclared identifier is reported only once for each function it appears in
 
-Tooling disclosure: I used ChatGPT/Codex to analyze the worker,
-prepare the patch and draft rationale, and construct the isolated
-Kbuild/QEMU/ACPICA reproduction and verification. I have reviewed
-the patch and its rationale, approve their content, and take
-responsibility for this submission.
 
-Signed-off-by: Ian Trentshire <ian-linuxml@brokengadgets.io>
+vim +743 drivers/acpi/battery.c
 
----
- drivers/acpi/ec.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+   695	
+   696	static int acpi_battery_get_state(struct acpi_battery *battery)
+   697	{
+   698		int result = 0;
+   699		acpi_status status = 0;
+   700		struct acpi_buffer buffer = { ACPI_ALLOCATE_BUFFER, NULL };
+   701	
+   702		lockdep_assert_held(&battery->property_lock);
+   703	
+   704		if (!acpi_battery_present(battery))
+   705			return 0;
+   706	
+   707		if (battery->update_time &&
+   708		    time_before(jiffies, battery->update_time +
+   709				msecs_to_jiffies(cache_time)))
+   710			return 0;
+   711	
+   712		status = acpi_evaluate_object_exclusive(battery->device->handle, "_BST", NULL, &buffer);
+   713		if (ACPI_FAILURE(status)) {
+   714			acpi_handle_info(battery->device->handle,
+   715					 "_BST evaluation failed: %s",
+   716					 acpi_format_exception(status));
+   717			return -ENODEV;
+   718		}
+   719	
+   720		result = extract_package(battery, buffer.pointer,
+   721					 state_offsets, ARRAY_SIZE(state_offsets));
+   722		battery->update_time = jiffies;
+   723		kfree(buffer.pointer);
+   724	
+   725		/* For buggy DSDTs that report negative 16-bit values for either
+   726		 * charging or discharging current and/or report 0 as 65536
+   727		 * due to bad math, or that negate the zero-extended 16-bit value
+   728		 * (0xfc5a becomes 0xffff03a6), which leaves the magnitude in the
+   729		 * low 16 bits and makes the rate negative.
+   730		 */
+   731		if (battery->power_unit == ACPI_BATTERY_POWER_UNIT_MA &&
+   732			battery->rate_now != ACPI_BATTERY_VALUE_UNKNOWN &&
+   733			((s16)(battery->rate_now) < 0 || battery->rate_now < 0)) {
+   734			battery->rate_now = abs((s16)battery->rate_now);
+   735			pr_warn_once(FW_BUG "(dis)charge rate invalid.\n");
+   736		}
+   737	
+   738		/* Some ECs (e.g. HP OmniBook 5 14-mh0xxx) report power in mW but
+   739		 * compute mA * mV from an unsigned 16-bit two's-complement mA reading,
+   740		 * producing bogus ~765 W spikes when the underlying signed 16-bit
+   741		 * current is negative.
+   742		 */
+ > 743		if (battery->power_unit == ACPI_BATTERY_POWER_UNIT_MW &&
+   744		    battery->rate_now != ACPI_BATTERY_VALUE_UNKNOWN &&
+   745		    battery->voltage_now > 0 && battery->rate_now > 500000) {
+   746			u32 raw_ma = div_u64((u64)battery->rate_now * 1000 +
+   747					     battery->voltage_now / 2,
+   748					     battery->voltage_now);
+   749			if ((s16)raw_ma < 0) {
+   750				battery->rate_now = div_u64((u64)abs((s16)raw_ma) *
+   751							    battery->voltage_now,
+   752							    1000);
+   753				pr_warn_once(FW_BUG "(dis)charge power rate invalid (signed16 mA*mV).\n");
+   754			}
+   755		}
+   756	
+   757		if (test_bit(ACPI_BATTERY_QUIRK_PERCENTAGE_CAPACITY, &battery->flags)
+   758		    && battery->capacity_now >= 0 && battery->capacity_now <= 100)
+   759			battery->capacity_now = (battery->capacity_now *
+   760					battery->full_charge_capacity) / 100;
+   761		if (test_bit(ACPI_BATTERY_QUIRK_THINKPAD_MAH, &battery->flags) &&
+   762		    battery->power_unit && battery->design_voltage) {
+   763			battery->capacity_now = battery->capacity_now *
+   764			    10000 / battery->design_voltage;
+   765		}
+   766		if (test_bit(ACPI_BATTERY_QUIRK_DEGRADED_FULL_CHARGE, &battery->flags) &&
+   767		    battery->capacity_now > battery->full_charge_capacity)
+   768			battery->capacity_now = battery->full_charge_capacity;
+   769	
+   770		return result;
+   771	}
+   772	
 
-diff --git a/drivers/acpi/ec.c b/drivers/acpi/ec.c
---- a/drivers/acpi/ec.c
-+++ b/drivers/acpi/ec.c
-@@ -1154,10 +1154,16 @@
-=20
- 	ec_dbg_evt("Query(0x%02x) started", handler->query_bit);
-=20
--	if (handler->func)
-+	if (handler->func) {
- 		handler->func(handler->data);
--	else if (handler->handle)
--		acpi_evaluate_object(handler->handle, NULL, NULL, NULL);
-+	} else if (handler->handle) {
-+		acpi_status status;
-+
-+		status =3D acpi_evaluate_object(handler->handle, NULL, NULL, NULL);
-+		if (ACPI_FAILURE(status))
-+			ec_dbg_evt("Query(0x%02x) AML evaluation failed: %s",
-+				   handler->query_bit, acpi_format_exception(status));
-+	}
-=20
- 	ec_dbg_evt("Query(0x%02x) stopped", handler->query_bit);
-=20
-
-base-commit: 2e13bf5f7450a05370abd83c2518b83e6ff698b2
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
