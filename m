@@ -1,47 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798806488;
-	b=raCFW6F/f4ZQfECL6OKbtEKXTa8qUTkKIQ5FuwXg1l0LH6O4XHQ87KjjrTbaFG0F/p6z
-	 m4JVrTYo5WoNMRyQhsTJ/9Ez/XGn59S3eOT/lclQonetrgm6njTdyQjlqmpZfWunnhylW
-	 ST8qG7/cU9tIKPR2uxX/1CEKHkv8hP3q/Jimm3W7fv6KqWOidSfmaUMUyQCM9hzDC3hTG
-	 ypauyNDysmP3TtTct324PGe//eCxNk8z/ShUQIB7TMEDpxWloS6ZVyb8qeLVrc8kAxq6C
-	 rsXAgKa9SS2rWGj6SxxgjzqbjwvMvUQrWEck72cI7EDv0VKG0qYXsUjQy/lzvyT7klw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798806488;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Djkfk3Y+/QX0SJ2nUAhDIh+kDurXG1jXEQaUWazPJSs=;
-	b=bXF1URInZYGLqE4wwlmOaRgWaoamxWkGr1qV+KmW6tMc6lkrX93bay8XZlD+AphMDKsS
-	 Vtha7/a144EucAu/Sr8/p9/yEGWLPNC7wdnbx3koDwARaBD9cfitE9ArpB2FjL+bGy3zI
-	 Iuwgt4PWHYa2bly1yTN/ymY3DBIyw10nuUCLjzmB07/sUkD9rxnO9SAQvBKPpXkisp3S8
-	 PhXehXsTkKCOTMdBEWbuRbMrwugwMcqb2zw9Cikc32EqfEhvBk4DSa/IWv/lPuxj7zoYJ
-	 7VrSPptZ8ubXuJfoFHMR0v/kvpT5diI1evicPyqTZOPJXzrW66Hstvi6gsVVtfyCDzA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTe3ohoz;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798808266;
+	b=O4FDLZHrdONGCqplRnHl+N8IrZgJZlSm9DSgeCV5EEi5yZ69N7tEcI1iTtF3bQ4GiIyr
+	 FDe1YCcfCBSxD3lDH6d7QeojR2U9xVqVlI5MUzkcUKPIP3A+95XbD3q28tCtdbZtxNcsB
+	 M+CFooHkrzRjHMwtq+/3mwCLRbqWKLICE/PUiknHct3hfJcKUFvY2LBrfSThFEdW21vkh
+	 idk/lR2OkvOF/VBIwzkB0MclG330yqWzwtDzEJ8aMlWtH10Qg14wW48MFO1aGQ3g0Dq/i
+	 PCCs8Wc0QnjlgbbryJnFolrwwOC6YC56iu4Xbs43OPHiDj08+WN/yi5YzkG71yltjHw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798808266;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=07Q+Z99IALQbKrOy29bQFr4FxVf70ZAdeTEKSVHS77s=;
+	b=AaIcsitYczSXui1Cfm75STU/JXzivt9Z6IjtwfLGiRz24IhbUK7bJsiD64osFiN5axV8
+	 3fXA0G4u4dA+hWQ3pwrUV2NiXgiAUQ6zLE0lmo9aZU398w6+KFZMIVhKnnf5R3yymWkOH
+	 ZqlRoB4FmWPkkqWVjVkPQeijKtS4jCSMHPYEMMaXvx+1rkscjbyM8Ra5kdeXmlOCezR5o
+	 yLLGvOKOt2+ac7T2Wczu87qf9Ir5tneLWOjdfpVjHEFAAr9WKXWKdtP0w83MdjV1Q8zax
+	 zFoGrABNDVEV4xHxC3NE1DOse0TXDfglaEloZMZypMGgxcO1qQpRj30qDmtqNxh8GKg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niEytztq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C84606A31F;
-	Fri,  1 Jan 2027 12:28:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95999606A31F;
+	Fri,  1 Jan 2027 12:57:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTe3ohoz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5CAB1F000C4;
-	Fri,  1 Jan 2027 12:28:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niEytztq
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798808266;
+	b=0L1dC4B4DxeS+jsbxqHUZ5kuL+7pZKpwpnT8RriW7CicLhS1IDx/JG7Mh2Ue8H4gmHHt
+	 02GXyW7ym1WFu71BcazC9fSApIOcinhBGS1GalehkcZsAX7rR7f6fq3jCL+ain0jM+V1M
+	 piDja4yjAq6ftbQeXxbrC7dcV/4lIK62No49Y7n0JkkHsxnyXI5bP2++5sh7duCUQqktu
+	 KSONggKm/V4ky/h/213v+27VTzSTV0tzXScaVvn7zPd07YuxFNfY6bBOLUl8kDrfq4hVr
+	 Zys7xpWUo+hIdIjB4pReUglqOD2D5QVtDBoF8D0hZ5lyIaHdvUPVMV6mDh5kS/k3JnQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798808266;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=07Q+Z99IALQbKrOy29bQFr4FxVf70ZAdeTEKSVHS77s=;
+	b=rc2ehObGJM9wo8vBYkpzWPX+76H5/YeAnw15MDiWcqWAt9+GKBPKSjkGxiaWJPHeij82
+	 NwIk65+vUd9b4+BKKQEPlC1iX20BrQGQH3vHqf4LljeEWlDGHsLWp1EMfYQTUNLMvUp3C
+	 HReHPogH4/rZ7oPQTc4vJFtX5UwYowpWn+ZPafe0y+VLeAQ1eJcYP1fLY6cHP3PJnxL3T
+	 RHCmbGC7yWn7KeuH/JTD/jXsYOBAFG61pmeBWQgiXhy/obBdzuG5ia6pAUWiCSLnZFAlD
+	 2iHcjCkcPxLn0Ww++XI4fd6EJx534YlLxZzaAn4ylRkEVdzwbUddRYzP7DItDnREA/g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id BD4DB1F000C4;
+	Fri,  1 Jan 2027 12:57:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798806488;
-	bh=Djkfk3Y+/QX0SJ2nUAhDIh+kDurXG1jXEQaUWazPJSs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=VTe3ohozN/FGn5+jpqlMm7HsebZGo0in00yIr72qu6SmSrWG91Vn5pdguUKtXBpMB
-	 KnqxlXOtXoOxr1dv8GccB5lgBVtv8gypb3uwch5o3uDHXMI/atUbHSDbJoeUsqwV5n
-	 dPpvjk4X7nGqc4lfUTt8Zk1dYCMnIkt8lLDBhTqCB2n3mbYEYEirpPrnOhpduK9SuC
-	 9VNrAJ42E0lzAFFBVetEkJA+h4tUGr072ibn7qlFjc64qseVwbEC9VBXZs6+wDQLei
-	 s4uxVD6R25xhNNMcmwpvpaHZhF3DMErQjNRHoeSVrqzcU2G9Y2X0QnQ1Ymji05RNdM
-	 07bxfGM9SxakQ==
-Message-ID: <fda2be1c-28a2-4de7-afa5-6e6b9679fbda@kernel.org>
-Date: Fri, 1 Jan 2027 13:28:04 +0100
+	s=k20260515; t=1798808266;
+	bh=07Q+Z99IALQbKrOy29bQFr4FxVf70ZAdeTEKSVHS77s=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=niEytztqNWjoFdnaoK+p6u1PEnWbjWoE5zmJKnaVC2WKCME9bNp09UPcKukGs7UGd
+	 UAmYMepmVTjfNPXg8x8io4mS0qrl9HjqBeX1exGHARlZbZLKxz8M6fkWlnnSFNS2wf
+	 E+SywS4bMGk3KIzq16Q5gSBF4Lf9JnmMYkZXxcEwcCxenOUNI4mhDc3tjM2CLTPB2D
+	 iFO39AdRQwM5ejmSHrqL/zuN+1WKeV3KxfGsAMBiqaNxUNNeGjSZGcMwItcHINtENM
+	 StIDwr/rrw+Rq3/DoudiT+vBqSIM1/i7aNXnRG3CO6PBysODQJqafeFATnImDhBVZW
+	 7/xWYcRq8MLOg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 42BEA55090;
+	Fri,  1 Jan 2027 12:57:45 +0000 (UTC)
+From: Yaqoub Dabyaza via B4 Relay <devnull+24bit192khz.proton.me@kernel.org>
+Date: Fri, 01 Jan 2027 12:57:40 +0000
+Subject: [PATCH] ACPI: battery: Do not call a battery with unknown design
+ capacity full
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -51,71 +83,78 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 3/3] platform/x86: x86-android-tablets: Add Yoga Book
- haptics
-To: Maurizio Casciano <mauriziocasciano7@gmail.com>,
- ilpo.jarvinen@linux.intel.com, rafael@kernel.org
-Cc: linux-acpi@vger.kernel.org, platform-driver-x86@vger.kernel.org,
- lenb@kernel.org, i@rong.moe, dmitry.torokhov@gmail.com, jekhor@gmail.com,
- andriy.shevchenko@linux.intel.com, bartosz.golaszewski@oss.qualcomm.com,
- dakr@kernel.org
-References: <20261229231729.1593026-5-mauriziocasciano7@gmail.com>
- <20261229231729.1593026-8-mauriziocasciano7@gmail.com>
- <7535d3ca-39c7-45a3-9d86-a91298a0edca@kernel.org>
- <CAO7O_xgmx1QuC5KOShJL9YdXa_86UfvAz8-T_sjCUB4AO-ON2w@mail.gmail.com>
-From: Hans de Goede <hansg@kernel.org>
-Content-Language: en-US, nl
-In-Reply-To: <CAO7O_xgmx1QuC5KOShJL9YdXa_86UfvAz8-T_sjCUB4AO-ON2w@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-battery-full-v1-1-11f53513a419@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QrCMAxFf2Xk2UAzlIG/Ij40Xeois0rTDWXs3
+ 2318VzuORuYZBWDc7dBllVNn6kCHToIk083QR0rQ+/6wZEjZF+K5A/GZZ5RZDzSQCeOxFCVV5a
+ o71/ucv2zLXyXUFqjPdibIGefwtSmh7dag33/AowRPFSJAAAA
+X-Change-ID: 20270101-battery-full-eed41715bf1b
+To: rafael@kernel.org
+Cc: linux-kernel@vger.kernel.org, lenb@kernel.org, 
+ linux-acpi@vger.kernel.org, Yaqoub Dabyaza <24bit192khz@proton.me>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798808264; l=1999;
+ i=24bit192khz@proton.me; s=24bit; h=from:subject:message-id;
+ bh=lvFojRzSICBe9wxEH0fQte8UlI4zz9H2lZnkrvsZkKQ=;
+ b=qwFQRIsc231/BIi15ArzISH0+7gT4dyKk6+W67uIV66eIABYwvkOhszT0DP6xpnv46xCfa6oy
+ 3Mikpb6eo8FB+t5hBcIZI7mXHNpZ/8pinMPjEY6IGP+FNvBpdgcksg9
+X-Developer-Key: i=24bit192khz@proton.me; a=ed25519;
+ pk=s2P2PdTm+lEwqqr+WIyy3Z8WFGguaY7NAOn0x8bVLy8=
+X-Endpoint-Received: by B4 Relay for 24bit192khz@proton.me/24bit with
+ auth_id=2074
+X-Original-From: Yaqoub Dabyaza <24bit192khz@proton.me>
+Reply-To: 24bit192khz@proton.me
 Content-Transfer-Encoding: 7bit
 
-Hi,
+From: Yaqoub Dabyaza <24bit192khz@proton.me>
 
-On 31-Dec-26 14:55, Maurizio Casciano wrote:
-> Hi Hans,
-> 
-> Thanks. I dropped the DMI change, set .gpiochip_type to
-> X86_GPIOCHIP_CHERRYVIEW and added both motors to the existing X91
-> I2C client array. I tested this with the reviewed supplier fix and
-> your ACPI patch. Both motors and the fuel gauge worked on the X91L
-> after suspend and resume.
-> 
-> I also saw two failures in KVM with mock providers:
-> 
-> - If I2C4 is absent at probe, registering the second motor fails and
->   the common cleanup removes the gauge on I2C1. With the original
->   board driver on the same kernel the gauge stays registered.
+If the charge is not equal to the last full charge, acpi_battery_is_full()
+falls back to "design capacity <= current capacity". A design capacity
+that the firmware does not know is 0xffffffff, which is -1 in the int it
+is stored in and thus less than any charge. A design capacity of 0 is
+less than any charge as well. The battery is then reported as "Full" at
+every charge level as soon as it is idle.
 
-i2c-clients getting unregistered if a bus is missing happens on all
-x86-android-tabelts supported devices which register i2c-client on
-multiple busses in practice this is not a concern because the busses
-are always there. If for some reason a bus is missing there is
-something seriously broken and there are bigger problems than
-the missing fuel-gauge.
+Use the fallback only with a valid design capacity.
 
-> - If a GPIO provider binds after board setup, both motors initially
->   work. After unloading x86_android_tablets, the corresponding node
->   remains registered and the first reload fails with -EEXIST.
+Seen on a ThinkPad X380 Yoga with coreboot. Reproduced in QEMU with an
+SSDT that describes an idle battery at 49 %: if the design capacity is
+0xffffffff or 0, the status is "Full" without this patch and "Not
+charging" with it. The status of batteries with a valid design capacity
+does not change, also if the charge is over the design capacity.
 
-We already concluded that the GPIO provider Kconfig option should
-be changes from "tristate" to "bool" so that it is always builtin,
-so the GPIO provider can never register later. So this is also
-not a problem.
+The problem was found, and the fix, the test and this text were written,
+with the help of an AI coding assistant (Claude Code).
 
-> I haven't seen either failure during normal startup on the tablet.
-> Would you prefer to keep the board patch as described.
+Fixes: 2835f327bd12 ("ACPI: battery: Accept charges over the design capacity as full")
+Signed-off-by: Yaqoub Dabyaza <24bit192khz@proton.me>
+---
+The patch is based on Linus' tree of 1 January 2027.
+---
+ drivers/acpi/battery.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Yes I would prefer to keep the board patch as described. As for
-investigating the errors. If things work correctly with the GPIO
-provider builtin then everything is ok.
+diff --git a/drivers/acpi/battery.c b/drivers/acpi/battery.c
+index ab1a7a0db..cac9e7c53 100644
+--- a/drivers/acpi/battery.c
++++ b/drivers/acpi/battery.c
+@@ -175,7 +175,8 @@ static bool acpi_battery_is_full(struct acpi_battery *battery)
+ 		return true;
+ 
+ 	/* fallback to using design values for broken batteries */
+-	return battery->design_capacity <= battery->capacity_now;
++	return ACPI_BATTERY_CAPACITY_VALID(battery->design_capacity) &&
++	       battery->design_capacity <= battery->capacity_now;
+ }
+ 
+ static int acpi_battery_is_charged(struct acpi_battery *battery)
 
-If x86_android_tablets unload + reload does not work with the GPIO
-provider builtin, I wonder if the problem is being caused by patch
-1/3 since last time I checked this on another board it worked fine.
+---
+base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+change-id: 20270101-battery-full-eed41715bf1b
 
-Regards,
-
-Hans
+Best regards,
+--  
+Yaqoub Dabyaza <24bit192khz@proton.me>
 
 
