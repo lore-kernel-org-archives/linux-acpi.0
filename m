@@ -1,106 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798835442;
-	b=dI/ElhwanThb2ZNMBN2JIxuy6/AbAUsAvOs/3yQazjs5HCPMZl/jw5f9l+TpqZHhd15d
-	 jTl+4fwi7oK5WL1VEj1oI70mp7nGqSFmGcKt5PnHVQAdPP+nqi3v2NeXfvbqaf+gHEESN
-	 vcbaxu8TohZhHTkLpkwcxpMDWTYxj++W8nJbgIgl0hgJXBqYi8VnNRxzmLYvUczGiYls9
-	 01GH/Z9ry87sz6oBOZn5FIwZ9FpiEEuzD0DbOgXnu4LBIMzYN1QrYaTN7nt3RufCjMS43
-	 rhYSwn0AwHqALiokqIKVjmDzGb2M5id1LTY4bngWPSnCvZoVkF7by5cHvtMm9zb1SDw==
+	t=1798840290;
+	b=EPSOd4vBjo+Yn5En1hveXy6dR+78QQKISufjDmVx9/u4wZH3Ba4PrGld67TrjXFi/8Um
+	 Uo4vju184ZR3ciZS8lEfH36k3HHm+l0Yd0zN7Lep4jFnnGtJReVaqbsWWtVlp1LjeUXdt
+	 s6lgeq/3Mfc64s7KQfs/YN/c7QXaOMrrGFxGYDXKySmn9hlrG+i6C0nJCL08K7JlnZOKb
+	 jrQ4RWjt0Nq3RgaJhIcZjMQdNXcemtLTvW5L2dAIlx4mSwhohxKroMoDERsSoRpkN0xU/
+	 8dBpNGRNMwcqABl0cEGA0MHT/IqNsbGJSk0pu8hZ89Bido6Rfu2sZEaUyuuXY7ah/yA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798835442;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798840290;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Yay1QOWBsD3UrjnO2k+AnloDVEgE8QHlPqqE/sjH6P4=;
-	b=k+uWC+8HDZBxLF1hir5gqF33U8FPE6Vj/Q09OI3KuYEv/mr39NQMVNftyVV5cRTpOfwL
-	 PyYWgafHHdj75+XoDBy2UpUHUY5hfER/cXizCJ0fFHEUs1VO/K9usTFNWn7bYTtea+qqo
-	 gNHN+jzl3tgW3qOtHbof2v8pB2zdsMcuKN+9OYlpuGWZKIiJgZm/T57hUy6DwbNKKmZhn
-	 fSnW259fBrbjG7J6QorXvZtkZ3PKBP0Az0akXqSWEjaEpBOWXAlbOB7wbdZTrNerkceFE
-	 sEL12gtEPyWqPm9+6wJDOw6jVf3DjPvYZcH2ieB3LLICncvxz0nypQnof/9Le9DF82A==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=cDzTj8rmbHz1JNFZS+3zl+5YqAFDRyoF88tv5HEAguk=;
+	b=aGvH8M9qyERgZ8978+NFkvJzdKW5Uh3gF5dl/ayJ2SkDYCXEIYSAUjIKY5hB9Ucet3Kz
+	 eeShwOUREk7u7T6MkpVRYCCufS4yrrV7mrbHQmEQxjZrbx048M/3ILpZwgq9keew32ZEG
+	 ji1OmH4xeU1R9v1oxVz3saiviDSWRIYFeFVxSI6U8BASDXvvomgsDLNgJlpqL8Yy21zx0
+	 7KUDdsw1r4qbS5WDEOga4xZ4SJg9WhSVQ03Crmhndykv++YlKJJc4Z7bLlNXJ0ePYeYhI
+	 dApVLb2w4Z18TyjvFrfyOyndDCuX+Mfr3KfZWRjHeor4SHKzfAR69MoMzOijbyGLnbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jYNpw8zD;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=crW0mgl8;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80235606A683
-	for <linux-acpi@vger.kernel.org>; Fri,  1 Jan 2027 20:30:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80235606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F0F606A683
+	for <linux-acpi@vger.kernel.org>; Fri,  1 Jan 2027 21:51:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1F0F606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jYNpw8zD
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c59f8a10782so1032344066b.2
-        for <linux-acpi@vger.kernel.org>; Fri, 01 Jan 2027 12:30:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=crW0mgl8
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bf379eea15so30793315e9.2
+        for <linux-acpi@vger.kernel.org>; Fri, 01 Jan 2027 13:51:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798835441; x=1799440241; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Yay1QOWBsD3UrjnO2k+AnloDVEgE8QHlPqqE/sjH6P4=;
-        b=jYNpw8zD0lZqwCrpWkN4Y2USCOcGSsB9ykKXVle5GqoWh1hiEtN4HY+AtUGXK7EcwQ
-         s5TsQbQyphQDIvCRgN2EYSpzBIBTL1f2pX+zK5f9coNDl1Q34Rz0n5acD/h2tMpDM5qc
-         SnsPw3ZSvILA/6ZkXoIHSTaDtCQE3iW2tp2OFyaerXcvb/jDuyAD9hhCcSQRq3MdF7co
-         MZGTSwSqALZpbFsJdP7zlGC4EPlZ7EOimTkLDmn3aNVVRaXcxB4GnadsvOEUajnTd+Al
-         mC5d4B2AfO5SAwGSu3SEgaBfBnxUQdRdtc2C8nTbViKKs8RPQWKrJCbZIBuj3/uNZLEE
-         QPkg==
+        d=gmail.com; s=20260707; t=1798840288; x=1799445088; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cDzTj8rmbHz1JNFZS+3zl+5YqAFDRyoF88tv5HEAguk=;
+        b=crW0mgl81TgGMg3akYIktfk3kIKLA935hTcvabSRpH6S+q2nYswaxwjhwW6u6zzIN9
+         sc5+6rBcYehIdfGMFzeEL1lGdsrxKR4liGeHx9eh2E+F1HyFdTeTf5lkZz61cC+DS2Vw
+         Ff3yedvgtjYGzFnlkhnnyFHEuvZuRv6AMnXm9DEyglNW7EEK3DJoDRQBu5qZ6jPUfmGP
+         NEFex5fn8FQ2GIs1iFNZgEgO3i4JfjtpSgOxdrDyM9Pvrawm/LGCMchJqqlwpwjS6WUY
+         TQJGCmgDbFg6ZOicP5+jkTCJZaQzHoGPEO/2AU1bX7OVpKvSYXdF7dcvQfOs/PbFaamN
+         q1HA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798835441; x=1799440241;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Yay1QOWBsD3UrjnO2k+AnloDVEgE8QHlPqqE/sjH6P4=;
-        b=BNevTFzp+H/UTI4aSBKg+XwS+rqR6NbFbWSlsGyYUIW68NXV7iiSSZ0wr5Bw4nrlmQ
-         SbBhDrnOqCUKYzBXFrSlh96tNAKWK4Pk4Iu3H1SWYjz/h3AMo3FZCLE8sK0K8dYrDdmT
-         QJXMXTm5WN5SEeQORap/xBUre5a4+V79WdwqpBC4mZGuCffIjFzzu9iQ1+P/HZ5xkfQQ
-         ZPSca1e6S/0KAtsF6yBrgrGwx1chE3rqzCOzDJH2M4sLvv2GQvS/Vrlghyzn/L9XRSmy
-         zt/Xmt2SwvunywszmM0wX1NEU/sOQsShIak5uoL8h2dhMtFiOKtn97Kw9p86VZ8LwyIU
-         YUMA==
-X-Forwarded-Encrypted: i=1; AL+hErHjUYukuiUZCsHpKosGn3mmPYDEHwXix/H6uHM26agRCHgsDvyKlJvtA1T3vqg/R2qEpeU43W0WIimM@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTdMeAmR67P2ThWhz0WHi7hhC48iadp4RKIxh68OmruokFPPAz
-	fxukczx0O0fojgPXrLHZ49bZY/JsoOAYGo8RudP1tc7CtqT4g9EqYj8E
-X-Gm-Gg: AZFdTZcFOhpA7bmNyni1AVx0fIrPzIW/P3LwTHqUfimJfsCN99tYIV1nGb2L+Zathvw
-	9DIhYzJMHJIKFfqN1wuq5x6AEpD8LOo0+ZX0h2THijjHU3joWTQQY0Me+bReGT0Bj2lseYNJQfa
-	gGS7N6Qx3WkD0bD+TGSaO7RDZCO2FIsr1rLc4J6nziXOchLCttYp8wLul/5R0n6yrOgzRkCmov3
-	Xc8D05NLKOtEnjPYxlXEWLvRrJUq/u3F4joPlGf7T8RvFzWhvFB/LxC8Y2qV/dRsC42x+R96DnR
-	3dOQ5q3Ux8kHrJT0zs1KVJN2Xyb0NYY0Omcx8b9N0YR4Dxhmp6pqqFczjDaGl9V0YRqx+wXakmE
-	vCDs/lwuSyuBp+FvZ4CXlCSscJioCkx9s38SLskJJ3QcJBrdxmqnIO5dhJYGgTzVH1NDSnagj11
-	wuUwUgQH/2dQp7pUrMU0xI2qkDtNSz6ipnWGYCypo2nhrAL4OfzWYK055eQeK6O+rLhQW5252Y9
-	llZPGtN/tzXfclGyUyuAIoDhLDeuFOZhbSWhTCkA5MFRghX3bG1worWBTCyaoYERHTkFiGTTX17
-	GlQ2DfCV+giF1grKlmiteL6wEn1VvroKE61xFW/niMVC/fN1VkM5IhGp5MRE0D2r7JE2X0/uqb0
-	=
-X-Received: by 2002:a17:907:d310:b0:c55:8c17:379c with SMTP id a640c23a62f3a-c59ea5d56f7mr1866093666b.2.1798835440553;
-        Fri, 01 Jan 2027 12:30:40 -0800 (PST)
-Received: from jekhomev ([46.251.53.180])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a43f789sm1214330966b.12.2027.01.01.12.30.39
+        d=1e100.net; s=20260707; t=1798840288; x=1799445088;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cDzTj8rmbHz1JNFZS+3zl+5YqAFDRyoF88tv5HEAguk=;
+        b=HRA7QpgFujNTZGK1m5nsXc7zXvfmb+2tsVH37yOlce8slUbSsq4Td6AVrNrSVx2HDj
+         IyO/3CLodjhFNjQcEPB5l4aFJ+FpR0UENWXAvqt5cRb0kh0txxMel6rhPBaesv3EGFtH
+         MSodoYWHcq4I6DOZfhdhMW9sJaf3Kw6d1YyuWIRhWiVAKbOReUuW0Cy24iwWZ53vLAuf
+         2o9CxEc1myx6QjDuZmLDmK9Y2PTzQweEklx5saqEPO+F7PspHJ01uvQQBXhpplA660Pk
+         M9XE46U3I+Rqi742M9a/ypi67odOYht3Ffipq9ubqGCotw11rhgihCNx3ekyNs+YGHLZ
+         r2JQ==
+X-Gm-Message-State: AB4q+uHWYovsA4iypSGYJJY4K/ITsTnNICvMzYzVbiJap0w0x0HRU+fP
+	KW8xMvAMfKPozdpKb+prIB7KdXtEdwhEwWDS/lo9y9XLgAwyfE7BMPrp
+X-Gm-Gg: AZFdTZcWUuXMdkSynjIwmCKe0veWcWsm8JmvpkAD6kiFhL2PFfSrlYcetAScT/XCRkT
+	f0N0v2Kkfb6HZ4M6+azebc2Bh3w28oX27LhrQGEH3Av23Vclrp1qf7nbHcWcfL7NSvaFvBb5Jjy
+	i2Nbto0+QrrITYTXhWbZGvO9FOcp2bllXoTPhseD36WOj4TM2VhEMJGPai77LJgINBSNAp74cqo
+	W87riDb4zxnWXmDdQvqtVd3yM3Dn9dr6cRfrVMyU+MpJzcCrQTphcb7i1y8SJDyJ5YHrLEd9o3C
+	9pQRcPvGG5zRkHDXUTUt4OIaICSq6GZA1PVM5spImrL3mKseXTIzUd8aEPOoArszpQg7Ry4wqUN
+	hzNTBD4klLtgaiNYMP/xs7IIGbIP10BuuAuYsikca74iszvYVgMYla5bBwj0+ve07e2xjc4YT2j
+	ZJ21W4l59bpFzINsx/nmxunHPOyBYBrwzeiJJD3OR4Ib51Kot4PMTgYQAKPGFIZ670Vd5+lV1OE
+	X/dVZKYqqNuiq/I26zXNncZRCEm3EsBuE6HCxPGbV5HQGl11UoCgkD4VArBxbnzE3uQ5Knmxqkc
+	90b2Q5sRUq+6tDTQwSzHiUIsI5wbAuCLFkx1MCcT6yzCcmDbBLADhJb8bHzmNmt2pqi1g5Qeufv
+	4h2+gYUeLOjBmY8ZcVTAXpUhGi0mmZ+Yl4aQVs8HiU9qQNxQxhHpOsjjE
+X-Received: by 2002:a05:600c:45c3:b0:4bd:ab80:92f5 with SMTP id 5b1f17b1804b1-4bdcf8aa30bmr494822785e9.15.1798840288111;
+        Fri, 01 Jan 2027 13:51:28 -0800 (PST)
+Received: from 1Z10 ([2a02:b123:8013:8f63:31aa:646a:d6be:36ad])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm872161115e9.7.2027.01.01.13.51.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 12:30:40 -0800 (PST)
-Date: Fri, 1 Jan 2027 22:30:39 +0200
-From: Yauhen Kharuzhy <jekhor@gmail.com>
-To: Maurizio Casciano <mauriziocasciano7@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Ilpo Jarvinen <ilpo.jarvinen@linux.intel.com>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	linux-acpi@vger.kernel.org, platform-driver-x86@vger.kernel.org,
-	lenb@kernel.org, Rong Zhang <i@rong.moe>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Fri, 01 Jan 2027 13:51:27 -0800 (PST)
+From: Maurizio Casciano <mauriziocasciano7@gmail.com>
+To: hansg@kernel.org,
+	ilpo.jarvinen@linux.intel.com,
+	rafael@kernel.org
+Cc: linux-acpi@vger.kernel.org,
+	platform-driver-x86@vger.kernel.org,
+	lenb@kernel.org,
+	i@rong.moe,
+	dmitry.torokhov@gmail.com,
+	jekhor@gmail.com,
+	andriy.shevchenko@linux.intel.com,
+	bartosz.golaszewski@oss.qualcomm.com,
 	dakr@kernel.org
-Subject: Re: [PATCH v9 3/3] platform/x86: x86-android-tablets: Add Yoga Book
- haptics
-Message-ID: <azgM75jtW_9kK1gq@jekhomev>
-References: <20261229231729.1593026-5-mauriziocasciano7@gmail.com>
- <20261229231729.1593026-8-mauriziocasciano7@gmail.com>
- <7535d3ca-39c7-45a3-9d86-a91298a0edca@kernel.org>
- <CAO7O_xgmx1QuC5KOShJL9YdXa_86UfvAz8-T_sjCUB4AO-ON2w@mail.gmail.com>
- <CAKWEGV5at7YfBzJUC5SbFRxj5ju2buF=SPNkUXpVydGE2tY8pw@mail.gmail.com>
- <CAO7O_xjkC=EOPLedp0B42GOXUOSnqvfLBw7pJr6y6KCE7jzPtQ@mail.gmail.com>
+Subject: [PATCH v10 0/3] ACPI / platform/x86: Add Lenovo Yoga Book X91 haptics support
+Date: Fri,  1 Jan 2027 22:51:21 +0100
+Message-ID: <20270101215120.1106701-5-mauriziocasciano7@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -110,46 +102,88 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAO7O_xjkC=EOPLedp0B42GOXUOSnqvfLBw7pJr6y6KCE7jzPtQ@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Jan 01, 2027 at 03:07:39PM +0100, Maurizio Casciano wrote:
-> Hi Yauhen,
-> 
-> > but I also cannot understand why just registering drv2604l nodes and
-> properties
-> > like this was done in
-> >
-> https://lore.kernel.org/all/20260611-x86-tablets-yogabook-v3-1-de407672e4df@gmail.com/
-> > is not enough... This approach simply worked for me and looks clear.
-> 
-> I agree that the board description can be that simple. I added the
-> extra code in v9 to keep the fuel gauge working if I2C4 was missing.
-> As Hans pointed out, that isn't a configuration we need to handle.
-> 
-> My concern with the X91 part of your v3 was probe ordering. It adds
-> properties to the I2C clients after ACPI has created them. If drv260x
-> probes first, it fails to read the mandatory "mode" property. Adding
-> the properties later doesn't by itself trigger another probe.
+The Windows Yoga Book firmware lacks the properties needed by drv260x.
+Use the existing X91 board data to describe the two actuators.
 
-Now I understand, thanks... Probe ordering is always painful thing.
+Changes since v9 [1]
 
-> 
-> In my local revision I've dropped the custom registration code.
-> Hans' ACPI quirk skips enumeration of the two DRV2604 clients, so we
-> can put both in the existing X91 I2C client array with the properties
-> in place at probe time. I've used your wiring and device names.
-> 
-> With the GPIO supplier fix in 1/3, both motors and the fuel gauge
-> worked on my X91L after suspend and resume.
-> 
-> Thanks for your original patch and for following up.
-> 
-> With Best Regards,
-> Maurizio Casciano
-> 
-> Maurizio Casciano
+- Keep the supplier fix unchanged and add Hans's Reviewed-by.
+- Use Hans's selective ACPI quirk [2] with the ID initializer style
+  used in this tree.
+- As requested by Hans [3], leave platform DMI matching unchanged,
+  select the Cherryview GPIO group and put both motors in the
+  existing I2C array. Drop the private registration and exit paths.
 
--- 
-Yauhen Kharuzhy
+On an X91L with controlled module loading and a Halo service restart,
+both Shift keys triggered their respective motors after suspend and
+resume. In a separate boot, I reloaded x86-android-tablets once
+with Halo stopped. Both motors responded again after restarting
+Halo. The first right tap felt weaker. The BQ27542 returned a live
+voltage reading before and after the reload.
+
+In KVM with the Cherryview driver built in, the tablet module
+reloaded 50 times on each simulated X91F and X91L. Both motors and
+the battery returned each time. On a simulated X90, patch 1 let
+three test consumers bind instead of waiting for their GPIO suppliers.
+
+As discussed with Hans [4], this assumes the I2C buses and GPIO
+providers are present at probe. In KVM, a missing I2C4 or a busy
+motor address also removed the gauge. Forcing a GPIO provider to
+bind late caused -EEXIST on board reload.
+
+[1] https://lore.kernel.org/r/20261229231729.1593026-5-mauriziocasciano7@gmail.com/
+[2] https://lore.kernel.org/r/1d182635-6f6d-4cc7-9fb8-a804713c9879@kernel.org/
+[3] https://lore.kernel.org/r/7535d3ca-39c7-45a3-9d86-a91298a0edca@kernel.org/
+[4] https://lore.kernel.org/r/fda2be1c-28a2-4de7-afa5-6e6b9679fbda@kernel.org/
+
+Previous revisions
+
+v9: Group the supplier fix with the ACPI and haptics patches.
+    Keep the fuel gauge independent of motor setup failures.
+v8: Drop v7 1/3 and the pinctrl preload per Hans. Split the headset
+    and haptics submissions. Use a level-low IRQ and declarative
+    actuator clients instead of the notifier.
+    https://lore.kernel.org/r/20261229115813.791807-4-mauriziocasciano7@gmail.com/
+v7: Track GPIO providers by client identity in the notifier.
+    https://lore.kernel.org/r/20261224232935.572695-1-mauriziocasciano7@gmail.com/
+v6: Move actuator quirks out of Input and preload Cherryview pinctrl.
+    https://lore.kernel.org/r/20261224213413.404893-1-mauriziocasciano7@gmail.com/
+v5: Isolate optional IRQ failures and move haptics to a separate
+    Input proposal. Drop live codec and actuator node attachment.
+    https://lore.kernel.org/r/20261224015911.1697193-1-mauriziocasciano7@gmail.com/
+    https://lore.kernel.org/r/20261224022339.1755098-1-mauriziocasciano7@gmail.com/
+v4: Set the switch reference to 2.7 V and insertion delay to 1 s.
+    https://lore.kernel.org/r/20261223231945.1332841-1-mauriziocasciano7@gmail.com/
+v3: Replace codec GPIO lookups with a software node and reprobe.
+    https://lore.kernel.org/r/20260829225729.395270-1-mauriziocasciano7@gmail.com/
+v2: Move actuator GPIOs to board data. The revised three-patch set
+    dropped the separate GPIO provider change and optional-vbat
+    dependency of the first attempt.
+    https://lore.kernel.org/r/20260827181627.2427880-1-mauriziocasciano7@gmail.com/
+    https://lore.kernel.org/r/cover.platform-v2.1787872237.git.mauriziocasciano7@gmail.com/
+v1: Describe haptics, headset detection and codec GPIOs.
+    https://lore.kernel.org/r/20260826132233.3342481-1-mauriziocasciano7@gmail.com/
+
+OpenAI Codex assisted with the board code, test harnesses, analysis
+and patch descriptions.
+
+With Best Regards,
+Maurizio Casciano
+
+Hans de Goede (1):
+  ACPI: x86: Skip DRV2604 I2C client enumeration on Lenovo Yogabook
+    YB1-X91
+
+Maurizio Casciano (2):
+  platform/x86: x86-android-tablets: Associate GPIO nodes with suppliers
+  platform/x86: x86-android-tablets: Add Yoga Book haptics
+
+ drivers/acpi/x86/utils.c                      | 26 ++++++++++-
+ .../platform/x86/x86-android-tablets/core.c   |  6 ++-
+ .../platform/x86/x86-android-tablets/lenovo.c | 45 ++++++++++++++++++-
+ 3 files changed, 73 insertions(+), 4 deletions(-)
+
+
+base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
