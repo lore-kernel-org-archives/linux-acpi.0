@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798840297;
-	b=xAdjFq/QpVR06kawvcrrye+kXfLV+9baLNWgGRe3b0w1b6txhXt14a5XfrHVXJ9QF+iK
-	 ZZeXoN496RXmXWTF/5JQ/GppyEDA84fFRj8T6wyzfD3episTA9nzkr0/fElJkV/X2i1g/
-	 Nbc9swHRd22EsCGKXgTp168e6h+Cie8jYQsLZSk1Z8loEWuX4XqKQZtZtheCuGDEpDpDi
-	 lxgZOZSIpuuMOYhS0/SjRtezTRJqKWlNWAztTi+nAJQwJbU88yTqcpavEFUO9AFHBRokG
-	 wEJF41ev2Y9K0YtjjNNhcKrU6EqsZa0S00FmTzET5Gv5zifmbQn0gN6Myt1060QMYQg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798840297;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1bTuTE6v6t8eKl3Ch5uncYMDlKU1ExkyjMJZ46RRO08=;
-	b=uUzNr9jG/Rt6T4ckDQr7qMDCDH+4aiQjRxzO61KMsDIcWq4i4jWmgpAxNzla+tIqOUOK
-	 2UF5uv4qzng7MVh7GmC4enXLHYxDMNnNPB34oZI9VAh+aIMvV2nzzi9mRzpkKf5j7ZofP
-	 E72sGlI9n4bew1I3RDYMxeAQ46bzqCkIZqCnDhKHGS9I7aBHeplMnloaj2p64xfd+gpFu
-	 1j8gbHBaePssJDe1VRURVMzi5uIXRz2CtaIDyh16XEGx5edn/lIdfhM4v0Gp7GMq3Q0BK
-	 fLVDpODCQNKSfybTymf0ydcOzE3nOI1TVMYsHOXfoIavs1NH/iuhfpwuwNhiL1F7aBA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aonVDPWu;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798840704;
+	b=zU3uBUpllmNa3gw1IM4R9OqqSb0mj+JYIVHu6ctlXRNu/XuWdQ0Rd/ti7184IXOHBM1/
+	 eGvwKIQNG5z55kvxvNaSVpkDs4Id54ipOOxBGoF4RjNiWurxJl58gF8i8FOVE/HKfWlB1
+	 CoGDKwG4ym/NfOqWQhoK9blrx3zJeuN6wPNnlJ/2mmovVqmP/fD0Dz5OLnFalNIiWGDaX
+	 te/+AYZxO+NkOpJSmX95/OhD0wSqBYvOl02bZRlemDWp5P7vKIAxPn1fQY47ZtDxqUfgK
+	 qMbFU/B4Pjohr3lN0UtTFkFCF41uRGLw9VxVyp6MVlbhuaFHa+ldnJBzhmYLuB0bLhw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798840704;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3RybI44BMa2c8WjBaSdIPO1+6PmDng218YP9j8YjHoI=;
+	b=X1y/GbBRwVDI0bbU+qRksU/+qBUQX4XhU9YAc0Qa1Dm6D6xu/D6D37+JM/Lb5fF1yrnm
+	 huE+0eJ3MkEqQIVheAfvngF+wRQrQts450P7/dNOvJJcXb88LuHnRTPiTl2j9Bek9iN18
+	 j/c6gZI5ZqSg48jkhtO8MvyLY80XgHJKl0E0l1iRS2L4Gty9016hVSgfeMm9OlIJqtEQG
+	 wrPOpF/NEmKju20UIAu621AZnkAV1uduxXq+QJXAcaTjYce7YtryTdPI8paEy9JAYjah3
+	 SGmVTXbaUFm+BLlv9VmvEVVprbAZIWT2/n5K69X1kDGKjOmzUkYEW3BKlswNIc4aEJg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gf47vGaZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ECDF606A686;
+	Fri,  1 Jan 2027 21:58:24 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gf47vGaZ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798840704;
+	b=R05arVH7AU4GCcIYMrnlMzVcuCMIgXtQwny0gOajRy3a99VFC9BOxbwQ6e3ZbOy/95jZ
+	 L/JUvKHsn8uz8ONMG0RH3j837F+kZM5XE1prf0Hrq19jKoZXsv2VSXTOqXh0AuxCxc7/Z
+	 pqfv5CVVi3gUWWc3PMA2SqINwXSyM0OU+wdEZyLQMeGKH3ZOVD0Qy/2+PKE7ZuoZyjpyS
+	 rsa+t2Q/3QMXcn9yL1I2iR402qxim2kgdvwDqhde2hzgyo5Z0SDIDVXLqPItnASkkjTiO
+	 tv96leUafCDtl/zDJXwMFDnKy0baaxoWQNsMKuZFx94nBQaichfq8tK0klmSh0JyFGQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798840704;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=3RybI44BMa2c8WjBaSdIPO1+6PmDng218YP9j8YjHoI=;
+	b=Yvx0lmjk3n/LbURJHMzRxg70G4hAbYUOuzGj/+8O2V1MBFCZKytN8yJVgAhaIxYbWx78
+	 gopKnEGw8/0R0yQpVYOB0QN/d+muQV63VJb5ea464vcgI4UUEe5RsC3f4QpqiMQY0uMqA
+	 BTeSFuE8p/hykVn/S26i+qHqcfhL478ha0v8DrkaGv9LsgZRoUf+jYaDePiTAGnMgipdE
+	 4Rg74V9yttmZP6DrOPMvGfEOcKNwDyL8b3MIpBDoorLAKCuC253MdcDhVWqW0pGq1hrNn
+	 WBK+ZJcl0wXpSNQJg1UnV17CSE48mQ/drvW5gE1wf/iCuTg4dUxEGHdvoekwL9YfINQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58D47606A684
-	for <linux-acpi@vger.kernel.org>; Fri,  1 Jan 2027 21:51:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58D47606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aonVDPWu
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bf4c2d96e1so10428265e9.3
-        for <linux-acpi@vger.kernel.org>; Fri, 01 Jan 2027 13:51:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798840295; x=1799445095; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1bTuTE6v6t8eKl3Ch5uncYMDlKU1ExkyjMJZ46RRO08=;
-        b=aonVDPWu7E2xf97xOi+nWPO1PA9CuuSnwNk39aEgE5ZT8VPj7HhGVGGuk+gYECvU1C
-         svb1KsBXPWkNBXVyueNFbU2PbFaNBHDjUiYU/dxVOtwdL+nV5sxgLM9wpZ+33FrKBboZ
-         E86ialbqAoqS79ZaNbNyLcPEoeypM09Ty48uHz12h/kwgrfefQ+Haiufm+ypZGyRP0T1
-         hK1eEa7+sdWGtAxfVO+Ex9iBsfFYXplXsgBR+gSgYYrTguVs0ZIKT5aSHRWiAAzkFzlF
-         jI4NkWovDa9tnsD0dSlt2QO5QKne9hXt4aFa71nsPubG24suK93ICXKbKRxRSFJxsS0s
-         Sefw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798840295; x=1799445095;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1bTuTE6v6t8eKl3Ch5uncYMDlKU1ExkyjMJZ46RRO08=;
-        b=GGY5wBIr31NcCSbMof3zL4N1bFXu7fioLD4ja5LnsDLwDl21hZ0Yx69e3yNqDflgAk
-         WWzW+hsqFCv3cPvOOX8Lhk1gV/TH7lxtHbg09UWK1jyGWh/U8J6CMReAH8FrYyX1eOm9
-         PWua7c6UQAzo3DHCicD7FaZUmJEGeDIU55ppQawBqhM8/q/iWVOzyYutHiFTXgkSVolL
-         VnrJJImEvkc7P2IIP8PpnO39xscglTsBL5MHtm09nNyFnRbwtsICCy1asV7EmqchzlYG
-         c/1djWxam/Wjpy4UEJmDXoopazcItz75+XYW1YlV25vgdw4bKFtNEKttot+CeEtXujRq
-         dMuQ==
-X-Gm-Message-State: AB4q+uHW3dGMggoJHMDtD4ZeIWUxud/Ii3Ro/lY1yUU/UqqQTRN4oTrP
-	W5q5xw7aNQ7n8bn/ShAUA2ni8QYMZOVkRod+5fcCMeZimuvYwx6aRh1S
-X-Gm-Gg: AZFdTZcugZ4TKGOVzDQs7bpqM4JkdIA9BX/uBMKT4wXWrcJ/LD+ETXOt0BvyQEoIxx9
-	u34z4iMAzxHbGfe9pJpOaTWdtjorimmQM8zuip7ggX+zkKou0sm1mHGmnsE1ONf7oYTCUY8ZWd8
-	S1pFg3aZsip2MiYNQQXRbxrIhOtcd1rAssIeRGZkmcqe6IOZT30UFvvuIJTnuqoVgyt2upjiwV5
-	o7stblnFX1lUOGS680kxD3k513I5klXFi6/eo7DwUfPwmVjZIYW3BoUpuy8mfrENfsd1tkZKVrC
-	QuZGslXnBuJTJifOZsRYVQbDQd3Th0keDj6Z2aVql6pUwnZM+KwdCPe7vujzyKF7ouRdwXSggmy
-	gd6u8nTTv1Gn8zf+mjUYLjZUmPwdqEFQwZ80XdqDBlgGphaq7RM8i/7qpFcsXKT9+vOvia4uhrc
-	scK8b7194m+/O56Ex4f+MYs2BEeLuqfmZelYm87fOFhDN0FYUVwvxKkMBAQm+CvNDnEPp/hKPp/
-	XagPaTV9HdGBMHT3sA253zeUP/XnArft/LRp8jLvZeMbR+P+HCSpMGEbljNiuTa+Bzyof6oAYna
-	JXsdeV/778OhrMXIZbZXstzh8Tc8CxekE7uOOfFdMM6jHMFYZ/3LcVvpjUq3RaiymZ5XGYU9z8Q
-	T1ERkZ946OMMNFrwVCdlBGWN+xDYNJkJKQ2M=
-X-Received: by 2002:a05:600c:a06:b0:4bc:8888:bf00 with SMTP id 5b1f17b1804b1-4bdcf8b5dc6mr490187845e9.24.1798840294651;
-        Fri, 01 Jan 2027 13:51:34 -0800 (PST)
-Received: from 1Z10 ([2a02:b123:8013:8f63:31aa:646a:d6be:36ad])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb102b098sm872161115e9.7.2027.01.01.13.51.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 13:51:33 -0800 (PST)
-From: Maurizio Casciano <mauriziocasciano7@gmail.com>
-To: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com,
-	rafael@kernel.org
-Cc: linux-acpi@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	lenb@kernel.org,
-	i@rong.moe,
-	dmitry.torokhov@gmail.com,
-	jekhor@gmail.com,
-	andriy.shevchenko@linux.intel.com,
-	bartosz.golaszewski@oss.qualcomm.com,
-	dakr@kernel.org
-Subject: [PATCH v10 3/3] platform/x86: x86-android-tablets: Add Yoga Book haptics
-Date: Fri,  1 Jan 2027 22:51:24 +0100
-Message-ID: <20270101215120.1106701-8-mauriziocasciano7@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20270101215120.1106701-5-mauriziocasciano7@gmail.com>
-References: <20270101215120.1106701-5-mauriziocasciano7@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id E6CE01F000C4;
+	Fri,  1 Jan 2027 21:58:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798840704;
+	bh=3RybI44BMa2c8WjBaSdIPO1+6PmDng218YP9j8YjHoI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=gf47vGaZ7I4wvGZUWetYY057CJTLgi8RJZ2MD+C6gaGEJ8kberFZyUmhV9MV1sW8e
+	 wUn5H7TWRXUfW74zbfvgUEi7RImQ3cSykoClkJNCZH74UAnltmoAkqFvcWkZ2QKL/N
+	 OOvVwMOKde02RqAgOOtEniqDg2HqsJcGdI5zp2dc0BrMWFoiJKEUKuVsmqGJTyP9qo
+	 AW7xGxTNKZa2wCd5glZ1Q74ACSh18iQ2kUsrqwy0j5GKqDDDsk5XeoaGya5jU+ds17
+	 3NLrJ9OF3n/4P+sJn9aML27McsdNh6KZGMIRw2DEH2CyjdFSHAUt+Bho2Ksdq4r/hO
+	 WGDFgC6pxbxHQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 76DA5551EA;
+	Fri,  1 Jan 2027 21:58:23 +0000 (UTC)
+From: Peter Favrholdt via B4 Relay <devnull+linux.how.dk@kernel.org>
+Date: Fri, 01 Jan 2027 22:58:23 +0100
+Subject: [PATCH] ACPI: TAD: Clear expired timer wake status on resume and
+ shutdown
 X-Mailing-List: linux-acpi@vger.kernel.org
 List-Id: <linux-acpi.vger.kernel.org>
 List-Post: <mailto:linux-acpi@vger.kernel.org>
@@ -106,98 +83,172 @@ List-Unsubscribe: <mailto:linux-acpi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-acpi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20270101-acpi-tad-clear-wake-status-v1-1-af0d583f4f80@how.dk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQqDMAwA0F+RnBdoA+Lcr8gOWc1ctqHS1CmI/
+ 76qx3d5K5hEFYNbsUKUn5oOfYa/FBBe3HeC2mYDOaqcdx45jIqJWwxf4YgzfwQtcZoMSyKqKyp
+ rd2XIwRjlqcuRN/fTNj3eEtI+wrb9ATDdnf5+AAAA
+X-Change-ID: 20270101-acpi-tad-clear-wake-status-52229725908a
+To: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>
+Cc: linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Peter Favrholdt <linux@how.dk>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798840703; l=4730;
+ i=linux@how.dk; s=20261224; h=from:subject:message-id;
+ bh=P62FcdzOrd0zM+F4w/jPV0aPg4Af5HCMpcW+eHkNWek=;
+ b=YFwT7LPX31zlpPp+6YPEeHvRVSdnPydPJHDLl7XNZITVMKNS1M3tCFNut+ETMplKm3ZC8GNGB
+ mmZFc9TiUW1AymMCphMIMKIt4gVZuGW/7vOl0ZgYGs8MEggm7HBwcJT
+X-Developer-Key: i=linux@how.dk; a=ed25519;
+ pk=cbkfs6tFdODedO7bUx/BY9J8nSjRKU9ajNzIcwblsC8=
+X-Endpoint-Received: by B4 Relay for linux@how.dk/20261224 with
+ auth_id=1987
+X-Original-From: Peter Favrholdt <linux@how.dk>
+Reply-To: linux@how.dk
+Content-Transfer-Encoding: 7bit
 
-The Windows Yoga Book firmware omits the actuator properties needed
-by drv260x. Add both DRV2604L clients to the X91 board data and use
-the Cherryview GPIO nodes for their enable lines.
+From: Peter Favrholdt <linux@how.dk>
 
-Use the wiring and client names described by Yauhen Kharuzhy [1].
-Select LRA calibration with a rated voltage of 1800 mV as tested
-on the X91L and keep the default overdrive clamp.
+Per ACPI 6.6 Section 9.17.8-9.17.9, the platform sets wake status bits
+in _GWS when an AC or DC TAD timer expires or wakes the system, and
+OSPM is responsible for clearing them via _CWS.
 
-Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Link: https://lore.kernel.org/r/20260611-x86-tablets-yogabook-v3-1-de407672e4df@gmail.com/ [1]
-Signed-off-by: Maurizio Casciano <mauriziocasciano7@gmail.com>
+Currently acpi-tad only calls _CWS during driver removal or explicit
+sysfs writes. After an RTC wake from suspend-to-idle (where
+DPM_FLAG_MAY_SKIP_RESUME may also skip .resume) or when an alarm
+expires in S0, the uncleared _GWS wake latch can cause embedded
+controllers (such as on the Lenovo Yoga Pro 9 15N1X11) to immediately
+wake the system back up upon entering S5 for hibernation
+(HIBERNATION_SHUTDOWN) or poweroff.
+
+Clear non-zero _GWS status via _CWS in .complete and .shutdown
+(leaving any unexpired future alarm with _GWS == 0 intact), and clear
+stale _CWS status when programming or disabling alarms in
+acpi_tad_rtc_set_alarm().
+
+Signed-off-by: Peter Favrholdt <linux@how.dk>
 ---
-OpenAI Codex assisted with the code, validation and description.
+ drivers/acpi/acpi_tad.c | 59 ++++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 54 insertions(+), 5 deletions(-)
 
- .../platform/x86/x86-android-tablets/lenovo.c | 45 ++++++++++++++++++-
- 1 file changed, 44 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/platform/x86/x86-android-tablets/lenovo.c b/drivers/platform/x86/x86-android-tablets/lenovo.c
-index e45188094f030..8e1c3b48e25bb 100644
---- a/drivers/platform/x86/x86-android-tablets/lenovo.c
-+++ b/drivers/platform/x86/x86-android-tablets/lenovo.c
-@@ -26,6 +26,8 @@
- #include <linux/rmi.h>
- #include <linux/spi/spi.h>
+diff --git a/drivers/acpi/acpi_tad.c b/drivers/acpi/acpi_tad.c
+index 72ede7f59..16cc5e38c 100644
+--- a/drivers/acpi/acpi_tad.c
++++ b/drivers/acpi/acpi_tad.c
+@@ -403,7 +403,7 @@ static ssize_t acpi_tad_policy_read(struct device *dev, char *buf, u32 timer_id)
+ 	return acpi_tad_wake_read(dev, buf, "_TIP", timer_id, policy_specval);
+ }
  
-+#include <dt-bindings/input/ti-drv260x.h>
-+
- #include "shared-psy-info.h"
- #include "x86-android-tablets.h"
+-static int acpi_tad_clear_status(struct device *dev, u32 timer_id)
++static int __acpi_tad_clear_status(struct device *dev, u32 timer_id)
+ {
+ 	acpi_handle handle = ACPI_HANDLE(dev);
+ 	union acpi_object args[] = {
+@@ -418,10 +418,6 @@ static int acpi_tad_clear_status(struct device *dev, u32 timer_id)
  
-@@ -262,7 +264,31 @@ const struct x86_dev_info lenovo_yogabook_x90_info __initconst = {
- 	.init = lenovo_yb1_x90_init,
- };
+ 	args[0].integer.value = timer_id;
  
--/* Lenovo Yoga Book X91F/L Windows tablet needs manual instantiation of the fuel-gauge client */
-+/* Lenovo Yoga Book X91F/L (Windows) */
-+static const struct property_entry lenovo_yb1_right_vibrator_props[] = {
-+	PROPERTY_ENTRY_U32("mode", DRV260X_LRA_MODE),
-+	PROPERTY_ENTRY_U32("library-sel", DRV260X_LIB_EMPTY),
-+	PROPERTY_ENTRY_U32("vib-rated-mv", 1800),
-+	PROPERTY_ENTRY_GPIO("enable-gpios", &cherryview_gpiochip_nodes[0], 79, GPIO_ACTIVE_HIGH),
-+	{ }
+-	PM_RUNTIME_ACQUIRE(dev, pm);
+-	if (PM_RUNTIME_ACQUIRE_ERR(&pm))
+-		return -ENXIO;
+-
+ 	guard(mutex)(&acpi_tad_aml_lock);
+ 
+ 	status = acpi_evaluate_integer(handle, "_CWS", &arg_list, &retval);
+@@ -431,6 +427,15 @@ static int acpi_tad_clear_status(struct device *dev, u32 timer_id)
+ 	return 0;
+ }
+ 
++static int acpi_tad_clear_status(struct device *dev, u32 timer_id)
++{
++	PM_RUNTIME_ACQUIRE(dev, pm);
++	if (PM_RUNTIME_ACQUIRE_ERR(&pm))
++		return -ENXIO;
++
++	return __acpi_tad_clear_status(dev, timer_id);
++}
++
+ static int acpi_tad_status_write(struct device *dev, const char *buf, u32 timer_id)
+ {
+ 	int ret, value;
+@@ -738,6 +743,7 @@ static int acpi_tad_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *t)
+ 			return -EINVAL;
+ 	}
+ 
++	__acpi_tad_clear_status(dev, ACPI_TAD_AC_TIMER);
+ 	ret = __acpi_tad_wake_set(dev, "_STV", ACPI_TAD_AC_TIMER, value);
+ 	if (ret && t->enabled)
+ 		return ret;
+@@ -747,6 +753,7 @@ static int acpi_tad_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *t)
+ 	 * as the AC alarm timer.
+ 	 */
+ 	if (dd->capabilities & ACPI_TAD_DC_WAKE) {
++		__acpi_tad_clear_status(dev, ACPI_TAD_DC_TIMER);
+ 		ret = __acpi_tad_wake_set(dev, "_STV", ACPI_TAD_DC_TIMER, value);
+ 		if (ret && t->enabled) {
+ 			__acpi_tad_wake_set(dev, "_STV", ACPI_TAD_AC_TIMER,
+@@ -938,13 +945,55 @@ static int acpi_tad_probe(struct platform_device *pdev)
+ 	return 0;
+ }
+ 
++static void acpi_tad_clear_timer_status(struct device *dev, u32 timer_id)
++{
++	unsigned long long retval;
++
++	if (!__acpi_tad_wake_read(dev, "_GWS", timer_id, &retval) && retval)
++		__acpi_tad_clear_status(dev, timer_id);
++}
++
++static void acpi_tad_clear_wakeup_status(struct device *dev)
++{
++	struct acpi_tad_driver_data *dd = dev_get_drvdata(dev);
++
++	if (!(dd->capabilities & (ACPI_TAD_AC_WAKE | ACPI_TAD_DC_WAKE)))
++		return;
++
++	PM_RUNTIME_ACQUIRE(dev, pm);
++	if (PM_RUNTIME_ACQUIRE_ERR(&pm))
++		return;
++
++	if (dd->capabilities & ACPI_TAD_AC_WAKE)
++		acpi_tad_clear_timer_status(dev, ACPI_TAD_AC_TIMER);
++
++	if (dd->capabilities & ACPI_TAD_DC_WAKE)
++		acpi_tad_clear_timer_status(dev, ACPI_TAD_DC_TIMER);
++}
++
++static void acpi_tad_shutdown(struct platform_device *pdev)
++{
++	acpi_tad_clear_wakeup_status(&pdev->dev);
++}
++
++static void __maybe_unused acpi_tad_complete(struct device *dev)
++{
++	acpi_tad_clear_wakeup_status(dev);
++}
++
++static const struct dev_pm_ops __maybe_unused acpi_tad_pm_ops = {
++	.complete = acpi_tad_complete,
 +};
 +
-+static const struct software_node lenovo_yb1_right_vibrator_node = {
-+	.properties = lenovo_yb1_right_vibrator_props,
-+};
-+
-+static const struct property_entry lenovo_yb1_left_vibrator_props[] = {
-+	PROPERTY_ENTRY_U32("mode", DRV260X_LRA_MODE),
-+	PROPERTY_ENTRY_U32("library-sel", DRV260X_LIB_EMPTY),
-+	PROPERTY_ENTRY_U32("vib-rated-mv", 1800),
-+	PROPERTY_ENTRY_GPIO("enable-gpios", &cherryview_gpiochip_nodes[1], 47, GPIO_ACTIVE_HIGH),
-+	{ }
-+};
-+
-+static const struct software_node lenovo_yb1_left_vibrator_node = {
-+	.properties = lenovo_yb1_left_vibrator_props,
-+};
-+
- static const struct x86_i2c_client_info lenovo_yogabook_x91_i2c_clients[] __initconst = {
- 	{
- 		/* BQ27542 fuel-gauge */
-@@ -273,12 +299,29 @@ static const struct x86_i2c_client_info lenovo_yogabook_x91_i2c_clients[] __init
- 			.swnode = &fg_bq25890_supply_node,
- 		},
- 		.adapter_path = "\\_SB_.PCI0.I2C1",
-+	}, {
-+		.board_info = {
-+			.type = "drv2604l",
-+			.addr = 0x5a,
-+			.dev_name = "drv2604l.0",
-+			.swnode = &lenovo_yb1_right_vibrator_node,
-+		},
-+		.adapter_path = "\\_SB_.PCI0.I2C1",
-+	}, {
-+		.board_info = {
-+			.type = "drv2604l",
-+			.addr = 0x5a,
-+			.dev_name = "drv2604l.1",
-+			.swnode = &lenovo_yb1_left_vibrator_node,
-+		},
-+		.adapter_path = "\\_SB_.PCI0.I2C4",
+ static struct platform_driver acpi_tad_driver = {
+ 	.driver = {
+ 		.name = "acpi-tad",
+ 		.acpi_match_table = acpi_tad_ids,
+ 		.dev_groups = acpi_tad_groups,
++		.pm = pm_sleep_ptr(&acpi_tad_pm_ops),
  	},
+ 	.probe = acpi_tad_probe,
++	.shutdown = acpi_tad_shutdown,
  };
+ MODULE_DEVICE_TABLE(acpi, acpi_tad_ids);
  
- const struct x86_dev_info lenovo_yogabook_x91_info __initconst = {
- 	.i2c_client_info = lenovo_yogabook_x91_i2c_clients,
- 	.i2c_client_count = ARRAY_SIZE(lenovo_yogabook_x91_i2c_clients),
-+	.gpiochip_type = X86_GPIOCHIP_CHERRYVIEW,
- };
- 
- /* Lenovo Yoga Tablet 2 1050F/L's Android factory image has everything hardcoded */
+
+---
+base-commit: 7161004595a766697526af856704f9cebad77ff6
+change-id: 20270101-acpi-tad-clear-wake-status-52229725908a
+
+Best regards,
+--  
+Peter Favrholdt <linux@how.dk>
+
+
